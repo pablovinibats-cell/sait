@@ -147,7 +147,7 @@
     }
 
     button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.6; cursor: wait; }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .status {
       min-height: 24px;
@@ -291,7 +291,30 @@
       text-align: center;
     }
 
-    /* === GATINHO ANDARILHO + PULO + ROLAGEM + ESCALADA + CARINHO + COMENDO === */
+    /* === CAMADA DE TRINCADOS NA TELA === */
+    .camada-trincados {
+      position: fixed;
+      inset: 0;
+      z-index: 46;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .trincado-item {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      transform: translate(-50%, -50%);
+      opacity: 0.92;
+      transition: opacity 0.65s ease;
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.75));
+    }
+
+    .trincado-item.sumindo {
+      opacity: 0;
+    }
+
+    /* === GATINHO ANDARILHO + PULO + ROLAGEM + ESCALADA + CARINHO + COMENDO + RAIVA === */
     .pista-pet {
       position: fixed;
       inset: 0;
@@ -310,6 +333,17 @@
       transform-origin: center center;
       transition: filter 0.25s ease;
       filter: drop-shadow(0 8px 14px rgba(24, 18, 28, 0.28));
+    }
+
+    .rabo-hitbox {
+      position: absolute;
+      left: -4px;
+      top: 12px;
+      width: 38px;
+      height: 58px;
+      z-index: 5;
+      cursor: pointer;
+      background: transparent;
     }
 
     .gato-ator.virado .gato-corpo-flip { transform: scaleX(-1); }
@@ -341,6 +375,25 @@
     @keyframes gatoComendo {
       0%, 100% { transform: rotate(0deg) translateY(0); }
       50% { transform: rotate(15deg) translateY(7px); }
+    }
+
+    .gato-ator.raiva .gato-corpo-flip {
+      animation: gatoTremorRaiva 0.16s linear infinite;
+    }
+
+    .gato-ator.batendo .gato-corpo-flip {
+      animation: gatoBatendoTela 0.28s ease-out;
+    }
+
+    @keyframes gatoTremorRaiva {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(-2px) rotate(-2deg); }
+    }
+
+    @keyframes gatoBatendoTela {
+      0% { transform: scale(1) translateY(0); }
+      45% { transform: scale(1.22) translateY(-24px) rotate(12deg); }
+      100% { transform: scale(1) translateY(0); }
     }
 
     .gato-ator.escalando-esq {
@@ -381,9 +434,18 @@
       animation: abanarCauda 2.1s ease-in-out infinite;
     }
 
+    .gato-ator.raiva .gato-cauda {
+      animation: caudaRaiva 0.35s ease-in-out infinite;
+    }
+
     @keyframes abanarCauda {
       0%, 100% { transform: rotate(-11deg); }
       50% { transform: rotate(16deg); }
+    }
+
+    @keyframes caudaRaiva {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(28deg); }
     }
 
     .gato-andando .pata-frente-e,
@@ -424,16 +486,26 @@
       50% { transform: rotate(-18deg); }
     }
 
-    .pet-coracoes-carinho {
-      display: none;
-    }
+    .pet-coracoes-carinho { display: none; }
     .gato-ator.carinho .pet-coracoes-carinho {
       display: block;
       animation: pulsarCoracao 0.6s ease-in-out infinite;
     }
+
+    .pet-raiva-simbolo { display: none; }
+    .gato-ator.raiva .pet-raiva-simbolo {
+      display: block;
+      animation: pulsarRaiva 0.45s ease-in-out infinite;
+    }
+
     @keyframes pulsarCoracao {
       0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.85; }
       50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
+    }
+
+    @keyframes pulsarRaiva {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.2); }
     }
 
     .gato-alerta {
@@ -657,10 +729,12 @@
     <img id="lightboxImg" src="" alt="Foto ampliada" />
   </div>
 
+  <!-- Trincados temporários na tela -->
+  <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
+
   <!-- Potinho de ração -->
   <div id="potinhoRacao" class="potinho-racao" aria-hidden="true">
     <svg viewBox="0 0 64 40" fill="none">
-      <!-- Conteúdo do potinho -->
       <ellipse cx="32" cy="18" rx="23" ry="7" fill="#9ca3af"/>
       <g id="potinhoConteudoRacao">
         <circle cx="22" cy="18" r="3.4" fill="#78350f"/>
@@ -670,7 +744,6 @@
         <circle cx="35" cy="20.5" r="3.2" fill="#92400e"/>
       </g>
       <ellipse id="potinhoConteudoLeite" cx="32" cy="18" rx="20" ry="5.5" fill="#fffdf9" style="display:none"/>
-      <!-- Corpo do potinho -->
       <path d="M7 18 L12 35 Q32 39 52 35 L57 18 Q32 25 7 18 Z" fill="#f47aa4" stroke="#be3b69" stroke-width="2.2"/>
       <path d="M25 27 Q32 34 39 27" stroke="#fff5f8" stroke-width="2" stroke-linecap="round"/>
     </svg>
@@ -681,18 +754,24 @@
     <div id="brinquedoItem" class="brinquedo-item" style="display:none">🧶</div>
   </div>
 
-  <!-- Gatinho Mimi andando, pulando, rolando, escalando, recebendo carinho e comendo -->
+  <!-- Gatinho Mimi -->
   <div class="pista-pet" aria-label="Gatinho mascote Mimi">
-    <div id="gatoAtor" class="gato-ator gato-andando" title="Toque no Mimi para cuidar">
+    <div id="gatoAtor" class="gato-ator gato-andando" title="Toque no Mimi para cuidar (ou no rabo para irritar)">
+      <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
       <span id="petBadge" class="gato-alerta">!</span>
       <div class="gato-corpo-flip">
         <svg class="gato-svg" viewBox="0 0 122 96" fill="none">
-          <!-- Corações flutuantes no carinho -->
+          <!-- Corações no carinho -->
           <g class="pet-coracoes-carinho">
             <path d="M84 8 C84 5, 88 4, 90 7 C92 4, 96 5, 96 8 C96 12, 90 15, 90 15 C90 15, 84 12, 84 8 Z" fill="#ff4d88"/>
             <path d="M104 16 C104 14, 107 13, 108 15 C109 13, 112 14, 112 16 C112 19, 108 21, 108 21 C108 21, 104 19, 104 16 Z" fill="#f47aa4"/>
           </g>
-          <!-- Cauda peluda cinza/carvão -->
+          <!-- Símbolo de raiva -->
+          <g class="pet-raiva-simbolo">
+            <path d="M90 6 L96 12 M96 6 L90 12" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M106 12 L111 17 M111 12 L106 17" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <!-- Cauda -->
           <path class="gato-cauda" d="M28 60 C7 53, 3 22, 20 18 C31 16, 31 30, 22 33" stroke="#22242a" stroke-width="11" stroke-linecap="round"/>
           <path class="gato-cauda" d="M28 60 C7 53, 3 22, 20 18 C31 16, 31 30, 22 33" stroke="#7c828d" stroke-width="4" stroke-linecap="round"/>
           <!-- Patas traseiras -->
@@ -704,7 +783,7 @@
             <rect x="39" y="61" width="12" height="25" rx="6" fill="#5b606b" stroke="#18191d" stroke-width="2"/>
             <ellipse cx="45" cy="85" rx="7" ry="4" fill="#f1f5f9"/>
           </g>
-          <!-- Corpo cinza-escuro com peito branco -->
+          <!-- Corpo -->
           <ellipse cx="58" cy="57" rx="31" ry="19" fill="#2c2f36" stroke="#18191d" stroke-width="2.2"/>
           <path d="M56 43 C68 41, 80 48, 82 61 C74 71, 58 73, 49 66 C52 57, 52 49, 56 43 Z" fill="#f3f4f6"/>
           <path d="M36 53 C44 48, 52 52, 48 63 C41 66, 35 61, 36 53 Z" fill="#9ca3af" opacity="0.72"/>
@@ -717,13 +796,13 @@
             <rect x="78" y="61" width="12" height="25" rx="6" fill="#26282e" stroke="#18191d" stroke-width="2"/>
             <ellipse cx="84" cy="85" rx="7" ry="4" fill="#f8fafc"/>
           </g>
-          <!-- Colar escuro com pingente -->
+          <!-- Colar -->
           <path d="M77 51 Q91 58 104 49" stroke="#111215" stroke-width="3.2" stroke-linecap="round"/>
           <circle cx="85" cy="54" r="1.6" fill="#6b7280"/>
           <circle cx="91" cy="56" r="1.6" fill="#6b7280"/>
           <circle cx="97" cy="54" r="1.6" fill="#6b7280"/>
           <path d="M91 56 L96 65 L91 71 L86 65 Z" fill="#1f2329" stroke="#9ca3af" stroke-width="1.2"/>
-          <!-- Orelhas pontudas -->
+          <!-- Orelhas -->
           <path d="M74 28 L71 8 L89 20 Z" fill="#2c2f36" stroke="#18191d" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M98 25 L110 8 L110 29 Z" fill="#2c2f36" stroke="#18191d" stroke-width="2.2" stroke-linejoin="round"/>
           <path d="M77 24 L75 13 L85 20 Z" fill="#9ca3af"/>
@@ -744,7 +823,12 @@
             <circle cx="87.2" cy="34.8" r="1" fill="#fef3c7"/>
             <circle cx="102.2" cy="34.8" r="1" fill="#fef3c7"/>
           </g>
-          <!-- Olhos felizes de carinho (^ ^) -->
+          <!-- Sobrancelhas de raiva -->
+          <g id="petSobrancelhasRaiva" style="display:none">
+            <path d="M81 31 L90 34" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M106 31 L97 34" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+          </g>
+          <!-- Olhos felizes de carinho -->
           <g id="petOlhosCarinho" style="display:none">
             <path d="M82 37 Q86 32 90 37" stroke="#fef3c7" stroke-width="2.6" stroke-linecap="round"/>
             <path d="M97 37 Q101 32 105 37" stroke="#fef3c7" stroke-width="2.6" stroke-linecap="round"/>
@@ -1131,9 +1215,11 @@
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === MIMI ANDARILHO + PULO + ROLAGEM + ESCALADA + CARINHO + COMENDO === */
-    const PET_KEY = "mimi_album_pet_v6";
+    /* === MIMI + RAIVA + TRINCADO + CARINHO + POTINHO === */
+    const PET_KEY = "mimi_album_pet_v7";
     const gatoAtor = document.getElementById("gatoAtor");
+    const raboHitbox = document.getElementById("raboHitbox");
+    const camadaTrincados = document.getElementById("camadaTrincados");
     const brinquedoItem = document.getElementById("brinquedoItem");
     const potinhoRacao = document.getElementById("potinhoRacao");
     const potinhoConteudoRacao = document.getElementById("potinhoConteudoRacao");
@@ -1150,17 +1236,25 @@
     const petBadge = document.getElementById("petBadge");
     const petOlhos = document.getElementById("petOlhos");
     const petOlhosCarinho = document.getElementById("petOlhosCarinho");
+    const petSobrancelhasRaiva = document.getElementById("petSobrancelhasRaiva");
     const petBochechaE = document.getElementById("petBochechaE");
     const petBochechaD = document.getElementById("petBochechaD");
     const petBoca = document.getElementById("petBoca");
     const petLagrimas = document.getElementById("petLagrimas");
 
+    const petBtnPeixe = document.getElementById("petBtnPeixe");
+    const petBtnLeite = document.getElementById("petBtnLeite");
+    const petBtnNovelo = document.getElementById("petBtnNovelo");
+    const petBtnLaser = document.getElementById("petBtnLaser");
+    const petBtnCafune = document.getElementById("petBtnCafune");
+
     let pet = carregarPet();
     let posX = 24;
     let posBottom = 8;
     let direcao = 1;
-    let modoAcao = "andando"; // andando | perseguindo | escalando | comendo
+    let modoAcao = "andando"; // andando | perseguindo | escalando | comendo | raiva
     let escaladaFase = 0;
+    let timerRaivaBatida = null;
 
     function carregarPet() {
       try {
@@ -1196,6 +1290,75 @@
       setTimeout(() => el.remove(), 950);
     }
 
+    function criarTrincadoNaTela(x, y) {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      svg.className.baseVal = "trincado-item";
+      svg.style.left = `${x}px`;
+      svg.style.top = `${y}px`;
+      svg.innerHTML = `
+        <path d="M50 50 L18 14 L34 32 L12 46 M50 50 L84 18 L66 38 L90 54 M50 50 L78 86 L56 68 L42 92 M50 50 L16 82 L32 62 L10 58"
+              stroke="rgba(255,255,255,0.9)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M50 50 L20 16 M50 50 L82 20 M50 50 L76 84 M50 50 L18 80"
+              stroke="rgba(30,27,35,0.65)" stroke-width="1.2" fill="none"/>
+      `;
+      camadaTrincados.appendChild(svg);
+
+      setTimeout(() => {
+        svg.classList.add("sumindo");
+        setTimeout(() => svg.remove(), 700);
+      }, 5000);
+    }
+
+    function limparTrincados() {
+      camadaTrincados.innerHTML = "";
+    }
+
+    function atualizarBotoesRaiva() {
+      const comRaiva = modoAcao === "raiva";
+      petBtnPeixe.disabled = comRaiva;
+      petBtnLeite.disabled = comRaiva;
+      petBtnNovelo.disabled = comRaiva;
+      petBtnLaser.disabled = comRaiva;
+    }
+
+    function ativarModoRaiva() {
+      if (modoAcao === "comendo") return;
+      modoAcao = "raiva";
+      posBottom = 8;
+      gatoAtor.style.bottom = "8px";
+      gatoAtor.classList.remove("gato-andando", "escalando-esq", "escalando-dir", "carinho", "comendo");
+      gatoAtor.classList.add("raiva");
+      potinhoRacao.classList.remove("visivel");
+
+      pet.humor = Math.max(0, pet.humor - 20);
+      salvarPet();
+      renderPet();
+      atualizarBotoesRaiva();
+
+      petFala.textContent = "GRRR! Mexeu no meu rabo! Só carinho acalma 💢";
+      soltarParticula("💢");
+
+      if (timerRaivaBatida) clearInterval(timerRaivaBatida);
+      timerRaivaBatida = setInterval(() => {
+        if (modoAcao !== "raiva") {
+          clearInterval(timerRaivaBatida);
+          timerRaivaBatida = null;
+          return;
+        }
+        const alvoX = Math.max(36, Math.min(window.innerWidth - 48, Math.random() * (window.innerWidth - 84) + 42));
+        const alvoY = Math.max(90, Math.min(window.innerHeight - 110, Math.random() * (window.innerHeight - 200) + 90));
+        posX = Math.max(12, Math.min(window.innerWidth - 126, alvoX - 55));
+        gatoAtor.style.left = `${posX}px`;
+
+        gatoAtor.classList.remove("batendo");
+        void gatoAtor.offsetWidth;
+        gatoAtor.classList.add("batendo");
+        criarTrincadoNaTela(alvoX, alvoY);
+        soltarParticula("💥");
+      }, 950);
+    }
+
     function reagirMascote(msg, emoji = "♡", comCambalhota = false) {
       petFala.textContent = msg;
       const classe = comCambalhota ? "rolando" : "pulando";
@@ -1207,25 +1370,34 @@
     }
 
     function fazerCarinhoFofo() {
+      if (timerRaivaBatida) {
+        clearInterval(timerRaivaBatida);
+        timerRaivaBatida = null;
+      }
+      modoAcao = "andando";
+      gatoAtor.classList.remove("raiva", "batendo");
+      limparTrincados();
+      atualizarBotoesRaiva();
+
       aplicarDecaimentoPet();
-      pet.humor = Math.min(100, pet.humor + 18);
+      pet.humor = Math.min(100, pet.humor + 24);
       salvarPet();
       renderPet();
 
-      petFala.textContent = "Ronrom... carinho bom demais ♡";
+      petFala.textContent = "Ronrom... tá bom, te perdoo ♡";
       gatoAtor.classList.remove("carinho");
       void gatoAtor.offsetWidth;
       gatoAtor.classList.add("carinho");
 
       petOlhos.style.display = "none";
+      petSobrancelhasRaiva.style.display = "none";
       petOlhosCarinho.style.display = "block";
       petLagrimas.style.display = "none";
       petBochechaE.setAttribute("opacity", "0.85");
       petBochechaD.setAttribute("opacity", "0.85");
       petBoca.setAttribute("d", "M88 46 Q93.5 52 99 46");
 
-      const emojis = ["💕", "♡", "✨", "🌸"];
-      emojis.forEach((em, idx) => {
+      ["💕", "♡", "✨", "🌸"].forEach((em, idx) => {
         setTimeout(() => soltarParticula(em), idx * 240);
       });
 
@@ -1239,7 +1411,7 @@
     }
 
     function alimentarComPotinho(tipo, deltaFome, deltaHumor, frase) {
-      if (modoAcao === "comendo") return;
+      if (modoAcao === "raiva" || modoAcao === "comendo") return;
       modoAcao = "comendo";
       posBottom = 8;
       gatoAtor.style.bottom = "8px";
@@ -1258,12 +1430,10 @@
       direcao = 1;
       gatoAtor.classList.remove("virado");
       gatoAtor.classList.add("comendo");
-      petFala.textContent = tipo === "leite" ? "Lambe, lambe... leitinho ♡" : "Nhac nhac... comendo tudo! 🐟";
+      petFala.textContent = tipo === "leite" ? "Lambe, lambe... leitinho ♡" : "Nhac nhac... comendo no potinho! 🐟";
 
       const emojiComida = tipo === "leite" ? "🥛" : "🐟";
-      const tickComida = setInterval(() => {
-        soltarParticula(emojiComida);
-      }, 480);
+      const tickComida = setInterval(() => soltarParticula(emojiComida), 480);
 
       setTimeout(() => {
         clearInterval(tickComida);
@@ -1285,8 +1455,18 @@
 
       petFomeBarraWrap.classList.toggle("triste", fomeBaixa);
       petHumorBarraWrap.classList.toggle("triste", triste);
-      petBadge.classList.toggle("visivel", triste);
+      petBadge.classList.toggle("visivel", triste || modoAcao === "raiva");
 
+      if (modoAcao === "raiva") {
+        petOlhos.style.display = "block";
+        petOlhosCarinho.style.display = "none";
+        petSobrancelhasRaiva.style.display = "block";
+        petLagrimas.style.display = "none";
+        petBoca.setAttribute("d", "M88 50 L92 47 L95 50 L99 47");
+        return;
+      }
+
+      petSobrancelhasRaiva.style.display = "none";
       if (!gatoAtor.classList.contains("carinho")) {
         petOlhos.style.display = "block";
         petOlhosCarinho.style.display = "none";
@@ -1305,6 +1485,7 @@
     }
 
     function soltarBrinquedo(emoji, deltaFome, deltaHumor, frase) {
+      if (modoAcao === "raiva") return;
       modoAcao = "perseguindo";
       posBottom = 8;
       gatoAtor.style.bottom = "8px";
@@ -1357,31 +1538,41 @@
       reagirMascote(frase, emoji, emoji === "🧶" || emoji === "🔴");
     }
 
+    raboHitbox.addEventListener("click", (e) => {
+      e.stopPropagation();
+      ativarModoRaiva();
+    });
+
     gatoAtor.addEventListener("click", () => {
       aplicarDecaimentoPet();
       renderPet();
+      atualizarBotoesRaiva();
       petPainel.classList.toggle("aberto");
     });
 
     petFechar.addEventListener("click", () => petPainel.classList.remove("aberto"));
 
-    document.getElementById("petBtnPeixe").addEventListener("click", () =>
+    petBtnPeixe.addEventListener("click", () =>
       alimentarComPotinho("racao", 28, 8, "Barriguinha cheia de peixinho! ♡")
     );
-    document.getElementById("petBtnLeite").addEventListener("click", () =>
+    petBtnLeite.addEventListener("click", () =>
       alimentarComPotinho("leite", 18, 12, "Leitinho quentinho! Ronrom~")
     );
-    document.getElementById("petBtnNovelo").addEventListener("click", () =>
+    petBtnNovelo.addEventListener("click", () =>
       soltarBrinquedo("🧶", -4, 24, "Peguei o novelo!! Miau ♡")
     );
-    document.getElementById("petBtnLaser").addEventListener("click", () =>
+    petBtnLaser.addEventListener("click", () =>
       soltarBrinquedo("🔴", -6, 30, "Quase peguei o laser!!")
     );
-    document.getElementById("petBtnCafune").addEventListener("click", fazerCarinhoFofo);
+    petBtnCafune.addEventListener("click", fazerCarinhoFofo);
 
-    // Caminhada, cambalhota ocasional e escalada na lateral da tela
     setInterval(() => {
       if (petPainel.classList.contains("aberto")) {
+        gatoAtor.classList.remove("gato-andando");
+        return;
+      }
+
+      if (modoAcao === "raiva" || modoAcao === "comendo" || modoAcao === "perseguindo") {
         gatoAtor.classList.remove("gato-andando");
         return;
       }
@@ -1403,11 +1594,6 @@
           reagirMascote("Desci! Bora passear ♡", "✨", false);
         }
         gatoAtor.style.bottom = `${posBottom}px`;
-        return;
-      }
-
-      if (modoAcao === "perseguindo" || modoAcao === "comendo") {
-        gatoAtor.classList.remove("gato-andando");
         return;
       }
 
@@ -1444,6 +1630,7 @@
 
     aplicarDecaimentoPet();
     renderPet();
+    atualizarBotoesRaiva();
     setInterval(() => { aplicarDecaimentoPet(); renderPet(); }, 60000);
 
     carregarEstado(true);
