@@ -135,7 +135,7 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(190, 59, 105, 0.09);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
     button.principal {
@@ -158,6 +158,33 @@
     }
 
     .status.erro { color: #b91c1c; }
+
+    /* Estilos das Abas */
+    .abas {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0 16px;
+    }
+
+    .aba-btn {
+      flex: 1;
+      max-width: 200px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .aba-btn.ativa {
+      background: var(--rose-deep);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(190, 59, 105, 0.25);
+    }
 
     .secao-titulo {
       display: flex;
@@ -217,7 +244,16 @@
       cursor: zoom-in;
     }
 
-    .acoes-cartao { display: flex; gap: 6px; margin-top: 7px; }
+    .foto-data {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .acoes-cartao { display: flex; gap: 6px; margin-top: 6px; }
     .acoes-cartao button { flex: 1; padding: 7px 8px; font-size: 0.76rem; box-shadow: none; }
     .acoes-cartao .excluir { flex: 0 0 auto; background: #ffe4ed; color: #9f1d4b; }
 
@@ -271,7 +307,7 @@
     </section>
 
     <div class="barra-acoes">
-      <button id="btnAdicionar" class="principal" type="button">+ Adicionar novas fotos</button>
+      <button id="btnAdicionar" class="principal" type="button">+ Adicionar em Momentos</button>
       <button id="btnTrocarCapa" type="button">Trocar capa</button>
       <button id="btnRestaurarCapa" type="button">Capa original</button>
       <button id="btnAtualizar" type="button">Sincronizar</button>
@@ -282,8 +318,14 @@
     <input id="inputFotos" type="file" accept="image/*" multiple hidden />
     <input id="inputCapa" type="file" accept="image/*" hidden />
 
+    <!-- Abas -->
+    <nav class="abas" aria-label="Seções do álbum">
+      <button id="abaMomentos" class="aba-btn ativa" type="button">Nossos momentos</button>
+      <button id="abaNoticias" class="aba-btn" type="button">Notícias</button>
+    </nav>
+
     <div class="secao-titulo">
-      <span>Nossos momentos</span>
+      <span id="tituloSecao">Nossos momentos</span>
       <span id="contador" class="contador">0 fotos</span>
     </div>
 
@@ -309,6 +351,10 @@
     const fotoCapa = document.getElementById("fotoCapa");
     const galeria = document.getElementById("galeria");
     const contador = document.getElementById("contador");
+    const tituloSecao = document.getElementById("tituloSecao");
+    const btnAdicionar = document.getElementById("btnAdicionar");
+    const abaMomentos = document.getElementById("abaMomentos");
+    const abaNoticias = document.getElementById("abaNoticias");
     const statusEl = document.getElementById("status");
     const inputFotos = document.getElementById("inputFotos");
     const inputCapa = document.getElementById("inputCapa");
@@ -316,6 +362,28 @@
     const lightboxImg = document.getElementById("lightboxImg");
 
     let estado = { capa_url: null, fotos: [] };
+    let abaAtual = "momentos"; // "momentos" ou "noticias"
+
+    // Normaliza fotos antigas (string simples) e novas (objeto com url, data e categoria)
+    function normalizarFoto(item) {
+      if (typeof item === "string") {
+        return { url: item, data: "", categoria: "momentos" };
+      }
+      return {
+        url: item.url || "",
+        data: item.data || "",
+        categoria: item.categoria || "momentos"
+      };
+    }
+
+    function formatarDataHoje() {
+      const hoje = new Date();
+      return hoje.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+      });
+    }
 
     function setStatus(msg, erro = false) {
       statusEl.textContent = msg;
@@ -392,7 +460,7 @@
         if (rows && rows[0]) {
           estado = {
             capa_url: rows[0].capa_url || null,
-            fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos : []
+            fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : []
           };
         }
         renderTudo();
@@ -421,30 +489,62 @@
       if (!res.ok) throw new Error("Erro ao salvar álbum na nuvem.");
     }
 
+    function trocarAba(novaAba) {
+      abaAtual = novaAba;
+      abaMomentos.classList.toggle("ativa", abaAtual === "momentos");
+      abaNoticias.classList.toggle("ativa", abaAtual === "noticias");
+
+      if (abaAtual === "momentos") {
+        tituloSecao.textContent = "Nossos momentos";
+        btnAdicionar.textContent = "+ Adicionar em Momentos";
+      } else {
+        tituloSecao.textContent = "Notícias";
+        btnAdicionar.textContent = "+ Adicionar em Notícias";
+      }
+      renderTudo();
+    }
+
     function renderTudo() {
       fotoCapa.src = estado.capa_url || CAPA_PADRAO;
       galeria.innerHTML = "";
-      contador.textContent = estado.fotos.length === 1 ? "1 foto" : `${estado.fotos.length} fotos`;
 
-      if (!estado.fotos.length) {
+      // Filtra as fotos da aba ativa mantendo o índice original para excluir corretamente
+      const fotosDaAba = estado.fotos
+        .map((foto, indexOriginal) => ({ ...foto, indexOriginal }))
+        .filter((foto) => foto.categoria === abaAtual);
+
+      contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
+
+      if (!fotosDaAba.length) {
         const vazio = document.createElement("div");
         vazio.className = "vazio";
-        vazio.textContent = "Ainda não há fotos extras aqui. Toque em “+ Adicionar novas fotos” para começar.";
+        vazio.textContent = abaAtual === "momentos"
+          ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar."
+          : "Nenhuma foto em Notícias ainda. Toque em “+ Adicionar em Notícias” para adicionar.";
         galeria.appendChild(vazio);
         return;
       }
 
-      estado.fotos.forEach((src, i) => {
+      fotosDaAba.forEach((foto, i) => {
         const cartao = document.createElement("article");
         cartao.className = "cartao";
 
         const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Momento ${i + 1}`;
+        img.src = foto.url;
+        img.alt = `${abaAtual === "momentos" ? "Momento" : "Notícia"} ${i + 1}`;
         img.addEventListener("click", () => {
-          lightboxImg.src = src;
+          lightboxImg.src = foto.url;
           lightbox.classList.add("aberto");
         });
+
+        cartao.appendChild(img);
+
+        if (foto.data) {
+          const dataEl = document.createElement("div");
+          dataEl.className = "foto-data";
+          dataEl.textContent = foto.data;
+          cartao.appendChild(dataEl);
+        }
 
         const acoes = document.createElement("div");
         acoes.className = "acoes-cartao";
@@ -455,7 +555,7 @@
         btnVirarCapa.addEventListener("click", async () => {
           setOcupado(true);
           try {
-            estado.capa_url = src;
+            estado.capa_url = foto.url;
             await salvarEstado();
             renderTudo();
             setStatus("Capa atualizada para os dois ♡");
@@ -473,7 +573,7 @@
         btnExcluir.addEventListener("click", async () => {
           setOcupado(true);
           try {
-            estado.fotos.splice(i, 1);
+            estado.fotos.splice(foto.indexOriginal, 1);
             await salvarEstado();
             renderTudo();
             setStatus("Foto removida.");
@@ -485,12 +585,15 @@
         });
 
         acoes.append(btnVirarCapa, btnExcluir);
-        cartao.append(img, acoes);
+        cartao.appendChild(acoes);
         galeria.appendChild(cartao);
       });
     }
 
-    document.getElementById("btnAdicionar").addEventListener("click", () => {
+    abaMomentos.addEventListener("click", () => trocarAba("momentos"));
+    abaNoticias.addEventListener("click", () => trocarAba("noticias"));
+
+    btnAdicionar.addEventListener("click", () => {
       inputFotos.value = "";
       inputFotos.click();
     });
@@ -540,12 +643,17 @@
       setOcupado(true);
       setStatus(`Enviando ${files.length} foto(s)...`);
       let okCount = 0;
+      const dataHoje = formatarDataHoje();
 
       for (const file of files) {
         try {
           const blob = await comprimirBlob(file, 1080, 0.78);
-          const url = await uploadImagem(blob, "fotos");
-          estado.fotos.push(url);
+          const url = await uploadImagem(blob, abaAtual);
+          estado.fotos.push({
+            url,
+            data: dataHoje,
+            categoria: abaAtual
+          });
           okCount += 1;
         } catch (_) {}
       }
@@ -553,7 +661,10 @@
       try {
         if (okCount > 0) await salvarEstado();
         renderTudo();
-        setStatus(okCount ? `${okCount} foto(s) sincronizada(s) ♡` : "Não foi possível enviar as fotos.", !okCount);
+        setStatus(
+          okCount ? `${okCount} foto(s) salva(s) em ${abaAtual === "momentos" ? "Momentos" : "Notícias"} ♡` : "Não foi possível enviar as fotos.",
+          !okCount
+        );
       } catch (err) {
         setStatus(err.message || "Erro ao salvar.", true);
       } finally {
