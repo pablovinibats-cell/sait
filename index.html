@@ -34,7 +34,7 @@
         radial-gradient(circle at 90% 18%, rgba(255, 228, 238, 0.9), transparent 42%),
         radial-gradient(circle at 50% 100%, rgba(236, 166, 198, 0.55), transparent 55%),
         linear-gradient(165deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
-      padding: 22px 16px 135px;
+      padding: 22px 16px 150px;
       overflow-x: hidden;
     }
 
@@ -310,208 +310,42 @@
       filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.75));
     }
 
-    .trincado-item.sumindo {
-      opacity: 0;
-    }
+    .trincado-item.sumindo { opacity: 0; }
 
-    /* === GATINHO ANDARILHO + PULO + ROLAGEM + ESCALADA + CARINHO + COMENDO + RAIVA === */
-    .pista-pet {
+    /* === GATO 3D NA PISTA === */
+    .gato-3d-wrap {
       position: fixed;
-      inset: 0;
+      bottom: 6px;
+      left: 16px;
+      width: 164px;
+      height: 126px;
       z-index: 44;
-      pointer-events: none;
-    }
-
-    .gato-ator {
-      position: fixed;
-      bottom: 8px;
-      left: 18px;
-      width: 114px;
-      height: 92px;
       pointer-events: auto;
       cursor: pointer;
-      transform-origin: center center;
-      transition: filter 0.25s ease;
-      filter: drop-shadow(0 8px 14px rgba(24, 18, 28, 0.28));
+      filter: drop-shadow(0 12px 18px rgba(35, 18, 28, 0.25));
     }
 
-    .rabo-hitbox {
+    .gato-3d-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .rabo-hitbox-3d {
       position: absolute;
-      left: -4px;
-      top: 12px;
-      width: 38px;
-      height: 58px;
+      left: 4px;
+      top: 16px;
+      width: 48px;
+      height: 76px;
       z-index: 5;
       cursor: pointer;
       background: transparent;
     }
 
-    .gato-ator.virado .gato-corpo-flip { transform: scaleX(-1); }
-    .gato-corpo-flip {
-      width: 100%;
-      height: 100%;
-      transform-origin: center center;
-      transition: transform 0.18s ease;
-    }
-
-    .gato-ator.pulando .gato-corpo-flip { animation: gatoPulo 0.52s ease; }
-    .gato-ator.rolando .gato-corpo-flip { animation: gatoRolando 0.75s cubic-bezier(0.32, 0.72, 0.2, 1); }
-
-    .gato-ator.carinho .gato-corpo-flip {
-      animation: gatoCarinho 0.55s ease-in-out 3;
-    }
-
-    @keyframes gatoCarinho {
-      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
-      35% { transform: translateY(-6px) rotate(-4deg) scale(1.06, 0.96); }
-      70% { transform: translateY(-2px) rotate(4deg) scale(1.04, 0.98); }
-    }
-
-    .gato-ator.comendo .gato-svg {
-      animation: gatoComendo 0.34s ease-in-out infinite;
-      transform-origin: 85px 62px;
-    }
-
-    @keyframes gatoComendo {
-      0%, 100% { transform: rotate(0deg) translateY(0); }
-      50% { transform: rotate(15deg) translateY(7px); }
-    }
-
-    .gato-ator.raiva .gato-corpo-flip {
-      animation: gatoTremorRaiva 0.16s linear infinite;
-    }
-
-    .gato-ator.batendo .gato-corpo-flip {
-      animation: gatoBatendoTela 0.28s ease-out;
-    }
-
-    @keyframes gatoTremorRaiva {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      50% { transform: translateX(-2px) rotate(-2deg); }
-    }
-
-    @keyframes gatoBatendoTela {
-      0% { transform: scale(1) translateY(0); }
-      45% { transform: scale(1.22) translateY(-24px) rotate(12deg); }
-      100% { transform: scale(1) translateY(0); }
-    }
-
-    .gato-ator.escalando-esq {
-      transform: rotate(90deg);
-      transform-origin: center center;
-    }
-
-    .gato-ator.escalando-dir {
-      transform: rotate(-90deg);
-      transform-origin: center center;
-    }
-
-    .gato-ator.escalando-esq .gato-svg,
-    .gato-ator.escalando-dir .gato-svg {
-      animation: escaladaCortina 0.34s ease-in-out infinite;
-    }
-
-    @keyframes escaladaCortina {
-      0%, 100% { transform: translateX(0) scaleY(1); }
-      50% { transform: translateX(-4px) scaleY(1.04); }
-    }
-
-    @keyframes gatoPulo {
-      0%, 100% { translate: 0 0; }
-      45% { translate: 0 -30px; }
-    }
-
-    @keyframes gatoRolando {
-      0% { transform: translateY(0) rotate(0deg) scale(1); }
-      45% { transform: translateY(-34px) rotate(180deg) scale(1.06); }
-      100% { transform: translateY(0) rotate(360deg) scale(1); }
-    }
-
-    .gato-svg { width: 100%; height: 100%; overflow: visible; }
-
-    .gato-cauda {
-      transform-origin: 26px 59px;
-      animation: abanarCauda 2.1s ease-in-out infinite;
-    }
-
-    .gato-ator.raiva .gato-cauda {
-      animation: caudaRaiva 0.35s ease-in-out infinite;
-    }
-
-    @keyframes abanarCauda {
-      0%, 100% { transform: rotate(-11deg); }
-      50% { transform: rotate(16deg); }
-    }
-
-    @keyframes caudaRaiva {
-      0%, 100% { transform: rotate(-28deg); }
-      50% { transform: rotate(28deg); }
-    }
-
-    .gato-andando .pata-frente-e,
-    .gato-ator.escalando-esq .pata-frente-e,
-    .gato-ator.escalando-dir .pata-frente-e {
-      animation: passoA 0.34s ease-in-out infinite;
-      transform-origin: 82px 62px;
-    }
-
-    .gato-andando .pata-frente-d,
-    .gato-ator.escalando-esq .pata-frente-d,
-    .gato-ator.escalando-dir .pata-frente-d {
-      animation: passoB 0.34s ease-in-out infinite;
-      transform-origin: 72px 62px;
-    }
-
-    .gato-andando .pata-tras-e,
-    .gato-ator.escalando-esq .pata-tras-e,
-    .gato-ator.escalando-dir .pata-tras-e {
-      animation: passoB 0.34s ease-in-out infinite;
-      transform-origin: 44px 62px;
-    }
-
-    .gato-andando .pata-tras-d,
-    .gato-ator.escalando-esq .pata-tras-d,
-    .gato-ator.escalando-dir .pata-tras-d {
-      animation: passoA 0.34s ease-in-out infinite;
-      transform-origin: 34px 62px;
-    }
-
-    @keyframes passoA {
-      0%, 100% { transform: rotate(-18deg); }
-      50% { transform: rotate(18deg); }
-    }
-
-    @keyframes passoB {
-      0%, 100% { transform: rotate(18deg); }
-      50% { transform: rotate(-18deg); }
-    }
-
-    .pet-coracoes-carinho { display: none; }
-    .gato-ator.carinho .pet-coracoes-carinho {
-      display: block;
-      animation: pulsarCoracao 0.6s ease-in-out infinite;
-    }
-
-    .pet-raiva-simbolo { display: none; }
-    .gato-ator.raiva .pet-raiva-simbolo {
-      display: block;
-      animation: pulsarRaiva 0.45s ease-in-out infinite;
-    }
-
-    @keyframes pulsarCoracao {
-      0%, 100% { transform: translateY(0) scale(0.95); opacity: 0.85; }
-      50% { transform: translateY(-6px) scale(1.12); opacity: 1; }
-    }
-
-    @keyframes pulsarRaiva {
-      0%, 100% { transform: scale(0.95); }
-      50% { transform: scale(1.2); }
-    }
-
     .gato-alerta {
       position: absolute;
-      top: -18px;
-      right: 6px;
+      top: 4px;
+      right: 14px;
       background: #ef4444;
       color: #fff;
       font-size: 0.72rem;
@@ -519,6 +353,7 @@
       padding: 2px 7px;
       border-radius: 999px;
       display: none;
+      z-index: 6;
     }
 
     .gato-alerta.visivel { display: block; }
@@ -526,14 +361,14 @@
     /* Potinho de ração na pista */
     .potinho-racao {
       position: fixed;
-      bottom: 10px;
-      left: 120px;
-      width: 58px;
-      height: 36px;
+      bottom: 14px;
+      left: 170px;
+      width: 62px;
+      height: 40px;
       z-index: 43;
       pointer-events: none;
       display: none;
-      filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.22));
+      filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.24));
       animation: potinhoEntrar 0.28s ease-out;
     }
 
@@ -548,7 +383,7 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 8px;
+      bottom: 12px;
       height: 60px;
       pointer-events: none;
       z-index: 43;
@@ -556,17 +391,17 @@
 
     .brinquedo-item {
       position: absolute;
-      bottom: 8px;
-      font-size: 1.65rem;
-      transition: left 0.55s ease-out, bottom 0.35s ease;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+      bottom: 10px;
+      font-size: 1.7rem;
+      transition: left 0.55s ease-out;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
     }
 
     .pet-painel {
       position: fixed;
       right: 14px;
-      bottom: 112px;
-      width: 256px;
+      bottom: 138px;
+      width: 260px;
       z-index: 47;
       background: rgba(255, 255, 255, 0.97);
       border: 1px solid var(--line);
@@ -754,107 +589,20 @@
     <div id="brinquedoItem" class="brinquedo-item" style="display:none">🧶</div>
   </div>
 
-  <!-- Gatinho Mimi -->
-  <div class="pista-pet" aria-label="Gatinho mascote Mimi">
-    <div id="gatoAtor" class="gato-ator gato-andando" title="Toque no Mimi para cuidar (ou no rabo para irritar)">
-      <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
-      <span id="petBadge" class="gato-alerta">!</span>
-      <div class="gato-corpo-flip">
-        <svg class="gato-svg" viewBox="0 0 122 96" fill="none">
-          <!-- Corações no carinho -->
-          <g class="pet-coracoes-carinho">
-            <path d="M84 8 C84 5, 88 4, 90 7 C92 4, 96 5, 96 8 C96 12, 90 15, 90 15 C90 15, 84 12, 84 8 Z" fill="#ff4d88"/>
-            <path d="M104 16 C104 14, 107 13, 108 15 C109 13, 112 14, 112 16 C112 19, 108 21, 108 21 C108 21, 104 19, 104 16 Z" fill="#f47aa4"/>
-          </g>
-          <!-- Símbolo de raiva -->
-          <g class="pet-raiva-simbolo">
-            <path d="M90 6 L96 12 M96 6 L90 12" stroke="#ef4444" stroke-width="2.8" stroke-linecap="round"/>
-            <path d="M106 12 L111 17 M111 12 L106 17" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
-          </g>
-          <!-- Cauda -->
-          <path class="gato-cauda" d="M28 60 C7 53, 3 22, 20 18 C31 16, 31 30, 22 33" stroke="#22242a" stroke-width="11" stroke-linecap="round"/>
-          <path class="gato-cauda" d="M28 60 C7 53, 3 22, 20 18 C31 16, 31 30, 22 33" stroke="#7c828d" stroke-width="4" stroke-linecap="round"/>
-          <!-- Patas traseiras -->
-          <g class="pata-tras-d">
-            <rect x="29" y="61" width="12" height="25" rx="6" fill="#3a3d45" stroke="#18191d" stroke-width="2"/>
-            <ellipse cx="35" cy="85" rx="7" ry="4" fill="#cbd5e1"/>
-          </g>
-          <g class="pata-tras-e">
-            <rect x="39" y="61" width="12" height="25" rx="6" fill="#5b606b" stroke="#18191d" stroke-width="2"/>
-            <ellipse cx="45" cy="85" rx="7" ry="4" fill="#f1f5f9"/>
-          </g>
-          <!-- Corpo -->
-          <ellipse cx="58" cy="57" rx="31" ry="19" fill="#2c2f36" stroke="#18191d" stroke-width="2.2"/>
-          <path d="M56 43 C68 41, 80 48, 82 61 C74 71, 58 73, 49 66 C52 57, 52 49, 56 43 Z" fill="#f3f4f6"/>
-          <path d="M36 53 C44 48, 52 52, 48 63 C41 66, 35 61, 36 53 Z" fill="#9ca3af" opacity="0.72"/>
-          <!-- Patas dianteiras -->
-          <g class="pata-frente-d">
-            <rect x="68" y="61" width="12" height="25" rx="6" fill="#4b505a" stroke="#18191d" stroke-width="2"/>
-            <ellipse cx="74" cy="85" rx="7" ry="4" fill="#cbd5e1"/>
-          </g>
-          <g class="pata-frente-e">
-            <rect x="78" y="61" width="12" height="25" rx="6" fill="#26282e" stroke="#18191d" stroke-width="2"/>
-            <ellipse cx="84" cy="85" rx="7" ry="4" fill="#f8fafc"/>
-          </g>
-          <!-- Colar -->
-          <path d="M77 51 Q91 58 104 49" stroke="#111215" stroke-width="3.2" stroke-linecap="round"/>
-          <circle cx="85" cy="54" r="1.6" fill="#6b7280"/>
-          <circle cx="91" cy="56" r="1.6" fill="#6b7280"/>
-          <circle cx="97" cy="54" r="1.6" fill="#6b7280"/>
-          <path d="M91 56 L96 65 L91 71 L86 65 Z" fill="#1f2329" stroke="#9ca3af" stroke-width="1.2"/>
-          <!-- Orelhas -->
-          <path d="M74 28 L71 8 L89 20 Z" fill="#2c2f36" stroke="#18191d" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M98 25 L110 8 L110 29 Z" fill="#2c2f36" stroke="#18191d" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M77 24 L75 13 L85 20 Z" fill="#9ca3af"/>
-          <path d="M100 23 L106 14 L106 25 Z" fill="#9ca3af"/>
-          <!-- Cabeça -->
-          <ellipse cx="92" cy="38" rx="22" ry="18" fill="#32353d" stroke="#18191d" stroke-width="2.3"/>
-          <path d="M76 34 C81 26, 94 27, 96 36 C91 45, 81 48, 76 42 Z" fill="#9ca3af" opacity="0.55"/>
-          <ellipse cx="98" cy="45" rx="9" ry="7" fill="#e5e7eb" opacity="0.88"/>
-          <!-- Bochechas de carinho -->
-          <ellipse id="petBochechaE" cx="80" cy="42" rx="4.5" ry="2.6" fill="#ff6b9d" opacity="0"/>
-          <ellipse id="petBochechaD" cx="106" cy="42" rx="4.5" ry="2.6" fill="#ff6b9d" opacity="0"/>
-          <!-- Olhos âmbar -->
-          <g id="petOlhos">
-            <ellipse cx="86" cy="36" rx="3.7" ry="3.1" fill="#d97706"/>
-            <ellipse cx="101" cy="36" rx="3.7" ry="3.1" fill="#d97706"/>
-            <ellipse cx="86" cy="36" rx="1.3" ry="2.7" fill="#111827"/>
-            <ellipse cx="101" cy="36" rx="1.3" ry="2.7" fill="#111827"/>
-            <circle cx="87.2" cy="34.8" r="1" fill="#fef3c7"/>
-            <circle cx="102.2" cy="34.8" r="1" fill="#fef3c7"/>
-          </g>
-          <!-- Sobrancelhas de raiva -->
-          <g id="petSobrancelhasRaiva" style="display:none">
-            <path d="M81 31 L90 34" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M106 31 L97 34" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
-          </g>
-          <!-- Olhos felizes de carinho -->
-          <g id="petOlhosCarinho" style="display:none">
-            <path d="M82 37 Q86 32 90 37" stroke="#fef3c7" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M97 37 Q101 32 105 37" stroke="#fef3c7" stroke-width="2.6" stroke-linecap="round"/>
-          </g>
-          <!-- Lágrimas -->
-          <g id="petLagrimas" style="display:none">
-            <ellipse cx="85" cy="42" rx="1.6" ry="3" fill="#60a5fa"/>
-            <ellipse cx="100" cy="42" rx="1.6" ry="3" fill="#60a5fa"/>
-          </g>
-          <!-- Nariz e boca -->
-          <path d="M91 40 L96 40 L93.5 43 Z" fill="#374151"/>
-          <path id="petBoca" d="M88 46 Q93.5 50.5 99 46" stroke="#18191d" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- Bigodes -->
-          <path d="M74 41 L64 39 M74 45 L65 47 M111 41 L120 39 M111 45 L119 47" stroke="#e5e7eb" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
+  <!-- Gato 3D mascote Mimi -->
+  <div id="gato3dWrap" class="gato-3d-wrap" title="Toque no Mimi para cuidar (ou no rabo para irritar)">
+    <div id="raboHitbox3d" class="rabo-hitbox-3d" title="Clicou no rabo do Mimi!"></div>
+    <span id="petBadge" class="gato-alerta">!</span>
+    <canvas id="gato3dCanvas"></canvas>
   </div>
 
   <!-- Painel de cuidados do Mimi -->
   <div id="petPainel" class="pet-painel">
     <div class="pet-topo">
-      <span class="pet-nome">Mimi ♡</span>
+      <span class="pet-nome">Mimi 3D ♡</span>
       <button id="petFechar" class="pet-fechar" type="button">✕</button>
     </div>
-    <div id="petFala" class="pet-fala">Miau! Tô passeando por aqui ♡</div>
+    <div id="petFala" class="pet-fala">Miau! Tô explorando por aqui ♡</div>
 
     <div class="pet-status-linha">
       Fome: <span id="petFomeTxt">100%</span>
@@ -875,6 +623,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script>
     const SUPABASE_URL = "https://ivveznnersyhpskmqjxg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_h0E0q41pK60o5LQX1MXLfQ_gwHcpFc5";
@@ -919,9 +668,7 @@
 
     function formatarDataHoje() {
       return new Date().toLocaleDateString("pt-BR", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric"
+        day: "2-digit", month: "2-digit", year: "numeric"
       });
     }
 
@@ -945,28 +692,18 @@
           URL.revokeObjectURL(url);
           let { width, height } = img;
           if (width > height && width > maxLado) {
-            height = Math.round((height * maxLado) / width);
-            width = maxLado;
+            height = Math.round((height * maxLado) / width); width = maxLado;
           } else if (height >= width && height > maxLado) {
-            width = Math.round((width * maxLado) / height);
-            height = maxLado;
+            width = Math.round((width * maxLado) / height); height = maxLado;
           }
           const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
+          canvas.width = width; canvas.height = height;
           const ctx = canvas.getContext("2d");
           if (!ctx) return reject(new Error("Falha ao processar imagem."));
           ctx.drawImage(img, 0, 0, width, height);
-          canvas.toBlob(
-            (blob) => (blob ? resolve(blob) : reject(new Error("Falha ao gerar JPEG."))),
-            "image/jpeg",
-            qualidade
-          );
+          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Falha ao gerar JPEG."))), "image/jpeg", qualidade);
         };
-        img.onerror = () => {
-          URL.revokeObjectURL(url);
-          reject(new Error("Não foi possível ler a imagem."));
-        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Não foi possível ler a imagem.")); };
         img.src = url;
       });
     }
@@ -975,31 +712,17 @@
       try {
         const texto = await res.text();
         if (!texto) return `${fallback} (HTTP ${res.status})`;
-        try {
-          const json = JSON.parse(texto);
-          return `${json.message || json.error || texto} (HTTP ${res.status})`;
-        } catch (_) {
-          return `${texto.slice(0, 120)} (HTTP ${res.status})`;
-        }
-      } catch (_) {
-        return `${fallback} (HTTP ${res.status})`;
-      }
+        try { const json = JSON.parse(texto); return `${json.message || json.error || texto} (HTTP ${res.status})`; }
+        catch (_) { return `${texto.slice(0, 120)} (HTTP ${res.status})`; }
+      } catch (_) { return `${fallback} (HTTP ${res.status})`; }
     }
 
     async function uploadImagem(blob, pasta) {
       const nome = `${pasta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       const endpoint = `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${nome}`;
-      let res = await fetch(endpoint, {
-        method: "POST",
-        headers: buildHeaders({ "Content-Type": "image/jpeg", "x-upsert": "true" }),
-        body: blob
-      });
+      let res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg", "x-upsert": "true" }), body: blob });
       if (!res.ok && (res.status === 400 || res.status === 403)) {
-        res = await fetch(endpoint, {
-          method: "POST",
-          headers: buildHeaders({ "Content-Type": "image/jpeg" }),
-          body: blob
-        });
+        res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg" }), body: blob });
       }
       if (!res.ok) throw new Error(await extrairErroResposta(res, "Falha ao enviar foto para o Storage"));
       return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nome}`;
@@ -1013,10 +736,7 @@
         if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
         const rows = await res.json();
         if (rows && rows[0]) {
-          estado = {
-            capa_url: rows[0].capa_url || null,
-            fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : []
-          };
+          estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] };
         }
         renderTudo();
         if (!silencioso) setStatus("Álbum sincronizado ♡");
@@ -1030,11 +750,7 @@
       const res = await fetch(url, {
         method: "PATCH",
         headers: buildHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
-        body: JSON.stringify({
-          capa_url: estado.capa_url,
-          fotos: estado.fotos,
-          updated_at: new Date().toISOString()
-        })
+        body: JSON.stringify({ capa_url: estado.capa_url, fotos: estado.fotos, updated_at: new Date().toISOString() })
       });
       if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao salvar álbum na nuvem"));
     }
@@ -1043,94 +759,48 @@
       abaAtual = novaAba;
       abaMomentos.classList.toggle("ativa", abaAtual === "momentos");
       abaNoticias.classList.toggle("ativa", abaAtual === "noticias");
-      if (abaAtual === "momentos") {
-        tituloSecao.textContent = "Nossos momentos";
-        btnAdicionar.textContent = "+ Adicionar em Momentos";
-      } else {
-        tituloSecao.textContent = "Notícias";
-        btnAdicionar.textContent = "+ Adicionar em Notícias";
-      }
+      tituloSecao.textContent = abaAtual === "momentos" ? "Nossos momentos" : "Notícias";
+      btnAdicionar.textContent = abaAtual === "momentos" ? "+ Adicionar em Momentos" : "+ Adicionar em Notícias";
       renderTudo();
     }
 
     function renderTudo() {
       fotoCapa.src = estado.capa_url || CAPA_PADRAO;
       galeria.innerHTML = "";
-      const fotosDaAba = estado.fotos
-        .map((foto, indexOriginal) => ({ ...foto, indexOriginal }))
-        .filter((foto) => foto.categoria === abaAtual);
-
+      const fotosDaAba = estado.fotos.map((foto, indexOriginal) => ({ ...foto, indexOriginal })).filter((foto) => foto.categoria === abaAtual);
       contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
       if (!fotosDaAba.length) {
         const vazio = document.createElement("div");
         vazio.className = "vazio";
-        vazio.textContent = abaAtual === "momentos"
-          ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar."
-          : "Nenhuma foto em Notícias ainda. Toque em “+ Adicionar em Notícias” para adicionar.";
+        vazio.textContent = abaAtual === "momentos" ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar." : "Nenhuma foto em Notícias ainda.";
         galeria.appendChild(vazio);
         return;
       }
-
       fotosDaAba.forEach((foto, i) => {
         const cartao = document.createElement("article");
         cartao.className = "cartao";
         const img = document.createElement("img");
-        img.src = foto.url;
-        img.alt = `${abaAtual === "momentos" ? "Momento" : "Notícia"} ${i + 1}`;
-        img.addEventListener("click", () => {
-          lightboxImg.src = foto.url;
-          lightbox.classList.add("aberto");
-        });
+        img.src = foto.url; img.alt = `Foto ${i + 1}`;
+        img.addEventListener("click", () => { lightboxImg.src = foto.url; lightbox.classList.add("aberto"); });
         cartao.appendChild(img);
-
         if (foto.data) {
-          const dataEl = document.createElement("div");
-          dataEl.className = "foto-data";
-          dataEl.textContent = foto.data;
+          const dataEl = document.createElement("div"); dataEl.className = "foto-data"; dataEl.textContent = foto.data;
           cartao.appendChild(dataEl);
         }
-
-        const acoes = document.createElement("div");
-        acoes.className = "acoes-cartao";
-        const btnVirarCapa = document.createElement("button");
-        btnVirarCapa.type = "button";
-        btnVirarCapa.textContent = "Virar capa";
+        const acoes = document.createElement("div"); acoes.className = "acoes-cartao";
+        const btnVirarCapa = document.createElement("button"); btnVirarCapa.type = "button"; btnVirarCapa.textContent = "Virar capa";
         btnVirarCapa.addEventListener("click", async () => {
           setOcupado(true);
-          try {
-            estado.capa_url = foto.url;
-            await salvarEstado();
-            renderTudo();
-            setStatus("Capa atualizada para os dois ♡");
-            reagirMascote("Amei essa nova capa! Miau ♡", "💕", true);
-          } catch (err) {
-            setStatus(err.message, true);
-          } finally {
-            setOcupado(false);
-          }
+          try { estado.capa_url = foto.url; await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Amei essa capa! Miau ♡", "💕"); }
+          catch (err) { setStatus(err.message, true); } finally { setOcupado(false); }
         });
-
-        const btnExcluir = document.createElement("button");
-        btnExcluir.type = "button";
-        btnExcluir.className = "excluir";
-        btnExcluir.textContent = "Excluir";
+        const btnExcluir = document.createElement("button"); btnExcluir.type = "button"; btnExcluir.className = "excluir"; btnExcluir.textContent = "Excluir";
         btnExcluir.addEventListener("click", async () => {
           setOcupado(true);
-          try {
-            estado.fotos.splice(foto.indexOriginal, 1);
-            await salvarEstado();
-            renderTudo();
-            setStatus("Foto removida.");
-          } catch (err) {
-            setStatus(err.message, true);
-          } finally {
-            setOcupado(false);
-          }
+          try { estado.fotos.splice(foto.indexOriginal, 1); await salvarEstado(); renderTudo(); setStatus("Foto removida."); }
+          catch (err) { setStatus(err.message, true); } finally { setOcupado(false); }
         });
-
-        acoes.append(btnVirarCapa, btnExcluir);
-        cartao.appendChild(acoes);
-        galeria.appendChild(cartao);
+        acoes.append(btnVirarCapa, btnExcluir); cartao.appendChild(acoes); galeria.appendChild(cartao);
       });
     }
 
@@ -1138,87 +808,45 @@
     abaNoticias.addEventListener("click", () => trocarAba("noticias"));
     btnAdicionar.addEventListener("click", () => { inputFotos.value = ""; inputFotos.click(); });
     document.getElementById("btnTrocarCapa").addEventListener("click", () => { inputCapa.value = ""; inputCapa.click(); });
-
     document.getElementById("btnRestaurarCapa").addEventListener("click", async () => {
       setOcupado(true);
-      try {
-        estado.capa_url = null;
-        await salvarEstado();
-        renderTudo();
-        setStatus("Capa original restaurada.");
-      } catch (err) {
-        setStatus(err.message, true);
-      } finally {
-        setOcupado(false);
-      }
+      try { estado.capa_url = null; await salvarEstado(); renderTudo(); setStatus("Capa original restaurada."); }
+      catch (err) { setStatus(err.message, true); } finally { setOcupado(false); }
     });
-
     document.getElementById("btnAtualizar").addEventListener("click", () => carregarEstado(false));
 
     inputCapa.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      setOcupado(true);
-      setStatus("Enviando capa...");
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      setOcupado(true); setStatus("Enviando capa...");
       try {
         const blob = await comprimirBlob(file, 1280, 0.8);
         estado.capa_url = await uploadImagem(blob, "capas");
-        await salvarEstado();
-        renderTudo();
-        setStatus("Capa atualizada para os dois ♡");
-        reagirMascote("Capa lindona demais! Miau ♡", "✨", true);
-      } catch (err) {
-        setStatus(err.message || "Erro ao trocar capa.", true);
-      } finally {
-        setOcupado(false);
-      }
+        await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Capa lindona! ♡", "✨");
+      } catch (err) { setStatus(err.message || "Erro ao trocar capa.", true); } finally { setOcupado(false); }
     });
 
     inputFotos.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).reverse();
-      if (!files.length) return;
-      setOcupado(true);
-      setStatus(`Enviando ${files.length} foto(s)...`);
-      const categoriaDestino = abaAtual;
-      let okCount = 0;
-      let ultimoErro = "";
-      const dataHoje = formatarDataHoje();
-
+      const files = Array.from(e.target.files || []).reverse(); if (!files.length) return;
+      setOcupado(true); setStatus(`Enviando ${files.length} foto(s)...`);
+      const categoriaDestino = abaAtual; let okCount = 0; let ultimoErro = ""; const dataHoje = formatarDataHoje();
       for (const file of files) {
-        try {
-          const blob = await comprimirBlob(file, 1080, 0.78);
-          const url = await uploadImagem(blob, categoriaDestino);
-          estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino });
-          okCount += 1;
-        } catch (err) {
-          ultimoErro = err && err.message ? err.message : "Falha ao enviar foto.";
-        }
+        try { const blob = await comprimirBlob(file, 1080, 0.78); const url = await uploadImagem(blob, categoriaDestino); estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino }); okCount += 1; }
+        catch (err) { ultimoErro = err && err.message ? err.message : "Falha ao enviar foto."; }
       }
-
       try {
-        if (okCount > 0) {
-          await salvarEstado();
-          renderTudo();
-          setStatus(`${okCount} foto(s) salva(s) em ${categoriaDestino === "momentos" ? "Momentos" : "Notícias"} ♡`);
-          reagirMascote("Foto nova salva! Que fofos ♡", "📸", true);
-        } else {
-          renderTudo();
-          setStatus(ultimoErro || "Não foi possível enviar as fotos.", true);
-        }
-      } catch (err) {
-        setStatus(err.message || "Erro ao salvar.", true);
-      } finally {
-        setOcupado(false);
-      }
+        if (okCount > 0) { await salvarEstado(); renderTudo(); setStatus(`${okCount} foto(s) salva(s) ♡`); petEvento("Foto nova salva! ♡", "📸"); }
+        else { renderTudo(); setStatus(ultimoErro || "Erro ao enviar.", true); }
+      } catch (err) { setStatus(err.message || "Erro ao salvar.", true); } finally { setOcupado(false); }
     });
 
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === MIMI + RAIVA + TRINCADO + CARINHO + POTINHO === */
-    const PET_KEY = "mimi_album_pet_v7";
-    const gatoAtor = document.getElementById("gatoAtor");
-    const raboHitbox = document.getElementById("raboHitbox");
+    /* === GATO 3D REALISTA (THREE.JS) + IA COMPORTAMENTAL === */
+    const PET_KEY = "mimi_album_pet_3d_v1";
+    const gato3dWrap = document.getElementById("gato3dWrap");
+    const raboHitbox3d = document.getElementById("raboHitbox3d");
+    const gato3dCanvas = document.getElementById("gato3dCanvas");
     const camadaTrincados = document.getElementById("camadaTrincados");
     const brinquedoItem = document.getElementById("brinquedoItem");
     const potinhoRacao = document.getElementById("potinhoRacao");
@@ -1234,14 +862,6 @@
     const petFomeBarraWrap = document.getElementById("petFomeBarraWrap");
     const petHumorBarraWrap = document.getElementById("petHumorBarraWrap");
     const petBadge = document.getElementById("petBadge");
-    const petOlhos = document.getElementById("petOlhos");
-    const petOlhosCarinho = document.getElementById("petOlhosCarinho");
-    const petSobrancelhasRaiva = document.getElementById("petSobrancelhasRaiva");
-    const petBochechaE = document.getElementById("petBochechaE");
-    const petBochechaD = document.getElementById("petBochechaD");
-    const petBoca = document.getElementById("petBoca");
-    const petLagrimas = document.getElementById("petLagrimas");
-
     const petBtnPeixe = document.getElementById("petBtnPeixe");
     const petBtnLeite = document.getElementById("petBtnLeite");
     const petBtnNovelo = document.getElementById("petBtnNovelo");
@@ -1249,25 +869,25 @@
     const petBtnCafune = document.getElementById("petBtnCafune");
 
     let pet = carregarPet();
-    let posX = 24;
-    let posBottom = 8;
+    let posX = 20;
     let direcao = 1;
-    let modoAcao = "andando"; // andando | perseguindo | escalando | comendo | raiva
-    let escaladaFase = 0;
+    let estadoGato = "andando"; // andando | farejando | espreguicando | cochilando | comendo | perseguindo | carinho | raiva
+    let timerEstado = 0;
     let timerRaivaBatida = null;
+    let ataqueBatidaTimer = 0;
+    let carinhoTimer = 0;
+    let apontarX = 0;
+    let apontarY = 0;
 
     function carregarPet() {
       try {
-        const salvo = JSON.parse(localStorage.getItem(PET_KEY) || "null");
-        if (salvo && typeof salvo.fome === "number" && typeof salvo.humor === "number") return salvo;
+        const s = JSON.parse(localStorage.getItem(PET_KEY) || "null");
+        if (s && typeof s.fome === "number" && typeof s.humor === "number") return s;
       } catch (_) {}
       return { fome: 90, humor: 95, updatedAt: Date.now() };
     }
 
-    function salvarPet() {
-      pet.updatedAt = Date.now();
-      localStorage.setItem(PET_KEY, JSON.stringify(pet));
-    }
+    function salvarPet() { pet.updatedAt = Date.now(); localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
 
     function aplicarDecaimentoPet() {
       const agora = Date.now();
@@ -1280,12 +900,12 @@
     }
 
     function soltarParticula(emoji) {
-      const rect = gatoAtor.getBoundingClientRect();
+      const rect = gato3dWrap.getBoundingClientRect();
       const el = document.createElement("span");
       el.className = "pet-particula";
       el.textContent = emoji;
       el.style.left = `${rect.left + rect.width * 0.65 + (Math.random() * 26 - 13)}px`;
-      el.style.top = `${rect.top - 4}px`;
+      el.style.top = `${rect.top + 12}px`;
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 950);
     }
@@ -1294,154 +914,25 @@
       const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", "0 0 100 100");
       svg.className.baseVal = "trincado-item";
-      svg.style.left = `${x}px`;
-      svg.style.top = `${y}px`;
+      svg.style.left = `${x}px`; svg.style.top = `${y}px`;
       svg.innerHTML = `
         <path d="M50 50 L18 14 L34 32 L12 46 M50 50 L84 18 L66 38 L90 54 M50 50 L78 86 L56 68 L42 92 M50 50 L16 82 L32 62 L10 58"
-              stroke="rgba(255,255,255,0.9)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              stroke="rgba(255,255,255,0.92)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M50 50 L20 16 M50 50 L82 20 M50 50 L76 84 M50 50 L18 80"
-              stroke="rgba(30,27,35,0.65)" stroke-width="1.2" fill="none"/>
+              stroke="rgba(30,27,35,0.68)" stroke-width="1.2" fill="none"/>
       `;
       camadaTrincados.appendChild(svg);
-
-      setTimeout(() => {
-        svg.classList.add("sumindo");
-        setTimeout(() => svg.remove(), 700);
-      }, 5000);
+      setTimeout(() => { svg.classList.add("sumindo"); setTimeout(() => svg.remove(), 700); }, 5000);
     }
 
-    function limparTrincados() {
-      camadaTrincados.innerHTML = "";
-    }
+    function limparTrincados() { camadaTrincados.innerHTML = ""; }
 
     function atualizarBotoesRaiva() {
-      const comRaiva = modoAcao === "raiva";
+      const comRaiva = estadoGato === "raiva";
       petBtnPeixe.disabled = comRaiva;
       petBtnLeite.disabled = comRaiva;
       petBtnNovelo.disabled = comRaiva;
       petBtnLaser.disabled = comRaiva;
-    }
-
-    function ativarModoRaiva() {
-      if (modoAcao === "comendo") return;
-      modoAcao = "raiva";
-      posBottom = 8;
-      gatoAtor.style.bottom = "8px";
-      gatoAtor.classList.remove("gato-andando", "escalando-esq", "escalando-dir", "carinho", "comendo");
-      gatoAtor.classList.add("raiva");
-      potinhoRacao.classList.remove("visivel");
-
-      pet.humor = Math.max(0, pet.humor - 20);
-      salvarPet();
-      renderPet();
-      atualizarBotoesRaiva();
-
-      petFala.textContent = "GRRR! Mexeu no meu rabo! Só carinho acalma 💢";
-      soltarParticula("💢");
-
-      if (timerRaivaBatida) clearInterval(timerRaivaBatida);
-      timerRaivaBatida = setInterval(() => {
-        if (modoAcao !== "raiva") {
-          clearInterval(timerRaivaBatida);
-          timerRaivaBatida = null;
-          return;
-        }
-        const alvoX = Math.max(36, Math.min(window.innerWidth - 48, Math.random() * (window.innerWidth - 84) + 42));
-        const alvoY = Math.max(90, Math.min(window.innerHeight - 110, Math.random() * (window.innerHeight - 200) + 90));
-        posX = Math.max(12, Math.min(window.innerWidth - 126, alvoX - 55));
-        gatoAtor.style.left = `${posX}px`;
-
-        gatoAtor.classList.remove("batendo");
-        void gatoAtor.offsetWidth;
-        gatoAtor.classList.add("batendo");
-        criarTrincadoNaTela(alvoX, alvoY);
-        soltarParticula("💥");
-      }, 950);
-    }
-
-    function reagirMascote(msg, emoji = "♡", comCambalhota = false) {
-      petFala.textContent = msg;
-      const classe = comCambalhota ? "rolando" : "pulando";
-      gatoAtor.classList.remove("pulando", "rolando");
-      void gatoAtor.offsetWidth;
-      gatoAtor.classList.add(classe);
-      soltarParticula(emoji);
-      setTimeout(() => gatoAtor.classList.remove("pulando", "rolando"), comCambalhota ? 760 : 530);
-    }
-
-    function fazerCarinhoFofo() {
-      if (timerRaivaBatida) {
-        clearInterval(timerRaivaBatida);
-        timerRaivaBatida = null;
-      }
-      modoAcao = "andando";
-      gatoAtor.classList.remove("raiva", "batendo");
-      limparTrincados();
-      atualizarBotoesRaiva();
-
-      aplicarDecaimentoPet();
-      pet.humor = Math.min(100, pet.humor + 24);
-      salvarPet();
-      renderPet();
-
-      petFala.textContent = "Ronrom... tá bom, te perdoo ♡";
-      gatoAtor.classList.remove("carinho");
-      void gatoAtor.offsetWidth;
-      gatoAtor.classList.add("carinho");
-
-      petOlhos.style.display = "none";
-      petSobrancelhasRaiva.style.display = "none";
-      petOlhosCarinho.style.display = "block";
-      petLagrimas.style.display = "none";
-      petBochechaE.setAttribute("opacity", "0.85");
-      petBochechaD.setAttribute("opacity", "0.85");
-      petBoca.setAttribute("d", "M88 46 Q93.5 52 99 46");
-
-      ["💕", "♡", "✨", "🌸"].forEach((em, idx) => {
-        setTimeout(() => soltarParticula(em), idx * 240);
-      });
-
-      setTimeout(() => {
-        gatoAtor.classList.remove("carinho");
-        petOlhosCarinho.style.display = "none";
-        petBochechaE.setAttribute("opacity", "0");
-        petBochechaD.setAttribute("opacity", "0");
-        renderPet();
-      }, 1700);
-    }
-
-    function alimentarComPotinho(tipo, deltaFome, deltaHumor, frase) {
-      if (modoAcao === "raiva" || modoAcao === "comendo") return;
-      modoAcao = "comendo";
-      posBottom = 8;
-      gatoAtor.style.bottom = "8px";
-      gatoAtor.classList.remove("gato-andando", "escalando-esq", "escalando-dir");
-
-      const maxX = Math.max(90, window.innerWidth - 170);
-      const poteX = Math.min(maxX, Math.max(24, posX + (direcao === 1 ? 82 : -62)));
-      potinhoRacao.style.left = `${poteX}px`;
-      potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block";
-      potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none";
-      potinhoRacao.classList.add("visivel");
-
-      const alvoGatoX = Math.max(12, Math.min(window.innerWidth - 122, poteX - 66));
-      posX = alvoGatoX;
-      gatoAtor.style.left = `${posX}px`;
-      direcao = 1;
-      gatoAtor.classList.remove("virado");
-      gatoAtor.classList.add("comendo");
-      petFala.textContent = tipo === "leite" ? "Lambe, lambe... leitinho ♡" : "Nhac nhac... comendo no potinho! 🐟";
-
-      const emojiComida = tipo === "leite" ? "🥛" : "🐟";
-      const tickComida = setInterval(() => soltarParticula(emojiComida), 480);
-
-      setTimeout(() => {
-        clearInterval(tickComida);
-        gatoAtor.classList.remove("comendo");
-        potinhoRacao.classList.remove("visivel");
-        modoAcao = "andando";
-        interagirPet(deltaFome, deltaHumor, frase, emojiComida);
-      }, 2200);
     }
 
     function renderPet() {
@@ -1449,189 +940,320 @@
       petHumorTxt.textContent = `${pet.humor}%`;
       petFomeBarra.style.width = `${pet.fome}%`;
       petHumorBarra.style.width = `${pet.humor}%`;
-
-      const fomeBaixa = pet.fome < 40;
       const triste = pet.humor < 45 || pet.fome < 30;
-
-      petFomeBarraWrap.classList.toggle("triste", fomeBaixa);
+      petFomeBarraWrap.classList.toggle("triste", pet.fome < 40);
       petHumorBarraWrap.classList.toggle("triste", triste);
-      petBadge.classList.toggle("visivel", triste || modoAcao === "raiva");
+      petBadge.classList.toggle("visivel", triste || estadoGato === "raiva");
+    }
 
-      if (modoAcao === "raiva") {
-        petOlhos.style.display = "block";
-        petOlhosCarinho.style.display = "none";
-        petSobrancelhasRaiva.style.display = "block";
-        petLagrimas.style.display = "none";
-        petBoca.setAttribute("d", "M88 50 L92 47 L95 50 L99 47");
-        return;
-      }
+    function petEvento(msg, emoji) {
+      if (estadoGato === "raiva") return;
+      petFala.textContent = msg;
+      soltarParticula(emoji);
+    }
 
-      petSobrancelhasRaiva.style.display = "none";
-      if (!gatoAtor.classList.contains("carinho")) {
-        petOlhos.style.display = "block";
-        petOlhosCarinho.style.display = "none";
-      }
+    function ativarModoRaiva() {
+      if (estadoGato === "comendo") return;
+      estadoGato = "raiva";
+      potinhoRacao.classList.remove("visivel");
+      pet.humor = Math.max(0, pet.humor - 20);
+      salvarPet(); renderPet(); atualizarBotoesRaiva();
+      petFala.textContent = "GRRR! Mexeu no meu rabo! Só carinho acalma 💢";
+      soltarParticula("💢");
 
-      if (triste) {
-        petBoca.setAttribute("d", "M88 50 Q93.5 44 99 50");
-        petLagrimas.style.display = "block";
-        if (!petPainel.classList.contains("aberto") && modoAcao === "andando") {
-          petFala.textContent = "Miau... tô tristinho. Brinca ou me dá comida? 🥺";
-        }
-      } else {
-        petBoca.setAttribute("d", "M88 46 Q93.5 50.5 99 46");
-        petLagrimas.style.display = "none";
-      }
+      if (timerRaivaBatida) clearInterval(timerRaivaBatida);
+      timerRaivaBatida = setInterval(() => {
+        if (estadoGato !== "raiva") { clearInterval(timerRaivaBatida); timerRaivaBatida = null; return; }
+        const alvoX = Math.max(40, Math.min(window.innerWidth - 48, Math.random() * (window.innerWidth - 88) + 44));
+        const alvoY = Math.max(90, Math.min(window.innerHeight - 120, Math.random() * (window.innerHeight - 210) + 90));
+        posX = Math.max(10, Math.min(window.innerWidth - 174, alvoX - 82));
+        gato3dWrap.style.left = `${posX}px`;
+        ataqueBatidaTimer = 1.0;
+        criarTrincadoNaTela(alvoX, alvoY);
+        soltarParticula("💥");
+      }, 950);
+    }
+
+    function fazerCarinhoFofo() {
+      if (timerRaivaBatida) { clearInterval(timerRaivaBatida); timerRaivaBatida = null; }
+      estadoGato = "carinho";
+      carinhoTimer = 2.2;
+      limparTrincados(); atualizarBotoesRaiva();
+      aplicarDecaimentoPet();
+      pet.humor = Math.min(100, pet.humor + 24);
+      salvarPet(); renderPet();
+      petFala.textContent = "Ronrom... tá bom, te perdoo ♡";
+      ["💕", "♡", "✨", "🌸"].forEach((em, idx) => setTimeout(() => soltarParticula(em), idx * 230));
+      setTimeout(() => { if (estadoGato === "carinho") { estadoGato = "andando"; timerEstado = 3; } }, 2200);
+    }
+
+    function alimentarComPotinho(tipo, deltaFome, deltaHumor, frase) {
+      if (estadoGato === "raiva" || estadoGato === "comendo") return;
+      estadoGato = "comendo";
+      const maxX = Math.max(110, window.innerWidth - 245);
+      const poteX = Math.min(maxX, Math.max(30, posX + (direcao === 1 ? 148 : -78)));
+      potinhoRacao.style.left = `${poteX}px`;
+      potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block";
+      potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none";
+      potinhoRacao.classList.add("visivel");
+
+      posX = Math.max(10, Math.min(window.innerWidth - 174, poteX - 134));
+      gato3dWrap.style.left = `${posX}px`;
+      direcao = 1;
+      petFala.textContent = tipo === "leite" ? "Lambe, lambe... leitinho ♡" : "Nhac nhac... comendo no potinho! 🐟";
+
+      const emoji = tipo === "leite" ? "🥛" : "🐟";
+      const tick = setInterval(() => soltarParticula(emoji), 500);
+      setTimeout(() => {
+        clearInterval(tick);
+        potinhoRacao.classList.remove("visivel");
+        aplicarDecaimentoPet();
+        pet.fome = Math.max(0, Math.min(100, pet.fome + deltaFome));
+        pet.humor = Math.max(0, Math.min(100, pet.humor + deltaHumor));
+        salvarPet(); renderPet();
+        estadoGato = "andando"; timerEstado = 3.5;
+        petEvento(frase, emoji);
+      }, 2300);
     }
 
     function soltarBrinquedo(emoji, deltaFome, deltaHumor, frase) {
-      if (modoAcao === "raiva") return;
-      modoAcao = "perseguindo";
-      posBottom = 8;
-      gatoAtor.style.bottom = "8px";
-      gatoAtor.classList.remove("escalando-esq", "escalando-dir", "comendo");
+      if (estadoGato === "raiva") return;
+      estadoGato = "perseguindo";
       potinhoRacao.classList.remove("visivel");
-
-      const maxX = Math.max(80, window.innerWidth - 138);
-      const alvoX = Math.min(maxX, Math.max(20, posX + (Math.random() > 0.5 ? 140 : -140)));
-      brinquedoItem.textContent = emoji;
-      brinquedoItem.style.display = "block";
-      brinquedoItem.style.left = `${alvoX}px`;
-
+      const maxX = Math.max(90, window.innerWidth - 190);
+      const alvoX = Math.min(maxX, Math.max(24, posX + (Math.random() > 0.5 ? 160 : -160)));
+      brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${alvoX}px`;
       direcao = alvoX >= posX ? 1 : -1;
-      gatoAtor.classList.toggle("virado", direcao === -1);
 
-      const passos = 14;
-      const deltaStep = (alvoX - posX) / passos;
-      let i = 0;
+      const passos = 14; const deltaStep = (alvoX - posX) / passos; let i = 0;
       const timer = setInterval(() => {
-        i += 1;
-        posX += deltaStep;
-        gatoAtor.style.left = `${posX}px`;
+        i += 1; posX += deltaStep; gato3dWrap.style.left = `${posX}px`;
         if (i >= passos) {
           clearInterval(timer);
-          modoAcao = "andando";
-          interagirPet(deltaFome, deltaHumor, frase, emoji);
+          aplicarDecaimentoPet();
+          pet.fome = Math.max(0, Math.min(100, pet.fome + deltaFome));
+          pet.humor = Math.max(0, Math.min(100, pet.humor + deltaHumor));
+          salvarPet(); renderPet();
+          estadoGato = "farejando"; timerEstado = 1.8;
+          petEvento(frase, emoji);
           setTimeout(() => { brinquedoItem.style.display = "none"; }, 900);
         }
       }, 45);
     }
 
-    function iniciarEscaladaCortina(lado) {
-      if (modoAcao !== "andando" || petPainel.classList.contains("aberto")) return;
-      modoAcao = "escalando";
-      escaladaFase = 1;
-      gatoAtor.classList.remove("gato-andando", "virado");
-      gatoAtor.classList.add(lado === "esq" ? "escalando-esq" : "escalando-dir");
-      posX = lado === "esq" ? -12 : Math.max(12, window.innerWidth - 102);
-      gatoAtor.style.left = `${posX}px`;
-      petFala.textContent = "Olha eu escalando a cortininha! Miau~";
-      soltarParticula("🐾");
-    }
-
-    function interagirPet(deltaFome, deltaHumor, frase, emoji) {
-      aplicarDecaimentoPet();
-      pet.fome = Math.max(0, Math.min(100, pet.fome + deltaFome));
-      pet.humor = Math.max(0, Math.min(100, pet.humor + deltaHumor));
-      salvarPet();
-      renderPet();
-      reagirMascote(frase, emoji, emoji === "🧶" || emoji === "🔴");
-    }
-
-    raboHitbox.addEventListener("click", (e) => {
-      e.stopPropagation();
-      ativarModoRaiva();
-    });
-
-    gatoAtor.addEventListener("click", () => {
-      aplicarDecaimentoPet();
-      renderPet();
-      atualizarBotoesRaiva();
-      petPainel.classList.toggle("aberto");
-    });
-
+    raboHitbox3d.addEventListener("click", (e) => { e.stopPropagation(); ativarModoRaiva(); });
+    gato3dWrap.addEventListener("click", () => { aplicarDecaimentoPet(); renderPet(); atualizarBotoesRaiva(); petPainel.classList.toggle("aberto"); });
     petFechar.addEventListener("click", () => petPainel.classList.remove("aberto"));
-
-    petBtnPeixe.addEventListener("click", () =>
-      alimentarComPotinho("racao", 28, 8, "Barriguinha cheia de peixinho! ♡")
-    );
-    petBtnLeite.addEventListener("click", () =>
-      alimentarComPotinho("leite", 18, 12, "Leitinho quentinho! Ronrom~")
-    );
-    petBtnNovelo.addEventListener("click", () =>
-      soltarBrinquedo("🧶", -4, 24, "Peguei o novelo!! Miau ♡")
-    );
-    petBtnLaser.addEventListener("click", () =>
-      soltarBrinquedo("🔴", -6, 30, "Quase peguei o laser!!")
-    );
+    petBtnPeixe.addEventListener("click", () => alimentarComPotinho("racao", 28, 8, "Barriguinha cheia! ♡"));
+    petBtnLeite.addEventListener("click", () => alimentarComPotinho("leite", 18, 12, "Leitinho quentinho! Ronrom~"));
+    petBtnNovelo.addEventListener("click", () => soltarBrinquedo("🧶", -4, 24, "Peguei o novelo! Miau ♡"));
+    petBtnLaser.addEventListener("click", () => soltarBrinquedo("🔴", -6, 30, "Quase peguei o laser!"));
     petBtnCafune.addEventListener("click", fazerCarinhoFofo);
 
-    setInterval(() => {
-      if (petPainel.classList.contains("aberto")) {
-        gatoAtor.classList.remove("gato-andando");
-        return;
-      }
+    window.addEventListener("pointermove", (e) => {
+      const r = gato3dWrap.getBoundingClientRect();
+      apontarX = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / 240));
+      apontarY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 240));
+    }, { passive: true });
 
-      if (modoAcao === "raiva" || modoAcao === "comendo" || modoAcao === "perseguindo") {
-        gatoAtor.classList.remove("gato-andando");
-        return;
-      }
+    /* === CENA THREE.JS DO GATO 3D === */
+    const renderer = new THREE.WebGLRenderer({ canvas: gato3dCanvas, alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(164, 126, false);
 
-      if (modoAcao === "escalando") {
-        const topoMax = Math.max(180, window.innerHeight - 170);
-        posBottom += escaladaFase * 5.2;
-        if (posBottom >= topoMax) {
-          posBottom = topoMax;
-          escaladaFase = -1;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 164 / 126, 0.1, 40);
+    camera.position.set(0.35, 1.35, 5.2);
+    camera.lookAt(0, 0.85, 0);
+
+    scene.add(new THREE.AmbientLight(0xfff5f8, 1.15));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.45);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
+    const rimLight = new THREE.DirectionalLight(0xffb8d2, 0.65);
+    rimLight.position.set(-4, 2, -2);
+    scene.add(rimLight);
+
+    const matPelo = new THREE.MeshStandardMaterial({ color: 0x333740, roughness: 0.78, metalness: 0.05 });
+    const matCinza = new THREE.MeshStandardMaterial({ color: 0x7a818e, roughness: 0.84 });
+    const matBranco = new THREE.MeshStandardMaterial({ color: 0xf4f5f7, roughness: 0.72 });
+    const matOrelha = new THREE.MeshStandardMaterial({ color: 0xf2a7bd, roughness: 0.6 });
+    const matOlho = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x451a03, roughness: 0.25 });
+    const matPupila = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.2 });
+
+    const gatoRoot = new THREE.Group();
+    scene.add(gatoRoot);
+
+    const corpoGroup = new THREE.Group();
+    corpoGroup.position.set(0, 0.86, 0);
+    gatoRoot.add(corpoGroup);
+
+    const tronco = new THREE.Mesh(new THREE.SphereGeometry(0.66, 24, 20), matPelo);
+    tronco.scale.set(1.42, 0.84, 0.82);
+    corpoGroup.add(tronco);
+
+    const peito = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 16), matBranco);
+    peito.position.set(0.62, -0.04, 0);
+    peito.scale.set(0.75, 0.85, 0.88);
+    corpoGroup.add(peito);
+
+    const mancha = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 14), matCinza);
+    mancha.position.set(-0.22, 0.24, 0.34);
+    mancha.scale.set(1.2, 0.6, 0.45);
+    corpoGroup.add(mancha);
+
+    const cabecaGroup = new THREE.Group();
+    cabecaGroup.position.set(0.92, 0.46, 0);
+    corpoGroup.add(cabecaGroup);
+
+    const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.47, 24, 20), matPelo);
+    cabeca.scale.set(1.06, 0.96, 0.98);
+    cabecaGroup.add(cabeca);
+
+    const focinho = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 14), matBranco);
+    focinho.position.set(0.36, -0.1, 0);
+    focinho.scale.set(0.95, 0.72, 1.05);
+    cabecaGroup.add(focinho);
+
+    const orelhaGeo = new THREE.ConeGeometry(0.18, 0.38, 12);
+    const orelhaE = new THREE.Mesh(orelhaGeo, matPelo);
+    orelhaE.position.set(0.02, 0.48, 0.24); orelhaE.rotation.set(0.25, 0, -0.18);
+    const orelhaD = new THREE.Mesh(orelhaGeo, matPelo);
+    orelhaD.position.set(0.02, 0.48, -0.24); orelhaD.rotation.set(-0.25, 0, -0.18);
+    const orelhaInE = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 10), matOrelha);
+    orelhaInE.position.set(0.06, 0.44, 0.22); orelhaInE.rotation.set(0.25, 0, -0.18);
+    const orelhaInD = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 10), matOrelha);
+    orelhaInD.position.set(0.06, 0.44, -0.22); orelhaInD.rotation.set(-0.25, 0, -0.18);
+    cabecaGroup.add(orelhaE, orelhaD, orelhaInE, orelhaInD);
+
+    const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), matOlho);
+    olhoE.position.set(0.37, 0.08, 0.2);
+    const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), matOlho);
+    olhoD.position.set(0.37, 0.08, -0.2);
+    const pupilaE = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), matPupila);
+    pupilaE.position.set(0.44, 0.08, 0.21); pupilaE.scale.set(0.6, 1.3, 0.8);
+    const pupilaD = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), matPupila);
+    pupilaD.position.set(0.44, 0.08, -0.21); pupilaD.scale.set(0.6, 1.3, 0.8);
+    cabecaGroup.add(olhoE, olhoD, pupilaE, pupilaD);
+
+    const bigodeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+    [-0.12, 0, 0.12].forEach((off, idx) => {
+      const bE = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 6), bigodeMat);
+      bE.rotation.z = Math.PI / 2 + off; bE.position.set(0.4, -0.11 + idx * 0.03, 0.25);
+      const bD = bE.clone(); bD.position.z = -0.25;
+      cabecaGroup.add(bE, bD);
+    });
+
+    function criarPata(x, z, mat) {
+      const pivo = new THREE.Group();
+      pivo.position.set(x, -0.28, z);
+      const perna = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.36, 6, 10), mat);
+      perna.position.y = -0.22;
+      pivo.add(perna);
+      corpoGroup.add(pivo);
+      return pivo;
+    }
+    const pataFE = criarPata(0.56, 0.25, matBranco);
+    const pataFD = criarPata(0.56, -0.25, matCinza);
+    const pataTE = criarPata(-0.54, 0.25, matCinza);
+    const pataTD = criarPata(-0.54, -0.25, matPelo);
+
+    const caudaSegments = [];
+    let paiCauda = corpoGroup;
+    for (let i = 0; i < 6; i++) {
+      const seg = new THREE.Group();
+      if (i === 0) seg.position.set(-0.86, 0.14, 0);
+      else seg.position.set(-0.24, 0.06, 0);
+      const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.11 - i * 0.01, 0.18, 6, 8), i % 2 === 0 ? matPelo : matCinza);
+      mesh.rotation.z = Math.PI / 2.4;
+      mesh.position.set(-0.11, 0.03, 0);
+      seg.add(mesh);
+      paiCauda.add(seg);
+      caudaSegments.push(seg);
+      paiCauda = seg;
+    }
+
+    const clock = new THREE.Clock();
+    function loop3D() {
+      requestAnimationFrame(loop3D);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (!petPainel.classList.contains("aberto")) {
+        timerEstado -= dt;
+        if (estadoGato === "andando") {
+          const maxX = Math.max(30, window.innerWidth - 184);
+          const vel = pet.humor < 45 ? 36 : 74;
+          posX += direcao * vel * dt;
+          if (posX >= maxX) { posX = maxX; direcao = -1; }
+          if (posX <= 12) { posX = 12; direcao = 1; }
+          gato3dWrap.style.left = `${posX}px`;
+          if (timerEstado <= 0) {
+            const r = Math.random();
+            if (r < 0.26) { estadoGato = "farejando"; timerEstado = 2.0; petFala.textContent = "Farejando algo interessante... 🐾"; }
+            else if (r < 0.42) { estadoGato = "espreguicando"; timerEstado = 1.6; petFala.textContent = "Espreguiçando... aaah ♡"; }
+            else if (r < 0.54 && pet.humor > 60) { estadoGato = "cochilando"; timerEstado = 4.2; petFala.textContent = "Zzz... cochilinho real 😴"; }
+            else { timerEstado = 2.6 + Math.random() * 2.5; }
+          }
+        } else if ((estadoGato === "farejando" || estadoGato === "espreguicando" || estadoGato === "cochilando") && timerEstado <= 0) {
+          estadoGato = "andando"; timerEstado = 3.0;
         }
-        if (posBottom <= 8) {
-          posBottom = 8;
-          modoAcao = "andando";
-          gatoAtor.classList.remove("escalando-esq", "escalando-dir");
-          direcao = posX < 50 ? 1 : -1;
-          posX = posX < 50 ? 18 : Math.max(18, window.innerWidth - 132);
-          gatoAtor.style.left = `${posX}px`;
-          reagirMascote("Desci! Bora passear ♡", "✨", false);
+      }
+
+      const alvoYaw = direcao === 1 ? 0 : Math.PI;
+      gatoRoot.rotation.y += (alvoYaw - gatoRoot.rotation.y) * Math.min(1, dt * 8);
+
+      const respiracao = Math.sin(t * 2.6) * 0.03;
+      corpoGroup.scale.set(1 + respiracao, 1 - respiracao * 0.5, 1 + respiracao);
+
+      const andando = estadoGato === "andando" || estadoGato === "perseguindo";
+      const passoFreq = estadoGato === "perseguindo" ? 15 : 9;
+      const ampPata = andando ? 0.52 : 0.05;
+      pataFE.rotation.z = Math.sin(t * passoFreq) * ampPata;
+      pataFD.rotation.z = Math.sin(t * passoFreq + Math.PI) * ampPata;
+      pataTE.rotation.z = Math.sin(t * passoFreq + Math.PI) * ampPata;
+      pataTD.rotation.z = Math.sin(t * passoFreq) * ampPata;
+
+      const piscar = Math.sin(t * 1.15) > 0.985 || estadoGato === "cochilando" || estadoGato === "carinho";
+      const escalaOlhoY = piscar ? 0.14 : 1;
+      olhoE.scale.y = escalaOlhoY; olhoD.scale.y = escalaOlhoY;
+
+      let cabecaPitch = apontarY * -0.18;
+      let cabecaYaw = apontarX * 0.25;
+      corpoGroup.position.y = 0.86;
+
+      if (estadoGato === "farejando") { cabecaPitch = 0.34; cabecaYaw = Math.sin(t * 7) * 0.28; }
+      else if (estadoGato === "espreguicando") { corpoGroup.position.y = 0.72; cabecaPitch = 0.42; pataFE.rotation.z = 0.95; pataFD.rotation.z = 0.95; }
+      else if (estadoGato === "cochilando") { corpoGroup.position.y = 0.64; cabecaPitch = 0.28; }
+      else if (estadoGato === "comendo") { cabecaPitch = 0.56 + Math.sin(t * 18) * 0.14; }
+      else if (estadoGato === "carinho") { carinhoTimer = Math.max(0, carinhoTimer - dt); cabecaPitch = 0.16; cabecaYaw = Math.sin(t * 6) * 0.22; corpoGroup.position.y = 0.9 + Math.abs(Math.sin(t * 7)) * 0.08; }
+      else if (estadoGato === "raiva") {
+        cabecaPitch = -0.12;
+        cabecaYaw = Math.sin(t * 28) * 0.16;
+        if (ataqueBatidaTimer > 0) {
+          ataqueBatidaTimer = Math.max(0, ataqueBatidaTimer - dt * 3.5);
+          pataFE.rotation.z = 1.25 * ataqueBatidaTimer;
+          corpoGroup.position.y = 0.86 + Math.sin(ataqueBatidaTimer * Math.PI) * 0.45;
         }
-        gatoAtor.style.bottom = `${posBottom}px`;
-        return;
       }
 
-      gatoAtor.classList.add("gato-andando");
-      const maxX = Math.max(40, window.innerWidth - 128);
-      const velocidade = pet.humor < 45 ? 1.4 : 3.2;
-      posX += direcao * velocidade;
+      cabecaGroup.rotation.z += (cabecaPitch - cabecaGroup.rotation.z) * Math.min(1, dt * 10);
+      cabecaGroup.rotation.y += (cabecaYaw - cabecaGroup.rotation.y) * Math.min(1, dt * 10);
 
-      if (posX >= maxX) {
-        posX = maxX;
-        if (Math.random() < 0.35) {
-          iniciarEscaladaCortina("dir");
-          return;
-        }
-        direcao = -1;
-      }
-      if (posX <= 12) {
-        posX = 12;
-        if (Math.random() < 0.35) {
-          iniciarEscaladaCortina("esq");
-          return;
-        }
-        direcao = 1;
-      }
+      const caudaAmp = estadoGato === "raiva" ? 0.34 : estadoGato === "carinho" ? 0.24 : 0.14;
+      const caudaFreq = estadoGato === "raiva" ? 13 : 4.2;
+      caudaSegments.forEach((seg, idx) => {
+        seg.rotation.z = (idx === 0 ? 0.48 : 0.12) + Math.sin(t * caudaFreq - idx * 0.55) * caudaAmp;
+      });
 
-      if (Math.random() < 0.0045) {
-        reagirMascote("Olha a cambalhota! Miau ♡", "🌀", true);
-      }
-
-      gatoAtor.style.left = `${posX}px`;
-      gatoAtor.style.bottom = "8px";
-      gatoAtor.classList.toggle("virado", direcao === -1);
-    }, 55);
+      renderer.render(scene, camera);
+    }
 
     aplicarDecaimentoPet();
     renderPet();
     atualizarBotoesRaiva();
     setInterval(() => { aplicarDecaimentoPet(); renderPet(); }, 60000);
+    loop3D();
 
     carregarEstado(true);
     setInterval(() => carregarEstado(true), 20000);
