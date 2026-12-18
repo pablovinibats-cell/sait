@@ -302,12 +302,12 @@
 
     .trincado-item {
       position: absolute;
-      width: 96px;
-      height: 96px;
+      width: 104px;
+      height: 104px;
       transform: translate(-50%, -50%);
-      opacity: 0.92;
+      opacity: 0.94;
       transition: opacity 0.65s ease;
-      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.75));
+      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
     }
 
     .trincado-item.sumindo { opacity: 0; }
@@ -582,7 +582,7 @@
     <img id="lightboxImg" src="" alt="Foto ampliada" />
   </div>
 
-  <!-- Trincados temporários na tela -->
+  <!-- Trincados temporários na tela (5s) -->
   <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
 
   <!-- Caminha redonda 3D no cantinho -->
@@ -853,7 +853,7 @@
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === GATO 3D FOFINHO + CAMINHA REDONDA 3D + SONO 20h-5h === */
+    /* === GATO 3D FOFINHO + CAMINHA REDONDA 3D + ARRANHÃO COM TRINCADO 5s === */
     const PET_KEY = "mimi_album_pet_3d_v2";
     const gato3dWrap = document.getElementById("gato3dWrap");
     const raboHitbox3d = document.getElementById("raboHitbox3d");
@@ -883,13 +883,12 @@
     let pet = carregarPet();
     let posX = 20;
     let direcao = 1;
-    // Estados: andando | indo_caminha | dormindo_caminha | lambendo_pata | farejando | espreguicando | olhando_tela | comendo | perseguindo | carinho | raiva
     let estadoGato = "andando";
-    let motivoSono = "cansaco"; // "cansaco" | "noite"
+    let motivoSono = "cansaco";
     let energia = 88;
     let timerEstado = 2.4;
-    let timerRaivaBatida = null;
-    let ataqueBatidaTimer = 0;
+    let timerRaivaArranhao = null;
+    let arranhaoPulso = 0;
     let carinhoTimer = 0;
     let apontarX = 0;
     let apontarY = 0;
@@ -941,9 +940,9 @@
       svg.style.left = `${x}px`; svg.style.top = `${y}px`;
       svg.innerHTML = `
         <path d="M50 50 L18 14 L34 32 L12 46 M50 50 L84 18 L66 38 L90 54 M50 50 L78 86 L56 68 L42 92 M50 50 L16 82 L32 62 L10 58"
-              stroke="rgba(255,255,255,0.92)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              stroke="rgba(255,255,255,0.95)" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M50 50 L20 16 M50 50 L82 20 M50 50 L76 84 M50 50 L18 80"
-              stroke="rgba(30,27,35,0.68)" stroke-width="1.2" fill="none"/>
+              stroke="rgba(30,27,35,0.72)" stroke-width="1.3" fill="none"/>
       `;
       camadaTrincados.appendChild(svg);
       setTimeout(() => { svg.classList.add("sumindo"); setTimeout(() => svg.remove(), 700); }, 5000);
@@ -992,24 +991,30 @@
       potinhoRacao.classList.remove("visivel");
       pet.humor = Math.max(0, pet.humor - 20);
       salvarPet(); renderPet(); atualizarBotoesRaiva();
-      petFala.textContent = "GRRR! Mexeu no meu rabo! Só carinho acalma 💢";
+      petFala.textContent = "GRRR! Olhando pra você e arranhando a tela! 💢";
       soltarParticula("💢");
 
-      if (timerRaivaBatida) clearInterval(timerRaivaBatida);
-      timerRaivaBatida = setInterval(() => {
-        if (estadoGato !== "raiva") { clearInterval(timerRaivaBatida); timerRaivaBatida = null; return; }
-        const alvoX = Math.max(40, Math.min(window.innerWidth - 48, Math.random() * (window.innerWidth - 88) + 44));
-        const alvoY = Math.max(90, Math.min(window.innerHeight - 120, Math.random() * (window.innerHeight - 210) + 90));
-        posX = Math.max(10, Math.min(window.innerWidth - 186, alvoX - 88));
-        gato3dWrap.style.left = `${posX}px`;
-        ataqueBatidaTimer = 1.0;
+      if (timerRaivaArranhao) clearInterval(timerRaivaArranhao);
+      const dispararArranhao = () => {
+        if (estadoGato !== "raiva") {
+          clearInterval(timerRaivaArranhao);
+          timerRaivaArranhao = null;
+          return;
+        }
+        const rect = gato3dWrap.getBoundingClientRect();
+        const alvoX = Math.max(46, Math.min(window.innerWidth - 46, rect.left + rect.width * 0.55 + (Math.random() * 54 - 27)));
+        const alvoY = Math.max(76, Math.min(window.innerHeight - 68, rect.top + rect.height * 0.42 + (Math.random() * 44 - 22)));
+        arranhaoPulso = 1.0;
         criarTrincadoNaTela(alvoX, alvoY);
-        soltarParticula("💥");
-      }, 950);
+        soltarParticula("🐾");
+      };
+
+      dispararArranhao();
+      timerRaivaArranhao = setInterval(dispararArranhao, 780);
     }
 
     function fazerCarinhoFofo() {
-      if (timerRaivaBatida) { clearInterval(timerRaivaBatida); timerRaivaBatida = null; }
+      if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; }
       estadoGato = "carinho";
       carinhoTimer = 2.4;
       limparTrincados(); atualizarBotoesRaiva();
@@ -1296,8 +1301,12 @@
         }
       }
 
-      const alvoYaw = estadoGato === "olhando_tela" ? 0.42 : (direcao === 1 ? 0 : Math.PI);
-      gatoRoot.rotation.y += (alvoYaw - gatoRoot.rotation.y) * Math.min(1, dt * 8);
+      const alvoYaw = estadoGato === "raiva"
+        ? 0.56
+        : estadoGato === "olhando_tela"
+          ? 0.42
+          : (direcao === 1 ? 0 : Math.PI);
+      gatoRoot.rotation.y += (alvoYaw - gatoRoot.rotation.y) * Math.min(1, dt * (estadoGato === "raiva" ? 16 : 8));
 
       const respiracao = Math.sin(t * (estadoGato === "dormindo_caminha" ? 1.5 : 2.6)) * 0.035;
       corpoGroup.scale.set(1 + respiracao, 1 - respiracao * 0.5, 1 + respiracao);
@@ -1336,20 +1345,25 @@
       else if (estadoGato === "comendo") { cabecaPitch = 0.56 + Math.sin(t * 18) * 0.14; linguaEscala = 0.6; }
       else if (estadoGato === "carinho") { carinhoTimer = Math.max(0, carinhoTimer - dt); cabecaPitch = 0.16; cabecaYaw = Math.sin(t * 6) * 0.22; corpoGroup.position.y = 0.9 + Math.abs(Math.sin(t * 7)) * 0.08; }
       else if (estadoGato === "raiva") {
-        cabecaPitch = -0.12; cabecaYaw = Math.sin(t * 28) * 0.16;
-        if (ataqueBatidaTimer > 0) {
-          ataqueBatidaTimer = Math.max(0, ataqueBatidaTimer - dt * 3.5);
-          pataFE.rotation.z = 1.25 * ataqueBatidaTimer;
-          corpoGroup.position.y = 0.86 + Math.sin(ataqueBatidaTimer * Math.PI) * 0.45;
-        }
+        arranhaoPulso = Math.max(0, arranhaoPulso - dt * 1.4);
+        const cicloArranhao = Math.sin(t * 24);
+        corpoGroup.position.y = 0.96 + Math.abs(cicloArranhao) * 0.14;
+        cabecaPitch = -0.08 + Math.sin(t * 14) * 0.08;
+        cabecaYaw = Math.sin(t * 10) * 0.16;
+        pataFE.rotation.z = 1.15 + cicloArranhao * 0.58;
+        pataFE.position.y = -0.1 + cicloArranhao * 0.12;
+        pataFD.rotation.z = 1.15 - cicloArranhao * 0.58;
+        pataFD.position.y = -0.1 - cicloArranhao * 0.12;
+      } else {
+        pataFD.position.y = -0.3;
       }
 
       lingua.scale.set(linguaEscala, linguaEscala, linguaEscala);
       cabecaGroup.rotation.z += (cabecaPitch - cabecaGroup.rotation.z) * Math.min(1, dt * 10);
       cabecaGroup.rotation.y += (cabecaYaw - cabecaGroup.rotation.y) * Math.min(1, dt * 10);
 
-      const caudaAmp = estadoGato === "raiva" ? 0.34 : estadoGato === "carinho" ? 0.24 : 0.14;
-      const caudaFreq = estadoGato === "raiva" ? 13 : 4.2;
+      const caudaAmp = estadoGato === "raiva" ? 0.36 : estadoGato === "carinho" ? 0.24 : 0.14;
+      const caudaFreq = estadoGato === "raiva" ? 15 : 4.2;
       caudaSegments.forEach((seg, idx) => { seg.rotation.z = (idx === 0 ? 0.48 : 0.12) + Math.sin(t * caudaFreq - idx * 0.55) * caudaAmp; });
 
       renderer.render(scene, camera);
