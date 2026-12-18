@@ -1,321 +1,147 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nosso Álbum</title>
+  <title>Nosso Álbum ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #181b22;
-      --text: #f3f4f6;
-      --muted: #a1a7b3;
-      --accent: #ff4d79;
-      --border: #2a2f3a;
+      --bg-top: #fff5f8;
+      --bg-bottom: #f8e3eb;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #4a2334;
+      --muted: #8c5a6f;
+      --accent: #e05780;
+      --accent-dark: #c43d67;
+      --border: rgba(224, 87, 128, 0.22);
+      --shadow: 0 14px 34px rgba(176, 72, 112, 0.14);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 198, 219, 0.65), transparent 48%),
+        radial-gradient(circle at bottom right, rgba(244, 179, 207, 0.55), transparent 52%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
       color: var(--text);
-      padding: 16px;
+      padding: 18px 16px 36px;
     }
     .container {
       max-width: 780px;
       margin: 0 auto;
     }
+    .topo {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
     h1 {
-      margin: 0 0 12px;
-      font-size: 1.5rem;
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(2.1rem, 7vw, 2.8rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: #5d243d;
     }
     .capa-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
     }
     .capa {
       width: 100%;
-      height: 320px;
+      height: 360px;
       object-fit: cover;
+      border-radius: 18px;
       display: block;
     }
     .acoes {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin: 14px 0;
+      justify-content: center;
+      margin: 16px 0 10px;
     }
     button {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.95rem;
+      padding: 11px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(176, 72, 112, 0.08);
+      transition: transform 0.14s ease, background 0.14s ease;
     }
     button.primario {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: linear-gradient(135deg, #f06c9b, var(--accent-dark));
+      border-color: transparent;
       color: #fff;
+      box-shadow: 0 10px 22px rgba(224, 87, 128, 0.28);
     }
     button:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
     .status {
-      min-height: 20px;
+      min-height: 22px;
+      text-align: center;
       font-size: 0.9rem;
-      color: #86efac;
-      margin-bottom: 12px;
+      color: #9d2b5b;
+      font-weight: 500;
+      margin-bottom: 14px;
     }
     .status.erro {
-      color: #fca5a5;
+      color: #b91c1c;
     }
     .galeria {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
     }
     .item {
       position: relative;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: var(--shadow);
       overflow: hidden;
     }
     .item img {
       width: 100%;
-      height: 150px;
+      height: 156px;
       object-fit: cover;
+      border-radius: 13px;
       display: block;
     }
     .remover {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      padding: 4px 8px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-      background: rgba(0, 0, 0, 0.75);
+      top: 12px;
+      right: 12px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 999px;
+      background: rgba(93, 36, 61, 0.85);
       border: 0;
-    }
-    .aviso {
-      margin-top: 16px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>Nosso Álbum</h1>
-
-    <div class="capa-box">
-      <img id="fotoCapa" class="capa" src="Lumii_20261217_183308897.jpg" alt="Foto da capa" />
-    </div>
-
-    <div class="acoes">
-      <button id="btnTrocarCapa" class="primario" type="button">Trocar foto da capa</button>
-      <button id="btnAdicionarFoto" type="button">Adicionar foto</button>
-      <button id="btnResetarCapa" type="button">Restaurar capa padrão</button>
-    </div>
-
-    <div id="status" class="status" role="status" aria-live="polite"></div>
-
-    <input id="inputCapa" type="file" accept="image/*" hidden />
-    <input id="inputGaleria" type="file" accept="image/*" multiple hidden />
-
-    <div id="galeria" class="galeria"></div>
-
-    <p class="aviso">
-      Nota: alterações feitas pelos botões ficam guardadas apenas neste aparelho. Para que a tua namorada veja
-      sempre a mesma capa no link, envia a imagem para a raiz do repositório <strong>sait</strong> e atualiza
-      <code>CAPA_PADRAO</code>.
-    </p>
-  </div>
-
-  <script>
-    const CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
-    const CHAVE_CAPA = "sait_album_capa_v1";
-    const CHAVE_FOTOS = "sait_album_fotos_v1";
-
-    const fotoCapa = document.getElementById("fotoCapa");
-    const galeria = document.getElementById("galeria");
-    const statusEl = document.getElementById("status");
-    const inputCapa = document.getElementById("inputCapa");
-    const inputGaleria = document.getElementById("inputGaleria");
-
-    let fotos = [];
-
-    function setStatus(msg, isErro = false) {
-      statusEl.textContent = msg;
-      statusEl.className = isErro ? "status erro" : "status";
-    }
-
-    function lerJSON(chave, fallback) {
-      try {
-        const raw = localStorage.getItem(chave);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    function salvarJSON(chave, valor) {
-      try {
-        localStorage.setItem(chave, JSON.stringify(valor));
-        return true;
-      } catch (_) {
-        return false;
-      }
-    }
-
-    function comprimirImagem(file, maxLado = 1080, qualidade = 0.78) {
-      return new Promise((resolve, reject) => {
-        const urlTemporaria = URL.createObjectURL(file);
-        const img = new Image();
-
-        img.onload = () => {
-          URL.revokeObjectURL(urlTemporaria);
-          let { width, height } = img;
-          if (width > height && width > maxLado) {
-            height = Math.round((height * maxLado) / width);
-            width = maxLado;
-          } else if (height >= width && height > maxLado) {
-            width = Math.round((width * maxLado) / height);
-            height = maxLado;
-          }
-
-          const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return reject(new Error("Canvas indisponível."));
-
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL("image/jpeg", qualidade));
-        };
-
-        img.onerror = () => {
-          URL.revokeObjectURL(urlTemporaria);
-          reject(new Error("Não foi possível ler a imagem selecionada."));
-        };
-
-        img.src = urlTemporaria;
-      });
-    }
-
-    function renderGaleria() {
-      galeria.innerHTML = "";
-      fotos.forEach((src, index) => {
-        const card = document.createElement("div");
-        card.className = "item";
-
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = `Foto ${index + 1} do álbum`;
-
-        const btnRemover = document.createElement("button");
-        btnRemover.type = "button";
-        btnRemover.className = "remover";
-        btnRemover.textContent = "Excluir";
-        btnRemover.addEventListener("click", () => {
-          fotos.splice(index, 1);
-          salvarJSON(CHAVE_FOTOS, fotos);
-          renderGaleria();
-          setStatus("Foto removida deste aparelho.");
-        });
-
-        card.appendChild(img);
-        card.appendChild(btnRemover);
-        galeria.appendChild(card);
-      });
-    }
-
-    function iniciar() {
-      const capaSalva = lerJSON(CHAVE_CAPA, null);
-      fotoCapa.src = capaSalva || CAPA_PADRAO;
-
-      fotoCapa.onerror = () => {
-        if (!fotoCapa.src.endsWith(CAPA_PADRAO)) {
-          fotoCapa.src = CAPA_PADRAO;
-        }
-        setStatus("A imagem padrão não foi encontrada na raiz do repositório.", true);
-      };
-
-      fotos = lerJSON(CHAVE_FOTOS, []);
-      if (!Array.isArray(fotos)) fotos = [];
-      renderGaleria();
-    }
-
-    document.getElementById("btnTrocarCapa").addEventListener("click", () => {
-      inputCapa.value = "";
-      inputCapa.click();
-    });
-
-    document.getElementById("btnAdicionarFoto").addEventListener("click", () => {
-      inputGaleria.value = "";
-      inputGaleria.click();
-    });
-
-    document.getElementById("btnResetarCapa").addEventListener("click", () => {
-      try { localStorage.removeItem(CHAVE_CAPA); } catch (_) {}
-      fotoCapa.src = CAPA_PADRAO;
-      setStatus("Capa restaurada para a foto padrão.");
-    });
-
-    inputCapa.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      setStatus("A processar capa...");
-      try {
-        const dataUrl = await comprimirImagem(file, 1280, 0.8);
-        fotoCapa.src = dataUrl;
-        const ok = salvarJSON(CHAVE_CAPA, dataUrl);
-        setStatus(
-          ok
-            ? "Capa atualizada neste aparelho!"
-            : "Capa trocada no ecrã, mas o armazenamento do navegador está cheio.",
-          !ok
-        );
-      } catch (err) {
-        setStatus(err.message || "Erro ao trocar a capa.", true);
-      }
-    });
-
-    inputGaleria.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length) return;
-
-      setStatus(`A adicionar ${files.length} foto(s)...`);
-      let adicionadas = 0;
-
-      for (const file of files) {
-        try {
-          const dataUrl = await comprimirImagem(file, 960, 0.75);
-          fotos.push(dataUrl);
-          adicionadas += 1;
-        } catch (_) {}
-      }
-
-      const ok = salvarJSON(CHAVE_FOTOS, fotos);
-      renderGaleria();
-
-      if (adicionadas === 0) {
-        setStatus("Não foi possível adicionar as fotos selecionadas.", true);
-      } else if (!ok) {
-        setStatus("Fotos mostradas, mas sem espaço local para guardar todas.", true);
-      } else {
-        setStatus(`${adicionadas} foto(s) adicionada(s) ao álbum!`);
-      }
-    });
-
-    iniciar();
-  </script>
-</body>
-</html>
+      color: #
