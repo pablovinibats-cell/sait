@@ -6,154 +6,276 @@
   <title>Nosso Álbum ♡</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-top: #fff5f8;
-      --bg-bottom: #f8e3eb;
-      --card: rgba(255, 255, 255, 0.86);
-      --text: #4a2334;
-      --muted: #8c5a6f;
-      --accent: #e05780;
-      --accent-dark: #c43d67;
-      --border: rgba(224, 87, 128, 0.22);
-      --shadow: 0 14px 34px rgba(176, 72, 112, 0.14);
+      --bg-1: #fff6f9;
+      --bg-2: #fde4ee;
+      --bg-3: #f7d3e4;
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-strong: #ffffff;
+      --ink: #57233b;
+      --muted: #935b74;
+      --rose: #e35d8a;
+      --rose-deep: #be3b69;
+      --line: rgba(227, 93, 138, 0.24);
+      --shadow: 0 18px 40px rgba(178, 66, 111, 0.16);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(255, 198, 219, 0.65), transparent 48%),
-        radial-gradient(circle at bottom right, rgba(244, 179, 207, 0.55), transparent 52%),
-        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
-      color: var(--text);
-      padding: 18px 16px 36px;
+        radial-gradient(circle at 12% 10%, rgba(255, 206, 226, 0.85), transparent 44%),
+        radial-gradient(circle at 90% 18%, rgba(255, 228, 238, 0.9), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(236, 166, 198, 0.55), transparent 55%),
+        linear-gradient(165deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      padding: 22px 16px 48px;
     }
-    .container {
-      max-width: 780px;
+
+    .wrap {
+      max-width: 820px;
       margin: 0 auto;
     }
-    .topo {
+
+    header {
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
-    .tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
+
+    .selo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--rose-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(190, 59, 105, 0.08);
     }
+
     h1 {
-      margin: 0;
+      margin: 10px 0 6px;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: clamp(2.1rem, 7vw, 2.8rem);
-      font-weight: 600;
-      line-height: 1.05;
-      color: #5d243d;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 8vw, 3.3rem);
+      line-height: 1;
+      color: #65203f;
     }
-    .capa-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 10px;
+
+    .dedicatoria {
+      margin: 0 auto;
+      max-width: 520px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .capa-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 12px;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
     }
-    .capa {
+
+    .capa-moldura {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #f9dfe9;
+    }
+
+    .capa-img {
       width: 100%;
-      height: 360px;
+      aspect-ratio: 4 / 4.3;
+      max-height: 500px;
       object-fit: cover;
-      border-radius: 18px;
+      object-position: center 20%;
       display: block;
     }
-    .acoes {
+
+    .capa-legenda {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(87, 35, 59, 0.62);
+      backdrop-filter: blur(8px);
+      color: #fff8fb;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .barra-acoes {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
-      margin: 16px 0 10px;
+      gap: 10px;
+      margin: 18px 0 10px;
     }
+
     button {
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 11px 16px;
+      border: 1px solid var(--line);
+      background: var(--surface-strong);
+      color: var(--ink);
+      padding: 12px 18px;
       border-radius: 999px;
+      font-family: inherit;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(176, 72, 112, 0.08);
-      transition: transform 0.14s ease, background 0.14s ease;
+      box-shadow: 0 8px 20px rgba(190, 59, 105, 0.09);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    button.primario {
-      background: linear-gradient(135deg, #f06c9b, var(--accent-dark));
+
+    button.principal {
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
       border-color: transparent;
       color: #fff;
-      box-shadow: 0 10px 22px rgba(224, 87, 128, 0.28);
+      box-shadow: 0 12px 26px rgba(190, 59, 105, 0.3);
     }
+
     button:active {
       transform: scale(0.97);
     }
+
     .status {
-      min-height: 22px;
+      min-height: 24px;
       text-align: center;
       font-size: 0.9rem;
-      color: #9d2b5b;
-      font-weight: 500;
+      font-weight: 600;
+      color: var(--rose-deep);
       margin-bottom: 14px;
     }
+
     .status.erro {
       color: #b91c1c;
     }
+
+    .secao-titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 4px 12px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-style: italic;
+      color: #65203f;
+    }
+
+    .contador {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-style: normal;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
     .galeria {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
     }
-    .item {
+
+    .vazio {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 34px 20px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px dashed rgba(190, 59, 105, 0.35);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cartao {
       position: relative;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 6px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 7px;
+      box-shadow: 0 12px 26px rgba(178, 66, 111, 0.12);
     }
-    .item img {
+
+    .cartao img {
       width: 100%;
-      height: 156px;
+      height: 175px;
       object-fit: cover;
-      border-radius: 13px;
+      border-radius: 14px;
       display: block;
+      cursor: zoom-in;
     }
-    .remover {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      padding: 5px 10px;
+
+    .acoes-cartao {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .acoes-cartao button {
+      flex: 1;
+      padding: 7px 8px;
       font-size: 0.76rem;
-      border-radius: 999px;
-      background: rgba(93, 36, 61, 0.85);
-      border: 0;
-      color: #fff;
       box-shadow: none;
     }
-    .aviso {
-      margin-top: 20px;
+
+    .acoes-cartao .excluir {
+      flex: 0 0 auto;
+      background: #ffe4ed;
+      color: #9f1d4b;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(54, 16, 34, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+    }
+
+    .lightbox.aberto {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .nota {
+      margin-top: 24px;
       padding: 14px 16px;
-      border-radius: 18px;
+      border-radius: 20px;
       background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
       color: var(--muted);
       line-height: 1.5;
       text-align: center;
@@ -161,55 +283,71 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topo">
-      <div class="tag">Para você ♡</div>
+  <div class="wrap">
+    <header>
+      <div class="selo">♡ Para o meu amor</div>
       <h1>Nosso Álbum</h1>
-    </div>
+      <p class="dedicatoria">Cada foto guarda um pedacinho do que a gente sente e vive juntos.</p>
+    </header>
 
-    <div class="capa-box">
-      <img id="fotoCapa" class="capa" src="Lumii_20261217_183308897.jpg" alt="Foto da capa" />
-    </div>
+    <section class="capa-card" aria-label="Capa do álbum">
+      <div class="capa-moldura">
+        <img id="fotoCapa" class="capa-img" src="Lumii_20261217_183308897.jpg" alt="Capa do álbum" />
+        <div class="capa-legenda">Para sempre você &amp; eu</div>
+      </div>
+    </section>
 
-    <div class="acoes">
-      <button id="btnTrocarCapa" class="primario" type="button">Trocar foto da capa</button>
-      <button id="btnAdicionarFoto" type="button">Adicionar foto</button>
-      <button id="btnResetarCapa" type="button">Restaurar capa padrão</button>
+    <div class="barra-acoes">
+      <button id="btnAdicionar" class="principal" type="button">+ Adicionar novas fotos</button>
+      <button id="btnTrocarCapa" type="button">Trocar capa</button>
+      <button id="btnRestaurarCapa" type="button">Capa original</button>
     </div>
 
     <div id="status" class="status" role="status" aria-live="polite"></div>
 
+    <input id="inputFotos" type="file" accept="image/*" multiple hidden />
     <input id="inputCapa" type="file" accept="image/*" hidden />
-    <input id="inputGaleria" type="file" accept="image/*" multiple hidden />
 
-    <div id="galeria" class="galeria"></div>
+    <div class="secao-titulo">
+      <span>Nossos momentos</span>
+      <span id="contador" class="contador">0 fotos</span>
+    </div>
 
-    <p class="aviso">
-      Observação: fotos trocadas ou adicionadas pelos botões ficam salvas apenas neste aparelho.
-      Para que ela veja sempre a mesma capa no link, envie a imagem para a raiz do repositório
-      <strong>sait</strong> e atualize <code>CAPA_PADRAO</code>.
+    <section id="galeria" class="galeria" aria-label="Galeria de fotos"></section>
+
+    <p class="nota">
+      Fotos adicionadas ou trocadas pelos botões ficam salvas no navegador deste aparelho. Para que ela veja
+      sempre a mesma capa pelo link, mantenha <strong>Lumii_20261217_183308897.jpg</strong> na raiz do repositório
+      <strong>sait</strong>.
     </p>
+  </div>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto">
+    <img id="lightboxImg" src="" alt="Foto ampliada" />
   </div>
 
   <script>
     const CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
-    const CHAVE_CAPA = "sait_album_capa_v1";
-    const CHAVE_FOTOS = "sait_album_fotos_v1";
+    const CHAVE_CAPA = "sait_feminino_capa_v1";
+    const CHAVE_FOTOS = "sait_feminino_fotos_v1";
 
     const fotoCapa = document.getElementById("fotoCapa");
     const galeria = document.getElementById("galeria");
+    const contador = document.getElementById("contador");
     const statusEl = document.getElementById("status");
+    const inputFotos = document.getElementById("inputFotos");
     const inputCapa = document.getElementById("inputCapa");
-    const inputGaleria = document.getElementById("inputGaleria");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
 
     let fotos = [];
 
-    function setStatus(msg, isErro = false) {
+    function setStatus(msg, erro = false) {
       statusEl.textContent = msg;
-      statusEl.className = isErro ? "status erro" : "status";
+      statusEl.className = erro ? "status erro" : "status";
     }
 
-    function lerJSON(chave, fallback) {
+    function ler(chave, fallback) {
       try {
         const raw = localStorage.getItem(chave);
         return raw ? JSON.parse(raw) : fallback;
@@ -218,7 +356,7 @@
       }
     }
 
-    function salvarJSON(chave, valor) {
+    function salvar(chave, valor) {
       try {
         localStorage.setItem(chave, JSON.stringify(valor));
         return true;
@@ -227,13 +365,12 @@
       }
     }
 
-    function comprimirImagem(file, maxLado = 1080, qualidade = 0.78) {
+    function comprimir(file, maxLado = 1080, qualidade = 0.78) {
       return new Promise((resolve, reject) => {
-        const urlTemporaria = URL.createObjectURL(file);
+        const url = URL.createObjectURL(file);
         const img = new Image();
-
         img.onload = () => {
-          URL.revokeObjectURL(urlTemporaria);
+          URL.revokeObjectURL(url);
           let { width, height } = img;
           if (width > height && width > maxLado) {
             height = Math.round((height * maxLado) / width);
@@ -242,133 +379,147 @@
             width = Math.round((width * maxLado) / height);
             height = maxLado;
           }
-
           const canvas = document.createElement("canvas");
           canvas.width = width;
           canvas.height = height;
           const ctx = canvas.getContext("2d");
-          if (!ctx) return reject(new Error("Canvas indisponível."));
-
+          if (!ctx) return reject(new Error("Falha ao processar imagem."));
           ctx.drawImage(img, 0, 0, width, height);
           resolve(canvas.toDataURL("image/jpeg", qualidade));
         };
-
         img.onerror = () => {
-          URL.revokeObjectURL(urlTemporaria);
-          reject(new Error("Não foi possível ler a imagem selecionada."));
+          URL.revokeObjectURL(url);
+          reject(new Error("Não foi possível ler a imagem."));
         };
-
-        img.src = urlTemporaria;
+        img.src = url;
       });
+    }
+
+    function atualizarContador() {
+      contador.textContent = fotos.length === 1 ? "1 foto" : `${fotos.length} fotos`;
     }
 
     function renderGaleria() {
       galeria.innerHTML = "";
-      fotos.forEach((src, index) => {
-        const card = document.createElement("div");
-        card.className = "item";
+      atualizarContador();
+
+      if (!fotos.length) {
+        const vazio = document.createElement("div");
+        vazio.className = "vazio";
+        vazio.textContent = "Ainda não há fotos extras aqui. Toque em “+ Adicionar novas fotos” para começar.";
+        galeria.appendChild(vazio);
+        return;
+      }
+
+      fotos.forEach((src, i) => {
+        const cartao = document.createElement("article");
+        cartao.className = "cartao";
 
         const img = document.createElement("img");
         img.src = src;
-        img.alt = `Foto ${index + 1} do álbum`;
-
-        const btnRemover = document.createElement("button");
-        btnRemover.type = "button";
-        btnRemover.className = "remover";
-        btnRemover.textContent = "Excluir";
-        btnRemover.addEventListener("click", () => {
-          fotos.splice(index, 1);
-          salvarJSON(CHAVE_FOTOS, fotos);
-          renderGaleria();
-          setStatus("Foto removida deste aparelho.");
+        img.alt = `Momento ${i + 1}`;
+        img.addEventListener("click", () => {
+          lightboxImg.src = src;
+          lightbox.classList.add("aberto");
         });
 
-        card.appendChild(img);
-        card.appendChild(btnRemover);
-        galeria.appendChild(card);
+        const acoes = document.createElement("div");
+        acoes.className = "acoes-cartao";
+
+        const btnVirarCapa = document.createElement("button");
+        btnVirarCapa.type = "button";
+        btnVirarCapa.textContent = "Virar capa";
+        btnVirarCapa.addEventListener("click", () => {
+          fotoCapa.src = src;
+          salvar(CHAVE_CAPA, src);
+          setStatus("Foto definida como capa neste aparelho ♡");
+        });
+
+        const btnExcluir = document.createElement("button");
+        btnExcluir.type = "button";
+        btnExcluir.className = "excluir";
+        btnExcluir.textContent = "Excluir";
+        btnExcluir.addEventListener("click", () => {
+          fotos.splice(i, 1);
+          salvar(CHAVE_FOTOS, fotos);
+          renderGaleria();
+          setStatus("Foto removida.");
+        });
+
+        acoes.append(btnVirarCapa, btnExcluir);
+        cartao.append(img, acoes);
+        galeria.appendChild(cartao);
       });
     }
 
-    function iniciar() {
-      const capaSalva = lerJSON(CHAVE_CAPA, null);
-      fotoCapa.src = capaSalva || CAPA_PADRAO;
-
-      fotoCapa.onerror = () => {
-        if (!fotoCapa.src.endsWith(CAPA_PADRAO)) {
-          fotoCapa.src = CAPA_PADRAO;
-        }
-        setStatus("A imagem padrão não foi encontrada na raiz do repositório.", true);
-      };
-
-      fotos = lerJSON(CHAVE_FOTOS, []);
-      if (!Array.isArray(fotos)) fotos = [];
-      renderGaleria();
-    }
+    document.getElementById("btnAdicionar").addEventListener("click", () => {
+      inputFotos.value = "";
+      inputFotos.click();
+    });
 
     document.getElementById("btnTrocarCapa").addEventListener("click", () => {
       inputCapa.value = "";
       inputCapa.click();
     });
 
-    document.getElementById("btnAdicionarFoto").addEventListener("click", () => {
-      inputGaleria.value = "";
-      inputGaleria.click();
-    });
-
-    document.getElementById("btnResetarCapa").addEventListener("click", () => {
+    document.getElementById("btnRestaurarCapa").addEventListener("click", () => {
       try { localStorage.removeItem(CHAVE_CAPA); } catch (_) {}
       fotoCapa.src = CAPA_PADRAO;
-      setStatus("Capa restaurada para a foto padrão.");
+      setStatus("Capa original restaurada.");
     });
 
     inputCapa.addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-
-      setStatus("Processando capa...");
+      setStatus("Atualizando capa...");
       try {
-        const dataUrl = await comprimirImagem(file, 1280, 0.8);
+        const dataUrl = await comprimir(file, 1280, 0.8);
         fotoCapa.src = dataUrl;
-        const ok = salvarJSON(CHAVE_CAPA, dataUrl);
-        setStatus(
-          ok
-            ? "Capa atualizada neste aparelho!"
-            : "Capa trocada na tela, mas o armazenamento do navegador está cheio.",
-          !ok
-        );
+        const ok = salvar(CHAVE_CAPA, dataUrl);
+        setStatus(ok ? "Capa atualizada ♡" : "Capa exibida, mas o armazenamento local está cheio.", !ok);
       } catch (err) {
-        setStatus(err.message || "Erro ao trocar a capa.", true);
+        setStatus(err.message || "Erro ao trocar capa.", true);
       }
     });
 
-    inputGaleria.addEventListener("change", async (e) => {
+    inputFotos.addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []);
       if (!files.length) return;
-
       setStatus(`Adicionando ${files.length} foto(s)...`);
-      let adicionadas = 0;
+      let okCount = 0;
 
       for (const file of files) {
         try {
-          const dataUrl = await comprimirImagem(file, 960, 0.75);
+          const dataUrl = await comprimir(file, 960, 0.75);
           fotos.push(dataUrl);
-          adicionadas += 1;
+          okCount += 1;
         } catch (_) {}
       }
 
-      const ok = salvarJSON(CHAVE_FOTOS, fotos);
+      const salvo = salvar(CHAVE_FOTOS, fotos);
       renderGaleria();
 
-      if (adicionadas === 0) {
-        setStatus("Não foi possível adicionar as fotos selecionadas.", true);
-      } else if (!ok) {
-        setStatus("Fotos exibidas, mas sem espaço local para salvar todas.", true);
+      if (!okCount) {
+        setStatus("Não foi possível carregar as fotos.", true);
+      } else if (!salvo) {
+        setStatus("Fotos exibidas, mas sem espaço suficiente no navegador para salvar todas.", true);
       } else {
-        setStatus(`${adicionadas} foto(s) adicionada(s) ao álbum!`);
+        setStatus(`${okCount} foto(s) adicionada(s) ♡`);
       }
     });
 
-    iniciar();
+    lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
+
+    fotoCapa.onerror = () => {
+      if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO;
+      setStatus("Envie Lumii_20261217_183308897.jpg na raiz do repositório sait para a capa aparecer.", true);
+    };
+
+    const capaSalva = ler(CHAVE_CAPA, null);
+    fotoCapa.src = capaSalva || CAPA_PADRAO;
+    fotos = ler(CHAVE_FOTOS, []);
+    if (!Array.isArray(fotos)) fotos = [];
+    renderGaleria();
   </script>
 </body>
 </html>
