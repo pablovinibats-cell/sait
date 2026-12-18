@@ -159,7 +159,6 @@
 
     .status.erro { color: #b91c1c; }
 
-    /* Estilos das Abas */
     .abas {
       display: flex;
       justify-content: center;
@@ -318,7 +317,6 @@
     <input id="inputFotos" type="file" accept="image/*" multiple hidden />
     <input id="inputCapa" type="file" accept="image/*" hidden />
 
-    <!-- Abas -->
     <nav class="abas" aria-label="Seções do álbum">
       <button id="abaMomentos" class="aba-btn ativa" type="button">Nossos momentos</button>
       <button id="abaNoticias" class="aba-btn" type="button">Notícias</button>
@@ -343,7 +341,7 @@
 
   <script>
     const SUPABASE_URL = "https://ivveznnersyhpskmqjxg.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_hOE0q41pK60o5LQX1MXLfQ_gwHcpFc5";
+    const SUPABASE_ANON_KEY = "sb_publishable_h0E0q41pK60o5LQX1MXLfQ_gwHcpFc5";
     const BUCKET = "album";
     const ALBUM_ID = "nosso-album";
     const CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
@@ -362,9 +360,8 @@
     const lightboxImg = document.getElementById("lightboxImg");
 
     let estado = { capa_url: null, fotos: [] };
-    let abaAtual = "momentos"; // "momentos" ou "noticias"
+    let abaAtual = "momentos";
 
-    // Normaliza fotos antigas (string simples) e novas (objeto com url, data e categoria)
     function normalizarFoto(item) {
       if (typeof item === "string") {
         return { url: item, data: "", categoria: "momentos" };
@@ -508,7 +505,6 @@
       fotoCapa.src = estado.capa_url || CAPA_PADRAO;
       galeria.innerHTML = "";
 
-      // Filtra as fotos da aba ativa mantendo o índice original para excluir corretamente
       const fotosDaAba = estado.fotos
         .map((foto, indexOriginal) => ({ ...foto, indexOriginal }))
         .filter((foto) => foto.categoria === abaAtual);
@@ -638,7 +634,7 @@
     });
 
     inputFotos.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
+      const files = Array.from(e.target.files || []).reverse();
       if (!files.length) return;
       setOcupado(true);
       setStatus(`Enviando ${files.length} foto(s)...`);
@@ -649,7 +645,7 @@
         try {
           const blob = await comprimirBlob(file, 1080, 0.78);
           const url = await uploadImagem(blob, abaAtual);
-          estado.fotos.push({
+          estado.fotos.unshift({
             url,
             data: dataHoje,
             categoria: abaAtual
@@ -662,7 +658,9 @@
         if (okCount > 0) await salvarEstado();
         renderTudo();
         setStatus(
-          okCount ? `${okCount} foto(s) salva(s) em ${abaAtual === "momentos" ? "Momentos" : "Notícias"} ♡` : "Não foi possível enviar as fotos.",
+          okCount
+            ? `${okCount} foto(s) salva(s) em ${abaAtual === "momentos" ? "Momentos" : "Notícias"} ♡`
+            : "Não foi possível enviar as fotos.",
           !okCount
         );
       } catch (err) {
