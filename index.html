@@ -302,7 +302,6 @@
       text-align: center;
     }
 
-    /* === LINHA / TRILHO DE ESCALADA NA LATERAL === */
     .linha-lateral-gato {
       position: fixed;
       top: 0;
@@ -326,7 +325,6 @@
 
     .linha-lateral-gato.visivel { opacity: 1; }
 
-    /* === CAMADA DE TRINCADOS NA TELA === */
     .camada-trincados {
       position: fixed;
       inset: 0;
@@ -347,7 +345,6 @@
 
     .trincado-item.sumindo { opacity: 0; }
 
-    /* === CAMINHA REDONDA FOFA NO CANTINHO === */
     .caminha-wrap {
       position: fixed;
       bottom: 8px;
@@ -359,7 +356,6 @@
       filter: drop-shadow(0 10px 14px rgba(87, 35, 59, 0.2));
     }
 
-    /* === MASCOTE GATO ILUSTRADO === */
     .gato-wrap {
       position: fixed;
       bottom: 8px;
@@ -368,13 +364,16 @@
       height: 148px;
       z-index: 45;
       pointer-events: auto;
-      cursor: pointer;
+      cursor: grab;
       user-select: none;
+      touch-action: none;
       filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22));
       transition: transform 0.2s ease;
     }
 
+    .gato-wrap.segurando { cursor: grabbing; transform: scale(1.09) rotate(-4deg); }
     .gato-wrap.flip { transform: scaleX(-1); }
+    .gato-wrap.segurando.flip { transform: scale(-1.09, 1.09) rotate(-4deg); }
     .gato-wrap.escalando { transform: rotate(90deg) scale(1.04); }
     .gato-wrap.raiva-vidro { transform: scale(1.16) translateY(-10px); }
     .gato-wrap.raiva-vidro.flip { transform: scale(-1.16, 1.16) translateY(-10px); }
@@ -441,7 +440,6 @@
 
     .gato-alerta.visivel { display: block; }
 
-    /* Animações base */
     @keyframes andarGato {
       0%, 100% { transform: translateY(0) rotate(-1deg); }
       50% { transform: translateY(-5px) rotate(1.5deg); }
@@ -463,7 +461,6 @@
       50% { transform: scale(1.08, 0.92) translateY(5px); }
     }
 
-    /* Animações variadas de gato agitado / pirracento */
     @keyframes zoomiesGato {
       0%, 100% { transform: translateY(0) skewX(-6deg) scale(1.06); }
       50% { transform: translateY(-9px) skewX(6deg) scale(1.1); }
@@ -550,7 +547,6 @@
       50% { transform: translate(-6px, -26px) rotate(26deg); }
     }
 
-    /* Potinho de ração na pista */
     .potinho-racao {
       position: fixed;
       bottom: 14px;
@@ -589,13 +585,25 @@
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
     }
 
+    .pet-fab {
+      position: fixed;
+      right: 162px;
+      bottom: 16px;
+      z-index: 46;
+      padding: 8px 13px;
+      font-size: 0.78rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 10px 22px rgba(178, 66, 111, 0.2);
+    }
+
     .pet-painel {
       position: fixed;
       right: 14px;
       bottom: 112px;
-      width: 264px;
+      width: 274px;
       z-index: 47;
-      background: rgba(255, 255, 255, 0.97);
+      background: rgba(255, 255, 255, 0.98);
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 12px;
@@ -626,12 +634,16 @@
       color: #65203f;
     }
 
-    .pet-fechar {
-      padding: 3px 9px;
-      font-size: 0.78rem;
+    .pet-acoes-topo { display: flex; gap: 4px; align-items: center; }
+
+    .pet-fechar, .pet-som {
+      padding: 3px 8px;
+      font-size: 0.74rem;
       border-radius: 999px;
       box-shadow: none;
     }
+
+    .pet-som.ativo { background: #ffe4ed; color: var(--rose-deep); }
 
     .pet-fala {
       font-size: 0.8rem;
@@ -642,6 +654,28 @@
       padding: 7px 10px;
       margin-bottom: 9px;
       text-align: center;
+    }
+
+    .pet-abas {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .pet-abas button {
+      flex: 1;
+      padding: 5px 6px;
+      font-size: 0.72rem;
+      border-radius: 10px;
+      box-shadow: none;
+      background: #fff7fa;
+      color: var(--muted);
+    }
+
+    .pet-abas button.ativa {
+      background: var(--rose-deep);
+      color: #fff;
+      border-color: transparent;
     }
 
     .pet-status-linha {
@@ -675,12 +709,12 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .pet-botoes button {
       padding: 7px 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       border-radius: 12px;
       box-shadow: none;
       background: #fff7fa;
@@ -691,6 +725,26 @@
       background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
       color: #fff;
       border-color: transparent;
+    }
+
+    .pet-log {
+      max-height: 92px;
+      overflow-y: auto;
+      margin-top: 8px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: #fff7fa;
+      border: 1px solid var(--line);
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .pet-dica {
+      margin-top: 6px;
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-align: center;
     }
 
     .pet-particula {
@@ -788,7 +842,9 @@
     <div id="brinquedoItem" class="brinquedo-item" style="display:none">🧶</div>
   </div>
 
-  <div id="gatoWrap" class="gato-wrap andando" title="Toque no Mimi para cuidar (ou no rabo para irritar)">
+  <button id="petFab" class="pet-fab" type="button" title="Abrir painel ou chamar o Mimi">🐾 Mimi</button>
+
+  <div id="gatoWrap" class="gato-wrap andando" title="Arraste o Mimi, dê 2 cliques para carinho ou toque para abrir o painel">
     <div id="balaoGato" class="balao-gato">Cheirando a capa ♡</div>
     <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
     <span id="petBadge" class="gato-alerta">!</span>
@@ -861,27 +917,51 @@
   <div id="petPainel" class="pet-painel">
     <div class="pet-topo">
       <span class="pet-nome">Mimi ♡</span>
-      <button id="petFechar" class="pet-fechar" type="button">✕</button>
+      <div class="pet-acoes-topo">
+        <button id="petSom" class="pet-som ativo" type="button" title="Som suave">🔊</button>
+        <button id="petFechar" class="pet-fechar" type="button">✕</button>
+      </div>
     </div>
     <div id="petFala" class="pet-fala">Miau! Tô explorando por aqui ♡</div>
 
-    <div class="pet-status-linha">
-      Fome: <span id="petFomeTxt">100%</span>
-      <div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div>
+    <div class="pet-abas">
+      <button id="petAbaCuidar" class="ativa" type="button">Cuidar</button>
+      <button id="petAbaAcoes" type="button">Ações &amp; Log</button>
     </div>
 
-    <div class="pet-status-linha">
-      Felicidade: <span id="petHumorTxt">100%</span>
-      <div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div>
+    <div id="petVisaoCuidar">
+      <div class="pet-status-linha">
+        Fome: <span id="petFomeTxt">100%</span>
+        <div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div>
+      </div>
+
+      <div class="pet-status-linha">
+        Felicidade: <span id="petHumorTxt">100%</span>
+        <div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div>
+      </div>
+
+      <div class="pet-botoes">
+        <button id="petBtnPeixe" type="button">🐟 Dar peixe</button>
+        <button id="petBtnLeite" type="button">🥛 Dar leite</button>
+        <button id="petBtnNovelo" type="button">🧶 Novelo</button>
+        <button id="petBtnLaser" type="button">🔴 Laser</button>
+        <button id="petBtnEscova" type="button">🪮 Escovar</button>
+        <button id="petBtnChamar" type="button">📣 Chamar</button>
+        <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Fazer cafuné</button>
+      </div>
     </div>
 
-    <div class="pet-botoes">
-      <button id="petBtnPeixe" type="button">🐟 Dar peixe</button>
-      <button id="petBtnLeite" type="button">🥛 Dar leite</button>
-      <button id="petBtnNovelo" type="button">🧶 Novelo</button>
-      <button id="petBtnLaser" type="button">🔴 Laser</button>
-      <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Fazer cafuné</button>
+    <div id="petVisaoAcoes" style="display:none">
+      <div class="pet-botoes">
+        <button id="petBtnAgitar" type="button">⚡ Agitar agora</button>
+        <button id="petBtnCaminha" type="button">🛏️ Ir pra cama</button>
+        <button id="petBtnTrincados" type="button">🧹 Limpar vidro</button>
+        <button id="petBtnLimparLog" type="button">🗑️ Limpar log</button>
+      </div>
+      <div id="petLog" class="pet-log">Sem registros ainda.</div>
     </div>
+
+    <div class="pet-dica">Arraste o Mimi • 2x no gato = carinho • 2x no fundo = chamar</div>
   </div>
 
   <script>
@@ -1091,8 +1171,8 @@
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === MASCOTE MIMI + ROTINA VARIADA DE AGITAÇÃO (20s -> 10s CAMINHA) === */
-    const PET_KEY = "mimi_album_pet_v6";
+    /* === MASCOTE MIMI + INTERAÇÕES EXTRAS + ROTINA AGITADA === */
+    const PET_KEY = "mimi_album_pet_v7";
     const gatoWrap = document.getElementById("gatoWrap");
     const balaoGato = document.getElementById("balaoGato");
     const linhaLateralGato = document.getElementById("linhaLateralGato");
@@ -1104,8 +1184,15 @@
     const potinhoRacao = document.getElementById("potinhoRacao");
     const potinhoConteudoRacao = document.getElementById("potinhoConteudoRacao");
     const potinhoConteudoLeite = document.getElementById("potinhoConteudoLeite");
+    const petFab = document.getElementById("petFab");
     const petPainel = document.getElementById("petPainel");
     const petFechar = document.getElementById("petFechar");
+    const petSom = document.getElementById("petSom");
+    const petAbaCuidar = document.getElementById("petAbaCuidar");
+    const petAbaAcoes = document.getElementById("petAbaAcoes");
+    const petVisaoCuidar = document.getElementById("petVisaoCuidar");
+    const petVisaoAcoes = document.getElementById("petVisaoAcoes");
+    const petLog = document.getElementById("petLog");
     const petFala = document.getElementById("petFala");
     const petFomeTxt = document.getElementById("petFomeTxt");
     const petHumorTxt = document.getElementById("petHumorTxt");
@@ -1118,9 +1205,17 @@
     const petBtnLeite = document.getElementById("petBtnLeite");
     const petBtnNovelo = document.getElementById("petBtnNovelo");
     const petBtnLaser = document.getElementById("petBtnLaser");
+    const petBtnEscova = document.getElementById("petBtnEscova");
+    const petBtnChamar = document.getElementById("petBtnChamar");
     const petBtnCafune = document.getElementById("petBtnCafune");
+    const petBtnAgitar = document.getElementById("petBtnAgitar");
+    const petBtnCaminha = document.getElementById("petBtnCaminha");
+    const petBtnTrincados = document.getElementById("petBtnTrincados");
+    const petBtnLimparLog = document.getElementById("petBtnLimparLog");
 
     let pet = carregarPet();
+    let somAtivo = true;
+    let audioCtx = null;
     let posX = 16;
     let posBottom = 8;
     let alvoX = null;
@@ -1136,12 +1231,70 @@
     let timerBalao = null;
     let elementoDestaqueAtual = null;
 
+    // Arrastar gato
+    let arrastando = false;
+    let moveuNoArraste = false;
+    let offsetPointerX = 0;
+    let offsetPointerY = 0;
+
     const ESTADOS_AGITADOS = [
       { id: "agitado_zoomies", fala: "ZOOMIES! Correndo à toa 💨", emoji: "💨", duracao: 3.4 },
       { id: "agitado_arrepiado", fala: "Costas arqueadas! Olha o tamanho 😾", emoji: "⚡", duracao: 3.2 },
       { id: "agitado_caca", fala: "Caçando mosca invisível! 🐾", emoji: "🐾", duracao: 3.4 },
       { id: "agitado_salto", fala: "Boing! Pulando sem motivo 🧶", emoji: "✨", duracao: 3.2 }
     ];
+
+    function tocarSomGato(tipo = "miau") {
+      if (!somAtivo) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        if (tipo === "raiva") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (tipo === "ronrom") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(590, now + 0.14);
+          osc.frequency.exponentialRampToValueAtTime(380, now + 0.28);
+          gain.gain.setValueAtTime(0.04, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.32);
+        } else {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(540, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+          osc.frequency.exponentialRampToValueAtTime(460, now + 0.24);
+          gain.gain.setValueAtTime(0.045, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.connect(gain).connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.27);
+        }
+      } catch (_) {}
+    }
+
+    function registrarLog(texto) {
+      const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      pet.log = [{ hora, texto }, ...(pet.log || [])].slice(0, 14);
+      salvarPet();
+      renderLog();
+    }
+
+    function renderLog() {
+      if (!pet.log || !pet.log.length) {
+        petLog.textContent = "Sem registros ainda.";
+        return;
+      }
+      petLog.innerHTML = pet.log.map((item) => `<div><strong>${item.hora}</strong> • ${item.texto}</div>`).join("");
+    }
 
     function estaNaHoraDeDormirNoite() {
       const h = new Date().getHours();
@@ -1155,9 +1308,11 @@
     function carregarPet() {
       try {
         const s = JSON.parse(localStorage.getItem(PET_KEY) || "null");
-        if (s && typeof s.fome === "number" && typeof s.humor === "number") return s;
+        if (s && typeof s.fome === "number" && typeof s.humor === "number") {
+          return { fome: s.fome, humor: s.humor, updatedAt: s.updatedAt || Date.now(), log: Array.isArray(s.log) ? s.log : [] };
+        }
       } catch (_) {}
-      return { fome: 90, humor: 95, updatedAt: Date.now() };
+      return { fome: 90, humor: 95, updatedAt: Date.now(), log: [] };
     }
 
     function salvarPet() { pet.updatedAt = Date.now(); localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
@@ -1222,14 +1377,14 @@
     function sincronizarClassesGato() {
       const comRaiva = estadoGato === "raiva";
       const escalando = estadoGato === "escalando";
-      const agitado = isEstadoAgitado();
+      gatoWrap.classList.toggle("segurando", arrastando);
       gatoWrap.classList.toggle("flip", direcao === -1 && !comRaiva && !escalando);
       gatoWrap.classList.toggle("escalando", escalando);
       ["agitado_zoomies", "agitado_arrepiado", "agitado_caca", "agitado_salto"].forEach((cls) => {
         gatoWrap.classList.toggle(cls, estadoGato === cls);
       });
       gatoWrap.classList.toggle("raiva-vidro", comRaiva);
-      gatoWrap.classList.toggle("andando", estadoGato === "andando" || estadoGato === "indo_caminha" || estadoGato === "perseguindo" || estadoGato === "indo_interagir");
+      gatoWrap.classList.toggle("andando", estadoGato === "andando" || estadoGato === "indo_caminha" || estadoGato === "perseguindo" || estadoGato === "indo_interagir" || estadoGato === "indo_chamar");
       gatoWrap.classList.toggle("dormindo", estadoGato === "dormindo_caminha");
       gatoWrap.classList.toggle("lambendo", estadoGato === "lambendo");
       gatoWrap.classList.toggle("farejando", estadoGato === "farejando");
@@ -1256,6 +1411,7 @@
       petFala.textContent = msg;
       mostrarBalao(msg, 2400);
       soltarParticula(emoji);
+      registrarLog(msg);
     }
 
     function pararAgitacao() {
@@ -1291,6 +1447,8 @@
       estadoGato = "escalando";
       sincronizarClassesGato();
       renderPet();
+      tocarSomGato("miau");
+      registrarLog("Entrou em modo agitado (20s)");
 
       const msg = "Pirracento! Subindo pela linha 🧶⚡";
       petFala.textContent = msg;
@@ -1307,6 +1465,21 @@
         const emojis = ["⚡", "🐾", "💨", "💢"];
         soltarParticula(emojis[Math.floor(Math.random() * emojis.length)]);
       }, 1150);
+    }
+
+    function chamarGatoPara(clientX) {
+      if (estadoGato === "raiva" || estadoGato === "comendo") return;
+      pararAgitacao();
+      posBottom = 8;
+      gatoWrap.style.bottom = "8px";
+      const maxX = Math.max(24, window.innerWidth - 165);
+      alvoX = Math.max(12, Math.min(maxX, clientX - 72));
+      direcao = alvoX >= posX ? 1 : -1;
+      estadoGato = "indo_chamar";
+      sincronizarClassesGato();
+      tocarSomGato("miau");
+      mostrarBalao("Tô indo! 🐾", 1800);
+      registrarLog("Foi chamado até você");
     }
 
     function escolherInteracaoComSite() {
@@ -1366,6 +1539,7 @@
           : "Cansei de passear... caminha 🛏️";
       petFala.textContent = msg;
       mostrarBalao(msg, 2400);
+      registrarLog(msg);
     }
 
     function ativarModoRaiva() {
@@ -1378,6 +1552,8 @@
       potinhoRacao.classList.remove("visivel");
       pet.humor = Math.max(0, pet.humor - 20);
       salvarPet(); renderPet(); sincronizarClassesGato();
+      tocarSomGato("raiva");
+      registrarLog("Irritou o rabo! Arranhando vidro 💢");
       petFala.textContent = "GRRR! Arranhando o vidro! 💢";
       mostrarBalao("GRRR! 💢", 2200);
       soltarParticula("💢");
@@ -1407,6 +1583,8 @@
       aplicarDecaimentoPet();
       pet.humor = Math.min(100, pet.humor + 24);
       salvarPet(); renderPet();
+      tocarSomGato("ronrom");
+      registrarLog("Recebeu cafuné e ronronou ♡");
       petFala.textContent = "Ronrom... tá bom, te perdoo ♡";
       mostrarBalao("Ronrom ♡", 2200);
       ["💕", "♡", "✨", "🌸"].forEach((em, idx) => setTimeout(() => soltarParticula(em), idx * 230));
@@ -1417,6 +1595,18 @@
           sincronizarClassesGato();
         }
       }, 2400);
+    }
+
+    function escovarPelo() {
+      if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; }
+      pararAgitacao();
+      aplicarDecaimentoPet();
+      pet.humor = Math.min(100, pet.humor + 18);
+      salvarPet(); renderPet();
+      estadoGato = "lambendo"; timerEstado = 2.4;
+      sincronizarClassesGato();
+      tocarSomGato("ronrom");
+      petEvento("Pelo brilhando! 🪮✨", "✨");
     }
 
     function alimentarComPotinho(tipo, deltaFome, deltaHumor, frase) {
@@ -1436,6 +1626,7 @@
       potinhoRacao.classList.add("visivel");
       petFala.textContent = tipo === "leite" ? "Lambe, lambe... leitinho ♡" : "Nhac nhac... comendo! 🐟";
       mostrarBalao(tipo === "leite" ? "Leitinho ♡" : "Nhac nhac 🐟", 2000);
+      tocarSomGato("ronrom");
 
       const emoji = tipo === "leite" ? "🥛" : "🐟";
       const tick = setInterval(() => soltarParticula(emoji), 500);
@@ -1469,6 +1660,7 @@
       const destino = Math.min(maxX, Math.max(24, posX + (Math.random() > 0.5 ? 150 : -150)));
       brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${destino}px`;
       direcao = destino >= posX ? 1 : -1;
+      tocarSomGato("miau");
 
       const passos = 14; const deltaStep = (destino - posX) / passos; let i = 0;
       const timer = setInterval(() => {
@@ -1489,14 +1681,83 @@
       }, 45);
     }
 
+    // Arrastar gato com pointer events
+    gatoWrap.addEventListener("pointerdown", (e) => {
+      if (e.target === raboHitbox) return;
+      arrastando = true;
+      moveuNoArraste = false;
+      pararAgitacao();
+      const rect = gatoWrap.getBoundingClientRect();
+      offsetPointerX = e.clientX - rect.left;
+      offsetPointerY = e.clientY - rect.top;
+      gatoWrap.setPointerCapture(e.pointerId);
+      sincronizarClassesGato();
+    });
+
+    gatoWrap.addEventListener("pointermove", (e) => {
+      if (!arrastando) return;
+      moveuNoArraste = true;
+      const maxX = Math.max(12, window.innerWidth - 156);
+      const maxY = Math.max(12, window.innerHeight - 160);
+      posX = Math.max(12, Math.min(maxX, e.clientX - offsetPointerX));
+      const topY = Math.max(12, Math.min(maxY, e.clientY - offsetPointerY));
+      posBottom = Math.max(8, window.innerHeight - topY - 148);
+      gatoWrap.style.left = `${posX}px`;
+      gatoWrap.style.bottom = `${posBottom}px`;
+    });
+
+    gatoWrap.addEventListener("pointerup", (e) => {
+      if (!arrastando) return;
+      arrastando = false;
+      if (gatoWrap.hasPointerCapture(e.pointerId)) gatoWrap.releasePointerCapture(e.pointerId);
+      sincronizarClassesGato();
+      if (moveuNoArraste) {
+        mostrarBalao("Eita! Coloquei no chão 🐾", 1800);
+        registrarLog("Foi carregado no colo");
+        return;
+      }
+      aplicarDecaimentoPet(); renderPet(); sincronizarClassesGato();
+      petPainel.classList.toggle("aberto");
+    });
+
+    gatoWrap.addEventListener("dblclick", (e) => {
+      e.stopPropagation();
+      fazerCarinhoFofo();
+    });
+
+    document.body.addEventListener("dblclick", (e) => {
+      if (e.target.closest(".gato-wrap, .pet-painel, .pet-fab, button, .cartao, .capa-card")) return;
+      chamarGatoPara(e.clientX);
+    });
+
     raboHitbox.addEventListener("click", (e) => { e.stopPropagation(); ativarModoRaiva(); });
-    gatoWrap.addEventListener("click", () => { aplicarDecaimentoPet(); renderPet(); sincronizarClassesGato(); petPainel.classList.toggle("aberto"); });
+    petFab.addEventListener("click", () => { aplicarDecaimentoPet(); renderPet(); renderLog(); petPainel.classList.toggle("aberto"); });
     petFechar.addEventListener("click", () => petPainel.classList.remove("aberto"));
+    petSom.addEventListener("click", () => {
+      somAtivo = !somAtivo;
+      petSom.classList.toggle("ativo", somAtivo);
+      petSom.textContent = somAtivo ? "🔊" : "🔇";
+    });
+    petAbaCuidar.addEventListener("click", () => {
+      petAbaCuidar.classList.add("ativa"); petAbaAcoes.classList.remove("ativa");
+      petVisaoCuidar.style.display = "block"; petVisaoAcoes.style.display = "none";
+    });
+    petAbaAcoes.addEventListener("click", () => {
+      petAbaAcoes.classList.add("ativa"); petAbaCuidar.classList.remove("ativa");
+      petVisaoAcoes.style.display = "block"; petVisaoCuidar.style.display = "none";
+      renderLog();
+    });
     petBtnPeixe.addEventListener("click", () => alimentarComPotinho("racao", 28, 8, "Barriguinha cheia! ♡"));
     petBtnLeite.addEventListener("click", () => alimentarComPotinho("leite", 18, 12, "Leitinho quentinho! ♡"));
     petBtnNovelo.addEventListener("click", () => soltarBrinquedo("🧶", -4, 24, "Peguei o novelo! ♡"));
     petBtnLaser.addEventListener("click", () => soltarBrinquedo("🔴", -6, 30, "Quase peguei o laser!"));
+    petBtnEscova.addEventListener("click", escovarPelo);
+    petBtnChamar.addEventListener("click", () => { petPainel.classList.remove("aberto"); chamarGatoPara(window.innerWidth * 0.5); });
     petBtnCafune.addEventListener("click", fazerCarinhoFofo);
+    petBtnAgitar.addEventListener("click", () => { petPainel.classList.remove("aberto"); ativarModoAgitadoPirracento(); });
+    petBtnCaminha.addEventListener("click", () => { petPainel.classList.remove("aberto"); irParaCaminha("cansaco"); });
+    petBtnTrincados.addEventListener("click", () => { limparTrincados(); registrarLog("Limpou os trincados do vidro"); mostrarBalao("Vidro limpinho ✨", 1800); });
+    petBtnLimparLog.addEventListener("click", () => { pet.log = []; salvarPet(); renderLog(); });
 
     setInterval(() => {
       const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho";
@@ -1517,6 +1778,11 @@
     function loopMovimento(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
+
+      if (arrastando) {
+        requestAnimationFrame(loopMovimento);
+        return;
+      }
 
       const horaDormir = estaNaHoraDeDormirNoite();
       if (horaDormir && estadoGato !== "dormindo_caminha" && estadoGato !== "indo_caminha" && estadoGato !== "raiva" && estadoGato !== "comendo") {
@@ -1582,6 +1848,17 @@
             else if (sort < 0.88) { estadoGato = "espreguicando"; timerEstado = 1.9; sincronizarClassesGato(); petFala.textContent = "Espreguiçando... aaah ♡"; mostrarBalao("Aaah ♡", 1800); }
             else timerEstado = 2.4 + Math.random() * 2.0;
           }
+        } else if (estadoGato === "indo_chamar") {
+          const destino = alvoX ?? posX;
+          direcao = destino >= posX ? 1 : -1;
+          posX += direcao * 185 * dt;
+          gatoWrap.style.left = `${posX}px`;
+          sincronizarClassesGato();
+          if (Math.abs(posX - destino) <= 10) {
+            posX = destino; gatoWrap.style.left = `${posX}px`;
+            estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato();
+            soltarParticula("♡");
+          }
         } else if (estadoGato === "indo_interagir") {
           const destino = alvoX ?? posX;
           direcao = destino >= posX ? 1 : -1;
@@ -1628,7 +1905,7 @@
       requestAnimationFrame(loopMovimento);
     }
 
-    aplicarDecaimentoPet(); renderPet(); sincronizarClassesGato();
+    aplicarDecaimentoPet(); renderPet(); renderLog(); sincronizarClassesGato();
     if (estaNaHoraDeDormirNoite()) irParaCaminha("noite");
     requestAnimationFrame(loopMovimento);
 
