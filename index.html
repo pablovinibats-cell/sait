@@ -34,7 +34,8 @@
         radial-gradient(circle at 90% 18%, rgba(255, 228, 238, 0.9), transparent 42%),
         radial-gradient(circle at 50% 100%, rgba(236, 166, 198, 0.55), transparent 55%),
         linear-gradient(165deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
-      padding: 22px 16px 110px;
+      padding: 22px 16px 135px;
+      overflow-x: hidden;
     }
 
     .wrap { max-width: 820px; margin: 0 auto; }
@@ -290,28 +291,109 @@
       text-align: center;
     }
 
-    /* === MASCOTE GATINHO INTERATIVO === */
-    .pet-wrap {
+    /* === GATINHO ANDARILHO (SEM BOLHA/IMAGEM) === */
+    .pista-pet {
       position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 45;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 106px;
+      z-index: 44;
       pointer-events: none;
     }
 
-    .pet-wrap > * { pointer-events: auto; }
+    .gato-ator {
+      position: absolute;
+      bottom: 0;
+      left: 18px;
+      width: 108px;
+      height: 86px;
+      pointer-events: auto;
+      cursor: pointer;
+      transform-origin: center bottom;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 8px 14px rgba(130, 38, 76, 0.22));
+    }
+
+    .gato-ator.virado { transform: scaleX(-1); }
+    .gato-ator.pulando { animation: gatoPulo 0.45s ease; }
+
+    @keyframes gatoPulo {
+      0%, 100% { translate: 0 0; }
+      45% { translate: 0 -22px; }
+    }
+
+    .gato-svg { width: 100%; height: 100%; overflow: visible; }
+
+    .gato-cauda {
+      transform-origin: 24px 55px;
+      animation: abanarCauda 2.2s ease-in-out infinite;
+    }
+
+    @keyframes abanarCauda {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    .gato-andando .pata-frente-e { animation: passoA 0.36s ease-in-out infinite; transform-origin: 72px 58px; }
+    .gato-andando .pata-frente-d { animation: passoB 0.36s ease-in-out infinite; transform-origin: 64px 58px; }
+    .gato-andando .pata-tras-e { animation: passoB 0.36s ease-in-out infinite; transform-origin: 37px 58px; }
+    .gato-andando .pata-tras-d { animation: passoA 0.36s ease-in-out infinite; transform-origin: 30px 58px; }
+
+    @keyframes passoA {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    @keyframes passoB {
+      0%, 100% { transform: rotate(16deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    .gato-alerta {
+      position: absolute;
+      top: -18px;
+      right: 6px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .gato-alerta.visivel { display: block; }
+
+    .brinquedo-campo {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 60px;
+      pointer-events: none;
+      z-index: 43;
+    }
+
+    .brinquedo-item {
+      position: absolute;
+      bottom: 8px;
+      font-size: 1.65rem;
+      transition: left 0.55s ease-out, bottom 0.35s ease;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+    }
 
     .pet-painel {
-      width: 252px;
-      background: rgba(255, 255, 255, 0.96);
+      position: fixed;
+      right: 14px;
+      bottom: 108px;
+      width: 256px;
+      z-index: 47;
+      background: rgba(255, 255, 255, 0.97);
       border: 1px solid var(--line);
       border-radius: 22px;
       padding: 12px;
-      box-shadow: 0 18px 36px rgba(178, 66, 111, 0.24);
+      box-shadow: 0 18px 36px rgba(178, 66, 111, 0.25);
       backdrop-filter: blur(10px);
       display: none;
     }
@@ -405,48 +487,9 @@
       border-color: transparent;
     }
 
-    .pet-bolha-btn {
-      position: relative;
-      width: 74px;
-      height: 74px;
-      padding: 0;
-      border-radius: 50%;
-      border: 2.5px solid rgba(227, 93, 138, 0.48);
-      background: linear-gradient(160deg, #fff9fc, #ffe0ec);
-      box-shadow: 0 14px 28px rgba(178, 66, 111, 0.28);
-      display: grid;
-      place-items: center;
-      transition: transform 0.18s ease;
-    }
-
-    .pet-bolha-btn.pulando { transform: translateY(-9px) scale(1.07); }
-    .pet-bolha-btn.triste {
-      border-color: rgba(180, 83, 9, 0.45);
-      background: linear-gradient(160deg, #f7f4f6, #e9e2e6);
-    }
-
-    .pet-badge {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.68rem;
-      font-weight: 700;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: none;
-      place-items: center;
-      border: 2px solid #fff;
-    }
-
-    .pet-badge.visivel { display: grid; }
-    .pet-svg { width: 58px; height: 58px; }
-
     .pet-particula {
       position: fixed;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       pointer-events: none;
       z-index: 60;
       animation: subirParticula 0.9s ease-out forwards;
@@ -454,7 +497,7 @@
 
     @keyframes subirParticula {
       0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-56px) scale(1.3); }
+      100% { opacity: 0; transform: translateY(-58px) scale(1.35); }
     }
   </style>
 </head>
@@ -507,59 +550,82 @@
     <img id="lightboxImg" src="" alt="Foto ampliada" />
   </div>
 
-  <!-- Mascote Gatinho Interativo -->
-  <div class="pet-wrap" aria-label="Gatinho mascote do álbum">
-    <div id="petPainel" class="pet-painel">
-      <div class="pet-topo">
-        <span class="pet-nome">Mimi ♡</span>
-        <button id="petFechar" class="pet-fechar" type="button">✕</button>
-      </div>
-      <div id="petFala" class="pet-fala">Miau! Cuida de mim ♡</div>
+  <!-- Brinquedos na pista -->
+  <div class="brinquedo-campo" aria-hidden="true">
+    <div id="brinquedoItem" class="brinquedo-item" style="display:none">🧶</div>
+  </div>
 
-      <div class="pet-status-linha">
-        Fome: <span id="petFomeTxt">100%</span>
-        <div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div>
-      </div>
+  <!-- Gatinho Mimi andando pelo site -->
+  <div class="pista-pet" aria-label="Gatinho mascote Mimi">
+    <div id="gatoAtor" class="gato-ator gato-andando" title="Toque no Mimi para cuidar">
+      <span id="petBadge" class="gato-alerta">!</span>
+      <svg class="gato-svg" viewBox="0 0 110 86" fill="none">
+        <!-- Cauda -->
+        <path class="gato-cauda" d="M25 56 C6 50, 4 24, 18 22 C27 21, 27 32, 19 33" stroke="#be3b69" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        <path class="gato-cauda" d="M25 56 C6 50, 4 24, 18 22 C27 21, 27 32, 19 33" stroke="#ffb6cc" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        <!-- Patas traseiras -->
+        <rect class="pata-tras-d" x="27" y="57" width="11" height="22" rx="5.5" fill="#f7c4d6" stroke="#be3b69" stroke-width="2.2"/>
+        <rect class="pata-tras-e" x="35" y="57" width="11" height="22" rx="5.5" fill="#ffd9e6" stroke="#be3b69" stroke-width="2.2"/>
+        <!-- Corpo -->
+        <ellipse cx="52" cy="54" rx="28" ry="17" fill="#ffd9e6" stroke="#be3b69" stroke-width="2.4"/>
+        <!-- Manchinha -->
+        <ellipse cx="48" cy="50" rx="9" ry="6" fill="#ffb6cc" opacity="0.75"/>
+        <!-- Patas dianteiras -->
+        <rect class="pata-frente-d" x="61" y="57" width="11" height="22" rx="5.5" fill="#f7c4d6" stroke="#be3b69" stroke-width="2.2"/>
+        <rect class="pata-frente-e" x="69" y="57" width="11" height="22" rx="5.5" fill="#ffd9e6" stroke="#be3b69" stroke-width="2.2"/>
+        <!-- Cabeça -->
+        <path d="M67 27 L63 10 L79 20 Z" fill="#ffb6cc" stroke="#be3b69" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M89 24 L98 10 L99 28 Z" fill="#ffb6cc" stroke="#be3b69" stroke-width="2.2" stroke-linejoin="round"/>
+        <ellipse cx="83" cy="37" rx="20" ry="17" fill="#ffe4ee" stroke="#be3b69" stroke-width="2.4"/>
+        <!-- Bochecha -->
+        <ellipse cx="75" cy="42" rx="4" ry="2.2" fill="#ff7aa5" opacity="0.6"/>
+        <ellipse cx="95" cy="42" rx="4" ry="2.2" fill="#ff7aa5" opacity="0.6"/>
+        <!-- Olhos -->
+        <g id="petOlhos">
+          <circle cx="77" cy="36" r="3" fill="#57233b"/>
+          <circle cx="91" cy="36" r="3" fill="#57233b"/>
+          <circle cx="78" cy="35" r="1" fill="#fff"/>
+          <circle cx="92" cy="35" r="1" fill="#fff"/>
+        </g>
+        <!-- Lágrimas -->
+        <g id="petLagrimas" style="display:none">
+          <ellipse cx="76" cy="42" rx="1.5" ry="2.8" fill="#60a5fa"/>
+          <ellipse cx="90" cy="42" rx="1.5" ry="2.8" fill="#60a5fa"/>
+        </g>
+        <!-- Nariz e boca -->
+        <path d="M82 40 L86 40 L84 42.5 Z" fill="#e35d8a"/>
+        <path id="petBoca" d="M78 45 Q84 50 90 45" stroke="#57233b" stroke-width="2.2" stroke-linecap="round"/>
+        <!-- Bigodes -->
+        <path d="M66 40 L57 38 M66 44 L58 46 M101 40 L109 38 M101 44 L108 46" stroke="#be3b69" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
 
-      <div class="pet-status-linha">
-        Felicidade: <span id="petHumorTxt">100%</span>
-        <div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div>
-      </div>
+  <!-- Painel de cuidados do Mimi -->
+  <div id="petPainel" class="pet-painel">
+    <div class="pet-topo">
+      <span class="pet-nome">Mimi ♡</span>
+      <button id="petFechar" class="pet-fechar" type="button">✕</button>
+    </div>
+    <div id="petFala" class="pet-fala">Miau! Tô passeando por aqui ♡</div>
 
-      <div class="pet-botoes">
-        <button id="petBtnPeixe" type="button">🐟 Dar peixe</button>
-        <button id="petBtnLeite" type="button">🥛 Dar leite</button>
-        <button id="petBtnNovelo" type="button">🧶 Novelo</button>
-        <button id="petBtnLaser" type="button">🔴 Laser</button>
-        <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Fazer cafuné</button>
-      </div>
+    <div class="pet-status-linha">
+      Fome: <span id="petFomeTxt">100%</span>
+      <div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div>
     </div>
 
-    <button id="petBolhaBtn" class="pet-bolha-btn" type="button" title="Abrir o gatinho Mimi">
-      <span id="petBadge" class="pet-badge">!</span>
-      <svg id="petSvg" class="pet-svg" viewBox="0 0 64 64" fill="none">
-        <path d="M14 27 L10 10 L26 19 Z" fill="#ffb6cc" stroke="#be3b69" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M50 27 L54 10 L38 19 Z" fill="#ffb6cc" stroke="#be3b69" stroke-width="2.4" stroke-linejoin="round"/>
-        <path d="M15 23 L13 14 L22 19 Z" fill="#ff7aa5"/>
-        <path d="M49 23 L51 14 L42 19 Z" fill="#ff7aa5"/>
-        <ellipse cx="32" cy="36" rx="21" ry="18" fill="#ffd9e6" stroke="#be3b69" stroke-width="2.4"/>
-        <path d="M12 36 L4 34 M12 40 L5 41 M52 36 L60 34 M52 40 L59 41" stroke="#be3b69" stroke-width="1.8" stroke-linecap="round"/>
-        <ellipse cx="19" cy="40" rx="4" ry="2.4" fill="#ff7aa5" opacity="0.55"/>
-        <ellipse cx="45" cy="40" rx="4" ry="2.4" fill="#ff7aa5" opacity="0.55"/>
-        <g id="petOlhos">
-          <circle cx="23" cy="34" r="3" fill="#57233b"/>
-          <circle cx="41" cy="34" r="3" fill="#57233b"/>
-          <circle cx="24" cy="33" r="1" fill="#fff"/>
-          <circle cx="42" cy="33" r="1" fill="#fff"/>
-        </g>
-        <g id="petLagrimas" style="display:none">
-          <ellipse cx="22" cy="39" rx="1.6" ry="2.8" fill="#60a5fa"/>
-          <ellipse cx="42" cy="39" rx="1.6" ry="2.8" fill="#60a5fa"/>
-        </g>
-        <path d="M30 37 L34 37 L32 39.5 Z" fill="#e35d8a"/>
-        <path id="petBoca" d="M26 42 Q32 47 38 42" stroke="#57233b" stroke-width="2.3" stroke-linecap="round"/>
-      </svg>
-    </button>
+    <div class="pet-status-linha">
+      Felicidade: <span id="petHumorTxt">100%</span>
+      <div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div>
+    </div>
+
+    <div class="pet-botoes">
+      <button id="petBtnPeixe" type="button">🐟 Dar peixe</button>
+      <button id="petBtnLeite" type="button">🥛 Dar leite</button>
+      <button id="petBtnNovelo" type="button">🧶 Novelo</button>
+      <button id="petBtnLaser" type="button">🔴 Laser</button>
+      <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Fazer cafuné</button>
+    </div>
   </div>
 
   <script>
@@ -590,20 +656,13 @@
     function buildHeaders(extra = {}) {
       const jwt = (SUPABASE_JWT_KEY || "").trim();
       const apiKey = jwt.startsWith("eyJ") ? jwt : SUPABASE_ANON_KEY;
-      const headers = {
-        apikey: apiKey,
-        ...extra
-      };
-      if (apiKey.startsWith("eyJ")) {
-        headers.Authorization = `Bearer ${apiKey}`;
-      }
+      const headers = { apikey: apiKey, ...extra };
+      if (apiKey.startsWith("eyJ")) headers.Authorization = `Bearer ${apiKey}`;
       return headers;
     }
 
     function normalizarFoto(item) {
-      if (typeof item === "string") {
-        return { url: item, data: "", categoria: "momentos" };
-      }
+      if (typeof item === "string") return { url: item, data: "", categoria: "momentos" };
       return {
         url: item && item.url ? item.url : "",
         data: item && item.data ? item.data : "",
@@ -612,8 +671,7 @@
     }
 
     function formatarDataHoje() {
-      const hoje = new Date();
-      return hoje.toLocaleDateString("pt-BR", {
+      return new Date().toLocaleDateString("pt-BR", {
         day: "2-digit",
         month: "2-digit",
         year: "numeric"
@@ -672,8 +730,7 @@
         if (!texto) return `${fallback} (HTTP ${res.status})`;
         try {
           const json = JSON.parse(texto);
-          const detalhe = json.message || json.error || texto;
-          return `${detalhe} (HTTP ${res.status})`;
+          return `${json.message || json.error || texto} (HTTP ${res.status})`;
         } catch (_) {
           return `${texto.slice(0, 120)} (HTTP ${res.status})`;
         }
@@ -685,30 +742,19 @@
     async function uploadImagem(blob, pasta) {
       const nome = `${pasta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       const endpoint = `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${nome}`;
-
       let res = await fetch(endpoint, {
         method: "POST",
-        headers: buildHeaders({
-          "Content-Type": "image/jpeg",
-          "x-upsert": "true"
-        }),
+        headers: buildHeaders({ "Content-Type": "image/jpeg", "x-upsert": "true" }),
         body: blob
       });
-
       if (!res.ok && (res.status === 400 || res.status === 403)) {
         res = await fetch(endpoint, {
           method: "POST",
-          headers: buildHeaders({
-            "Content-Type": "image/jpeg"
-          }),
+          headers: buildHeaders({ "Content-Type": "image/jpeg" }),
           body: blob
         });
       }
-
-      if (!res.ok) {
-        throw new Error(await extrairErroResposta(res, "Falha ao enviar foto para o Storage"));
-      }
-
+      if (!res.ok) throw new Error(await extrairErroResposta(res, "Falha ao enviar foto para o Storage"));
       return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nome}`;
     }
 
@@ -716,12 +762,8 @@
       if (silencioso && operacaoEmAndamento) return;
       try {
         const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`;
-        const res = await fetch(url, {
-          headers: buildHeaders({ "Cache-Control": "no-cache" })
-        });
-        if (!res.ok) {
-          throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
-        }
+        const res = await fetch(url, { headers: buildHeaders({ "Cache-Control": "no-cache" }) });
+        if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
         const rows = await res.json();
         if (rows && rows[0]) {
           estado = {
@@ -740,26 +782,20 @@
       const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}`;
       const res = await fetch(url, {
         method: "PATCH",
-        headers: buildHeaders({
-          "Content-Type": "application/json",
-          Prefer: "return=minimal"
-        }),
+        headers: buildHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
         body: JSON.stringify({
           capa_url: estado.capa_url,
           fotos: estado.fotos,
           updated_at: new Date().toISOString()
         })
       });
-      if (!res.ok) {
-        throw new Error(await extrairErroResposta(res, "Erro ao salvar álbum na nuvem"));
-      }
+      if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao salvar álbum na nuvem"));
     }
 
     function trocarAba(novaAba) {
       abaAtual = novaAba;
       abaMomentos.classList.toggle("ativa", abaAtual === "momentos");
       abaNoticias.classList.toggle("ativa", abaAtual === "noticias");
-
       if (abaAtual === "momentos") {
         tituloSecao.textContent = "Nossos momentos";
         btnAdicionar.textContent = "+ Adicionar em Momentos";
@@ -773,13 +809,11 @@
     function renderTudo() {
       fotoCapa.src = estado.capa_url || CAPA_PADRAO;
       galeria.innerHTML = "";
-
       const fotosDaAba = estado.fotos
         .map((foto, indexOriginal) => ({ ...foto, indexOriginal }))
         .filter((foto) => foto.categoria === abaAtual);
 
       contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
-
       if (!fotosDaAba.length) {
         const vazio = document.createElement("div");
         vazio.className = "vazio";
@@ -793,7 +827,6 @@
       fotosDaAba.forEach((foto, i) => {
         const cartao = document.createElement("article");
         cartao.className = "cartao";
-
         const img = document.createElement("img");
         img.src = foto.url;
         img.alt = `${abaAtual === "momentos" ? "Momento" : "Notícia"} ${i + 1}`;
@@ -801,7 +834,6 @@
           lightboxImg.src = foto.url;
           lightbox.classList.add("aberto");
         });
-
         cartao.appendChild(img);
 
         if (foto.data) {
@@ -813,7 +845,6 @@
 
         const acoes = document.createElement("div");
         acoes.className = "acoes-cartao";
-
         const btnVirarCapa = document.createElement("button");
         btnVirarCapa.type = "button";
         btnVirarCapa.textContent = "Virar capa";
@@ -858,16 +889,8 @@
 
     abaMomentos.addEventListener("click", () => trocarAba("momentos"));
     abaNoticias.addEventListener("click", () => trocarAba("noticias"));
-
-    btnAdicionar.addEventListener("click", () => {
-      inputFotos.value = "";
-      inputFotos.click();
-    });
-
-    document.getElementById("btnTrocarCapa").addEventListener("click", () => {
-      inputCapa.value = "";
-      inputCapa.click();
-    });
+    btnAdicionar.addEventListener("click", () => { inputFotos.value = ""; inputFotos.click(); });
+    document.getElementById("btnTrocarCapa").addEventListener("click", () => { inputCapa.value = ""; inputCapa.click(); });
 
     document.getElementById("btnRestaurarCapa").addEventListener("click", async () => {
       setOcupado(true);
@@ -909,7 +932,6 @@
       if (!files.length) return;
       setOcupado(true);
       setStatus(`Enviando ${files.length} foto(s)...`);
-
       const categoriaDestino = abaAtual;
       let okCount = 0;
       let ultimoErro = "";
@@ -919,11 +941,7 @@
         try {
           const blob = await comprimirBlob(file, 1080, 0.78);
           const url = await uploadImagem(blob, categoriaDestino);
-          estado.fotos.unshift({
-            url,
-            data: dataHoje,
-            categoria: categoriaDestino
-          });
+          estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino });
           okCount += 1;
         } catch (err) {
           ultimoErro = err && err.message ? err.message : "Falha ao enviar foto.";
@@ -934,9 +952,7 @@
         if (okCount > 0) {
           await salvarEstado();
           renderTudo();
-          setStatus(
-            `${okCount} foto(s) salva(s) em ${categoriaDestino === "momentos" ? "Momentos" : "Notícias"} ♡`
-          );
+          setStatus(`${okCount} foto(s) salva(s) em ${categoriaDestino === "momentos" ? "Momentos" : "Notícias"} ♡`);
           reagirMascote("Foto nova salva! Que fofos ♡", "📸");
         } else {
           renderTudo();
@@ -950,14 +966,12 @@
     });
 
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
+    fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    fotoCapa.onerror = () => {
-      if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO;
-    };
-
-    /* === LÓGICA DO GATINHO MIMI === */
-    const PET_KEY = "mimi_album_pet_v1";
-    const petBolhaBtn = document.getElementById("petBolhaBtn");
+    /* === MIMI ANDARILHO + CUIDADOS === */
+    const PET_KEY = "mimi_album_pet_v2";
+    const gatoAtor = document.getElementById("gatoAtor");
+    const brinquedoItem = document.getElementById("brinquedoItem");
     const petPainel = document.getElementById("petPainel");
     const petFechar = document.getElementById("petFechar");
     const petFala = document.getElementById("petFala");
@@ -972,13 +986,14 @@
     const petLagrimas = document.getElementById("petLagrimas");
 
     let pet = carregarPet();
+    let posX = 24;
+    let direcao = 1; // 1 = direita, -1 = esquerda
+    let perseguindoBrinquedo = false;
 
     function carregarPet() {
       try {
         const salvo = JSON.parse(localStorage.getItem(PET_KEY) || "null");
-        if (salvo && typeof salvo.fome === "number" && typeof salvo.humor === "number") {
-          return salvo;
-        }
+        if (salvo && typeof salvo.fome === "number" && typeof salvo.humor === "number") return salvo;
       } catch (_) {}
       return { fome: 90, humor: 95, updatedAt: Date.now() };
     }
@@ -990,30 +1005,30 @@
 
     function aplicarDecaimentoPet() {
       const agora = Date.now();
-      const horasPassadas = Math.max(0, (agora - (pet.updatedAt || agora)) / 3600000);
-      if (horasPassadas > 0.01) {
-        pet.fome = Math.max(0, Math.round(pet.fome - horasPassadas * 6));
-        pet.humor = Math.max(0, Math.round(pet.humor - horasPassadas * 8));
+      const horas = Math.max(0, (agora - (pet.updatedAt || agora)) / 3600000);
+      if (horas > 0.01) {
+        pet.fome = Math.max(0, Math.round(pet.fome - horas * 6));
+        pet.humor = Math.max(0, Math.round(pet.humor - horas * 8));
         salvarPet();
       }
     }
 
     function soltarParticula(emoji) {
-      const rect = petBolhaBtn.getBoundingClientRect();
+      const rect = gatoAtor.getBoundingClientRect();
       const el = document.createElement("span");
       el.className = "pet-particula";
       el.textContent = emoji;
-      el.style.left = `${rect.left + rect.width / 2 - 10 + (Math.random() * 24 - 12)}px`;
-      el.style.top = `${rect.top + 4}px`;
+      el.style.left = `${rect.left + rect.width * 0.65 + (Math.random() * 20 - 10)}px`;
+      el.style.top = `${rect.top - 4}px`;
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 950);
     }
 
     function reagirMascote(msg, emoji = "♡") {
       petFala.textContent = msg;
-      petBolhaBtn.classList.add("pulando");
+      gatoAtor.classList.add("pulando");
       soltarParticula(emoji);
-      setTimeout(() => petBolhaBtn.classList.remove("pulando"), 380);
+      setTimeout(() => gatoAtor.classList.remove("pulando"), 460);
     }
 
     function renderPet() {
@@ -1027,19 +1042,45 @@
 
       petFomeBarraWrap.classList.toggle("triste", fomeBaixa);
       petHumorBarraWrap.classList.toggle("triste", triste);
-      petBolhaBtn.classList.toggle("triste", triste);
       petBadge.classList.toggle("visivel", triste);
 
       if (triste) {
-        petBoca.setAttribute("d", "M26 45 Q32 40 38 45");
+        petBoca.setAttribute("d", "M78 49 Q84 43 90 49");
         petLagrimas.style.display = "block";
         if (!petPainel.classList.contains("aberto")) {
-          petFala.textContent = "Tô tristinho... brinca e me dá comida? 🥺";
+          petFala.textContent = "Miau... tô tristinho. Brinca ou me dá comida? 🥺";
         }
       } else {
-        petBoca.setAttribute("d", "M26 42 Q32 47 38 42");
+        petBoca.setAttribute("d", "M78 45 Q84 50 90 45");
         petLagrimas.style.display = "none";
       }
+    }
+
+    function soltarBrinquedo(emoji, deltaFome, deltaHumor, frase) {
+      const maxX = Math.max(80, window.innerWidth - 135);
+      const alvoX = Math.min(maxX, Math.max(20, posX + (Math.random() > 0.5 ? 140 : -140)));
+      brinquedoItem.textContent = emoji;
+      brinquedoItem.style.display = "block";
+      brinquedoItem.style.left = `${alvoX}px`;
+
+      perseguindoBrinquedo = true;
+      direcao = alvoX >= posX ? 1 : -1;
+      gatoAtor.classList.toggle("virado", direcao === -1);
+
+      const passos = 14;
+      const deltaStep = (alvoX - posX) / passos;
+      let i = 0;
+      const timer = setInterval(() => {
+        i += 1;
+        posX += deltaStep;
+        gatoAtor.style.left = `${posX}px`;
+        if (i >= passos) {
+          clearInterval(timer);
+          perseguindoBrinquedo = false;
+          interagirPet(deltaFome, deltaHumor, frase, emoji);
+          setTimeout(() => { brinquedoItem.style.display = "none"; }, 900);
+        }
+      }, 45);
     }
 
     function interagirPet(deltaFome, deltaHumor, frase, emoji) {
@@ -1051,16 +1092,10 @@
       reagirMascote(frase, emoji);
     }
 
-    petBolhaBtn.addEventListener("click", () => {
+    gatoAtor.addEventListener("click", () => {
       aplicarDecaimentoPet();
       renderPet();
       petPainel.classList.toggle("aberto");
-      if (petPainel.classList.contains("aberto")) {
-        reagirMascote(
-          pet.humor < 45 ? "Demorou pra voltar... brinca comigo! 🥺" : "Miau! O que vamos fazer? ♡",
-          pet.humor < 45 ? "🥺" : "🐾"
-        );
-      }
     });
 
     petFechar.addEventListener("click", () => petPainel.classList.remove("aberto"));
@@ -1072,21 +1107,34 @@
       interagirPet(18, 12, "Leitinho quentinho! Ronrom~", "🥛")
     );
     document.getElementById("petBtnNovelo").addEventListener("click", () =>
-      interagirPet(-4, 24, "Ebaaa! Adoro esse novelo!", "🧶")
+      soltarBrinquedo("🧶", -4, 24, "Peguei o novelo!! Miau ♡")
     );
     document.getElementById("petBtnLaser").addEventListener("click", () =>
-      interagirPet(-6, 30, "Quase peguei a bolinha vermelha!!", "🔴")
+      soltarBrinquedo("🔴", -6, 30, "Quase peguei o laser!!")
     );
     document.getElementById("petBtnCafune").addEventListener("click", () =>
       interagirPet(0, 18, "Ronrom... carinho bom demais ♡", "💕")
     );
 
+    // Caminhada contínua pelo rodapé do site
+    setInterval(() => {
+      if (perseguindoBrinquedo || petPainel.classList.contains("aberto")) {
+        gatoAtor.classList.remove("gato-andando");
+        return;
+      }
+      gatoAtor.classList.add("gato-andando");
+      const maxX = Math.max(40, window.innerWidth - 125);
+      const velocidade = pet.humor < 45 ? 1.4 : 3.2;
+      posX += direcao * velocidade;
+      if (posX >= maxX) { posX = maxX; direcao = -1; }
+      if (posX <= 12) { posX = 12; direcao = 1; }
+      gatoAtor.style.left = `${posX}px`;
+      gatoAtor.classList.toggle("virado", direcao === -1);
+    }, 55);
+
     aplicarDecaimentoPet();
     renderPet();
-    setInterval(() => {
-      aplicarDecaimentoPet();
-      renderPet();
-    }, 60000);
+    setInterval(() => { aplicarDecaimentoPet(); renderPet(); }, 60000);
 
     carregarEstado(true);
     setInterval(() => carregarEstado(true), 20000);
