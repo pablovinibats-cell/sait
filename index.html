@@ -34,7 +34,7 @@
         radial-gradient(circle at 90% 18%, rgba(255, 228, 238, 0.9), transparent 42%),
         radial-gradient(circle at 50% 100%, rgba(236, 166, 198, 0.55), transparent 55%),
         linear-gradient(165deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
-      padding: 22px 16px 150px;
+      padding: 22px 16px 160px;
       overflow-x: hidden;
     }
 
@@ -312,17 +312,35 @@
 
     .trincado-item.sumindo { opacity: 0; }
 
+    /* === CAMINHA REDONDA 3D NO CANTINHO === */
+    .caminha-3d-wrap {
+      position: fixed;
+      bottom: 4px;
+      right: 12px;
+      width: 146px;
+      height: 88px;
+      z-index: 42;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 16px rgba(87, 35, 59, 0.22));
+    }
+
+    .caminha-3d-wrap canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     /* === GATO 3D NA PISTA === */
     .gato-3d-wrap {
       position: fixed;
       bottom: 6px;
       left: 16px;
-      width: 164px;
-      height: 126px;
+      width: 176px;
+      height: 136px;
       z-index: 44;
       pointer-events: auto;
       cursor: pointer;
-      filter: drop-shadow(0 12px 18px rgba(35, 18, 28, 0.25));
+      filter: drop-shadow(0 12px 18px rgba(35, 18, 28, 0.26));
     }
 
     .gato-3d-wrap canvas {
@@ -336,7 +354,7 @@
       left: 4px;
       top: 16px;
       width: 48px;
-      height: 76px;
+      height: 82px;
       z-index: 5;
       cursor: pointer;
       background: transparent;
@@ -362,7 +380,7 @@
     .potinho-racao {
       position: fixed;
       bottom: 14px;
-      left: 170px;
+      left: 178px;
       width: 62px;
       height: 40px;
       z-index: 43;
@@ -400,8 +418,8 @@
     .pet-painel {
       position: fixed;
       right: 14px;
-      bottom: 138px;
-      width: 260px;
+      bottom: 112px;
+      width: 264px;
       z-index: 47;
       background: rgba(255, 255, 255, 0.97);
       border: 1px solid var(--line);
@@ -567,7 +585,12 @@
   <!-- Trincados temporários na tela -->
   <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
 
-  <!-- Potinho de ração -->
+  <!-- Caminha redonda 3D no cantinho -->
+  <div id="caminha3dWrap" class="caminha-3d-wrap" aria-hidden="true">
+    <canvas id="caminha3dCanvas"></canvas>
+  </div>
+
+  <!-- Potinho de ração na pista -->
   <div id="potinhoRacao" class="potinho-racao" aria-hidden="true">
     <svg viewBox="0 0 64 40" fill="none">
       <ellipse cx="32" cy="18" rx="23" ry="7" fill="#9ca3af"/>
@@ -667,9 +690,7 @@
     }
 
     function formatarDataHoje() {
-      return new Date().toLocaleDateString("pt-BR", {
-        day: "2-digit", month: "2-digit", year: "numeric"
-      });
+      return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
     }
 
     function setStatus(msg, erro = false) {
@@ -691,11 +712,8 @@
         img.onload = () => {
           URL.revokeObjectURL(url);
           let { width, height } = img;
-          if (width > height && width > maxLado) {
-            height = Math.round((height * maxLado) / width); width = maxLado;
-          } else if (height >= width && height > maxLado) {
-            width = Math.round((width * maxLado) / height); height = maxLado;
-          }
+          if (width > height && width > maxLado) { height = Math.round((height * maxLado) / width); width = maxLado; }
+          else if (height >= width && height > maxLado) { width = Math.round((width * maxLado) / height); height = maxLado; }
           const canvas = document.createElement("canvas");
           canvas.width = width; canvas.height = height;
           const ctx = canvas.getContext("2d");
@@ -770,23 +788,16 @@
       const fotosDaAba = estado.fotos.map((foto, indexOriginal) => ({ ...foto, indexOriginal })).filter((foto) => foto.categoria === abaAtual);
       contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
       if (!fotosDaAba.length) {
-        const vazio = document.createElement("div");
-        vazio.className = "vazio";
+        const vazio = document.createElement("div"); vazio.className = "vazio";
         vazio.textContent = abaAtual === "momentos" ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar." : "Nenhuma foto em Notícias ainda.";
-        galeria.appendChild(vazio);
-        return;
+        galeria.appendChild(vazio); return;
       }
       fotosDaAba.forEach((foto, i) => {
-        const cartao = document.createElement("article");
-        cartao.className = "cartao";
-        const img = document.createElement("img");
-        img.src = foto.url; img.alt = `Foto ${i + 1}`;
+        const cartao = document.createElement("article"); cartao.className = "cartao";
+        const img = document.createElement("img"); img.src = foto.url; img.alt = `Foto ${i + 1}`;
         img.addEventListener("click", () => { lightboxImg.src = foto.url; lightbox.classList.add("aberto"); });
         cartao.appendChild(img);
-        if (foto.data) {
-          const dataEl = document.createElement("div"); dataEl.className = "foto-data"; dataEl.textContent = foto.data;
-          cartao.appendChild(dataEl);
-        }
+        if (foto.data) { const d = document.createElement("div"); d.className = "foto-data"; d.textContent = foto.data; cartao.appendChild(d); }
         const acoes = document.createElement("div"); acoes.className = "acoes-cartao";
         const btnVirarCapa = document.createElement("button"); btnVirarCapa.type = "button"; btnVirarCapa.textContent = "Virar capa";
         btnVirarCapa.addEventListener("click", async () => {
@@ -842,11 +853,12 @@
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === GATO 3D REALISTA (THREE.JS) + IA COMPORTAMENTAL === */
-    const PET_KEY = "mimi_album_pet_3d_v1";
+    /* === GATO 3D FOFINHO + CAMINHA REDONDA 3D + SONO 20h-5h === */
+    const PET_KEY = "mimi_album_pet_3d_v2";
     const gato3dWrap = document.getElementById("gato3dWrap");
     const raboHitbox3d = document.getElementById("raboHitbox3d");
     const gato3dCanvas = document.getElementById("gato3dCanvas");
+    const caminha3dCanvas = document.getElementById("caminha3dCanvas");
     const camadaTrincados = document.getElementById("camadaTrincados");
     const brinquedoItem = document.getElementById("brinquedoItem");
     const potinhoRacao = document.getElementById("potinhoRacao");
@@ -871,13 +883,25 @@
     let pet = carregarPet();
     let posX = 20;
     let direcao = 1;
-    let estadoGato = "andando"; // andando | farejando | espreguicando | cochilando | comendo | perseguindo | carinho | raiva
-    let timerEstado = 0;
+    // Estados: andando | indo_caminha | dormindo_caminha | lambendo_pata | farejando | espreguicando | olhando_tela | comendo | perseguindo | carinho | raiva
+    let estadoGato = "andando";
+    let motivoSono = "cansaco"; // "cansaco" | "noite"
+    let energia = 88;
+    let timerEstado = 2.4;
     let timerRaivaBatida = null;
     let ataqueBatidaTimer = 0;
     let carinhoTimer = 0;
     let apontarX = 0;
     let apontarY = 0;
+
+    function estaNaHoraDeDormirNoite() {
+      const h = new Date().getHours();
+      return h >= 20 || h < 5;
+    }
+
+    function getPosCaminhaX() {
+      return Math.max(40, window.innerWidth - 178);
+    }
 
     function carregarPet() {
       try {
@@ -952,6 +976,16 @@
       soltarParticula(emoji);
     }
 
+    function irParaCaminha(motivo) {
+      if (estadoGato === "raiva" || estadoGato === "comendo") return;
+      motivoSono = motivo;
+      estadoGato = "indo_caminha";
+      potinhoRacao.classList.remove("visivel");
+      petFala.textContent = motivo === "noite"
+        ? "Já passou das 20h... indo pra caminha dormir 🌙"
+        : "Cansei de passear... vou deitar na caminha 🛏️";
+    }
+
     function ativarModoRaiva() {
       if (estadoGato === "comendo") return;
       estadoGato = "raiva";
@@ -966,7 +1000,7 @@
         if (estadoGato !== "raiva") { clearInterval(timerRaivaBatida); timerRaivaBatida = null; return; }
         const alvoX = Math.max(40, Math.min(window.innerWidth - 48, Math.random() * (window.innerWidth - 88) + 44));
         const alvoY = Math.max(90, Math.min(window.innerHeight - 120, Math.random() * (window.innerHeight - 210) + 90));
-        posX = Math.max(10, Math.min(window.innerWidth - 174, alvoX - 82));
+        posX = Math.max(10, Math.min(window.innerWidth - 186, alvoX - 88));
         gato3dWrap.style.left = `${posX}px`;
         ataqueBatidaTimer = 1.0;
         criarTrincadoNaTela(alvoX, alvoY);
@@ -977,27 +1011,32 @@
     function fazerCarinhoFofo() {
       if (timerRaivaBatida) { clearInterval(timerRaivaBatida); timerRaivaBatida = null; }
       estadoGato = "carinho";
-      carinhoTimer = 2.2;
+      carinhoTimer = 2.4;
       limparTrincados(); atualizarBotoesRaiva();
       aplicarDecaimentoPet();
       pet.humor = Math.min(100, pet.humor + 24);
       salvarPet(); renderPet();
       petFala.textContent = "Ronrom... tá bom, te perdoo ♡";
       ["💕", "♡", "✨", "🌸"].forEach((em, idx) => setTimeout(() => soltarParticula(em), idx * 230));
-      setTimeout(() => { if (estadoGato === "carinho") { estadoGato = "andando"; timerEstado = 3; } }, 2200);
+      setTimeout(() => {
+        if (estadoGato === "carinho") {
+          estadoGato = estaNaHoraDeDormirNoite() ? "indo_caminha" : "andando";
+          timerEstado = 3;
+        }
+      }, 2400);
     }
 
     function alimentarComPotinho(tipo, deltaFome, deltaHumor, frase) {
       if (estadoGato === "raiva" || estadoGato === "comendo") return;
       estadoGato = "comendo";
-      const maxX = Math.max(110, window.innerWidth - 245);
-      const poteX = Math.min(maxX, Math.max(30, posX + (direcao === 1 ? 148 : -78)));
+      const maxX = Math.max(110, window.innerWidth - 255);
+      const poteX = Math.min(maxX, Math.max(30, posX + (direcao === 1 ? 156 : -84)));
       potinhoRacao.style.left = `${poteX}px`;
       potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block";
       potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none";
       potinhoRacao.classList.add("visivel");
 
-      posX = Math.max(10, Math.min(window.innerWidth - 174, poteX - 134));
+      posX = Math.max(10, Math.min(window.innerWidth - 186, poteX - 142));
       gato3dWrap.style.left = `${posX}px`;
       direcao = 1;
       petFala.textContent = tipo === "leite" ? "Lambe, lambe... leitinho ♡" : "Nhac nhac... comendo no potinho! 🐟";
@@ -1010,8 +1049,9 @@
         aplicarDecaimentoPet();
         pet.fome = Math.max(0, Math.min(100, pet.fome + deltaFome));
         pet.humor = Math.max(0, Math.min(100, pet.humor + deltaHumor));
+        energia = Math.min(100, energia + 12);
         salvarPet(); renderPet();
-        estadoGato = "andando"; timerEstado = 3.5;
+        estadoGato = "lambendo_pata"; timerEstado = 2.6;
         petEvento(frase, emoji);
       }, 2300);
     }
@@ -1020,7 +1060,7 @@
       if (estadoGato === "raiva") return;
       estadoGato = "perseguindo";
       potinhoRacao.classList.remove("visivel");
-      const maxX = Math.max(90, window.innerWidth - 190);
+      const maxX = Math.max(90, window.innerWidth - 200);
       const alvoX = Math.min(maxX, Math.max(24, posX + (Math.random() > 0.5 ? 160 : -160)));
       brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${alvoX}px`;
       direcao = alvoX >= posX ? 1 : -1;
@@ -1033,8 +1073,10 @@
           aplicarDecaimentoPet();
           pet.fome = Math.max(0, Math.min(100, pet.fome + deltaFome));
           pet.humor = Math.max(0, Math.min(100, pet.humor + deltaHumor));
+          energia = Math.max(0, energia - 18);
           salvarPet(); renderPet();
-          estadoGato = "farejando"; timerEstado = 1.8;
+          estadoGato = energia < 22 ? "indo_caminha" : "farejando";
+          timerEstado = 2.0;
           petEvento(frase, emoji);
           setTimeout(() => { brinquedoItem.style.display = "none"; }, 900);
         }
@@ -1056,121 +1098,143 @@
       apontarY = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / 240));
     }, { passive: true });
 
-    /* === CENA THREE.JS DO GATO 3D === */
+    /* === TEXTURA PROCEDURAL DE PELO === */
+    function criarTexturaPelo(baseHex, manchaHex) {
+      const c = document.createElement("canvas");
+      c.width = 128; c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 128, 128);
+      for (let i = 0; i < 650; i++) {
+        const x = Math.random() * 128;
+        const y = Math.random() * 128;
+        const len = 4 + Math.random() * 9;
+        ctx.strokeStyle = Math.random() > 0.35 ? manchaHex : "rgba(255,255,255,0.14)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + (Math.random() - 0.5) * 3, y + len);
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    /* === CAMINHA REDONDA 3D === */
+    const caminhaRenderer = new THREE.WebGLRenderer({ canvas: caminha3dCanvas, alpha: true, antialias: true });
+    caminhaRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    caminhaRenderer.setSize(146, 88, false);
+    const caminhaScene = new THREE.Scene();
+    const caminhaCam = new THREE.PerspectiveCamera(36, 146 / 88, 0.1, 20);
+    caminhaCam.position.set(0, 2.3, 4.6);
+    caminhaCam.lookAt(0, 0.25, 0);
+    caminhaScene.add(new THREE.AmbientLight(0xfff5f8, 1.3));
+    const cDir = new THREE.DirectionalLight(0xffffff, 1.1); cDir.position.set(2, 4, 3); caminhaScene.add(cDir);
+
+    const caminhaGroup = new THREE.Group();
+    const bordaCama = new THREE.Mesh(
+      new THREE.TorusGeometry(1.18, 0.38, 16, 32),
+      new THREE.MeshStandardMaterial({ color: 0xf48fb1, roughness: 0.9 })
+    );
+    bordaCama.rotation.x = Math.PI / 2;
+    bordaCama.position.y = 0.38;
+    const almofadaCama = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.02, 1.08, 0.26, 28),
+      new THREE.MeshStandardMaterial({ color: 0xfff0f5, roughness: 0.95 })
+    );
+    almofadaCama.position.y = 0.18;
+    caminhaGroup.add(bordaCama, almofadaCama);
+    caminhaScene.add(caminhaGroup);
+
+    /* === CENA THREE.JS DO GATO 3D FOFINHO === */
     const renderer = new THREE.WebGLRenderer({ canvas: gato3dCanvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(164, 126, false);
+    renderer.setSize(176, 136, false);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(34, 164 / 126, 0.1, 40);
-    camera.position.set(0.35, 1.35, 5.2);
-    camera.lookAt(0, 0.85, 0);
+    const camera = new THREE.PerspectiveCamera(34, 176 / 136, 0.1, 40);
+    camera.position.set(0.28, 1.32, 5.25);
+    camera.lookAt(0, 0.84, 0);
 
-    scene.add(new THREE.AmbientLight(0xfff5f8, 1.15));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.45);
-    dirLight.position.set(3, 5, 4);
-    scene.add(dirLight);
-    const rimLight = new THREE.DirectionalLight(0xffb8d2, 0.65);
-    rimLight.position.set(-4, 2, -2);
-    scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xfff5f8, 1.24));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.45); dirLight.position.set(3, 5, 4); scene.add(dirLight);
+    const rimLight = new THREE.DirectionalLight(0xffb8d2, 0.7); rimLight.position.set(-4, 2, -2); scene.add(rimLight);
 
-    const matPelo = new THREE.MeshStandardMaterial({ color: 0x333740, roughness: 0.78, metalness: 0.05 });
-    const matCinza = new THREE.MeshStandardMaterial({ color: 0x7a818e, roughness: 0.84 });
-    const matBranco = new THREE.MeshStandardMaterial({ color: 0xf4f5f7, roughness: 0.72 });
-    const matOrelha = new THREE.MeshStandardMaterial({ color: 0xf2a7bd, roughness: 0.6 });
-    const matOlho = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x451a03, roughness: 0.25 });
-    const matPupila = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.2 });
+    const texPelo = criarTexturaPelo("#3a3e48", "rgba(120,128,145,0.28)");
+    const texBranco = criarTexturaPelo("#f8fafc", "rgba(226,232,240,0.45)");
 
-    const gatoRoot = new THREE.Group();
-    scene.add(gatoRoot);
+    const matPelo = new THREE.MeshStandardMaterial({ map: texPelo, roughness: 0.92 });
+    const matCinza = new THREE.MeshStandardMaterial({ color: 0x858d9c, roughness: 0.92 });
+    const matBranco = new THREE.MeshStandardMaterial({ map: texBranco, roughness: 0.88 });
+    const matOrelha = new THREE.MeshStandardMaterial({ color: 0xf6a8c0, roughness: 0.65 });
+    const matOlho = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x451a03, roughness: 0.22 });
+    const matPupila = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.18 });
+    const matLingua = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.45 });
+    const matBochecha = new THREE.MeshStandardMaterial({ color: 0xff8fab, roughness: 0.7 });
 
-    const corpoGroup = new THREE.Group();
-    corpoGroup.position.set(0, 0.86, 0);
-    gatoRoot.add(corpoGroup);
+    const gatoRoot = new THREE.Group(); scene.add(gatoRoot);
+    const corpoGroup = new THREE.Group(); corpoGroup.position.set(0, 0.86, 0); gatoRoot.add(corpoGroup);
 
-    const tronco = new THREE.Mesh(new THREE.SphereGeometry(0.66, 24, 20), matPelo);
-    tronco.scale.set(1.42, 0.84, 0.82);
+    const tronco = new THREE.Mesh(new THREE.SphereGeometry(0.7, 26, 22), matPelo);
+    tronco.scale.set(1.32, 0.94, 0.92);
     corpoGroup.add(tronco);
 
-    const peito = new THREE.Mesh(new THREE.SphereGeometry(0.45, 20, 16), matBranco);
-    peito.position.set(0.62, -0.04, 0);
-    peito.scale.set(0.75, 0.85, 0.88);
-    corpoGroup.add(peito);
+    const juba = new THREE.Mesh(new THREE.SphereGeometry(0.52, 22, 18), matBranco);
+    juba.position.set(0.62, 0.02, 0); juba.scale.set(0.78, 0.98, 0.98);
+    corpoGroup.add(juba);
 
-    const mancha = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 14), matCinza);
-    mancha.position.set(-0.22, 0.24, 0.34);
-    mancha.scale.set(1.2, 0.6, 0.45);
-    corpoGroup.add(mancha);
-
-    const cabecaGroup = new THREE.Group();
-    cabecaGroup.position.set(0.92, 0.46, 0);
-    corpoGroup.add(cabecaGroup);
-
-    const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.47, 24, 20), matPelo);
-    cabeca.scale.set(1.06, 0.96, 0.98);
+    const cabecaGroup = new THREE.Group(); cabecaGroup.position.set(0.88, 0.48, 0); corpoGroup.add(cabecaGroup);
+    const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.52, 26, 22), matPelo);
+    cabeca.scale.set(1.04, 1.02, 1.06);
     cabecaGroup.add(cabeca);
 
-    const focinho = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 14), matBranco);
-    focinho.position.set(0.36, -0.1, 0);
-    focinho.scale.set(0.95, 0.72, 1.05);
-    cabecaGroup.add(focinho);
+    const bochechaE = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), matBranco);
+    bochechaE.position.set(0.26, -0.14, 0.34);
+    const bochechaD = bochechaE.clone(); bochechaD.position.z = -0.34;
+    const focinho = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 14), matBranco);
+    focinho.position.set(0.42, -0.12, 0); focinho.scale.set(0.86, 0.68, 0.98);
+    const blushE = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), matBochecha);
+    blushE.position.set(0.32, -0.05, 0.43); blushE.scale.set(0.6, 0.5, 0.4);
+    const blushD = blushE.clone(); blushD.position.z = -0.43;
+    cabecaGroup.add(bochechaE, bochechaD, focinho, blushE, blushD);
 
-    const orelhaGeo = new THREE.ConeGeometry(0.18, 0.38, 12);
-    const orelhaE = new THREE.Mesh(orelhaGeo, matPelo);
-    orelhaE.position.set(0.02, 0.48, 0.24); orelhaE.rotation.set(0.25, 0, -0.18);
-    const orelhaD = new THREE.Mesh(orelhaGeo, matPelo);
-    orelhaD.position.set(0.02, 0.48, -0.24); orelhaD.rotation.set(-0.25, 0, -0.18);
-    const orelhaInE = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 10), matOrelha);
-    orelhaInE.position.set(0.06, 0.44, 0.22); orelhaInE.rotation.set(0.25, 0, -0.18);
-    const orelhaInD = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.22, 10), matOrelha);
-    orelhaInD.position.set(0.06, 0.44, -0.22); orelhaInD.rotation.set(-0.25, 0, -0.18);
+    const lingua = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.14, 6, 8), matLingua);
+    lingua.position.set(0.51, -0.2, 0); lingua.rotation.z = Math.PI / 3; lingua.scale.set(0, 0, 0);
+    cabecaGroup.add(lingua);
+
+    const orelhaGeo = new THREE.ConeGeometry(0.21, 0.4, 14);
+    const orelhaE = new THREE.Mesh(orelhaGeo, matPelo); orelhaE.position.set(0.02, 0.51, 0.25); orelhaE.rotation.set(0.24, 0, -0.18);
+    const orelhaD = new THREE.Mesh(orelhaGeo, matPelo); orelhaD.position.set(0.02, 0.51, -0.25); orelhaD.rotation.set(-0.24, 0, -0.18);
+    const orelhaInE = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), matOrelha); orelhaInE.position.set(0.06, 0.47, 0.23); orelhaInE.rotation.set(0.24, 0, -0.18);
+    const orelhaInD = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), matOrelha); orelhaInD.position.set(0.06, 0.47, -0.23); orelhaInD.rotation.set(-0.24, 0, -0.18);
     cabecaGroup.add(orelhaE, orelhaD, orelhaInE, orelhaInD);
 
-    const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), matOlho);
-    olhoE.position.set(0.37, 0.08, 0.2);
-    const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.095, 14, 12), matOlho);
-    olhoD.position.set(0.37, 0.08, -0.2);
-    const pupilaE = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), matPupila);
-    pupilaE.position.set(0.44, 0.08, 0.21); pupilaE.scale.set(0.6, 1.3, 0.8);
-    const pupilaD = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), matPupila);
-    pupilaD.position.set(0.44, 0.08, -0.21); pupilaD.scale.set(0.6, 1.3, 0.8);
+    const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), matOlho); olhoE.position.set(0.39, 0.1, 0.22);
+    const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), matOlho); olhoD.position.set(0.39, 0.1, -0.22);
+    const pupilaE = new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 10), matPupila); pupilaE.position.set(0.47, 0.1, 0.23); pupilaE.scale.set(0.65, 1.25, 0.85);
+    const pupilaD = new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 10), matPupila); pupilaD.position.set(0.47, 0.1, -0.23); pupilaD.scale.set(0.65, 1.25, 0.85);
     cabecaGroup.add(olhoE, olhoD, pupilaE, pupilaD);
 
-    const bigodeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
-    [-0.12, 0, 0.12].forEach((off, idx) => {
-      const bE = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.44, 6), bigodeMat);
-      bE.rotation.z = Math.PI / 2 + off; bE.position.set(0.4, -0.11 + idx * 0.03, 0.25);
-      const bD = bE.clone(); bD.position.z = -0.25;
-      cabecaGroup.add(bE, bD);
-    });
-
     function criarPata(x, z, mat) {
-      const pivo = new THREE.Group();
-      pivo.position.set(x, -0.28, z);
-      const perna = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.36, 6, 10), mat);
-      perna.position.y = -0.22;
-      pivo.add(perna);
-      corpoGroup.add(pivo);
-      return pivo;
+      const pivo = new THREE.Group(); pivo.position.set(x, -0.3, z);
+      const perna = new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.34, 8, 12), mat); perna.position.y = -0.2;
+      const almofada = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), matOrelha); almofada.position.set(0.04, -0.36, 0); almofada.scale.set(1.1, 0.5, 0.9);
+      pivo.add(perna, almofada); corpoGroup.add(pivo); return pivo;
     }
-    const pataFE = criarPata(0.56, 0.25, matBranco);
-    const pataFD = criarPata(0.56, -0.25, matCinza);
-    const pataTE = criarPata(-0.54, 0.25, matCinza);
-    const pataTD = criarPata(-0.54, -0.25, matPelo);
+    const pataFE = criarPata(0.52, 0.28, matBranco);
+    const pataFD = criarPata(0.52, -0.28, matCinza);
+    const pataTE = criarPata(-0.5, 0.28, matCinza);
+    const pataTD = criarPata(-0.5, -0.28, matPelo);
 
     const caudaSegments = [];
     let paiCauda = corpoGroup;
     for (let i = 0; i < 6; i++) {
       const seg = new THREE.Group();
-      if (i === 0) seg.position.set(-0.86, 0.14, 0);
-      else seg.position.set(-0.24, 0.06, 0);
-      const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.11 - i * 0.01, 0.18, 6, 8), i % 2 === 0 ? matPelo : matCinza);
-      mesh.rotation.z = Math.PI / 2.4;
-      mesh.position.set(-0.11, 0.03, 0);
-      seg.add(mesh);
-      paiCauda.add(seg);
-      caudaSegments.push(seg);
-      paiCauda = seg;
+      seg.position.set(i === 0 ? -0.82 : -0.23, i === 0 ? 0.14 : 0.06, 0);
+      const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.145 - i * 0.012, 0.19, 8, 10), i % 2 === 0 ? matPelo : matCinza);
+      mesh.rotation.z = Math.PI / 2.4; mesh.position.set(-0.11, 0.03, 0);
+      seg.add(mesh); paiCauda.add(seg); caudaSegments.push(seg); paiCauda = seg;
     }
 
     const clock = new THREE.Clock();
@@ -1179,34 +1243,66 @@
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
 
+      const horaDormir = estaNaHoraDeDormirNoite();
+      if (horaDormir && estadoGato !== "dormindo_caminha" && estadoGato !== "indo_caminha" && estadoGato !== "raiva" && estadoGato !== "comendo") {
+        irParaCaminha("noite");
+      }
+
       if (!petPainel.classList.contains("aberto")) {
         timerEstado -= dt;
         if (estadoGato === "andando") {
-          const maxX = Math.max(30, window.innerWidth - 184);
-          const vel = pet.humor < 45 ? 36 : 74;
+          const maxX = Math.max(40, window.innerWidth - 190);
+          const vel = pet.humor < 45 ? 34 : 68;
           posX += direcao * vel * dt;
+          energia = Math.max(0, energia - dt * 1.1);
           if (posX >= maxX) { posX = maxX; direcao = -1; }
           if (posX <= 12) { posX = 12; direcao = 1; }
           gato3dWrap.style.left = `${posX}px`;
-          if (timerEstado <= 0) {
+
+          if (energia <= 18) {
+            irParaCaminha("cansaco");
+          } else if (timerEstado <= 0) {
             const r = Math.random();
-            if (r < 0.26) { estadoGato = "farejando"; timerEstado = 2.0; petFala.textContent = "Farejando algo interessante... 🐾"; }
-            else if (r < 0.42) { estadoGato = "espreguicando"; timerEstado = 1.6; petFala.textContent = "Espreguiçando... aaah ♡"; }
-            else if (r < 0.54 && pet.humor > 60) { estadoGato = "cochilando"; timerEstado = 4.2; petFala.textContent = "Zzz... cochilinho real 😴"; }
-            else { timerEstado = 2.6 + Math.random() * 2.5; }
+            if (r < 0.22) { estadoGato = "olhando_tela"; timerEstado = 2.6; petFala.textContent = "Oi! Tô olhando você aí 👀♡"; }
+            else if (r < 0.42) { estadoGato = "lambendo_pata"; timerEstado = 3.0; petFala.textContent = "Lambendo a patinha... banho de gato 🐾"; }
+            else if (r < 0.58) { estadoGato = "farejando"; timerEstado = 2.0; petFala.textContent = "Farejando o ar... 🐾"; }
+            else if (r < 0.72) { estadoGato = "espreguicando"; timerEstado = 1.6; petFala.textContent = "Espreguiçando... aaah ♡"; }
+            else if (r < 0.84) { irParaCaminha("cansaco"); }
+            else { timerEstado = 2.5 + Math.random() * 2.5; }
           }
-        } else if ((estadoGato === "farejando" || estadoGato === "espreguicando" || estadoGato === "cochilando") && timerEstado <= 0) {
+        } else if (estadoGato === "indo_caminha") {
+          const alvoCamaX = getPosCaminhaX();
+          direcao = alvoCamaX >= posX ? 1 : -1;
+          posX += direcao * 86 * dt;
+          gato3dWrap.style.left = `${posX}px`;
+          if (Math.abs(posX - alvoCamaX) <= 10) {
+            posX = alvoCamaX;
+            gato3dWrap.style.left = `${posX}px`;
+            estadoGato = "dormindo_caminha";
+            timerEstado = horaDormir ? 999999 : 9.5;
+            petFala.textContent = horaDormir ? "Zzz... dormindo até às 5h 🌙" : "Zzz... cochilinho na caminha 😴";
+            soltarParticula("💤");
+          }
+        } else if (estadoGato === "dormindo_caminha") {
+          energia = Math.min(100, energia + dt * 6.5);
+          if (!horaDormir && timerEstado <= 0) {
+            estadoGato = "espreguicando";
+            timerEstado = 1.8;
+            petFala.textContent = "Acordei! Que soneca boa ♡";
+            soltarParticula("✨");
+          }
+        } else if (timerEstado <= 0 && estadoGato !== "raiva" && estadoGato !== "comendo" && estadoGato !== "perseguindo" && estadoGato !== "carinho") {
           estadoGato = "andando"; timerEstado = 3.0;
         }
       }
 
-      const alvoYaw = direcao === 1 ? 0 : Math.PI;
+      const alvoYaw = estadoGato === "olhando_tela" ? 0.42 : (direcao === 1 ? 0 : Math.PI);
       gatoRoot.rotation.y += (alvoYaw - gatoRoot.rotation.y) * Math.min(1, dt * 8);
 
-      const respiracao = Math.sin(t * 2.6) * 0.03;
+      const respiracao = Math.sin(t * (estadoGato === "dormindo_caminha" ? 1.5 : 2.6)) * 0.035;
       corpoGroup.scale.set(1 + respiracao, 1 - respiracao * 0.5, 1 + respiracao);
 
-      const andando = estadoGato === "andando" || estadoGato === "perseguindo";
+      const andando = estadoGato === "andando" || estadoGato === "perseguindo" || estadoGato === "indo_caminha";
       const passoFreq = estadoGato === "perseguindo" ? 15 : 9;
       const ampPata = andando ? 0.52 : 0.05;
       pataFE.rotation.z = Math.sin(t * passoFreq) * ampPata;
@@ -1214,22 +1310,33 @@
       pataTE.rotation.z = Math.sin(t * passoFreq + Math.PI) * ampPata;
       pataTD.rotation.z = Math.sin(t * passoFreq) * ampPata;
 
-      const piscar = Math.sin(t * 1.15) > 0.985 || estadoGato === "cochilando" || estadoGato === "carinho";
-      const escalaOlhoY = piscar ? 0.14 : 1;
-      olhoE.scale.y = escalaOlhoY; olhoD.scale.y = escalaOlhoY;
+      const piscar = Math.sin(t * 1.15) > 0.985 || estadoGato === "dormindo_caminha" || estadoGato === "carinho";
+      olhoE.scale.y = piscar ? 0.14 : 1; olhoD.scale.y = piscar ? 0.14 : 1;
 
       let cabecaPitch = apontarY * -0.18;
       let cabecaYaw = apontarX * 0.25;
       corpoGroup.position.y = 0.86;
+      gatoRoot.rotation.z = 0;
+      let linguaEscala = 0;
+
+      if (estadoGato === "olhando_tela") {
+        cabecaYaw = apontarX * 0.32;
+        cabecaPitch = apontarY * -0.22;
+      } else if (estadoGato === "lambendo_pata") {
+        pataFE.rotation.z = 1.25; pataFE.position.y = -0.06;
+        cabecaPitch = 0.42; cabecaYaw = 0.14;
+        linguaEscala = 0.4 + ((Math.sin(t * 11) + 1) * 0.5) * 0.85;
+      } else {
+        pataFE.position.y = -0.3;
+      }
 
       if (estadoGato === "farejando") { cabecaPitch = 0.34; cabecaYaw = Math.sin(t * 7) * 0.28; }
       else if (estadoGato === "espreguicando") { corpoGroup.position.y = 0.72; cabecaPitch = 0.42; pataFE.rotation.z = 0.95; pataFD.rotation.z = 0.95; }
-      else if (estadoGato === "cochilando") { corpoGroup.position.y = 0.64; cabecaPitch = 0.28; }
-      else if (estadoGato === "comendo") { cabecaPitch = 0.56 + Math.sin(t * 18) * 0.14; }
+      else if (estadoGato === "dormindo_caminha") { corpoGroup.position.y = 0.52; gatoRoot.rotation.z = 0.16; cabecaPitch = 0.34; }
+      else if (estadoGato === "comendo") { cabecaPitch = 0.56 + Math.sin(t * 18) * 0.14; linguaEscala = 0.6; }
       else if (estadoGato === "carinho") { carinhoTimer = Math.max(0, carinhoTimer - dt); cabecaPitch = 0.16; cabecaYaw = Math.sin(t * 6) * 0.22; corpoGroup.position.y = 0.9 + Math.abs(Math.sin(t * 7)) * 0.08; }
       else if (estadoGato === "raiva") {
-        cabecaPitch = -0.12;
-        cabecaYaw = Math.sin(t * 28) * 0.16;
+        cabecaPitch = -0.12; cabecaYaw = Math.sin(t * 28) * 0.16;
         if (ataqueBatidaTimer > 0) {
           ataqueBatidaTimer = Math.max(0, ataqueBatidaTimer - dt * 3.5);
           pataFE.rotation.z = 1.25 * ataqueBatidaTimer;
@@ -1237,22 +1344,26 @@
         }
       }
 
+      lingua.scale.set(linguaEscala, linguaEscala, linguaEscala);
       cabecaGroup.rotation.z += (cabecaPitch - cabecaGroup.rotation.z) * Math.min(1, dt * 10);
       cabecaGroup.rotation.y += (cabecaYaw - cabecaGroup.rotation.y) * Math.min(1, dt * 10);
 
       const caudaAmp = estadoGato === "raiva" ? 0.34 : estadoGato === "carinho" ? 0.24 : 0.14;
       const caudaFreq = estadoGato === "raiva" ? 13 : 4.2;
-      caudaSegments.forEach((seg, idx) => {
-        seg.rotation.z = (idx === 0 ? 0.48 : 0.12) + Math.sin(t * caudaFreq - idx * 0.55) * caudaAmp;
-      });
+      caudaSegments.forEach((seg, idx) => { seg.rotation.z = (idx === 0 ? 0.48 : 0.12) + Math.sin(t * caudaFreq - idx * 0.55) * caudaAmp; });
 
       renderer.render(scene, camera);
+      caminhaRenderer.render(caminhaScene, caminhaCam);
     }
 
-    aplicarDecaimentoPet();
-    renderPet();
-    atualizarBotoesRaiva();
-    setInterval(() => { aplicarDecaimentoPet(); renderPet(); }, 60000);
+    aplicarDecaimentoPet(); renderPet(); atualizarBotoesRaiva();
+    if (estaNaHoraDeDormirNoite()) irParaCaminha("noite");
+    setInterval(() => {
+      aplicarDecaimentoPet(); renderPet();
+      if (estaNaHoraDeDormirNoite() && estadoGato !== "dormindo_caminha" && estadoGato !== "indo_caminha" && estadoGato !== "raiva") {
+        irParaCaminha("noite");
+      }
+    }, 60000);
     loop3D();
 
     carregarEstado(true);
