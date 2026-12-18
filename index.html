@@ -155,6 +155,7 @@
       font-weight: 600;
       color: var(--rose-deep);
       margin-bottom: 14px;
+      word-break: break-word;
     }
 
     .status.erro { color: #b91c1c; }
@@ -361,15 +362,16 @@
 
     let estado = { capa_url: null, fotos: [] };
     let abaAtual = "momentos";
+    let operacaoEmAndamento = false;
 
     function normalizarFoto(item) {
       if (typeof item === "string") {
         return { url: item, data: "", categoria: "momentos" };
       }
       return {
-        url: item.url || "",
-        data: item.data || "",
-        categoria: item.categoria || "momentos"
+        url: item && item.url ? item.url : "",
+        data: item && item.data ? item.data : "",
+        categoria: item && item.categoria ? item.categoria : "momentos"
       };
     }
 
@@ -388,6 +390,7 @@
     }
 
     function setOcupado(ocupado) {
+      operacaoEmAndamento = ocupado;
       ["btnAdicionar", "btnTrocarCapa", "btnRestaurarCapa", "btnAtualizar"].forEach((id) => {
         document.getElementById(id).disabled = ocupado;
       });
@@ -427,9 +430,27 @@
       });
     }
 
+    async function extrairErroResposta(res, fallback) {
+      try {
+        const texto = await res.text();
+        if (!texto) return `${fallback} (HTTP ${res.status})`;
+        try {
+          const json = JSON.parse(texto);
+          const detalhe = json.message || json.error || texto;
+          return `${detalhe} (HTTP ${res.status})`;
+        } catch (_) {
+          return `${texto.slice(0, 120)} (HTTP ${res.status})`;
+        }
+      } catch (_) {
+        return `${fallback} (HTTP ${res.status})`;
+      }
+    }
+
     async function uploadImagem(blob, pasta) {
       const nome = `${pasta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${nome}`, {
+      const endpoint = `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${nome}`;
+
+      let res = await fetch(endpoint, {
         method: "POST",
         headers: {
           apikey: SUPABASE_ANON_KEY,
@@ -439,20 +460,40 @@
         },
         body: blob
       });
-      if (!res.ok) throw new Error("Falha ao enviar foto para o Storage.");
+
+      if (!res.ok && (res.status === 400 || res.status === 403)) {
+        res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Content-Type": "image/jpeg"
+          },
+          body: blob
+        });
+      }
+
+      if (!res.ok) {
+        throw new Error(await extrairErroResposta(res, "Falha ao enviar foto para o Storage"));
+      }
+
       return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nome}`;
     }
 
     async function carregarEstado(silencioso = false) {
+      if (silencioso && operacaoEmAndamento) return;
       try {
         const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`;
         const res = await fetch(url, {
           headers: {
             apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            "Cache-Control": "no-cache"
           }
         });
-        if (!res.ok) throw new Error("Erro ao carregar álbum.");
+        if (!res.ok) {
+          throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
+        }
         const rows = await res.json();
         if (rows && rows[0]) {
           estado = {
@@ -483,7 +524,9 @@
           updated_at: new Date().toISOString()
         })
       });
-      if (!res.ok) throw new Error("Erro ao salvar álbum na nuvem.");
+      if (!res.ok) {
+        throw new Error(await extrairErroResposta(res, "Erro ao salvar álbum na nuvem"));
+      }
     }
 
     function trocarAba(novaAba) {
@@ -638,31 +681,38 @@
       if (!files.length) return;
       setOcupado(true);
       setStatus(`Enviando ${files.length} foto(s)...`);
+
+      const categoriaDestino = abaAtual;
       let okCount = 0;
+      let ultimoErro = "";
       const dataHoje = formatarDataHoje();
 
       for (const file of files) {
         try {
           const blob = await comprimirBlob(file, 1080, 0.78);
-          const url = await uploadImagem(blob, abaAtual);
+          const url = await uploadImagem(blob, categoriaDestino);
           estado.fotos.unshift({
             url,
             data: dataHoje,
-            categoria: abaAtual
+            categoria: categoriaDestino
           });
           okCount += 1;
-        } catch (_) {}
+        } catch (err) {
+          ultimoErro = err && err.message ? err.message : "Falha ao enviar foto.";
+        }
       }
 
       try {
-        if (okCount > 0) await salvarEstado();
-        renderTudo();
-        setStatus(
-          okCount
-            ? `${okCount} foto(s) salva(s) em ${abaAtual === "momentos" ? "Momentos" : "Notícias"} ♡`
-            : "Não foi possível enviar as fotos.",
-          !okCount
-        );
+        if (okCount > 0) {
+          await salvarEstado();
+          renderTudo();
+          setStatus(
+            `${okCount} foto(s) salva(s) em ${categoriaDestino === "momentos" ? "Momentos" : "Notícias"} ♡`
+          );
+        } else {
+          renderTudo();
+          setStatus(ultimoErro || "Não foi possível enviar as fotos.", true);
+        }
       } catch (err) {
         setStatus(err.message || "Erro ao salvar.", true);
       } finally {
