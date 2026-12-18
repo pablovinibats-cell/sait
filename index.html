@@ -366,13 +366,14 @@
     let operacaoEmAndamento = false;
 
     function buildHeaders(extra = {}) {
+      const jwt = (SUPABASE_JWT_KEY || "").trim();
+      const apiKey = jwt.startsWith("eyJ") ? jwt : SUPABASE_ANON_KEY;
       const headers = {
-        apikey: SUPABASE_ANON_KEY,
+        apikey: apiKey,
         ...extra
       };
-      const bearer = SUPABASE_JWT_KEY || (SUPABASE_ANON_KEY.startsWith("eyJ") ? SUPABASE_ANON_KEY : "");
-      if (bearer) {
-        headers.Authorization = `Bearer ${bearer}`;
+      if (apiKey.startsWith("eyJ")) {
+        headers.Authorization = `Bearer ${apiKey}`;
       }
       return headers;
     }
