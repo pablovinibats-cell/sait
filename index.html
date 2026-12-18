@@ -343,6 +343,8 @@
   <script>
     const SUPABASE_URL = "https://ivveznnersyhpskmqjxg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_h0E0q41pK60o5LQX1MXLfQ_gwHcpFc5";
+    // Opcional: preencha apenas se o Storage exigir um JWT clássico (eyJ...)
+    const SUPABASE_JWT_KEY = "";
     const BUCKET = "album";
     const ALBUM_ID = "nosso-album";
     const CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
@@ -363,6 +365,18 @@
     let estado = { capa_url: null, fotos: [] };
     let abaAtual = "momentos";
     let operacaoEmAndamento = false;
+
+    function buildHeaders(extra = {}) {
+      const headers = {
+        apikey: SUPABASE_ANON_KEY,
+        ...extra
+      };
+      const bearer = SUPABASE_JWT_KEY || (SUPABASE_ANON_KEY.startsWith("eyJ") ? SUPABASE_ANON_KEY : "");
+      if (bearer) {
+        headers.Authorization = `Bearer ${bearer}`;
+      }
+      return headers;
+    }
 
     function normalizarFoto(item) {
       if (typeof item === "string") {
@@ -452,23 +466,19 @@
 
       let res = await fetch(endpoint, {
         method: "POST",
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        headers: buildHeaders({
           "Content-Type": "image/jpeg",
           "x-upsert": "true"
-        },
+        }),
         body: blob
       });
 
       if (!res.ok && (res.status === 400 || res.status === 403)) {
         res = await fetch(endpoint, {
           method: "POST",
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          headers: buildHeaders({
             "Content-Type": "image/jpeg"
-          },
+          }),
           body: blob
         });
       }
@@ -485,11 +495,7 @@
       try {
         const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`;
         const res = await fetch(url, {
-          headers: {
-            apikey: SUPABASE_ANON_KEY,
-            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-            "Cache-Control": "no-cache"
-          }
+          headers: buildHeaders({ "Cache-Control": "no-cache" })
         });
         if (!res.ok) {
           throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
@@ -512,12 +518,10 @@
       const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}`;
       const res = await fetch(url, {
         method: "PATCH",
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+        headers: buildHeaders({
           "Content-Type": "application/json",
           Prefer: "return=minimal"
-        },
+        }),
         body: JSON.stringify({
           capa_url: estado.capa_url,
           fotos: estado.fotos,
