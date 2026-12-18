@@ -1008,7 +1008,6 @@
           return;
         }
         const rect = gato3dWrap.getBoundingClientRect();
-        // Alinha os trincados exatamente na frente do rosto/patas do gato
         const alvoX = Math.max(54, Math.min(window.innerWidth - 54, rect.left + rect.width * 0.5 + (Math.random() * 44 - 22)));
         const alvoY = Math.max(76, Math.min(window.innerHeight - 54, rect.top + rect.height * 0.58 + (Math.random() * 26 - 13)));
         arranhaoPulso = 1.0;
@@ -1117,12 +1116,12 @@
       const ctx = c.getContext("2d");
       ctx.fillStyle = baseHex;
       ctx.fillRect(0, 0, 128, 128);
-      for (let i = 0; i < 650; i++) {
+      for (let i = 0; i < 550; i++) {
         const x = Math.random() * 128;
         const y = Math.random() * 128;
-        const len = 4 + Math.random() * 9;
-        ctx.strokeStyle = Math.random() > 0.35 ? manchaHex : "rgba(255,255,255,0.14)";
-        ctx.lineWidth = 1.2;
+        const len = 4 + Math.random() * 8;
+        ctx.strokeStyle = Math.random() > 0.4 ? manchaHex : "rgba(255,255,255,0.12)";
+        ctx.lineWidth = 1.1;
         ctx.beginPath();
         ctx.moveTo(x, y);
         ctx.lineTo(x + (Math.random() - 0.5) * 3, y + len);
@@ -1159,7 +1158,7 @@
     caminhaGroup.add(bordaCama, almofadaCama);
     caminhaScene.add(caminhaGroup);
 
-    /* === CENA THREE.JS DO GATO 3D FOFINHO === */
+    /* === CENA THREE.JS DO GATO 3D (REFERÊNCIA + PRETO + LACINHO + COLEIRA HELLO KITTY) === */
     const renderer = new THREE.WebGLRenderer({ canvas: gato3dCanvas, alpha: true, antialias: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(176, 136, false);
@@ -1169,82 +1168,145 @@
     camera.position.set(0.28, 1.32, 5.25);
     camera.lookAt(0, 0.84, 0);
 
-    scene.add(new THREE.AmbientLight(0xfff5f8, 1.24));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.45); dirLight.position.set(3, 5, 4); scene.add(dirLight);
-    const rimLight = new THREE.DirectionalLight(0xffb8d2, 0.7); rimLight.position.set(-4, 2, -2); scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xfff5f8, 1.28));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.42); dirLight.position.set(3, 5, 4); scene.add(dirLight);
+    const rimLight = new THREE.DirectionalLight(0xffb8d2, 0.65); rimLight.position.set(-4, 2, -2); scene.add(rimLight);
 
-    const texPelo = criarTexturaPelo("#3a3e48", "rgba(120,128,145,0.28)");
-    const texBranco = criarTexturaPelo("#f8fafc", "rgba(226,232,240,0.45)");
+    const texBranco = criarTexturaPelo("#fcfcfd", "rgba(218,224,235,0.35)");
+    const texPreto = criarTexturaPelo("#1c1d22", "rgba(70,74,85,0.22)");
 
-    const matPelo = new THREE.MeshStandardMaterial({ map: texPelo, roughness: 0.92 });
-    const matCinza = new THREE.MeshStandardMaterial({ color: 0x858d9c, roughness: 0.92 });
     const matBranco = new THREE.MeshStandardMaterial({ map: texBranco, roughness: 0.88 });
-    const matOrelha = new THREE.MeshStandardMaterial({ color: 0xf6a8c0, roughness: 0.65 });
-    const matOlho = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0x451a03, roughness: 0.22 });
-    const matPupila = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.18 });
+    const matPreto = new THREE.MeshStandardMaterial({ map: texPreto, roughness: 0.86 });
+    const matOrelhaRosa = new THREE.MeshStandardMaterial({ color: 0xf497b6, roughness: 0.65 });
+    const matOlho = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.2 });
+    const matBrilhoOlho = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.1 });
     const matLingua = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.45 });
-    const matBochecha = new THREE.MeshStandardMaterial({ color: 0xff8fab, roughness: 0.7 });
+    const matColeira = new THREE.MeshStandardMaterial({ color: 0xff5d8f, roughness: 0.45 });
+    const matLaco = new THREE.MeshStandardMaterial({ color: 0xff75a0, roughness: 0.4 });
+    const matVermelho = new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.35 });
+    const matDourado = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.35, roughness: 0.3 });
 
     const gatoRoot = new THREE.Group(); scene.add(gatoRoot);
     const corpoGroup = new THREE.Group(); corpoGroup.position.set(0, 0.86, 0); gatoRoot.add(corpoGroup);
 
-    const tronco = new THREE.Mesh(new THREE.SphereGeometry(0.7, 26, 22), matPelo);
+    // Tronco branco
+    const tronco = new THREE.Mesh(new THREE.SphereGeometry(0.7, 26, 22), matBranco);
     tronco.scale.set(1.32, 0.94, 0.92);
     corpoGroup.add(tronco);
 
-    const juba = new THREE.Mesh(new THREE.SphereGeometry(0.52, 22, 18), matBranco);
-    juba.position.set(0.62, 0.02, 0); juba.scale.set(0.78, 0.98, 0.98);
-    corpoGroup.add(juba);
+    // Coleira rosa com pingente da Hello Kitty
+    const coleiraGroup = new THREE.Group();
+    coleiraGroup.position.set(0.58, 0.24, 0);
+    coleiraGroup.rotation.z = -0.34;
+    const coleiraAro = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.068, 12, 26), matColeira);
+    coleiraAro.rotation.x = Math.PI / 2;
+    coleiraGroup.add(coleiraAro);
 
+    const pingenteHK = new THREE.Group();
+    pingenteHK.position.set(0.35, -0.09, 0);
+    pingenteHK.rotation.y = Math.PI / 2;
+    const hkArgola = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.016, 8, 16), matDourado);
+    hkArgola.position.set(0, 0.14, 0);
+    const hkCabeca = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), matBranco);
+    hkCabeca.scale.set(1.22, 0.95, 0.65);
+    const hkOrelhaE = new THREE.Mesh(new THREE.ConeGeometry(0.042, 0.085, 8), matBranco);
+    hkOrelhaE.position.set(-0.085, 0.085, 0); hkOrelhaE.rotation.z = 0.42;
+    const hkOrelhaD = hkOrelhaE.clone();
+    hkOrelhaD.position.x = 0.085; hkOrelhaD.rotation.z = -0.42;
+    const hkLaco = new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 8), matVermelho);
+    hkLaco.position.set(0.075, 0.075, 0.065);
+    const hkOlhoE = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), matOlho);
+    hkOlhoE.position.set(-0.05, -0.01, 0.072);
+    const hkOlhoD = hkOlhoE.clone(); hkOlhoD.position.x = 0.05;
+    const hkNariz = new THREE.Mesh(new THREE.SphereGeometry(0.017, 8, 8), matDourado);
+    hkNariz.position.set(0, -0.032, 0.076);
+    pingenteHK.add(hkArgola, hkCabeca, hkOrelhaE, hkOrelhaD, hkLaco, hkOlhoE, hkOlhoD, hkNariz);
+    coleiraGroup.add(pingenteHK);
+    corpoGroup.add(coleiraGroup);
+
+    // Cabeça branca
     const cabecaGroup = new THREE.Group(); cabecaGroup.position.set(0.88, 0.48, 0); corpoGroup.add(cabecaGroup);
-    const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.52, 26, 22), matPelo);
+    const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.52, 26, 22), matBranco);
     cabeca.scale.set(1.04, 1.02, 1.06);
     cabecaGroup.add(cabeca);
 
-    const bochechaE = new THREE.Mesh(new THREE.SphereGeometry(0.22, 14, 12), matBranco);
-    bochechaE.position.set(0.26, -0.14, 0.34);
-    const bochechaD = bochechaE.clone(); bochechaD.position.z = -0.34;
-    const focinho = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 14), matBranco);
-    focinho.position.set(0.42, -0.12, 0); focinho.scale.set(0.86, 0.68, 0.98);
-    const blushE = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), matBochecha);
-    blushE.position.set(0.32, -0.05, 0.43); blushE.scale.set(0.6, 0.5, 0.4);
-    const blushD = blushE.clone(); blushD.position.z = -0.43;
-    cabecaGroup.add(bochechaE, bochechaD, focinho, blushE, blushD);
+    // Lacinho na cabeça (topo/lateral esquerda da cabeça)
+    const lacoGroup = new THREE.Group();
+    lacoGroup.position.set(0.14, 0.56, 0.24);
+    lacoGroup.rotation.set(0.28, 0.35, -0.2);
+    const lacoE = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 10), matLaco);
+    lacoE.position.set(0, 0, 0.13); lacoE.rotation.x = Math.PI / 2;
+    const lacoD = lacoE.clone();
+    lacoD.position.z = -0.13; lacoD.rotation.x = -Math.PI / 2;
+    const lacoCentro = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), matVermelho);
+    lacoGroup.add(lacoE, lacoD, lacoCentro);
+    cabecaGroup.add(lacoGroup);
 
-    const lingua = new THREE.Mesh(new THREE.CapsuleGeometry(0.058, 0.14, 6, 8), matLingua);
-    lingua.position.set(0.51, -0.2, 0); lingua.rotation.z = Math.PI / 3; lingua.scale.set(0, 0, 0);
-    cabecaGroup.add(lingua);
+    // Mancha de coração preta em volta do olho direito (como na imagem de referência)
+    const coracaoPreto = new THREE.Group();
+    coracaoPreto.position.set(0.41, 0.07, -0.24);
+    coracaoPreto.rotation.y = -Math.PI / 2;
+    const loboE = new THREE.Mesh(new THREE.SphereGeometry(0.115, 14, 12), matPreto);
+    loboE.position.set(-0.072, 0.045, 0);
+    const loboD = loboE.clone(); loboD.position.x = 0.072;
+    const pontaCoracao = new THREE.Mesh(new THREE.ConeGeometry(0.165, 0.2, 14), matPreto);
+    pontaCoracao.rotation.z = Math.PI; pontaCoracao.position.set(0, -0.068, 0);
+    coracaoPreto.add(loboE, loboD, pontaCoracao);
+    cabecaGroup.add(coracaoPreto);
 
+    // Focinho e língua
+    const focinho = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), matBranco);
+    focinho.position.set(0.46, -0.13, 0); focinho.scale.set(0.75, 0.55, 0.85);
+    const nariz = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), matOlho);
+    nariz.position.set(0.515, -0.085, 0);
+    const lingua = new THREE.Mesh(new THREE.CapsuleGeometry(0.054, 0.13, 6, 8), matLingua);
+    lingua.position.set(0.51, -0.19, 0); lingua.rotation.z = Math.PI / 3; lingua.scale.set(0, 0, 0);
+    cabecaGroup.add(focinho, nariz, lingua);
+
+    // Orelhas pretas com interior rosa (como na imagem)
     const orelhaGeo = new THREE.ConeGeometry(0.21, 0.4, 14);
-    const orelhaE = new THREE.Mesh(orelhaGeo, matPelo); orelhaE.position.set(0.02, 0.51, 0.25); orelhaE.rotation.set(0.24, 0, -0.18);
-    const orelhaD = new THREE.Mesh(orelhaGeo, matPelo); orelhaD.position.set(0.02, 0.51, -0.25); orelhaD.rotation.set(-0.24, 0, -0.18);
-    const orelhaInE = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), matOrelha); orelhaInE.position.set(0.06, 0.47, 0.23); orelhaInE.rotation.set(0.24, 0, -0.18);
-    const orelhaInD = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), matOrelha); orelhaInD.position.set(0.06, 0.47, -0.23); orelhaInD.rotation.set(-0.24, 0, -0.18);
+    const orelhaE = new THREE.Mesh(orelhaGeo, matPreto); orelhaE.position.set(0.02, 0.51, 0.25); orelhaE.rotation.set(0.24, 0, -0.18);
+    const orelhaD = new THREE.Mesh(orelhaGeo, matPreto); orelhaD.position.set(0.02, 0.51, -0.25); orelhaD.rotation.set(-0.24, 0, -0.18);
+    const orelhaInE = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), matOrelhaRosa); orelhaInE.position.set(0.06, 0.47, 0.23); orelhaInE.rotation.set(0.24, 0, -0.18);
+    const orelhaInD = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 10), matOrelhaRosa); orelhaInD.position.set(0.06, 0.47, -0.23); orelhaInD.rotation.set(-0.24, 0, -0.18);
     cabecaGroup.add(orelhaE, orelhaD, orelhaInE, orelhaInD);
 
-    const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), matOlho); olhoE.position.set(0.39, 0.1, 0.22);
-    const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.115, 16, 14), matOlho); olhoD.position.set(0.39, 0.1, -0.22);
-    const pupilaE = new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 10), matPupila); pupilaE.position.set(0.47, 0.1, 0.23); pupilaE.scale.set(0.65, 1.25, 0.85);
-    const pupilaD = new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 10), matPupila); pupilaD.position.set(0.47, 0.1, -0.23); pupilaD.scale.set(0.65, 1.25, 0.85);
-    cabecaGroup.add(olhoE, olhoD, pupilaE, pupilaD);
+    // Olhos pretos com brilho
+    const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 14), matOlho); olhoE.position.set(0.41, 0.08, 0.24);
+    const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.105, 16, 14), matOlho); olhoD.position.set(0.41, 0.08, -0.24);
+    const brilhoE = new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 8), matBrilhoOlho); brilhoE.position.set(0.47, 0.12, 0.27);
+    const brilhoD = brilhoE.clone(); brilhoD.position.z = -0.27;
+    cabecaGroup.add(olhoE, olhoD, brilhoE, brilhoD);
 
-    function criarPata(x, z, mat) {
+    // Bigodinhos pretos
+    const bigodeGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.24, 6);
+    const bigodeE1 = new THREE.Mesh(bigodeGeo, matPreto); bigodeE1.position.set(0.44, -0.09, 0.42); bigodeE1.rotation.set(Math.PI / 2 - 0.18, 0, 0.2);
+    const bigodeE2 = new THREE.Mesh(bigodeGeo, matPreto); bigodeE2.position.set(0.43, -0.16, 0.41); bigodeE2.rotation.set(Math.PI / 2 + 0.16, 0, 0.1);
+    const bigodeD1 = bigodeE1.clone(); bigodeD1.position.z = -0.42; bigodeD1.rotation.x = -Math.PI / 2 + 0.18;
+    const bigodeD2 = bigodeE2.clone(); bigodeD2.position.z = -0.41; bigodeD2.rotation.x = -Math.PI / 2 - 0.16;
+    cabecaGroup.add(bigodeE1, bigodeE2, bigodeD1, bigodeD2);
+
+    // Patas brancas com ponta preta (como na imagem)
+    function criarPata(x, z) {
       const pivo = new THREE.Group(); pivo.position.set(x, -0.3, z);
-      const perna = new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.34, 8, 12), mat); perna.position.y = -0.2;
-      const almofada = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), matOrelha); almofada.position.set(0.04, -0.36, 0); almofada.scale.set(1.1, 0.5, 0.9);
-      pivo.add(perna, almofada); corpoGroup.add(pivo); return pivo;
+      const perna = new THREE.Mesh(new THREE.CapsuleGeometry(0.135, 0.34, 8, 12), matBranco); perna.position.y = -0.2;
+      const pontaPreta = new THREE.Mesh(new THREE.SphereGeometry(0.138, 12, 10), matPreto);
+      pontaPreta.position.set(0.03, -0.34, 0); pontaPreta.scale.set(1.08, 0.72, 0.96);
+      pivo.add(perna, pontaPreta); corpoGroup.add(pivo); return pivo;
     }
-    const pataFE = criarPata(0.52, 0.28, matBranco);
-    const pataFD = criarPata(0.52, -0.28, matCinza);
-    const pataTE = criarPata(-0.5, 0.28, matCinza);
-    const pataTD = criarPata(-0.5, -0.28, matPelo);
+    const pataFE = criarPata(0.52, 0.28);
+    const pataFD = criarPata(0.52, -0.28);
+    const pataTE = criarPata(-0.5, 0.28);
+    const pataTD = criarPata(-0.5, -0.28);
 
+    // Cauda branca com ponta preta (como na imagem)
     const caudaSegments = [];
     let paiCauda = corpoGroup;
     for (let i = 0; i < 6; i++) {
       const seg = new THREE.Group();
       seg.position.set(i === 0 ? -0.82 : -0.23, i === 0 ? 0.14 : 0.06, 0);
-      const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.145 - i * 0.012, 0.19, 8, 10), i % 2 === 0 ? matPelo : matCinza);
+      const matSeg = i >= 4 ? matPreto : matBranco;
+      const mesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.145 - i * 0.011, 0.19, 8, 10), matSeg);
       mesh.rotation.z = Math.PI / 2.4; mesh.position.set(-0.11, 0.03, 0);
       seg.add(mesh); paiCauda.add(seg); caudaSegments.push(seg); paiCauda = seg;
     }
@@ -1308,14 +1370,12 @@
         }
       }
 
-      // Câmera frontal alinhada ao centro do gato no modo raiva
       const camTargetZ = estadoGato === "raiva" ? 4.45 : 5.25;
       const camTargetX = estadoGato === "raiva" ? 0.0 : 0.28;
       camera.position.z += (camTargetZ - camera.position.z) * Math.min(1, dt * 8);
       camera.position.x += (camTargetX - camera.position.x) * Math.min(1, dt * 8);
       camera.lookAt(0, 0.84, 0);
 
-      // Frente total para o vidro do celular (-PI/2 aponta +X da cabeça para +Z da câmera)
       const alvoYaw = estadoGato === "raiva"
         ? -Math.PI / 2
         : estadoGato === "olhando_tela"
@@ -1363,11 +1423,9 @@
         arranhaoPulso = Math.max(0, arranhaoPulso - dt * 1.4);
         const faseE = Math.sin(t * 22);
         const faseD = Math.sin(t * 22 + Math.PI * 0.85);
-        // Corpo vibrando contra a frente do celular
         corpoGroup.position.set(Math.sin(t * 48) * 0.03, 0.92 + Math.abs(faseE) * 0.06, 0.16);
         cabecaPitch = 0.08 + Math.sin(t * 16) * 0.06;
         cabecaYaw = Math.sin(t * 8) * 0.08;
-        // Patinhas dianteiras raspando o vidro de cima para baixo na frente do rosto
         pataFE.rotation.set(0.75 + Math.max(0, faseE) * 0.65, 0, 1.05 + faseE * 0.48);
         pataFE.position.set(0.42, 0.02 + faseE * 0.14, 0.44);
         pataFD.rotation.set(0.75 + Math.max(0, faseD) * 0.65, 0, 1.05 + faseD * 0.48);
