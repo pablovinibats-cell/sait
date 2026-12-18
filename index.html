@@ -302,6 +302,43 @@
       text-align: center;
     }
 
+    /* === LINHA / TRILHO DE ESCALADA NA LATERAL === */
+    .linha-lateral-gato {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 66px;
+      width: 4px;
+      z-index: 44;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(227, 93, 138, 0.92) 0px,
+        rgba(227, 93, 138, 0.92) 10px,
+        rgba(255, 255, 255, 0.85) 10px,
+        rgba(255, 255, 255, 0.85) 18px
+      );
+      box-shadow: 0 0 12px rgba(227, 93, 138, 0.55);
+      border-radius: 999px;
+    }
+
+    .linha-lateral-gato.visivel { opacity: 1; }
+    .linha-lateral-gato.topo-ativo::after {
+      content: "🐾";
+      position: absolute;
+      top: 8px;
+      left: -10px;
+      font-size: 1.15rem;
+      animation: pulsarTopo 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulsarTopo {
+      from { transform: scale(0.95) rotate(-8deg); }
+      to { transform: scale(1.2) rotate(12deg); }
+    }
+
     /* === CAMADA DE TRINCADOS NA TELA === */
     .camada-trincados {
       position: fixed;
@@ -347,10 +384,11 @@
       cursor: pointer;
       user-select: none;
       filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22));
-      transition: transform 0.2s ease, bottom 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.2s ease;
     }
 
     .gato-wrap.flip { transform: scaleX(-1); }
+    .gato-wrap.escalando { transform: rotate(90deg) scale(1.04); }
     .gato-wrap.raiva-vidro { transform: scale(1.16) translateY(-10px); }
     .gato-wrap.raiva-vidro.flip { transform: scale(-1.16, 1.16) translateY(-10px); }
 
@@ -378,13 +416,9 @@
       transform: translateX(-50%) translateY(-4px);
     }
 
-    .gato-wrap.flip .balao-gato {
-      transform: translateX(-50%) scaleX(-1);
-    }
-
-    .gato-wrap.flip .balao-gato.visivel {
-      transform: translateX(-50%) translateY(-4px) scaleX(-1);
-    }
+    .gato-wrap.flip .balao-gato { transform: translateX(-50%) scaleX(-1); }
+    .gato-wrap.flip .balao-gato.visivel { transform: translateX(-50%) translateY(-4px) scaleX(-1); }
+    .gato-wrap.escalando .balao-gato { transform: translateX(-50%) rotate(-90deg); }
 
     .gato-svg {
       width: 100%;
@@ -442,6 +476,13 @@
       50% { transform: scale(1.08, 0.92) translateY(5px); }
     }
 
+    @keyframes agitadoPirracento {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg) scale(1.06); }
+      25% { transform: translate(4px, -6px) rotate(7deg) scale(1.1); }
+      50% { transform: translate(-4px, -2px) rotate(-8deg) scale(1.07); }
+      75% { transform: translate(3px, -5px) rotate(6deg) scale(1.11); }
+    }
+
     @keyframes arranharVidro {
       0%, 100% { transform: translate(0, 0) rotate(-4deg); }
       25% { transform: translate(-4px, -5px) rotate(5deg); }
@@ -453,6 +494,8 @@
     .gato-wrap.dormindo .gato-svg { animation: dormirGato 2.2s ease-in-out infinite; }
     .gato-wrap.farejando .gato-svg { animation: farejarGato 0.9s ease-in-out infinite; }
     .gato-wrap.espreguicando .gato-svg { animation: espreguicarGato 1.5s ease-in-out infinite; }
+    .gato-wrap.escalando .gato-svg,
+    .gato-wrap.agitado_topo .gato-svg { animation: agitadoPirracento 0.34s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .gato-svg { animation: arranharVidro 0.24s linear infinite; }
 
     .pata-raspa-e { transform-origin: 51px 104px; transition: transform 0.2s ease; }
@@ -460,19 +503,15 @@
     .cabeca-anim { transform-origin: 68px 66px; transition: transform 0.22s ease; }
     .lingua-gato { opacity: 0; transition: opacity 0.16s ease; }
 
-    .gato-wrap.lambendo .pata-raspa-e {
-      animation: lamberPata 0.72s ease-in-out infinite;
-    }
-    .gato-wrap.lambendo .cabeca-anim {
-      animation: cabecaLamber 0.72s ease-in-out infinite;
-    }
-    .gato-wrap.lambendo .lingua-gato {
-      animation: linguaPiscar 0.72s ease-in-out infinite;
-    }
+    .gato-wrap.lambendo .pata-raspa-e { animation: lamberPata 0.72s ease-in-out infinite; }
+    .gato-wrap.lambendo .cabeca-anim { animation: cabecaLamber 0.72s ease-in-out infinite; }
+    .gato-wrap.lambendo .lingua-gato { animation: linguaPiscar 0.72s ease-in-out infinite; }
+    .gato-wrap.interagindo .pata-raspa-d { animation: patinharSite 0.52s ease-in-out infinite; }
 
-    .gato-wrap.interagindo .pata-raspa-d {
-      animation: patinharSite 0.52s ease-in-out infinite;
-    }
+    .gato-wrap.escalando .pata-raspa-e,
+    .gato-wrap.agitado_topo .pata-raspa-e { animation: rasparE 0.28s ease-in-out infinite; }
+    .gato-wrap.escalando .pata-raspa-d,
+    .gato-wrap.agitado_topo .pata-raspa-d { animation: rasparD 0.28s ease-in-out infinite; }
 
     .gato-wrap.raiva-vidro .pata-raspa-e { animation: rasparE 0.34s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .pata-raspa-d { animation: rasparD 0.34s ease-in-out infinite; }
@@ -707,6 +746,9 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto">
     <img id="lightboxImg" src="" alt="Foto ampliada" />
   </div>
+
+  <!-- Linha lateral de escalada -->
+  <div id="linhaLateralGato" class="linha-lateral-gato" aria-hidden="true"></div>
 
   <!-- Trincados temporários na tela (5s) -->
   <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
@@ -1058,10 +1100,11 @@
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === MASCOTE MIMI + ANIMAÇÕES DE GATO + INTERAÇÃO COM O SITE === */
-    const PET_KEY = "mimi_album_pet_v4";
+    /* === MASCOTE MIMI + 6X AGITADO + ESCALADA NA LINHA + 20s -> 10s CAMINHA === */
+    const PET_KEY = "mimi_album_pet_v5";
     const gatoWrap = document.getElementById("gatoWrap");
     const balaoGato = document.getElementById("balaoGato");
+    const linhaLateralGato = document.getElementById("linhaLateralGato");
     const raboHitbox = document.getElementById("raboHitbox");
     const olhoE = document.getElementById("olhoE");
     const olhoD = document.getElementById("olhoD");
@@ -1088,11 +1131,15 @@
 
     let pet = carregarPet();
     let posX = 16;
+    let posBottom = 8;
     let alvoX = null;
     let direcao = 1;
     let estadoGato = "andando";
     let energia = 88;
     let timerEstado = 2.4;
+    let contadorBrincar = 0;
+    let tempoAgitadoRestante = 0;
+    let timerParticulaAgitado = null;
     let timerRaivaArranhao = null;
     let timerBalao = null;
     let elementoDestaqueAtual = null;
@@ -1171,7 +1218,11 @@
 
     function sincronizarClassesGato() {
       const comRaiva = estadoGato === "raiva";
-      gatoWrap.classList.toggle("flip", direcao === -1 && !comRaiva);
+      const escalando = estadoGato === "escalando";
+      const agitadoTopo = estadoGato === "agitado_topo";
+      gatoWrap.classList.toggle("flip", direcao === -1 && !comRaiva && !escalando && !agitadoTopo);
+      gatoWrap.classList.toggle("escalando", escalando);
+      gatoWrap.classList.toggle("agitado_topo", agitadoTopo);
       gatoWrap.classList.toggle("raiva-vidro", comRaiva);
       gatoWrap.classList.toggle("andando", estadoGato === "andando" || estadoGato === "indo_caminha" || estadoGato === "perseguindo" || estadoGato === "indo_interagir");
       gatoWrap.classList.toggle("dormindo", estadoGato === "dormindo_caminha");
@@ -1179,10 +1230,10 @@
       gatoWrap.classList.toggle("farejando", estadoGato === "farejando");
       gatoWrap.classList.toggle("espreguicando", estadoGato === "espreguicando");
       gatoWrap.classList.toggle("interagindo", estadoGato === "interagindo");
+      linhaLateralGato.classList.toggle("visivel", escalando || agitadoTopo);
+      linhaLateralGato.classList.toggle("topo-ativo", agitadoTopo);
       petBtnPeixe.disabled = comRaiva;
       petBtnLeite.disabled = comRaiva;
-      petBtnNovelo.disabled = comRaiva;
-      petBtnLaser.disabled = comRaiva;
     }
 
     function renderPet() {
@@ -1193,7 +1244,7 @@
       const triste = pet.humor < 45 || pet.fome < 30;
       petFomeBarraWrap.classList.toggle("triste", pet.fome < 40);
       petHumorBarraWrap.classList.toggle("triste", triste);
-      petBadge.classList.toggle("visivel", triste || estadoGato === "raiva");
+      petBadge.classList.toggle("visivel", triste || estadoGato === "raiva" || estadoGato === "escalando" || estadoGato === "agitado_topo");
     }
 
     function petEvento(msg, emoji) {
@@ -1201,6 +1252,42 @@
       petFala.textContent = msg;
       mostrarBalao(msg, 2400);
       soltarParticula(emoji);
+    }
+
+    function pararAgitacao() {
+      tempoAgitadoRestante = 0;
+      if (timerParticulaAgitado) {
+        clearInterval(timerParticulaAgitado);
+        timerParticulaAgitado = null;
+      }
+      linhaLateralGato.classList.remove("visivel", "topo-ativo");
+    }
+
+    function ativarModoAgitadoPirracento() {
+      limparDestaquesSite();
+      potinhoRacao.classList.remove("visivel");
+      contadorBrincar = 0;
+      tempoAgitadoRestante = 20;
+      posX = 16;
+      gatoWrap.style.left = `${posX}px`;
+      estadoGato = "escalando";
+      sincronizarClassesGato();
+      renderPet();
+
+      const msg = "Pirracento! Subindo pela linha 🧶⚡";
+      petFala.textContent = msg;
+      mostrarBalao(msg, 3000);
+      soltarParticula("⚡");
+
+      if (timerParticulaAgitado) clearInterval(timerParticulaAgitado);
+      timerParticulaAgitado = setInterval(() => {
+        if (estadoGato !== "escalando" && estadoGato !== "agitado_topo") {
+          clearInterval(timerParticulaAgitado);
+          timerParticulaAgitado = null;
+          return;
+        }
+        soltarParticula(Math.random() > 0.5 ? "⚡" : "🐾");
+      }, 1100);
     }
 
     function escolherInteracaoComSite() {
@@ -1236,16 +1323,11 @@
       timerEstado = 2.6;
       sincronizarClassesGato();
 
-      if (tipo === "capa") {
-        capaCard.classList.add("gato-cheirando");
-      } else if (idEl) {
+      if (tipo === "capa") capaCard.classList.add("gato-cheirando");
+      else if (idEl) {
         const el = document.getElementById(idEl);
-        if (el) {
-          el.classList.add("gato-destaque");
-          elementoDestaqueAtual = el;
-        }
+        if (el) { el.classList.add("gato-destaque"); elementoDestaqueAtual = el; }
       }
-
       petFala.textContent = fala;
       mostrarBalao(fala, 2500);
       soltarParticula(emoji);
@@ -1253,19 +1335,25 @@
 
     function irParaCaminha(motivo) {
       if (estadoGato === "raiva" || estadoGato === "comendo") return;
+      pararAgitacao();
       limparDestaquesSite();
       estadoGato = "indo_caminha";
       potinhoRacao.classList.remove("visivel");
       sincronizarClassesGato();
-      const msg = motivo === "noite"
-        ? "Já passou das 20h... indo pra caminha 🌙"
-        : "Cansei de passear... caminha 🛏️";
+      const msg = motivo === "agitado_fim"
+        ? "Cansei da pirraça... indo dormir 10s 🛏️"
+        : motivo === "noite"
+          ? "Já passou das 20h... indo pra caminha 🌙"
+          : "Cansei de passear... caminha 🛏️";
       petFala.textContent = msg;
       mostrarBalao(msg, 2400);
     }
 
     function ativarModoRaiva() {
       if (estadoGato === "comendo") return;
+      pararAgitacao();
+      posBottom = 8;
+      gatoWrap.style.bottom = "8px";
       limparDestaquesSite();
       estadoGato = "raiva";
       potinhoRacao.classList.remove("visivel");
@@ -1277,11 +1365,7 @@
 
       if (timerRaivaArranhao) clearInterval(timerRaivaArranhao);
       const dispararArranhao = () => {
-        if (estadoGato !== "raiva") {
-          clearInterval(timerRaivaArranhao);
-          timerRaivaArranhao = null;
-          return;
-        }
+        if (estadoGato !== "raiva") { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; return; }
         const rect = gatoWrap.getBoundingClientRect();
         const alvoTrincaX = Math.max(54, Math.min(window.innerWidth - 54, rect.left + rect.width * 0.52 + (Math.random() * 34 - 17)));
         const alvoTrincaY = Math.max(76, Math.min(window.innerHeight - 54, rect.top + rect.height * 0.62 + (Math.random() * 20 - 10)));
@@ -1294,6 +1378,10 @@
 
     function fazerCarinhoFofo() {
       if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; }
+      pararAgitacao();
+      contadorBrincar = 0;
+      posBottom = 8;
+      gatoWrap.style.bottom = "8px";
       limparDestaquesSite();
       estadoGato = "carinho";
       limparTrincados(); sincronizarClassesGato();
@@ -1314,6 +1402,10 @@
 
     function alimentarComPotinho(tipo, deltaFome, deltaHumor, frase) {
       if (estadoGato === "raiva" || estadoGato === "comendo") return;
+      pararAgitacao();
+      posBottom = 8;
+      gatoWrap.style.bottom = "8px";
+      contadorBrincar = 0;
       limparDestaquesSite();
       estadoGato = "comendo";
       sincronizarClassesGato();
@@ -1344,6 +1436,12 @@
 
     function soltarBrinquedo(emoji, deltaFome, deltaHumor, frase) {
       if (estadoGato === "raiva") return;
+      contadorBrincar += 1;
+      if (contadorBrincar >= 6) {
+        ativarModoAgitadoPirracento();
+        return;
+      }
+
       limparDestaquesSite();
       estadoGato = "perseguindo";
       sincronizarClassesGato();
@@ -1366,7 +1464,7 @@
           estadoGato = energia < 22 ? "indo_caminha" : "farejando";
           timerEstado = 2.2;
           sincronizarClassesGato();
-          petEvento(frase, emoji);
+          petEvento(`${frase} (${contadorBrincar}/6)`, emoji);
           setTimeout(() => { brinquedoItem.style.display = "none"; }, 900);
         }
       }, 45);
@@ -1397,7 +1495,7 @@
       }
     }, 3200);
 
-    // Loop de animações e interação com o site
+    // Loop de animações, escalada na linha, 20s agitado -> 10s caminha
     let lastTime = performance.now();
     function loopMovimento(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.05);
@@ -1411,7 +1509,31 @@
       if (!petPainel.classList.contains("aberto")) {
         timerEstado -= dt;
 
-        if (estadoGato === "andando") {
+        if (estadoGato === "escalando" || estadoGato === "agitado_topo") {
+          tempoAgitadoRestante -= dt;
+          const topoMax = Math.max(140, window.innerHeight - 166);
+          if (estadoGato === "escalando") {
+            posBottom += 195 * dt;
+            if (posBottom >= topoMax) {
+              posBottom = topoMax;
+              estadoGato = "agitado_topo";
+              sincronizarClassesGato();
+              mostrarBalao("Cheguei no topo! 🐾", 2200);
+            }
+          } else {
+            posX = 16 + Math.sin(now * 0.012) * 14;
+            posBottom = topoMax + Math.cos(now * 0.016) * 8;
+          }
+          gatoWrap.style.left = `${posX}px`;
+          gatoWrap.style.bottom = `${posBottom}px`;
+
+          if (tempoAgitadoRestante <= 0) {
+            pararAgitacao();
+            posBottom = 8;
+            gatoWrap.style.bottom = "8px";
+            irParaCaminha("agitado_fim");
+          }
+        } else if (estadoGato === "andando") {
           const maxX = Math.max(40, window.innerWidth - 165);
           posX += direcao * 56 * dt;
           energia = Math.max(0, energia - dt * 1.0);
@@ -1424,20 +1546,11 @@
             irParaCaminha("cansaco");
           } else if (timerEstado <= 0) {
             const sort = Math.random();
-            if (sort < 0.36) {
-              escolherInteracaoComSite();
-            } else if (sort < 0.56) {
-              estadoGato = "lambendo"; timerEstado = 2.8; sincronizarClassesGato();
-              petFala.textContent = "Lambendo a patinha... 🐾"; mostrarBalao("Banho de gato 🐾", 2200);
-            } else if (sort < 0.74) {
-              estadoGato = "farejando"; timerEstado = 2.2; sincronizarClassesGato();
-              petFala.textContent = "Farejando o álbum... 🐾"; mostrarBalao("Cheirinho bom ♡", 2000);
-            } else if (sort < 0.88) {
-              estadoGato = "espreguicando"; timerEstado = 1.9; sincronizarClassesGato();
-              petFala.textContent = "Espreguiçando... aaah ♡"; mostrarBalao("Aaah ♡", 1800);
-            } else {
-              timerEstado = 2.4 + Math.random() * 2.0;
-            }
+            if (sort < 0.36) escolherInteracaoComSite();
+            else if (sort < 0.56) { estadoGato = "lambendo"; timerEstado = 2.8; sincronizarClassesGato(); petFala.textContent = "Lambendo a patinha... 🐾"; mostrarBalao("Banho de gato 🐾", 2200); }
+            else if (sort < 0.74) { estadoGato = "farejando"; timerEstado = 2.2; sincronizarClassesGato(); petFala.textContent = "Farejando o álbum... 🐾"; mostrarBalao("Cheirinho bom ♡", 2000); }
+            else if (sort < 0.88) { estadoGato = "espreguicando"; timerEstado = 1.9; sincronizarClassesGato(); petFala.textContent = "Espreguiçando... aaah ♡"; mostrarBalao("Aaah ♡", 1800); }
+            else timerEstado = 2.4 + Math.random() * 2.0;
           }
         } else if (estadoGato === "indo_interagir") {
           const destino = alvoX ?? posX;
@@ -1445,24 +1558,23 @@
           posX += direcao * 78 * dt;
           gatoWrap.style.left = `${posX}px`;
           sincronizarClassesGato();
-          if (Math.abs(posX - destino) <= 8) {
-            posX = destino;
-            gatoWrap.style.left = `${posX}px`;
-            executarInteracaoNoElemento();
-          }
+          if (Math.abs(posX - destino) <= 8) { posX = destino; gatoWrap.style.left = `${posX}px`; executarInteracaoNoElemento(); }
         } else if (estadoGato === "indo_caminha") {
           const destino = getPosCaminhaX();
           direcao = destino >= posX ? 1 : -1;
           posX += direcao * 82 * dt;
+          posBottom = Math.max(8, posBottom - 160 * dt);
           gatoWrap.style.left = `${posX}px`;
+          gatoWrap.style.bottom = `${posBottom}px`;
           sincronizarClassesGato();
-          if (Math.abs(posX - destino) <= 8) {
-            posX = destino;
-            gatoWrap.style.left = `${posX}px`;
+          if (Math.abs(posX - destino) <= 8 && posBottom <= 10) {
+            posX = destino; posBottom = 8;
+            gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = "8px";
             estadoGato = "dormindo_caminha";
-            timerEstado = horaDormir ? 999999 : 9.5;
+            timerEstado = horaDormir ? 999999 : 10.0;
             sincronizarClassesGato();
-            petFala.textContent = horaDormir ? "Zzz... dormindo até às 5h 🌙" : "Zzz... cochilinho na caminha 😴";
+            petFala.textContent = horaDormir ? "Zzz... dormindo até às 5h 🌙" : "Zzz... dormindo 10s na caminha 😴";
+            mostrarBalao("Zzz... 💤", 3000);
             soltarParticula("💤");
           }
         } else if (estadoGato === "dormindo_caminha") {
@@ -1472,6 +1584,7 @@
             timerEstado = 1.8;
             sincronizarClassesGato();
             petFala.textContent = "Acordei! Que soneca boa ♡";
+            mostrarBalao("Acordei! ✨", 2200);
             soltarParticula("✨");
           }
         } else if (timerEstado <= 0 && estadoGato !== "raiva" && estadoGato !== "comendo" && estadoGato !== "perseguindo" && estadoGato !== "carinho") {
