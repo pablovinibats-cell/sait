@@ -1795,21 +1795,22 @@
     const hudPerfumes = document.getElementById("hudPerfumes");
 
     const SALAS = {
-      lab: { nome: "Lab de Essências", pos: new THREE.Vector3(-6.2, 0, -3.2), cor: 0x2a9d8f },
-      album: { nome: "Estúdio & Álbum", pos: new THREE.Vector3(0, 0, -3.2), cor: 0xf47aa4 },
-      vendas: { nome: "Vitrine Malu", pos: new THREE.Vector3(6.2, 0, -3.2), cor: 0x3a86ff },
-      diretoria: { nome: "Diretoria do Dono", pos: new THREE.Vector3(-5.8, 0, 3.6), cor: 0xffbe0b },
-      lazer: { nome: "Área de Lazer", pos: new THREE.Vector3(5.6, 0, 3.6), cor: 0x9b5de5 }
+      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.6, 0, 1.2), cor: 0xb07d56, piso: 0x9c6b43 },
+      lab: { nome: "Lab de Essências", pos: new THREE.Vector3(-6.4, 0, -4.6), cor: 0x2a9d8f, piso: 0xdbeafe },
+      album: { nome: "Estúdio & Álbum", pos: new THREE.Vector3(-0.6, 0, -4.6), cor: 0xe35d8a, piso: 0xfce7f3 },
+      vendas: { nome: "Vitrine Malu", pos: new THREE.Vector3(5.6, 0, -4.6), cor: 0x2563eb, piso: 0xe0e7ff },
+      diretoria: { nome: "Diretoria do Dono", pos: new THREE.Vector3(-5.8, 0, 3.8), cor: 0xd97706, piso: 0x451a03 },
+      lazer: { nome: "Área de Lazer", pos: new THREE.Vector3(1.2, 0, 3.8), cor: 0x7c3aed, piso: 0x1e293b }
     };
 
-    const CORES_LEGO = [0xe63946, 0x2a9d8f, 0x3a86ff, 0xffbe0b, 0x9b5de5, 0xf15bb5];
-    const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo"];
-    const ROTINA_CICLO = ["lab", "vendas", "album", "lazer", "diretoria"];
+    const CORES_LEGO = [0xe63946, 0x2a9d8f, 0x3a86ff, 0xffbe0b, 0x9b5de5, 0xf15bb5, 0xf97316];
+    const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo", "Lia"];
+    const ROTINA_CICLO = ["lab", "vendas", "album", "recepcao", "lazer", "diretoria"];
 
     let inicializado = false, pausado = false, rotinaAtiva = true, frascosMalu = 12;
     let scene, camera, renderer, controls;
-    const funcionarios = [], filaTarefas = [];
-    const logs = ["👑 Dono conectado na Malu Essence Lab. Rotina automática ligada!"];
+    const funcionarios = [], filaTarefas = [], placasFlutuantes = [];
+    const logs = ["👑 Dono conectado na Malu Essence Lab. Arquitetura 3D ativada!"];
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1818,81 +1819,191 @@
       logEl.innerHTML = logs.map((l) => `<div>${l}</div>`).join("");
     }
 
-    function pinoLego(mat, x, y, z, r = 0.2, h = 0.14) {
-      const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 14), mat);
-      m.position.set(x, y, z); m.castShadow = true; return m;
+    function criarPisoSala(x, z, w, d, corHex) {
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.14, d),
+        new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.55, metalness: 0.05 })
+      );
+      mesh.position.set(x, 0.07, z);
+      mesh.receiveShadow = true;
+      scene.add(mesh);
     }
 
-    function criarParedeTijolo(x, z, w, d, cor = 0xf8fafc) {
+    function criarParedeVidro(x, z, w, d, altura = 2.1) {
       const g = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.45 });
-      const corpo = new THREE.Mesh(new THREE.BoxGeometry(w, 1.5, d), mat);
-      corpo.position.set(0, 0.75, 0); corpo.castShadow = true; corpo.receiveShadow = true;
-      g.add(corpo);
-      if (w >= d) {
-        for (let i = -w / 2 + 0.55; i <= w / 2 - 0.55; i += 1.05) g.add(pinoLego(mat, i, 1.56, 0, 0.18, 0.12));
-      } else {
-        for (let i = -d / 2 + 0.55; i <= d / 2 - 0.55; i += 1.05) g.add(pinoLego(mat, 0, 1.56, i, 0.18, 0.12));
-      }
-      g.position.set(x, 0, z); scene.add(g);
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.55, d),
+        new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 })
+      );
+      base.position.y = 0.275;
+      base.castShadow = true;
+      base.receiveShadow = true;
+
+      const vidro = new THREE.Mesh(
+        new THREE.BoxGeometry(w * 0.96, altura - 0.65, Math.max(0.06, d * 0.45)),
+        new THREE.MeshPhysicalMaterial({
+          color: 0xe2e8f0,
+          transparent: true,
+          opacity: 0.26,
+          roughness: 0.12,
+          metalness: 0.1
+        })
+      );
+      vidro.position.y = 0.55 + (altura - 0.65) / 2;
+
+      const topo = new THREE.Mesh(
+        new THREE.BoxGeometry(w, 0.14, d),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 })
+      );
+      topo.position.y = altura;
+
+      g.add(base, vidro, topo);
+      g.position.set(x, 0, z);
+      scene.add(g);
     }
 
-    function criarPlacaSala(texto, x, z, corFundo) {
+    function criarPlacaFlutuante(titulo, sub, x, y, z, corAccent) {
       const canvas = document.createElement("canvas");
-      canvas.width = 256; canvas.height = 64;
+      canvas.width = 360;
+      canvas.height = 112;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = `#${corFundo.toString(16).padStart(6, "0")}`;
-      ctx.fillRect(0, 0, 256, 64);
-      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 6; ctx.strokeRect(4, 4, 248, 56);
-      ctx.fillStyle = "#ffffff"; ctx.font = "bold 24px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(texto, 128, 34);
+
+      ctx.fillStyle = "rgba(24, 28, 38, 0.92)";
+      ctx.beginPath();
+      ctx.roundRect(8, 12, 344, 88, 16);
+      ctx.fill();
+
+      ctx.fillStyle = `#${corAccent.toString(16).padStart(6, "0")}`;
+      ctx.beginPath();
+      ctx.roundRect(22, 26, 8, 60, 4);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(titulo, 44, 60);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 20px sans-serif";
+      ctx.fillText(sub, 44, 88);
+
       const tex = new THREE.CanvasTexture(canvas);
-      const placa = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.12, 0.85), new THREE.MeshBasicMaterial({ map: tex }));
-      placa.position.set(x, 0.08, z); scene.add(placa);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sprite.position.set(x, y, z);
+      sprite.scale.set(4.6, 1.42, 1);
+      scene.add(sprite);
+      placasFlutuantes.push({ sprite, titulo });
+    }
+
+    function criarEstacaoTrabalho(x, z, rotY = 0, corMesa = 0xffffff) {
+      const g = new THREE.Group();
+      const tampo = new THREE.Mesh(
+        new THREE.BoxGeometry(2.6, 0.14, 1.05),
+        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.45 })
+      );
+      tampo.position.y = 0.85;
+      tampo.castShadow = true;
+      g.add(tampo);
+
+      [-0.9, 0.9].forEach((ox) => {
+        const mon = new THREE.Mesh(
+          new THREE.BoxGeometry(0.76, 0.44, 0.08),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a })
+        );
+        mon.position.set(ox, 1.2, -0.25);
+        const tela = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.66, 0.34),
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
+        );
+        tela.position.set(ox, 1.2, -0.2);
+        g.add(mon, tela);
+
+        const cadeira = new THREE.Mesh(
+          new THREE.BoxGeometry(0.55, 0.55, 0.52),
+          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 })
+        );
+        cadeira.position.set(ox, 0.45, 0.72);
+        g.add(cadeira);
+      });
+
+      g.rotation.y = rotY;
+      g.position.set(x, 0, z);
+      scene.add(g);
+    }
+
+    function criarArvoreLego(x, z, escala = 1) {
+      const g = new THREE.Group();
+      const tronco = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.3, 1.1, 8),
+        new THREE.MeshStandardMaterial({ color: 0x6b4423 })
+      );
+      tronco.position.y = 0.55;
+      const matCopa = new THREE.MeshStandardMaterial({ color: 0x2f6f4e, roughness: 0.7 });
+      [[1.35, 1.25], [2.1, 0.95], [2.75, 0.62]].forEach(([y, r]) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(r, 1.1, 7), matCopa);
+        cone.position.y = y;
+        cone.castShadow = true;
+        g.add(cone);
+      });
+      g.scale.setScalar(escala);
+      g.position.set(x, 0, z);
+      scene.add(g);
     }
 
     function criarFrascoPerfume(x, y, z, corLiquido) {
       const g = new THREE.Group();
-      const vidro = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.44, 12), new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.2 }));
-      vidro.position.y = 0.22;
-      const tampa = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.18, 0.22), new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.6, roughness: 0.25 }));
-      tampa.position.y = 0.52;
-      g.add(vidro, tampa); g.position.set(x, y, z); scene.add(g);
+      const vidro = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.16, 0.21, 0.42, 12),
+        new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.18, metalness: 0.15 })
+      );
+      vidro.position.y = 0.21;
+      const tampa = new THREE.Mesh(
+        new THREE.BoxGeometry(0.2, 0.16, 0.2),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.2 })
+      );
+      tampa.position.y = 0.5;
+      g.add(vidro, tampa);
+      g.position.set(x, y, z);
+      scene.add(g);
     }
 
     function criarMinifiguraLego(nome, cargo, corTorso, corPerna, posInicial, etapaInicial = 0) {
       const grupo = new THREE.Group();
       grupo.position.copy(posInicial);
 
-      const matPele = new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.42 });
-      const matTorso = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.38 });
-      const matPerna = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.48 });
+      const matPele = new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.4 });
+      const matTorso = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.36 });
+      const matPerna = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.5 });
 
-      const pernaE = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.5, 0.34), matPerna); pernaE.position.set(-0.2, 0.25, 0); pernaE.castShadow = true;
-      const pernaD = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.5, 0.34), matPerna); pernaD.position.set(0.2, 0.25, 0); pernaD.castShadow = true;
+      const pernaE = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.5, 0.34), matPerna);
+      pernaE.position.set(-0.2, 0.25, 0); pernaE.castShadow = true;
+      const pernaD = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.5, 0.34), matPerna);
+      pernaD.position.set(0.2, 0.25, 0); pernaD.castShadow = true;
 
-      // Torso com leve chanfro estilo desenho LEGO
       const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.78, 4), matTorso);
       torso.rotation.y = Math.PI / 4; torso.position.set(0, 0.89, 0); torso.castShadow = true;
 
-      const bracoE = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.62, 0.27), matTorso); bracoE.position.set(-0.56, 0.92, 0); bracoE.castShadow = true;
-      const bracoD = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.62, 0.27), matTorso); bracoD.position.set(0.56, 0.92, 0); bracoD.castShadow = true;
+      const bracoE = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.6, 0.26), matTorso);
+      bracoE.position.set(-0.56, 0.92, 0); bracoE.castShadow = true;
+      const bracoD = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.6, 0.26), matTorso);
+      bracoD.position.set(0.56, 0.92, 0); bracoD.castShadow = true;
 
-      // Mãos em garra LEGO
-      const maoE = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.16, 10), matPele); maoE.position.set(0, -0.34, 0.05); bracoE.add(maoE);
-      const maoD = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.16, 10), matPele); maoD.position.set(0, -0.34, 0.05); bracoD.add(maoD);
+      const cabeca = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.52, 20), matPele);
+      cabeca.position.set(0, 1.56, 0); cabeca.castShadow = true;
 
-      const cabeca = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.54, 20), matPele); cabeca.position.set(0, 1.56, 0); cabeca.castShadow = true;
-      const pinoCab = pinoLego(matPele, 0, 1.9, 0, 0.17, 0.12);
-      const cabelo = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.2, 0.82), new THREE.MeshStandardMaterial({ color: 0x2b1d16, roughness: 0.5 }));
-      cabelo.position.set(0, 1.94, -0.04);
+      const cabelo = new THREE.Mesh(
+        new THREE.BoxGeometry(0.8, 0.22, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0x291d18, roughness: 0.5 })
+      );
+      cabelo.position.set(0, 1.92, -0.04);
 
-      const olhoMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
-      const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat); olhoE.position.set(-0.14, 1.6, 0.36);
-      const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat); olhoD.position.set(0.14, 1.6, 0.36);
-      const sorriso = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.04, 0.04), olhoMat); sorriso.position.set(0, 1.44, 0.36);
+      const olhoMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+      const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat);
+      olhoE.position.set(-0.14, 1.6, 0.35);
+      const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat);
+      olhoD.position.set(0.14, 1.6, 0.35);
 
-      grupo.add(pernaE, pernaD, torso, bracoE, bracoD, cabeca, pinoCab, cabelo, olhoE, olhoD, sorriso);
+      grupo.add(pernaE, pernaD, torso, bracoE, bracoD, cabeca, cabelo, olhoE, olhoD);
       scene.add(grupo);
 
       return {
@@ -1905,88 +2016,113 @@
       };
     }
 
-    function criarMesaComMonitor(x, z, corMesa) {
-      const g = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.42 });
-      const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.28, 1.3), mat); tampo.position.y = 0.78; tampo.castShadow = true; g.add(tampo);
-      const mon = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.56, 0.12), new THREE.MeshStandardMaterial({ color: 0x1e293b })); mon.position.set(0, 1.24, -0.35);
-      const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.88, 0.44), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); tela.position.set(0, 1.24, -0.28);
-      g.add(mon, tela); g.position.set(x, 0, z); scene.add(g);
-    }
-
     function initCena3D() {
-      scene = new THREE.Scene(); scene.background = new THREE.Color(0x131a2c);
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x1b2232);
+
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520;
-      camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 140);
-      camera.position.set(0, 22, 13);
+      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 180);
+      const distZ = w < 640 ? 24 : 19;
+      camera.position.set(4, 21, distZ);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = true;
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
       wrap.appendChild(renderer.domElement);
 
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 8; controls.maxDistance = 36; controls.target.set(0, 0.4, 0);
+      controls.enableDamping = true;
+      controls.maxPolarAngle = Math.PI * 0.45;
+      controls.minDistance = 9;
+      controls.maxDistance = 42;
+      controls.target.set(0.5, 0.5, -0.4);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.92));
-      const dir = new THREE.DirectionalLight(0xfff1e6, 1.45); dir.position.set(10, 22, 12); dir.castShadow = true; scene.add(dir);
+      scene.add(new THREE.AmbientLight(0xfff7ed, 0.85));
+      const luzSol = new THREE.DirectionalLight(0xffedd5, 1.65);
+      luzSol.position.set(14, 26, 16);
+      luzSol.castShadow = true;
+      scene.add(luzSol);
 
-      // Baseplate grande com studs LEGO
-      const base = new THREE.Mesh(new THREE.BoxGeometry(20, 0.5, 13), new THREE.MeshStandardMaterial({ color: 0x24304a, roughness: 0.72 }));
-      base.position.set(0, -0.25, 0); base.receiveShadow = true; scene.add(base);
+      const chaoExterno = new THREE.Mesh(
+        new THREE.BoxGeometry(34, 0.4, 24),
+        new THREE.MeshStandardMaterial({ color: 0x263244, roughness: 0.9 })
+      );
+      chaoExterno.position.set(0, -0.22, 0);
+      chaoExterno.receiveShadow = true;
+      scene.add(chaoExterno);
 
-      const studGeo = new THREE.CylinderGeometry(0.14, 0.14, 0.08, 10);
-      const studMat = new THREE.MeshStandardMaterial({ color: 0x3b4d73, roughness: 0.58 });
-      const studs = new THREE.InstancedMesh(studGeo, studMat, 19 * 12);
-      const dummy = new THREE.Object3D(); let idx = 0;
-      for (let x = -9; x <= 9; x += 1) for (let z = -5.5; z <= 5.5; z += 1) { dummy.position.set(x, 0.04, z); dummy.updateMatrix(); studs.setMatrixAt(idx++, dummy.matrix); }
-      scene.add(studs);
+      criarPisoSala(-6.4, -4.6, 6.2, 5.8, SALAS.lab.piso);
+      criarPisoSala(-0.6, -4.6, 5.6, 5.8, SALAS.album.piso);
+      criarPisoSala(5.6, -4.6, 6.4, 5.8, SALAS.vendas.piso);
+      criarPisoSala(-5.8, 3.8, 7.4, 5.6, SALAS.diretoria.piso);
+      criarPisoSala(1.2, 3.8, 6.6, 5.6, SALAS.lazer.piso);
+      criarPisoSala(7.6, 1.2, 4.4, 8.8, SALAS.recepcao.piso);
 
-      // Paredes externas e divisórias das salas
-      criarParedeTijolo(0, -6.25, 20, 0.5, 0xf8fafc);
-      criarParedeTijolo(0, 6.25, 20, 0.5, 0xf8fafc);
-      criarParedeTijolo(-9.75, 0, 0.5, 13, 0xf8fafc);
-      criarParedeTijolo(9.75, 0, 0.5, 13, 0xf8fafc);
-      criarParedeTijolo(-3.2, -3.5, 0.4, 5.2, 0xe2e8f0);
-      criarParedeTijolo(3.2, -3.5, 0.4, 5.2, 0xe2e8f0);
-      criarParedeTijolo(0, 3.6, 0.4, 4.8, 0xe2e8f0);
+      criarParedeVidro(0.5, -7.6, 19.6, 0.36, 2.2);
+      criarParedeVidro(0.5, 6.7, 19.6, 0.36, 2.2);
+      criarParedeVidro(-9.4, -0.4, 0.36, 14.4, 2.2);
+      criarParedeVidro(10.1, -0.4, 0.36, 14.4, 2.2);
+      criarParedeVidro(-3.3, -4.6, 0.24, 5.6, 1.9);
+      criarParedeVidro(2.3, -4.6, 0.24, 5.6, 1.9);
+      criarParedeVidro(-2.1, 3.8, 0.24, 5.4, 1.9);
+      criarParedeVidro(5.2, -1.5, 9.6, 0.24, 1.8);
 
-      // Placas decoradas de cada sala
-      criarPlacaSala("LAB MALU", -6.2, -5.4, 0x2a9d8f);
-      criarPlacaSala("ESTUDIO ALBUM", 0, -5.4, 0xe35d8a);
-      criarPlacaSala("VITRINE", 6.2, -5.4, 0x3a86ff);
-      criarPlacaSala("DONO VIP", -6.2, 5.4, 0xd97706);
-      criarPlacaSala("LAZER LEGO", 6.0, 5.4, 0x7c3aed);
+      criarEstacaoTrabalho(-6.4, -5.6, 0, 0xf8fafc);
+      criarEstacaoTrabalho(-0.6, -5.6, 0, 0xfdf2f8);
+      criarEstacaoTrabalho(5.6, -5.6, 0, 0xeff6ff);
+      criarEstacaoTrabalho(-5.8, 2.3, 0, 0xfef3c7);
 
-      // Decoração das salas
-      criarMesaComMonitor(-6.2, -4.1, 0x2a9d8f);
-      criarFrascoPerfume(-7.2, 0.92, -4.1, 0xff75a0);
-      criarFrascoPerfume(-5.4, 0.92, -4.1, 0x38bdf8);
+      [-7.4, -6.4, -5.4].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.6, [0xff75a0, 0x38bdf8, 0xfbbf24][i]));
+      [4.4, 5.6, 6.8].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.6, [0xc084fc, 0xf472b6, 0x34d399][i]));
 
-      criarMesaComMonitor(0, -4.1, 0xf47aa4);
-      criarMesaComMonitor(6.2, -4.1, 0x3a86ff);
-      criarFrascoPerfume(5.2, 0.92, -4.1, 0xffbe0b);
-      criarFrascoPerfume(7.1, 0.92, -4.1, 0xc084fc);
+      const tapeteLazer = new THREE.Mesh(
+        new THREE.BoxGeometry(4.4, 0.06, 3.1),
+        new THREE.MeshStandardMaterial({ color: 0x334155 })
+      );
+      tapeteLazer.position.set(1.2, 0.16, 3.9);
+      scene.add(tapeteLazer);
 
-      // Diretoria do Dono (tapete + mesa VIP)
-      const tapete = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.08, 2.8), new THREE.MeshStandardMaterial({ color: 0xbe3b69 }));
-      tapete.position.set(-6.2, 0.06, 3.3); scene.add(tapete);
-      criarMesaComMonitor(-6.2, 2.2, 0xffbe0b);
+      const sofa = new THREE.Mesh(
+        new THREE.BoxGeometry(2.8, 0.72, 0.95),
+        new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.65 })
+      );
+      sofa.position.set(1.2, 0.5, 4.9);
+      sofa.castShadow = true;
+      scene.add(sofa);
 
-      // Área de lazer (sofá LEGO + mesinha + máquina de café)
-      const sofa = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.72, 0.95), new THREE.MeshStandardMaterial({ color: 0x9b5de5 }));
-      sofa.position.set(6.2, 0.36, 4.4); scene.add(sofa);
-      const mesinha = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.35, 0.8), new THREE.MeshStandardMaterial({ color: 0xfbbf24 }));
-      mesinha.position.set(6.2, 0.18, 3.1); scene.add(mesinha);
+      const mesaLazer = new THREE.Mesh(
+        new THREE.BoxGeometry(1.5, 0.36, 0.8),
+        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 })
+      );
+      mesaLazer.position.set(1.2, 0.32, 3.5);
+      scene.add(mesaLazer);
+
+      const balcao = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1, 1.05, 3.2),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 })
+      );
+      balcao.position.set(7.4, 0.62, 1.2);
+      balcao.castShadow = true;
+      scene.add(balcao);
+
+      [-11.8, -8.5, -4.5, 0.5, 5.5, 11.8].forEach((tx, i) => criarArvoreLego(tx, -9.5, 0.85 + (i % 3) * 0.15));
+
+      criarPlacaFlutuante("Lab de Essências", "Perfumaria Malu", -6.4, 3.1, -4.6, SALAS.lab.cor);
+      criarPlacaFlutuante("Estúdio & Álbum", "Momentos", -0.6, 3.1, -4.6, SALAS.album.cor);
+      criarPlacaFlutuante("Vitrine Malu", "Lançamentos", 5.6, 3.1, -4.6, SALAS.vendas.cor);
+      criarPlacaFlutuante("Diretoria", "Dono VIP", -5.8, 3.1, 3.8, SALAS.diretoria.cor);
+      criarPlacaFlutuante("Área de Lazer", "Descanso & Jogos", 1.2, 3.1, 3.8, SALAS.lazer.cor);
+      criarPlacaFlutuante("Recepção", "Boas-vindas", 7.6, 3.1, 1.2, SALAS.recepcao.cor);
 
       funcionarios.push(
         criarMinifiguraLego("Ana", "Perfumista", 0xe63946, 0x1d3557, SALAS.lab.pos.clone(), 0),
         criarMinifiguraLego("Leo", "Álbum & Mídia", 0xf47aa4, 0x264653, SALAS.album.pos.clone(), 2),
         criarMinifiguraLego("Bia", "Vendas Malu", 0x3a86ff, 0x1e293b, SALAS.vendas.pos.clone(), 1),
-        criarMinifiguraLego("Theo", "Lazer & Ops", 0x2a9d8f, 0x334155, SALAS.lazer.pos.clone(), 3)
+        criarMinifiguraLego("Theo", "Lazer & Ops", 0x2a9d8f, 0x334155, SALAS.lazer.pos.clone(), 4)
       );
 
       renderStaffUI();
-      addLog("Malu Essence Lab carregada com 5 zonas (incl. Diretoria e Lazer).");
     }
 
     function renderStaffUI() {
@@ -2014,11 +2150,7 @@
         return { sala: "diretoria", label: "Reunião na Diretoria do Dono", acao: null };
       }
       if (t.includes("perfume") || t.includes("essênc") || t.includes("essenc") || t.includes("lote") || t.includes("lab")) {
-        return {
-          sala: "lab",
-          label: `Fabricando lote Malu: "${texto}"`,
-          acao: () => { frascosMalu += 3; }
-        };
+        return { sala: "lab", label: `Fabricando lote Malu: "${texto}"`, acao: () => { frascosMalu += 3; } };
       }
       if (t.includes("notíc") || t.includes("noticia")) {
         return { sala: "album", label: "Abrindo aba Notícias", acao: () => { if (typeof trocarAba === "function") trocarAba("noticias"); } };
@@ -2062,7 +2194,7 @@
           const dist = Math.hypot(dx, dz);
 
           if (dist > 0.16) {
-            const passo = Math.min(dist, 3.8 * dt);
+            const passo = Math.min(dist, 4.1 * dt);
             f.grupo.position.x += (dx / dist) * passo;
             f.grupo.position.z += (dz / dist) * passo;
             f.grupo.rotation.y = Math.atan2(dx, dz);
@@ -2092,7 +2224,7 @@
                 f.etapaRotina = (f.etapaRotina + 1) % ROTINA_CICLO.length;
                 const chaveSala = ROTINA_CICLO[f.etapaRotina];
                 const sala = SALAS[chaveSala];
-                f.alvo = sala.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.2, 0, (Math.random() - 0.5) * 1.0));
+                f.alvo = sala.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, 0, (Math.random() - 0.5) * 0.9));
                 f.tarefa = chaveSala === "lazer" ? "Rotina: Lazer & descanso" : `Rotina: ${sala.nome}`;
                 f.progresso = 0.2;
                 f.timerRotina = 7.5 + Math.random() * 6;
@@ -2123,22 +2255,21 @@
 
     btnVistaTopo.addEventListener("click", () => {
       if (!camera || !controls) return;
-      camera.position.set(0, 23.5, 0.01); controls.target.set(0, 0, 0); controls.update();
-      addLog("Câmera em visão aérea total (90°).");
+      camera.position.set(0.5, 25, 0.01); controls.target.set(0.5, 0, -0.4); controls.update();
     });
 
     btnRotina.addEventListener("click", () => {
       rotinaAtiva = !rotinaAtiva;
       btnRotina.classList.toggle("ativo", rotinaAtiva);
       btnRotina.textContent = rotinaAtiva ? "🔄 Rotina: ON" : "🔄 Rotina: OFF";
-      addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada (só ordens do Dono).");
+      addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada.");
     });
 
     btnAddFunc.addEventListener("click", () => {
       if (!inicializado) return;
-      const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 6 ? ` ${funcionarios.length}` : "");
+      const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : "");
       const cor = CORES_LEGO[funcionarios.length % CORES_LEGO.length];
-      const pos = SALAS.lazer.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.6, 0, (Math.random() - 0.5) * 1.2));
+      const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6));
       funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x1e293b, pos, funcionarios.length));
       addLog(`Contratado ${nome} para a Malu Essence Lab.`);
       renderStaffUI();
