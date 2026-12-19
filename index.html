@@ -1641,7 +1641,7 @@
       // Estante & troféus na Diretoria
       const estanteDir = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.9, 0.55), new THREE.MeshStandardMaterial({ color: 0x3b2316, roughness: 0.6 }));
       estanteDir.position.set(-5.6, 1.05, 5.8); estanteDir.castShadow = true; scene.add(estanteDir);
-      const trofeu = new THREE.Mesh(new THREE.TrophyGeometry ? new THREE.BoxGeometry(0.32, 0.45, 0.32) : new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 }));
+      const trofeu = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 }));
       trofeu.position.set(-5.6, 2.2, 5.8); scene.add(trofeu);
 
       // Vitrines
@@ -1826,8 +1826,18 @@
     function abrirEmpresa() {
       modal.classList.add("aberto");
       aberto3D = true;
-      if (!inicializado) { initCena3D(); inicializado = true; }
-      else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
+      if (!inicializado) {
+        try {
+          initCena3D();
+          inicializado = true;
+        } catch (err) {
+          addLog(`Erro 3D: ${err && err.message ? err.message : "falha ao iniciar"}`);
+          return;
+        }
+      } else {
+        const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480;
+        camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+      }
       renderStaffUI(); renderEconomiaUI();
       lastFrame = performance.now();
       if (!rafId) rafId = requestAnimationFrame(animar3D);
