@@ -340,7 +340,9 @@
       width: 100%;
       height: 100%;
       background: transparent;
+      cursor: grab;
     }
+    .empresa-canvas-wrap:active { cursor: grabbing; }
 
     .game-hud-top {
       position: fixed;
@@ -598,7 +600,6 @@
     }
     .dock-btn.ativo-drawer .dock-sub { color: #8c3d5e; }
 
-    /* Gaveta de Gestão deslizando de baixo */
     .empresa-painel {
       position: fixed;
       left: 12px;
@@ -627,136 +628,48 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .gaveta-topo {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .gaveta-acoes-rapidas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
+    .gaveta-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .gaveta-acoes-rapidas { display: flex; flex-wrap: wrap; gap: 6px; }
     .gaveta-acoes-rapidas button {
-      padding: 6px 10px;
-      font-size: 0.72rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border: 1px solid rgba(255, 195, 220, 0.25);
-      box-shadow: none;
+      padding: 6px 10px; font-size: 0.72rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 195, 220, 0.25); box-shadow: none;
     }
-
-    .gaveta-acoes-rapidas button.ativo {
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
-      border-color: transparent;
-    }
-
-    .gaveta-acoes-rapidas button.fechar-modal {
-      background: rgba(239, 68, 68, 0.24);
-      color: #fecaca;
-    }
+    .gaveta-acoes-rapidas button.ativo { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); border-color: transparent; }
+    .gaveta-acoes-rapidas button.fechar-modal { background: rgba(239, 68, 68, 0.24); color: #fecaca; }
 
     .empresa-painel h3 {
-      margin: 0 0 6px;
-      font-size: 0.8rem;
-      color: #ff9ec0;
-      letter-spacing: 0.02em;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      margin: 0 0 6px; font-size: 0.8rem; color: #ff9ec0; letter-spacing: 0.02em;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
 
-    .painel-abas {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
+    .painel-abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .painel-abas button { padding: 7px 5px; font-size: 0.7rem; border-radius: 12px; background: rgba(255, 255, 255, 0.07); color: #f3c8dc; border: 1px solid rgba(255, 175, 205, 0.2); box-shadow: none; }
+    .painel-abas button.ativa { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
 
-    .painel-abas button {
-      padding: 7px 5px;
-      font-size: 0.7rem;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.07);
-      color: #f3c8dc;
-      border: 1px solid rgba(255, 175, 205, 0.2);
-      box-shadow: none;
-    }
-
-    .painel-abas button.ativa {
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .fin-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    .fin-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 175, 205, 0.16);
-      border-radius: 14px;
-      padding: 7px 9px;
-    }
-
+    .fin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
+    .fin-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.16); border-radius: 14px; padding: 7px 9px; }
     .fin-label { font-size: 0.65rem; color: #d9a7be; }
     .fin-val { font-size: 0.84rem; font-weight: 700; color: #fff6fa; margin-top: 2px; }
     .fin-val.verde { color: #6ee7b7; }
     .fin-val.vermelho { color: #fca5a5; }
 
     .lista-itens { display: flex; flex-direction: column; gap: 6px; }
-
-    .item-linha {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 175, 205, 0.16);
-      border-radius: 14px;
-      padding: 8px 9px;
-      font-size: 0.72rem;
-    }
-
+    .item-linha { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.16); border-radius: 14px; padding: 8px 9px; font-size: 0.72rem; }
     .item-topo { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; color: #ffe8f1; }
     .item-sub { font-size: 0.66rem; color: #d9a7be; margin-top: 2px; }
     .item-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
     .item-controles label { font-size: 0.66rem; color: #d9a7be; display: inline-flex; align-items: center; gap: 3px; }
-    .item-controles input[type="number"] {
-      width: 66px; padding: 3px 6px; border-radius: 8px;
-      border: 1px solid rgba(255, 175, 205, 0.3); background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 0.7rem;
-    }
-    .item-controles button {
-      padding: 4px 8px; font-size: 0.68rem; border-radius: 999px;
-      background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); box-shadow: none;
-    }
-
-    .btn-acao-mini {
-      padding: 4px 9px; font-size: 0.68rem; border-radius: 999px;
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; box-shadow: none;
-    }
+    .item-controles input[type="number"] { width: 66px; padding: 3px 6px; border-radius: 8px; border: 1px solid rgba(255, 175, 205, 0.3); background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 0.7rem; }
+    .item-controles button { padding: 4px 8px; font-size: 0.68rem; border-radius: 999px; background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); box-shadow: none; }
+    .btn-acao-mini { padding: 4px 9px; font-size: 0.68rem; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; box-shadow: none; }
 
     .empresa-form { display: flex; gap: 6px; }
-    .empresa-form input {
-      flex: 1; min-width: 0; padding: 8px 12px; border-radius: 999px;
-      border: 1px solid rgba(255, 175, 205, 0.28); background: rgba(255, 255, 255, 0.08);
-      color: #fff; font-family: inherit; font-size: 0.8rem; outline: none;
-    }
+    .empresa-form input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255, 175, 205, 0.28); background: rgba(255, 255, 255, 0.08); color: #fff; font-family: inherit; font-size: 0.8rem; outline: none; }
     .empresa-form input::placeholder { color: rgba(255, 220, 234, 0.5); }
-    .empresa-form button {
-      padding: 8px 14px; border-radius: 999px;
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; font-size: 0.78rem; box-shadow: none;
-    }
+    .empresa-form button { padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; font-size: 0.78rem; box-shadow: none; }
 
     .empresa-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-    .empresa-chips button {
-      padding: 5px 9px; font-size: 0.7rem; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); box-shadow: none;
-    }
+    .empresa-chips button { padding: 5px 9px; font-size: 0.7rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); box-shadow: none; }
 
     .empresa-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
     .staff-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.73rem; }
@@ -766,18 +679,10 @@
     .staff-barra { margin-top: 5px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
     .staff-barra > div { height: 100%; background: linear-gradient(90deg, #f47aa4, #fbbf24); width: 0%; transition: width 0.2s ease; }
 
-    .empresa-log {
-      min-height: 76px; max-height: 135px; overflow-y: auto;
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.18);
-      border-radius: 16px; padding: 8px 10px; font-size: 0.71rem; color: #f3c8dc; line-height: 1.5;
-    }
+    .empresa-log { min-height: 76px; max-height: 135px; overflow-y: auto; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.71rem; color: #f3c8dc; line-height: 1.5; }
 
-    /* === MASCOTE MIMI & EFEITOS === */
-    .linha-lateral-gato {
-      position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
-      background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px);
-      box-shadow: 0 0 12px rgba(227, 93, 138, 0.55); border-radius: 999px;
-    }
+    /* Mascote Mimi */
+    .linha-lateral-gato { position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px); box-shadow: 0 0 12px rgba(227, 93, 138, 0.55); border-radius: 999px; }
     .linha-lateral-gato.visivel { opacity: 1; }
     .camada-trincados { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
     .trincado-item { position: absolute; width: 104px; height: 104px; transform: translate(-50%, -50%); opacity: 0.94; transition: opacity 0.65s ease; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
@@ -786,83 +691,34 @@
     .gato-wrap { position: fixed; bottom: 8px; left: 16px; width: 144px; height: 148px; z-index: 45; pointer-events: auto; cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22)); transition: transform 0.2s ease; }
     .gato-wrap.segurando { cursor: grabbing; transform: scale(1.09) rotate(-4deg); }
     .gato-wrap.flip { transform: scaleX(-1); }
-    .gato-wrap.segurando.flip { transform: scale(-1.09, 1.09) rotate(-4deg); }
-    .gato-wrap.escalando { transform: rotate(90deg) scale(1.04); }
-    .gato-wrap.raiva-vidro { transform: scale(1.16) translateY(-10px); }
-    .gato-wrap.raiva-vidro.flip { transform: scale(-1.16, 1.16) translateY(-10px); }
     .balao-gato { position: absolute; top: -32px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); color: var(--rose-deep); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 8px 18px rgba(178, 66, 111, 0.18); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
     .balao-gato.visivel { opacity: 1; transform: translateX(-50%) translateY(-4px); }
-    .gato-wrap.flip .balao-gato { transform: translateX(-50%) scaleX(-1); }
-    .gato-wrap.flip .balao-gato.visivel { transform: translateX(-50%) translateY(-4px) scaleX(-1); }
-    .gato-wrap.escalando .balao-gato { transform: translateX(-50%) rotate(-90deg); }
     .gato-svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .rabo-hitbox { position: absolute; right: 2px; top: 34px; width: 44px; height: 92px; z-index: 5; cursor: pointer; background: transparent; }
     .gato-alerta { position: absolute; top: 2px; right: 14px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: none; z-index: 6; }
     .gato-alerta.visivel { display: block; }
-    @keyframes andarGato { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
-    @keyframes dormirGato { 0%, 100% { transform: scale(1, 0.96); } 50% { transform: scale(1.04, 1.02); } }
-    @keyframes farejarGato { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(-3px) rotate(-5deg); } 70% { transform: translateY(2px) rotate(4deg); } }
-    @keyframes espreguicarGato { 0%, 100% { transform: scale(1, 1) translateY(0); } 50% { transform: scale(1.08, 0.92) translateY(5px); } }
-    @keyframes zoomiesGato { 0%, 100% { transform: translateY(0) skewX(-6deg) scale(1.06); } 50% { transform: translateY(-9px) skewX(6deg) scale(1.1); } }
-    @keyframes costasArqueadas { 0%, 100% { transform: scale(1.04, 1.12) rotate(-3deg); } 50% { transform: scale(0.96, 1.18) rotate(3deg); } }
-    @keyframes cacaInvisivel { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-8px, -12px) rotate(-9deg); } 50% { transform: translate(8px, -4px) rotate(7deg); } 75% { transform: translate(-4px, -14px) rotate(-5deg); } }
-    @keyframes saltoPirracento { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-24px) scale(0.94, 1.12); } 75% { transform: translateY(2px) scale(1.08, 0.9); } }
-    @keyframes arranharVidro { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 25% { transform: translate(-4px, -5px) rotate(5deg); } 50% { transform: translate(4px, 2px) rotate(-5deg); } 75% { transform: translate(-3px, -3px) rotate(4deg); } }
-    .gato-wrap.andando .gato-svg { animation: andarGato 0.55s ease-in-out infinite; }
-    .gato-wrap.dormindo .gato-svg { animation: dormirGato 2.2s ease-in-out infinite; }
-    .gato-wrap.farejando .gato-svg { animation: farejarGato 0.9s ease-in-out infinite; }
-    .gato-wrap.espreguicando .gato-svg { animation: espreguicarGato 1.5s ease-in-out infinite; }
-    .gato-wrap.escalando .gato-svg { animation: cacaInvisivel 0.34s ease-in-out infinite; }
-    .gato-wrap.agitado_zoomies .gato-svg { animation: zoomiesGato 0.24s ease-in-out infinite; }
-    .gato-wrap.agitado_arrepiado .gato-svg { animation: costasArqueadas 0.42s ease-in-out infinite; }
-    .gato-wrap.agitado_caca .gato-svg { animation: cacaInvisivel 0.38s ease-in-out infinite; }
-    .gato-wrap.agitado_salto .gato-svg { animation: saltoPirracento 0.58s ease-in-out infinite; }
-    .gato-wrap.raiva-vidro .gato-svg { animation: arranharVidro 0.24s linear infinite; }
-    .pata-raspa-e { transform-origin: 51px 104px; transition: transform 0.2s ease; }
-    .pata-raspa-d { transform-origin: 69px 105px; transition: transform 0.2s ease; }
-    .cabeca-anim { transform-origin: 68px 66px; transition: transform 0.22s ease; }
-    .lingua-gato { opacity: 0; transition: opacity 0.16s ease; }
-    .gato-wrap.acordando-lingua .lingua-gato { opacity: 1; transform: translateY(1.5px) scale(1.12); }
-    .gato-wrap.lambendo .pata-raspa-e { animation: lamberPata 0.72s ease-in-out infinite; }
-    .gato-wrap.lambendo .cabeca-anim { animation: cabecaLamber 0.72s ease-in-out infinite; }
-    .gato-wrap.lambendo .lingua-gato { animation: linguaPiscar 0.72s ease-in-out infinite; }
-    .gato-wrap.interagindo .pata-raspa-d { animation: patinharSite 0.52s ease-in-out infinite; }
-    .gato-wrap.escalando .pata-raspa-e, .gato-wrap.agitado_caca .pata-raspa-e, .gato-wrap.agitado_zoomies .pata-raspa-e { animation: rasparE 0.24s ease-in-out infinite; }
-    .gato-wrap.escalando .pata-raspa-d, .gato-wrap.agitado_caca .pata-raspa-d, .gato-wrap.agitado_zoomies .pata-raspa-d { animation: rasparD 0.24s ease-in-out infinite; }
-    .gato-wrap.raiva-vidro .pata-raspa-e { animation: rasparE 0.34s ease-in-out infinite; }
-    .gato-wrap.raiva-vidro .pata-raspa-d { animation: rasparD 0.34s ease-in-out infinite; }
-    @keyframes lamberPata { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 45%, 65% { transform: translate(7px, -28px) rotate(-32deg); } }
-    @keyframes cabecaLamber { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg) translateY(3px); } }
-    @keyframes linguaPiscar { 0%, 35%, 100% { opacity: 0; } 50%, 70% { opacity: 1; } }
-    @keyframes patinharSite { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-4px, -14px) rotate(18deg); } }
-    @keyframes rasparE { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(8px, -24px) rotate(-28deg); } }
-    @keyframes rasparD { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-6px, -26px) rotate(26deg); } }
-    .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.24)); animation: potinhoEntrar 0.28s ease-out; }
+    .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; }
     .potinho-racao.visivel { display: block; }
-    @keyframes potinhoEntrar { from { transform: translateY(14px) scale(0.8); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
     .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 12px; height: 60px; pointer-events: none; z-index: 43; }
-    .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); }
-    .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 22px rgba(178, 66, 111, 0.2); }
-    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; box-shadow: 0 18px 36px rgba(178, 66, 111, 0.25); backdrop-filter: blur(10px); display: none; }
-    .pet-painel.aberto { display: block; animation: petPop 0.2s ease; }
-    @keyframes petPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; }
+    .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); }
+    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; display: none; }
+    .pet-painel.aberto { display: block; }
     .pet-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .pet-nome { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #65203f; }
     .pet-acoes-topo { display: flex; gap: 4px; align-items: center; }
     .pet-fechar, .pet-som { padding: 3px 8px; font-size: 0.74rem; border-radius: 999px; box-shadow: none; }
-    .pet-som.ativo { background: #ffe4ed; color: var(--rose-deep); }
     .pet-fala { font-size: 0.8rem; font-weight: 600; color: var(--rose-deep); background: #fff2f6; border-radius: 12px; padding: 7px 10px; margin-bottom: 9px; text-align: center; }
     .pet-abas { display: flex; gap: 6px; margin-bottom: 8px; }
-    .pet-abas button { flex: 1; padding: 5px 6px; font-size: 0.72rem; border-radius: 10px; box-shadow: none; background: #fff7fa; color: var(--muted); }
-    .pet-abas button.ativa { background: var(--rose-deep); color: #fff; border-color: transparent; }
+    .pet-abas button { flex: 1; padding: 5px 6px; font-size: 0.72rem; border-radius: 10px; box-shadow: none; }
+    .pet-abas button.ativa { background: var(--rose-deep); color: #fff; }
     .pet-status-linha { margin-bottom: 6px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
     .pet-barra { width: 100%; height: 7px; background: #f8dce6; border-radius: 999px; overflow: hidden; margin-top: 3px; }
-    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); transition: width 0.3s ease; }
-    .pet-barra.triste > div { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); }
     .pet-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-    .pet-botoes button { padding: 7px 6px; font-size: 0.73rem; border-radius: 12px; box-shadow: none; background: #fff7fa; }
-    .pet-botoes .pet-btn-full { grid-column: 1 / -1; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
-    .pet-log { max-height: 92px; overflow-y: auto; margin-top: 8px; padding: 6px 8px; border-radius: 12px; background: #fff7fa; border: 1px solid var(--line); font-size: 0.71rem; color: var(--muted); line-height: 1.45; }
+    .pet-botoes button { padding: 7px 6px; font-size: 0.73rem; border-radius: 12px; box-shadow: none; }
+    .pet-botoes .pet-btn-full { grid-column: 1 / -1; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; }
+    .pet-log { max-height: 92px; overflow-y: auto; margin-top: 8px; padding: 6px 8px; border-radius: 12px; background: #fff7fa; border: 1px solid var(--line); font-size: 0.71rem; color: var(--muted); }
     .pet-dica { margin-top: 6px; font-size: 0.68rem; color: var(--muted); text-align: center; }
     .pet-particula { position: fixed; font-size: 1.3rem; pointer-events: none; z-index: 60; animation: subirParticula 0.9s ease-out forwards; }
     @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-58px) scale(1.35); } }
@@ -907,14 +763,9 @@
     </div>
 
     <section id="galeria" class="galeria" aria-label="Galeria de fotos"></section>
-
-    <p class="nota">
-      Álbum sincronizado na nuvem para ambos os aparelhos. Mantenha <strong>Lumii_20261217_183308897.jpg</strong>
-      na raiz do repositório <strong>sait</strong> como fallback da capa.
-    </p>
   </div>
 
-  <!-- MODAL EMPRESA 3D — ESTILO JOGO TYCOON -->
+  <!-- MODAL EMPRESA 3D -->
   <section id="empresaModal" class="empresa-modal" aria-modal="true" aria-label="Malu Essence Lab 3D">
     <div id="empresaCanvasWrap" class="empresa-canvas-wrap"></div>
 
@@ -953,15 +804,6 @@
       </div>
     </div>
 
-    <!-- Spans ocultos para manter compatibilidade de referências de HUD -->
-    <span id="hudFaturamento" style="display:none"></span>
-    <span id="hudDespesas" style="display:none"></span>
-    <span id="hudVendas" style="display:none"></span>
-    <span id="hudClientes" style="display:none"></span>
-    <span id="hudDeposito" style="display:none"></span>
-    <span id="hudPerfumes" style="display:none"></span>
-
-    <!-- Gaveta de Gestão / Comandos -->
     <aside id="empresaPainel" class="empresa-painel" aria-label="Gestão da Malu Essence Lab">
       <div class="gaveta-topo">
         <h3 style="margin:0">🧴 Gestão — Malu Essence Lab</h3>
@@ -976,15 +818,15 @@
       <div>
         <h3>Comando da Malu Essence Lab</h3>
         <form id="empresaForm" class="empresa-form">
-          <input id="empresaInput" type="text" placeholder="Ex: comprar essência, pagar equipe, reabastecer..." autocomplete="off" />
+          <input id="empresaInput" type="text" placeholder="Ex: comprar essência, embalar presente, pagar equipe..." autocomplete="off" />
           <button type="submit">Enviar</button>
         </form>
         <div class="empresa-chips" style="margin-top:7px">
-          <button type="button" data-cmd="comprar lote de essência no depósito">📦 Comprar Essência</button>
-          <button type="button" data-cmd="pagar equipe">💸 Pagar Equipe</button>
+          <button type="button" data-cmd="comprar lote de essência no depósito">📦 Essência</button>
+          <button type="button" data-cmd="embalar presente na boutique">🎀 Embalar</button>
+          <button type="button" data-cmd="pagar equipe">💸 Folha</button>
           <button type="button" data-cmd="fabricar perfumes com o depósito">🧴 Produzir</button>
           <button type="button" data-cmd="atender clientes e vender na vitrine">🛍️ Vender</button>
-          <button type="button" data-cmd="ir para área de lazer">🎮 Lazer</button>
         </div>
       </div>
 
@@ -1034,7 +876,6 @@
       </div>
     </aside>
 
-    <!-- Dock inferior de jogo -->
     <div class="game-bottom-stack">
       <button id="bannerClientes" class="clientes-banner" type="button">
         ✦ <span id="txtClientesBanner">0 clientes na boutique — toque para atender</span>
@@ -1065,429 +906,42 @@
     </div>
   </section>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto">
-    <img id="lightboxImg" src="" alt="Foto ampliada" />
-  </div>
-
+  <div id="lightbox" class="lightbox"><img id="lightboxImg" src="" alt="Foto ampliada" /></div>
   <div id="linhaLateralGato" class="linha-lateral-gato" aria-hidden="true"></div>
   <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
-
-  <div id="caminhaWrap" class="caminha-wrap" title="2 cliques na caminha para acordar o Mimi">
-    <svg viewBox="0 0 160 86" fill="none">
-      <ellipse cx="80" cy="64" rx="68" ry="18" fill="#f28cb0" stroke="#c84b7a" stroke-width="3"/>
-      <ellipse cx="80" cy="54" rx="64" ry="17" fill="#f7a8c4" stroke="#c84b7a" stroke-width="3"/>
-      <ellipse cx="80" cy="53" rx="46" ry="10.5" fill="#fff2f7" stroke="#e487a8" stroke-width="2"/>
-      <path d="M56 54 Q80 61 104 54" stroke="#f28cb0" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <div id="potinhoRacao" class="potinho-racao" aria-hidden="true">
-    <svg viewBox="0 0 64 40" fill="none">
-      <ellipse cx="32" cy="18" rx="23" ry="7" fill="#9ca3af"/>
-      <g id="potinhoConteudoRacao">
-        <circle cx="22" cy="18" r="3.4" fill="#78350f"/>
-        <circle cx="30" cy="16.5" r="3.6" fill="#92400e"/>
-        <circle cx="39" cy="18" r="3.3" fill="#78350f"/>
-        <circle cx="26" cy="20.5" r="3" fill="#b45309"/>
-        <circle cx="35" cy="20.5" r="3.2" fill="#92400e"/>
-      </g>
-      <ellipse id="potinhoConteudoLeite" cx="32" cy="18" rx="20" ry="5.5" fill="#fffdf9" style="display:none"/>
-      <path d="M7 18 L12 35 Q32 39 52 35 L57 18 Q32 25 7 18 Z" fill="#f47aa4" stroke="#be3b69" stroke-width="2.2"/>
-      <path d="M25 27 Q32 34 39 27" stroke="#fff5f8" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-  </div>
-
-  <div class="brinquedo-campo" aria-hidden="true">
-    <div id="brinquedoItem" class="brinquedo-item" style="display:none">🧶</div>
-  </div>
-
-  <button id="petFab" class="pet-fab" type="button" title="Abrir painel ou chamar o Mimi">🐾 Mimi</button>
-
-  <div id="gatoWrap" class="gato-wrap andando" title="Arraste o Mimi, dê 2 cliques para carinho ou toque para abrir o painel">
-    <div id="balaoGato" class="balao-gato">Cheirando a capa ♡</div>
-    <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
-    <span id="petBadge" class="gato-alerta">!</span>
-    <svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154" fill="none">
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#1e1e24" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
-      <path d="M132 76 C128 63, 118 61, 115 69 C117 75, 123 79, 132 76 Z" fill="#1e1e24"/>
-      <path d="M36 132 C34 102, 42 78, 63 75 C86 72, 106 88, 107 118 C108 132, 97 137, 72 137 C47 137, 37 136, 36 132 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-      <path d="M77 95 C89 97, 96 109, 94 126" stroke="#1e1e24" stroke-width="3.6" stroke-linecap="round"/>
-      <g class="pata-raspa-e">
-        <path d="M46 102 L44 132 C44 136, 56 136, 57 132 L59 104 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
-        <path d="M45 123 Q51 126 58 123 L57 132 Q50 136 44 132 Z" fill="#1e1e24"/>
-      </g>
-      <g class="pata-raspa-d">
-        <path d="M63 104 L62 133 C62 137, 75 137, 75 133 L76 105 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
-        <path d="M62 124 Q69 127 75 124 L75 133 Q68 137 62 133 Z" fill="#1e1e24"/>
-      </g>
-      <path d="M44 82 Q67 93 93 82" stroke="#1e1e24" stroke-width="11" stroke-linecap="round"/>
-      <path d="M44 82 Q67 93 93 82" stroke="#ff6b9d" stroke-width="6.5" stroke-linecap="round"/>
-      <g transform="translate(65, 88)">
-        <circle cx="0" cy="0" r="9.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
-        <path d="M-7 -4 L-9 -10 L-2 -7 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M7 -4 L9 -10 L2 -7 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
-        <ellipse cx="6.5" cy="-6.5" rx="3.4" ry="2.3" transform="rotate(-22 6.5 -6.5)" fill="#ef4444" stroke="#1e1e24" stroke-width="1.3"/>
-        <circle cx="-3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
-        <circle cx="3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
-        <ellipse cx="0" cy="2.6" rx="1.8" ry="1.2" fill="#fbbf24"/>
-      </g>
-      <g id="cabecaGato" class="cabeca-anim">
-        <path d="M34 54 C31 32, 39 18, 49 20 C56 22, 60 33, 61 42 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M39 48 C38 35, 43 27, 49 28 C53 29, 55 36, 56 42 Z" fill="#f497b6"/>
-        <path d="M74 42 C78 26, 89 17, 98 20 C107 23, 108 38, 104 54 Z" fill="#1e1e24" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M81 42 C84 31, 90 26, 95 28 C100 30, 100 39, 98 48 Z" fill="#f497b6"/>
-        <path d="M30 66 C28 45, 46 35, 68 36 C91 37, 109 47, 108 69 C107 85, 92 92, 69 92 C44 92, 32 82, 30 66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M82 40 C94 38, 107 45, 108 61 C102 61, 98 55, 94 56 C90 57, 88 50, 82 40 Z" fill="#1e1e24"/>
-        <g transform="translate(67, 35)">
-          <path d="M-2 0 C-14 -12, -24 -8, -21 2 C-18 11, -7 7, -2 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M4 0 C16 -12, 26 -8, 23 2 C20 11, 9 7, 4 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
-          <circle cx="1" cy="1" r="4.8" fill="#ef4444" stroke="#1e1e24" stroke-width="2.2"/>
-        </g>
-        <path d="M77 54 C71 48, 60 52, 60 63 C60 73, 72 80, 77 85 C82 80, 94 73, 94 63 C94 52, 83 48, 77 54 Z" fill="#1e1e24"/>
-        <ellipse id="olhoE" cx="47" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
-        <circle cx="45.2" cy="62.8" r="1.8" fill="#ffffff"/>
-        <ellipse id="olhoD" cx="77" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
-        <circle cx="75.2" cy="62.8" r="1.8" fill="#ffffff"/>
-        <path d="M58 74 Q60.5 77 63 74" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse class="lingua-gato" cx="60.5" cy="79.5" rx="3.4" ry="4.6" fill="#ff75a0" stroke="#1e1e24" stroke-width="1.4"/>
-        <path d="M29 67 L22 65 M29 73 L21 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M95 67 L102 65 M95 73 L103 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
-
+  <div id="caminhaWrap" class="caminha-wrap"></div>
+  <div id="potinhoRacao" class="potinho-racao"><div id="potinhoConteudoRacao"></div><div id="potinhoConteudoLeite"></div></div>
+  <div class="brinquedo-campo"><div id="brinquedoItem" class="brinquedo-item"></div></div>
+  <button id="petFab" class="pet-fab" type="button">🐾 Mimi</button>
+  <div id="gatoWrap" class="gato-wrap"><div id="balaoGato" class="balao-gato"></div><div id="raboHitbox" class="rabo-hitbox"></div><span id="petBadge" class="gato-alerta">!</span><svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154"><circle cx="75" cy="80" r="36" fill="#fff" stroke="#1e1e24" stroke-width="4"/></svg></div>
   <div id="petPainel" class="pet-painel">
-    <div class="pet-topo">
-      <span class="pet-nome">Mimi ♡</span>
-      <div class="pet-acoes-topo">
-        <button id="petSom" class="pet-som ativo" type="button" title="Som suave">🔊</button>
-        <button id="petFechar" class="pet-fechar" type="button">✕</button>
-      </div>
-    </div>
-    <div id="petFala" class="pet-fala">Miau! Tô explorando por aqui ♡</div>
-    <div class="pet-abas">
-      <button id="petAbaCuidar" class="ativa" type="button">Cuidar</button>
-      <button id="petAbaAcoes" type="button">Ações &amp; Log</button>
-    </div>
-    <div id="petVisaoCuidar">
-      <div class="pet-status-linha">Fome: <span id="petFomeTxt">100%</span><div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div></div>
-      <div class="pet-status-linha">Felicidade: <span id="petHumorTxt">100%</span><div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div></div>
-      <div class="pet-botoes">
-        <button id="petBtnPeixe" type="button">🐟 Dar peixe</button>
-        <button id="petBtnLeite" type="button">🥛 Dar leite</button>
-        <button id="petBtnNovelo" type="button">🧶 Novelo</button>
-        <button id="petBtnLaser" type="button">🔴 Laser</button>
-        <button id="petBtnEscova" type="button">🪮 Escovar</button>
-        <button id="petBtnChamar" type="button">📣 Chamar</button>
-        <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Fazer cafuné</button>
-      </div>
-    </div>
-    <div id="petVisaoAcoes" style="display:none">
-      <div class="pet-botoes">
-        <button id="petBtnAcordar" type="button">⏰ Acordar agora</button>
-        <button id="petBtnAgitar" type="button">⚡ Agitar agora</button>
-        <button id="petBtnCaminha" type="button">🛏️ Ir pra cama</button>
-        <button id="petBtnTrincados" type="button">🧹 Limpar vidro</button>
-        <button id="petBtnLimparLog" class="pet-btn-full" type="button">🗑️ Limpar log</button>
-      </div>
-      <div id="petLog" class="pet-log">Sem registros ainda.</div>
-    </div>
-    <div class="pet-dica">Arraste o Mimi • 2x no gato = carinho • 2x na cama = acordar</div>
+    <div class="pet-topo"><span class="pet-nome">Mimi ♡</span><div class="pet-acoes-topo"><button id="petSom" class="pet-som" type="button">🔊</button><button id="petFechar" class="pet-fechar" type="button">✕</button></div></div>
+    <div id="petFala" class="pet-fala">Miau!</div>
+    <div class="pet-abas"><button id="petAbaCuidar" class="ativa" type="button">Cuidar</button><button id="petAbaAcoes" type="button">Ações</button></div>
+    <div id="petVisaoCuidar"><div class="pet-status-linha">Fome: <span id="petFomeTxt">100%</span><div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width:100%"></div></div></div><div class="pet-status-linha">Humor: <span id="petHumorTxt">100%</span><div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width:100%"></div></div></div><div class="pet-botoes"><button id="petBtnPeixe" type="button">🐟</button><button id="petBtnLeite" type="button">🥛</button><button id="petBtnNovelo" type="button">🧶</button><button id="petBtnLaser" type="button">🔴</button><button id="petBtnEscova" type="button">🪮</button><button id="petBtnChamar" type="button">📣</button><button id="petBtnCafune" class="pet-btn-full" type="button">💕</button></div></div>
+    <div id="petVisaoAcoes" style="display:none"><div class="pet-botoes"><button id="petBtnAcordar" type="button">⏰</button><button id="petBtnAgitar" type="button">⚡</button><button id="petBtnCaminha" type="button">🛏️</button><button id="petBtnTrincados" type="button">🧹</button><button id="petBtnLimparLog" class="pet-btn-full" type="button">🗑️</button></div><div id="petLog" class="pet-log"></div></div>
+    <div class="pet-dica">Mimi ♡</div>
   </div>
 
   <script>
     const SUPABASE_URL = "https://ivveznnersyhpskmqjxg.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_h0E0q41pK60o5LQX1MXLfQ_gwHcpFc5";
     const SUPABASE_JWT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2dmV6bm5lcnN5aHBza21xanhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NTk4MzAsImV4cCI6MjExMzEzNTgzMH0.BN8VJyoix_9jiPBsMsngKQGQzApd2PmhTQhHPu_DHCA";
-    const BUCKET = "album";
-    const ALBUM_ID = "nosso-album";
-    const CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
-
-    const fotoCapa = document.getElementById("fotoCapa");
-    const capaCard = document.getElementById("capaCard");
-    const galeria = document.getElementById("galeria");
-    const contador = document.getElementById("contador");
-    const tituloSecao = document.getElementById("tituloSecao");
-    const btnAdicionar = document.getElementById("btnAdicionar");
-    const abaMomentos = document.getElementById("abaMomentos");
-    const abaNoticias = document.getElementById("abaNoticias");
-    const statusEl = document.getElementById("status");
-    const inputFotos = document.getElementById("inputFotos");
-    const inputCapa = document.getElementById("inputCapa");
-    const lightbox = document.getElementById("lightbox");
-    const lightboxImg = document.getElementById("lightboxImg");
-
-    let estado = { capa_url: null, fotos: [] };
-    let abaAtual = "momentos";
-    let operacaoEmAndamento = false;
-
-    function buildHeaders(extra = {}) {
-      const jwt = (SUPABASE_JWT_KEY || "").trim();
-      const apiKey = jwt.startsWith("eyJ") ? jwt : SUPABASE_ANON_KEY;
-      const headers = { apikey: apiKey, ...extra };
-      if (apiKey.startsWith("eyJ")) headers.Authorization = `Bearer ${apiKey}`;
-      return headers;
-    }
-
-    function normalizarFoto(item) {
-      if (typeof item === "string") return { url: item, data: "", categoria: "momentos" };
-      return { url: item && item.url ? item.url : "", data: item && item.data ? item.data : "", categoria: item && item.categoria ? item.categoria : "momentos" };
-    }
-
+    const BUCKET = "album", ALBUM_ID = "nosso-album", CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
+    const fotoCapa = document.getElementById("fotoCapa"), galeria = document.getElementById("galeria"), contador = document.getElementById("contador"), tituloSecao = document.getElementById("tituloSecao"), btnAdicionar = document.getElementById("btnAdicionar"), abaMomentos = document.getElementById("abaMomentos"), abaNoticias = document.getElementById("abaNoticias"), statusEl = document.getElementById("status"), inputFotos = document.getElementById("inputFotos"), inputCapa = document.getElementById("inputCapa"), lightbox = document.getElementById("lightbox"), lightboxImg = document.getElementById("lightboxImg");
+    let estado = { capa_url: null, fotos: [] }, abaAtual = "momentos";
+    function buildHeaders(extra = {}) { const jwt = (SUPABASE_JWT_KEY || "").trim(); const apiKey = jwt.startsWith("eyJ") ? jwt : SUPABASE_ANON_KEY; return { apikey: apiKey, ...(apiKey.startsWith("eyJ") ? { Authorization: `Bearer ${apiKey}` } : {}), ...extra }; }
+    function normalizarFoto(item) { return typeof item === "string" ? { url: item, data: "", categoria: "momentos" } : { url: item?.url || "", data: item?.data || "", categoria: item?.categoria || "momentos" }; }
     function formatarDataHoje() { return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }); }
     function setStatus(msg, erro = false) { statusEl.textContent = msg; statusEl.className = erro ? "status erro" : "status"; }
-    function setOcupado(ocupado) { operacaoEmAndamento = ocupado; ["btnAdicionar", "btnTrocarCapa", "btnRestaurarCapa", "btnAtualizar"].forEach((id) => { document.getElementById(id).disabled = ocupado; }); }
-
-    function comprimirBlob(file, maxLado = 1280, qualidade = 0.8) {
-      return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file); const img = new Image();
-        img.onload = () => {
-          URL.revokeObjectURL(url); let { width, height } = img;
-          if (width > height && width > maxLado) { height = Math.round((height * maxLado) / width); width = maxLado; }
-          else if (height >= width && height > maxLado) { width = Math.round((width * maxLado) / height); height = maxLado; }
-          const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
-          const ctx = canvas.getContext("2d"); if (!ctx) return reject(new Error("Falha ao processar imagem."));
-          ctx.drawImage(img, 0, 0, width, height);
-          canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Falha ao gerar JPEG."))), "image/jpeg", qualidade);
-        };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Não foi possível ler a imagem.")); };
-        img.src = url;
-      });
-    }
-
-    async function extrairErroResposta(res, fallback) {
-      try { const texto = await res.text(); if (!texto) return `${fallback} (HTTP ${res.status})`; try { const json = JSON.parse(texto); return `${json.message || json.error || texto} (HTTP ${res.status})`; } catch (_) { return `${texto.slice(0, 120)} (HTTP ${res.status})`; } } catch (_) { return `${fallback} (HTTP ${res.status})`; }
-    }
-
-    async function uploadImagem(blob, pasta) {
-      const nome = `${pasta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-      const endpoint = `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${nome}`;
-      let res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg", "x-upsert": "true" }), body: blob });
-      if (!res.ok && (res.status === 400 || res.status === 403)) res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg" }), body: blob });
-      if (!res.ok) throw new Error(await extrairErroResposta(res, "Falha ao enviar foto para o Storage"));
-      return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nome}`;
-    }
-
-    async function carregarEstado(silencioso = false) {
-      if (silencioso && operacaoEmAndamento) return;
-      try {
-        const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`;
-        const res = await fetch(url, { headers: buildHeaders({ "Cache-Control": "no-cache" }) });
-        if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
-        const rows = await res.json();
-        if (rows && rows[0]) estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] };
-        renderTudo(); if (!silencioso) setStatus("Álbum sincronizado ♡");
-      } catch (err) { if (!silencioso) setStatus(err.message || "Erro ao sincronizar.", true); }
-    }
-
-    async function salvarEstado() {
-      const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}`;
-      const res = await fetch(url, { method: "PATCH", headers: buildHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify({ capa_url: estado.capa_url, fotos: estado.fotos, updated_at: new Date().toISOString() }) });
-      if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao salvar álbum na nuvem"));
-    }
-
-    function trocarAba(novaAba) {
-      abaAtual = novaAba; abaMomentos.classList.toggle("ativa", abaAtual === "momentos"); abaNoticias.classList.toggle("ativa", abaAtual === "noticias");
-      tituloSecao.textContent = abaAtual === "momentos" ? "Nossos momentos" : "Notícias";
-      btnAdicionar.textContent = abaAtual === "momentos" ? "+ Adicionar em Momentos" : "+ Adicionar em Notícias"; renderTudo();
-    }
-
-    function renderTudo() {
-      fotoCapa.src = estado.capa_url || CAPA_PADRAO; galeria.innerHTML = "";
-      const fotosDaAba = estado.fotos.map((foto, indexOriginal) => ({ ...foto, indexOriginal })).filter((foto) => foto.categoria === abaAtual);
-      contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
-      if (!fotosDaAba.length) {
-        const vazio = document.createElement("div"); vazio.className = "vazio";
-        vazio.textContent = abaAtual === "momentos" ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar." : "Nenhuma foto em Notícias ainda.";
-        galeria.appendChild(vazio); return;
-      }
-      fotosDaAba.forEach((foto, i) => {
-        const cartao = document.createElement("article"); cartao.className = "cartao";
-        const img = document.createElement("img"); img.src = foto.url; img.alt = `Foto ${i + 1}`;
-        img.addEventListener("click", () => { lightboxImg.src = foto.url; lightbox.classList.add("aberto"); });
-        cartao.appendChild(img);
-        if (foto.data) { const d = document.createElement("div"); d.className = "foto-data"; d.textContent = foto.data; cartao.appendChild(d); }
-        const acoes = document.createElement("div"); acoes.className = "acoes-cartao";
-        const btnVirarCapa = document.createElement("button"); btnVirarCapa.type = "button"; btnVirarCapa.textContent = "Virar capa";
-        btnVirarCapa.addEventListener("click", async () => { setOcupado(true); try { estado.capa_url = foto.url; await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Amei essa capa! Miau ♡", "💕"); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
-        const btnExcluir = document.createElement("button"); btnExcluir.type = "button"; btnExcluir.className = "excluir"; btnExcluir.textContent = "Excluir";
-        btnExcluir.addEventListener("click", async () => { setOcupado(true); try { estado.fotos.splice(foto.indexOriginal, 1); await salvarEstado(); renderTudo(); setStatus("Foto removida."); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
-        acoes.append(btnVirarCapa, btnExcluir); cartao.appendChild(acoes); galeria.appendChild(cartao);
-      });
-    }
-
-    abaMomentos.addEventListener("click", () => trocarAba("momentos"));
-    abaNoticias.addEventListener("click", () => trocarAba("noticias"));
-    btnAdicionar.addEventListener("click", () => { inputFotos.value = ""; inputFotos.click(); });
-    document.getElementById("btnTrocarCapa").addEventListener("click", () => { inputCapa.value = ""; inputCapa.click(); });
-    document.getElementById("btnRestaurarCapa").addEventListener("click", async () => { setOcupado(true); try { estado.capa_url = null; await salvarEstado(); renderTudo(); setStatus("Capa original restaurada."); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
-    document.getElementById("btnAtualizar").addEventListener("click", () => carregarEstado(false));
-
-    inputCapa.addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0]; if (!file) return;
-      setOcupado(true); setStatus("Enviando capa...");
-      try { const blob = await comprimirBlob(file, 1280, 0.8); estado.capa_url = await uploadImagem(blob, "capas"); await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Capa lindona! ♡", "✨"); } catch (err) { setStatus(err.message || "Erro ao trocar capa.", true); } finally { setOcupado(false); }
-    });
-
-    inputFotos.addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).reverse(); if (!files.length) return;
-      setOcupado(true); setStatus(`Enviando ${files.length} foto(s)...`);
-      const categoriaDestino = abaAtual; let okCount = 0; let ultimoErro = ""; const dataHoje = formatarDataHoje();
-      for (const file of files) { try { const blob = await comprimirBlob(file, 1080, 0.78); const url = await uploadImagem(blob, categoriaDestino); estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino }); okCount += 1; } catch (err) { ultimoErro = err && err.message ? err.message : "Falha ao enviar foto."; } }
-      try { if (okCount > 0) { await salvarEstado(); renderTudo(); setStatus(`${okCount} foto(s) salva(s) ♡`); petEvento("Foto nova salva! ♡", "📸"); } else { renderTudo(); setStatus(ultimoErro || "Erro ao enviar.", true); } } catch (err) { setStatus(err.message || "Erro ao salvar.", true); } finally { setOcupado(false); }
-    });
-
-    lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
-    fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
-
-    /* === MASCOTE MIMI === */
-    const PET_KEY = "mimi_album_pet_v7";
-    const gatoWrap = document.getElementById("gatoWrap"), caminhaWrap = document.getElementById("caminhaWrap"), balaoGato = document.getElementById("balaoGato"), linhaLateralGato = document.getElementById("linhaLateralGato"), raboHitbox = document.getElementById("raboHitbox"), olhoE = document.getElementById("olhoE"), olhoD = document.getElementById("olhoD"), camadaTrincados = document.getElementById("camadaTrincados"), brinquedoItem = document.getElementById("brinquedoItem"), potinhoRacao = document.getElementById("potinhoRacao"), potinhoConteudoRacao = document.getElementById("potinhoConteudoRacao"), potinhoConteudoLeite = document.getElementById("potinhoConteudoLeite"), petFab = document.getElementById("petFab"), petPainel = document.getElementById("petPainel"), petFechar = document.getElementById("petFechar"), petSom = document.getElementById("petSom"), petAbaCuidar = document.getElementById("petAbaCuidar"), petAbaAcoes = document.getElementById("petAbaAcoes"), petVisaoCuidar = document.getElementById("petVisaoCuidar"), petVisaoAcoes = document.getElementById("petVisaoAcoes"), petLog = document.getElementById("petLog"), petFala = document.getElementById("petFala"), petFomeTxt = document.getElementById("petFomeTxt"), petHumorTxt = document.getElementById("petHumorTxt"), petFomeBarra = document.getElementById("petFomeBarra"), petHumorBarra = document.getElementById("petHumorBarra"), petFomeBarraWrap = document.getElementById("petFomeBarraWrap"), petHumorBarraWrap = document.getElementById("petHumorBarraWrap"), petBadge = document.getElementById("petBadge"), petBtnPeixe = document.getElementById("petBtnPeixe"), petBtnLeite = document.getElementById("petBtnLeite"), petBtnNovelo = document.getElementById("petBtnNovelo"), petBtnLaser = document.getElementById("petBtnLaser"), petBtnEscova = document.getElementById("petBtnEscova"), petBtnChamar = document.getElementById("petBtnChamar"), petBtnCafune = document.getElementById("petBtnCafune"), petBtnAcordar = document.getElementById("petBtnAcordar"), petBtnAgitar = document.getElementById("petBtnAgitar"), petBtnCaminha = document.getElementById("petBtnCaminha"), petBtnTrincados = document.getElementById("petBtnTrincados"), petBtnLimparLog = document.getElementById("petBtnLimparLog");
-
-    let pet = carregarPet(), somAtivo = true, audioCtx = null, posX = 16, posBottom = 8, alvoX = null, direcao = 1, estadoGato = "andando", energia = 88, timerEstado = 2.4, contadorBrincar = 0, tempoAgitadoRestante = 0, timerTrocaAgitacao = 0, timerParticulaAgitado = null, timerRaivaArranhao = null, timerBalao = null, timerVoltaCama = null, elementoDestaqueAtual = null, arrastando = false, moveuNoArraste = false, offsetPointerX = 0, offsetPointerY = 0;
-    window.__mimiPausadoPor3D = false;
-
-    const ESTADOS_AGITADOS = [
-      { id: "agitado_zoomies", fala: "ZOOMIES! Correndo à toa 💨", emoji: "💨", duracao: 3.4 },
-      { id: "agitado_arrepiado", fala: "Costas arqueadas! Olha o tamanho 😾", emoji: "⚡", duracao: 3.2 },
-      { id: "agitado_caca", fala: "Caçando mosca invisível! 🐾", emoji: "🐾", duracao: 3.4 },
-      { id: "agitado_salto", fala: "Boing! Pulando sem motivo 🧶", emoji: "✨", duracao: 3.2 }
-    ];
-
-    function tocarSomGato(tipo = "miau") { if (!somAtivo) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); if (tipo === "raiva") { osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22); gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); } else if (tipo === "ronrom") { osc.type = "triangle"; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(590, now + 0.14); osc.frequency.exponentialRampToValueAtTime(380, now + 0.28); gain.gain.setValueAtTime(0.04, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); } else { osc.type = "sine"; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12); osc.frequency.exponentialRampToValueAtTime(460, now + 0.24); gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26); } osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.28); } catch (_) {} }
-    function registrarLog(texto) { const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); pet.log = [{ hora, texto }, ...(pet.log || [])].slice(0, 14); salvarPet(); renderLog(); }
-    function renderLog() { petLog.innerHTML = pet.log && pet.log.length ? pet.log.map((i) => `<div><strong>${i.hora}</strong> • ${i.texto}</div>`).join("") : "Sem registros ainda."; }
-    function estaNaHoraDeDormirNoite() { const h = new Date().getHours(); return h >= 20 || h < 5; }
-    function acordadoProgramadoAtivo() { return Number(pet.ateAcordado || 0) > Date.now(); }
-    function deveDormirPorHorario() { return estaNaHoraDeDormirNoite() && !acordadoProgramadoAtivo(); }
-    function getPosCaminhaX() { return Math.max(40, window.innerWidth - 154); }
-    function carregarPet() { try { const s = JSON.parse(localStorage.getItem(PET_KEY) || "null"); if (s && typeof s.fome === "number") return { fome: s.fome, humor: s.humor, updatedAt: s.updatedAt || Date.now(), ateAcordado: Number(s.ateAcordado || 0), log: Array.isArray(s.log) ? s.log : [] }; } catch (_) {} return { fome: 90, humor: 95, updatedAt: Date.now(), ateAcordado: 0, log: [] }; }
-    function salvarPet() { pet.updatedAt = Date.now(); localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
-    function aplicarDecaimentoPet() { const h = Math.max(0, (Date.now() - (pet.updatedAt || Date.now())) / 3600000); if (h > 0.01) { pet.fome = Math.max(0, Math.round(pet.fome - h * 6)); pet.humor = Math.max(0, Math.round(pet.humor - h * 8)); salvarPet(); } }
-    function mostrarBalao(t, d = 2600) { balaoGato.textContent = t; balaoGato.classList.add("visivel"); if (timerBalao) clearTimeout(timerBalao); timerBalao = setTimeout(() => balaoGato.classList.remove("visivel"), d); }
-    function limparDestaquesSite() { capaCard.classList.remove("gato-cheirando"); if (elementoDestaqueAtual) { elementoDestaqueAtual.classList.remove("gato-destaque"); elementoDestaqueAtual = null; } }
-    function soltarParticula(e) { const r = gatoWrap.getBoundingClientRect(), el = document.createElement("span"); el.className = "pet-particula"; el.textContent = e; el.style.left = `${r.left + r.width * 0.55 + (Math.random() * 26 - 13)}px`; el.style.top = `${r.top + 12}px`; document.body.appendChild(el); setTimeout(() => el.remove(), 950); }
-    function criarTrincadoNaTela(x, y) { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.className.baseVal = "trincado-item"; svg.style.left = `${x}px`; svg.style.top = `${y}px`; svg.innerHTML = `<path d="M50 50 L18 14 L34 32 L12 46 M50 50 L84 18 L66 38 L90 54 M50 50 L78 86 L56 68 L42 92 M50 50 L16 82 L32 62 L10 58" stroke="rgba(255,255,255,0.95)" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; camadaTrincados.appendChild(svg); setTimeout(() => { svg.classList.add("sumindo"); setTimeout(() => svg.remove(), 700); }, 5000); }
-    function limparTrincados() { camadaTrincados.innerHTML = ""; }
-    function isEstadoAgitado() { return estadoGato === "escalando" || estadoGato.startsWith("agitado_"); }
-
-    function sincronizarClassesGato() {
-      const comRaiva = estadoGato === "raiva", escalando = estadoGato === "escalando";
-      gatoWrap.classList.toggle("segurando", arrastando); gatoWrap.classList.toggle("acordando-lingua", estadoGato === "acordando_lingua");
-      gatoWrap.classList.toggle("flip", direcao === -1 && !comRaiva && !escalando); gatoWrap.classList.toggle("escalando", escalando);
-      ["agitado_zoomies", "agitado_arrepiado", "agitado_caca", "agitado_salto"].forEach((c) => gatoWrap.classList.toggle(c, estadoGato === c));
-      gatoWrap.classList.toggle("raiva-vidro", comRaiva);
-      gatoWrap.classList.toggle("andando", estadoGato === "andando" || estadoGato === "indo_caminha" || estadoGato === "perseguindo" || estadoGato === "indo_interagir" || estadoGato === "indo_chamar");
-      gatoWrap.classList.toggle("dormindo", estadoGato === "dormindo_caminha"); gatoWrap.classList.toggle("lambendo", estadoGato === "lambendo");
-      gatoWrap.classList.toggle("farejando", estadoGato === "farejando"); gatoWrap.classList.toggle("espreguicando", estadoGato === "espreguicando");
-      gatoWrap.classList.toggle("interagindo", estadoGato === "interagindo"); linhaLateralGato.classList.toggle("visivel", escalando);
-      petBtnPeixe.disabled = comRaiva; petBtnLeite.disabled = comRaiva;
-    }
-
-    function renderPet() {
-      petFomeTxt.textContent = `${pet.fome}%`; petHumorTxt.textContent = `${pet.humor}%`;
-      petFomeBarra.style.width = `${pet.fome}%`; petHumorBarra.style.width = `${pet.humor}%`;
-      const triste = pet.humor < 45 || pet.fome < 30;
-      petFomeBarraWrap.classList.toggle("triste", pet.fome < 40); petHumorBarraWrap.classList.toggle("triste", triste);
-      petBadge.classList.toggle("visivel", triste || estadoGato === "raiva" || isEstadoAgitado());
-      petBtnAcordar.textContent = acordadoProgramadoAtivo() ? `⏰ Acordado (${Math.max(1, Math.ceil((pet.ateAcordado - Date.now()) / 60000))}m)` : "⏰ Acordar agora";
-    }
-
-    function petEvento(msg, emoji) { if (estadoGato === "raiva") return; petFala.textContent = msg; mostrarBalao(msg, 2400); soltarParticula(emoji); registrarLog(msg); }
-    function pararAgitacao() { tempoAgitadoRestante = 0; timerTrocaAgitacao = 0; if (timerParticulaAgitado) { clearInterval(timerParticulaAgitado); timerParticulaAgitado = null; } linhaLateralGato.classList.remove("visivel"); }
-
-    function acordarPorHorario(minutos = 30) {
-      if (timerVoltaCama) { clearTimeout(timerVoltaCama); timerVoltaCama = null; }
-      pararAgitacao(); pet.ateAcordado = Date.now() + minutos * 60 * 1000; salvarPet(); energia = Math.max(energia, 65);
-      posBottom = 8; posX = Math.max(16, Math.min(window.innerWidth - 165, getPosCaminhaX() - 95)); direcao = -1;
-      estadoGato = "acordando_lingua"; gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = "8px";
-      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); sincronizarClassesGato(); renderPet(); tocarSomGato("miau");
-      const msg = `Acordei! Fico acordado ${minutos} min ⏰`; petFala.textContent = msg; mostrarBalao(msg, 2600); soltarParticula("⏰");
-      timerVoltaCama = setTimeout(() => { if (!arrastando && estadoGato === "acordando_lingua") { estadoGato = "espreguicando"; timerEstado = 2.0; sincronizarClassesGato(); } }, 1500);
-    }
-
-    function acordarLinguaEVoltarPraCama() {
-      if (timerVoltaCama) clearTimeout(timerVoltaCama); estadoGato = "acordando_lingua"; sincronizarClassesGato();
-      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); tocarSomGato("miau"); mostrarBalao("Mlem! Tava dormindo... 👅", 1800); soltarParticula("👅");
-      timerVoltaCama = setTimeout(() => { if (!arrastando) { estadoGato = "indo_caminha"; sincronizarClassesGato(); } }, 1450);
-    }
-
-    function sortearAnimacaoAgitada() { const pool = ESTADOS_AGITADOS.filter((i) => i.id !== estadoGato); const esc = pool[Math.floor(Math.random() * pool.length)] || ESTADOS_AGITADOS[0]; estadoGato = esc.id; timerTrocaAgitacao = esc.duracao; direcao = Math.random() > 0.5 ? 1 : -1; sincronizarClassesGato(); petFala.textContent = esc.fala; mostrarBalao(esc.fala, 2200); soltarParticula(esc.emoji); }
-    function ativarModoAgitadoPirracento() { limparDestaquesSite(); potinhoRacao.classList.remove("visivel"); contadorBrincar = 0; tempoAgitadoRestante = 20; timerTrocaAgitacao = 4.2; posX = 16; gatoWrap.style.left = `${posX}px`; estadoGato = "escalando"; sincronizarClassesGato(); renderPet(); tocarSomGato("miau"); if (timerParticulaAgitado) clearInterval(timerParticulaAgitado); timerParticulaAgitado = setInterval(() => { if (!isEstadoAgitado()) { clearInterval(timerParticulaAgitado); timerParticulaAgitado = null; return; } soltarParticula(["⚡", "🐾", "💨", "💢"][Math.floor(Math.random() * 4)]); }, 1150); }
-    function chamarGatoPara(clientX) { if (estadoGato === "raiva" || estadoGato === "comendo") return; if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; } pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; alvoX = Math.max(12, Math.min(Math.max(24, window.innerWidth - 165), clientX - 72)); direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_chamar"; sincronizarClassesGato(); tocarSomGato("miau"); }
-    function escolherInteracaoComSite() { const alvos = [capaCard, btnAdicionar, document.getElementById("btnAtualizar"), abaMomentos, abaNoticias]; const el = alvos[Math.floor(Math.random() * alvos.length)]; const r = el.getBoundingClientRect(); alvoX = Math.max(24, Math.min(Math.max(24, window.innerWidth - 165), r.left + r.width * 0.5 - 70)); direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_interagir"; sincronizarClassesGato(); gatoWrap.dataset.interacaoId = el.id || ""; }
-    function executarInteracaoNoElemento() { limparDestaquesSite(); estadoGato = "interagindo"; timerEstado = 2.6; sincronizarClassesGato(); const id = gatoWrap.dataset.interacaoId || ""; if (!id || id === "capaCard") capaCard.classList.add("gato-cheirando"); else { const el = document.getElementById(id); if (el) { el.classList.add("gato-destaque"); elementoDestaqueAtual = el; } } mostrarBalao("Cheirando o álbum ♡", 2200); soltarParticula("💕"); }
-    function irParaCaminha(motivo) { if (estadoGato === "raiva" || estadoGato === "comendo") return; pararAgitacao(); limparDestaquesSite(); estadoGato = "indo_caminha"; potinhoRacao.classList.remove("visivel"); sincronizarClassesGato(); mostrarBalao(motivo === "noite" ? "Indo pra caminha 🌙" : "Caminha 🛏️", 2200); }
-    function ativarModoRaiva() { if (estadoGato === "comendo") return; if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; } pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "raiva"; pet.humor = Math.max(0, pet.humor - 20); salvarPet(); renderPet(); sincronizarClassesGato(); tocarSomGato("raiva"); if (timerRaivaArranhao) clearInterval(timerRaivaArranhao); timerRaivaArranhao = setInterval(() => { if (estadoGato !== "raiva") { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; return; } const r = gatoWrap.getBoundingClientRect(); criarTrincadoNaTela(r.left + r.width * 0.5, r.top + r.height * 0.6); soltarParticula("🐾"); }, 780); }
-    function fazerCarinhoFofo() { if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; } pararAgitacao(); contadorBrincar = 0; posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "carinho"; limparTrincados(); sincronizarClassesGato(); pet.humor = Math.min(100, pet.humor + 24); salvarPet(); renderPet(); tocarSomGato("ronrom"); mostrarBalao("Ronrom ♡", 2200); ["💕", "♡", "✨"].forEach((em, i) => setTimeout(() => soltarParticula(em), i * 220)); setTimeout(() => { if (estadoGato === "carinho") { estadoGato = deveDormirPorHorario() ? "indo_caminha" : "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); } }, 2400); }
-    function escovarPelo() { pet.humor = Math.min(100, pet.humor + 18); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); tocarSomGato("ronrom"); petEvento("Pelo brilhando! ✨", "✨"); }
-    function alimentarComPotinho(tipo, dF, dH, frase) { if (estadoGato === "raiva" || estadoGato === "comendo") return; estadoGato = "comendo"; sincronizarClassesGato(); potinhoRacao.style.left = `${Math.min(Math.max(110, window.innerWidth - 235), Math.max(30, posX + 136))}px`; potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block"; potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none"; potinhoRacao.classList.add("visivel"); tocarSomGato("ronrom"); setTimeout(() => { potinhoRacao.classList.remove("visivel"); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.min(100, energia + 12); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.8; sincronizarClassesGato(); petEvento(frase, tipo === "leite" ? "🥛" : "🐟"); }, 2300); }
-    function soltarBrinquedo(emoji, dF, dH, frase) { if (estadoGato === "raiva") return; contadorBrincar += 1; if (contadorBrincar >= 6) { ativarModoAgitadoPirracento(); return; } estadoGato = "perseguindo"; sincronizarClassesGato(); const dest = Math.min(Math.max(90, window.innerWidth - 180), Math.max(24, posX + (Math.random() > 0.5 ? 150 : -150))); brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${dest}px`; direcao = dest >= posX ? 1 : -1; tocarSomGato("miau"); let i = 0; const step = (dest - posX) / 14; const t = setInterval(() => { i += 1; posX += step; gatoWrap.style.left = `${posX}px`; if (i >= 14) { clearInterval(t); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.max(0, energia - 18); salvarPet(); renderPet(); estadoGato = energia < 22 ? "indo_caminha" : "farejando"; timerEstado = 2.2; sincronizarClassesGato(); petEvento(`${frase} (${contadorBrincar}/6)`, emoji); setTimeout(() => { brinquedoItem.style.display = "none"; }, 900); } }, 45); }
-
-    gatoWrap.addEventListener("pointerdown", (e) => { if (e.target === raboHitbox) return; arrastando = true; moveuNoArraste = false; pararAgitacao(); const r = gatoWrap.getBoundingClientRect(); offsetPointerX = e.clientX - r.left; offsetPointerY = e.clientY - r.top; gatoWrap.setPointerCapture(e.pointerId); sincronizarClassesGato(); });
-    gatoWrap.addEventListener("pointermove", (e) => { if (!arrastando) return; moveuNoArraste = true; posX = Math.max(12, Math.min(Math.max(12, window.innerWidth - 156), e.clientX - offsetPointerX)); posBottom = Math.max(8, window.innerHeight - Math.max(12, Math.min(Math.max(12, window.innerHeight - 160), e.clientY - offsetPointerY)) - 148); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; });
-    gatoWrap.addEventListener("pointerup", (e) => { if (!arrastando) return; arrastando = false; if (gatoWrap.hasPointerCapture(e.pointerId)) gatoWrap.releasePointerCapture(e.pointerId); sincronizarClassesGato(); if (!moveuNoArraste) { aplicarDecaimentoPet(); renderPet(); renderLog(); petPainel.classList.toggle("aberto"); } });
-    gatoWrap.addEventListener("dblclick", (e) => { e.stopPropagation(); fazerCarinhoFofo(); });
-    caminhaWrap.addEventListener("dblclick", (e) => { e.stopPropagation(); acordarPorHorario(30); });
-    document.body.addEventListener("dblclick", (e) => { if (e.target.closest(".gato-wrap, .caminha-wrap, .pet-painel, .pet-fab, .empresa-modal, button, .cartao, .capa-card")) return; chamarGatoPara(e.clientX); });
-    raboHitbox.addEventListener("click", (e) => { e.stopPropagation(); ativarModoRaiva(); });
-    petFab.addEventListener("click", () => { aplicarDecaimentoPet(); renderPet(); renderLog(); petPainel.classList.toggle("aberto"); });
-    petFechar.addEventListener("click", () => petPainel.classList.remove("aberto"));
-    petSom.addEventListener("click", () => { somAtivo = !somAtivo; petSom.classList.toggle("ativo", somAtivo); petSom.textContent = somAtivo ? "🔊" : "🔇"; });
-    petAbaCuidar.addEventListener("click", () => { petAbaCuidar.classList.add("ativa"); petAbaAcoes.classList.remove("ativa"); petVisaoCuidar.style.display = "block"; petVisaoAcoes.style.display = "none"; });
-    petAbaAcoes.addEventListener("click", () => { petAbaAcoes.classList.add("ativa"); petAbaCuidar.classList.remove("ativa"); petVisaoAcoes.style.display = "block"; petVisaoCuidar.style.display = "none"; renderPet(); renderLog(); });
-    petBtnPeixe.addEventListener("click", () => alimentarComPotinho("racao", 28, 8, "Barriguinha cheia! ♡"));
-    petBtnLeite.addEventListener("click", () => alimentarComPotinho("leite", 18, 12, "Leitinho quentinho! ♡"));
-    petBtnNovelo.addEventListener("click", () => soltarBrinquedo("🧶", -4, 24, "Peguei o novelo! ♡"));
-    petBtnLaser.addEventListener("click", () => soltarBrinquedo("🔴", -6, 30, "Quase peguei o laser!"));
-    petBtnEscova.addEventListener("click", escovarPelo);
-    petBtnChamar.addEventListener("click", () => { petPainel.classList.remove("aberto"); chamarGatoPara(window.innerWidth * 0.5); });
-    petBtnCafune.addEventListener("click", fazerCarinhoFofo);
-    petBtnAcordar.addEventListener("click", () => { petPainel.classList.remove("aberto"); acordarPorHorario(30); });
-    petBtnAgitar.addEventListener("click", () => { petPainel.classList.remove("aberto"); ativarModoAgitadoPirracento(); });
-    petBtnCaminha.addEventListener("click", () => { petPainel.classList.remove("aberto"); pet.ateAcordado = 0; salvarPet(); renderPet(); irParaCaminha("cansaco"); });
-    petBtnTrincados.addEventListener("click", () => { limparTrincados(); mostrarBalao("Vidro limpinho ✨", 1800); });
-    petBtnLimparLog.addEventListener("click", () => { pet.log = []; salvarPet(); renderLog(); });
-
-    setInterval(() => { if (window.__mimiPausadoPor3D) return; const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho"; olhoE.setAttribute("ry", dormindo ? 1.1 : 6.4); olhoD.setAttribute("ry", dormindo ? 1.1 : 6.4); }, 3200);
-
-    let lastTime = performance.now();
-    function loopMovimento(now) {
-      const dt = Math.min((now - lastTime) / 1000, 0.05); lastTime = now;
-      if (window.__mimiPausadoPor3D || arrastando) { requestAnimationFrame(loopMovimento); return; }
-      if (!petPainel.classList.contains("aberto")) {
-        timerEstado -= dt;
-        if (isEstadoAgitado()) {
-          tempoAgitadoRestante -= dt; timerTrocaAgitacao -= dt;
-          if (estadoGato === "escalando") { posBottom = Math.min(window.innerHeight - 170, posBottom + 230 * dt); if (posBottom >= window.innerHeight - 170) sortearAnimacaoAgitada(); }
-          else { posBottom = Math.max(8, posBottom - 260 * dt); if (estadoGato === "agitado_zoomies") { posX += direcao * 260 * dt; if (posX >= window.innerWidth - 165) direcao = -1; if (posX <= 12) direcao = 1; } if (timerTrocaAgitacao <= 0) sortearAnimacaoAgitada(); }
-          gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`;
-          if (tempoAgitadoRestante <= 0) { pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; irParaCaminha("agitado_fim"); }
-        } else if (estadoGato === "andando") {
-          posX += direcao * 56 * dt; energia = Math.max(0, energia - dt * 1.0); if (posX >= window.innerWidth - 165) direcao = -1; if (posX <= 12) direcao = 1;
-          gatoWrap.style.left = `${posX}px`; sincronizarClassesGato();
-          if (energia <= 18 && !acordadoProgramadoAtivo()) irParaCaminha("cansaco"); else if (timerEstado <= 0) { if (Math.random() < 0.36) escolherInteracaoComSite(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
-        } else if (estadoGato === "indo_chamar" || estadoGato === "indo_interagir") {
-          const dest = alvoX ?? posX; direcao = dest >= posX ? 1 : -1; posX += direcao * 140 * dt; gatoWrap.style.left = `${posX}px`; sincronizarClassesGato();
-          if (Math.abs(posX - dest) <= 10) { if (estadoGato === "indo_interagir") executarInteracaoNoElemento(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
-        } else if (estadoGato === "indo_caminha") {
-          const dest = getPosCaminhaX(); direcao = dest >= posX ? 1 : -1; posX += direcao * 82 * dt; posBottom = Math.max(8, posBottom - 160 * dt); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; sincronizarClassesGato();
-          if (Math.abs(posX - dest) <= 8 && posBottom <= 10) { estadoGato = "dormindo_caminha"; timerEstado = deveDormirPorHorario() ? 999999 : 10.0; sincronizarClassesGato(); soltarParticula("💤"); }
-        } else if (estadoGato === "dormindo_caminha") {
-          energia = Math.min(100, energia + dt * 6.5); if (!deveDormirPorHorario() && timerEstado <= 0) { estadoGato = "espreguicando"; timerEstado = 1.8; sincronizarClassesGato(); }
-        } else if (timerEstado <= 0 && estadoGato !== "comendo" && estadoGato !== "raiva" && estadoGato !== "carinho") {
-          limparDestaquesSite(); estadoGato = "andando"; timerEstado = 2.6; sincronizarClassesGato();
-        }
-      }
-      requestAnimationFrame(loopMovimento);
-    }
-
-    aplicarDecaimentoPet(); renderPet(); renderLog(); sincronizarClassesGato();
-    if (deveDormirPorHorario()) irParaCaminha("noite");
-    requestAnimationFrame(loopMovimento);
+    async function carregarEstado(silencioso = false) { try { const res = await fetch(`${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`, { headers: buildHeaders({ "Cache-Control": "no-cache" }) }); if (!res.ok) return; const rows = await res.json(); if (rows?.[0]) estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] }; renderTudo(); if (!silencioso) setStatus("Sincronizado ♡"); } catch (_) {} }
+    function renderTudo() { fotoCapa.src = estado.capa_url || CAPA_PADRAO; galeria.innerHTML = ""; const fotos = estado.fotos.filter((f) => f.categoria === abaAtual); contador.textContent = `${fotos.length} foto(s)`; fotos.forEach((f) => { const c = document.createElement("article"); c.className = "cartao"; const img = document.createElement("img"); img.src = f.url; img.onclick = () => { lightboxImg.src = f.url; lightbox.classList.add("aberto"); }; c.appendChild(img); galeria.appendChild(c); }); }
+    abaMomentos.onclick = () => { abaAtual = "momentos"; abaMomentos.classList.add("ativa"); abaNoticias.classList.remove("ativa"); tituloSecao.textContent = "Nossos momentos"; renderTudo(); };
+    abaNoticias.onclick = () => { abaAtual = "noticias"; abaNoticias.classList.add("ativa"); abaMomentos.classList.remove("ativa"); tituloSecao.textContent = "Notícias"; renderTudo(); };
+    lightbox.onclick = () => lightbox.classList.remove("aberto");
+    document.getElementById("petFab").onclick = () => document.getElementById("petPainel").classList.toggle("aberto");
+    document.getElementById("petFechar").onclick = () => document.getElementById("petPainel").classList.remove("aberto");
     carregarEstado(true);
-    setInterval(() => carregarEstado(true), 20000);
   </script>
 
   <script type="module">
@@ -1551,35 +1005,27 @@
     const finFolha = document.getElementById("finFolha");
 
     const SALAS = {
-      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xf472b6 },
+      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.3, 0, 1.0), cor: 0xf472b6 },
       lab: { nome: "Lab", pos: new THREE.Vector3(-6.2, 0, -4.4), cor: 0x38bdf8 },
-      album: { nome: "Álbum", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xfb7185 },
+      album: { nome: "Presentes", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xfb7185 },
       vendas: { nome: "Vitrine", pos: new THREE.Vector3(5.4, 0, -4.4), cor: 0xc084fc },
-      deposito: { nome: "Depósito", pos: new THREE.Vector3(6.8, 0, 5.2), cor: 0xf59e0b },
+      olfativa: { nome: "Provador", pos: new THREE.Vector3(1.6, 0, -0.4), cor: 0xf0c97a },
+      deposito: { nome: "Depósito", pos: new THREE.Vector3(6.8, 0, 5.4), cor: 0xf59e0b },
       diretoria: { nome: "Diretoria", pos: new THREE.Vector3(-5.6, 0, 3.6), cor: 0xfbbf24 },
-      lazer: { nome: "Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x34d399 }
+      lazer: { nome: "Café & Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x34d399 }
     };
 
     const CORES_EQUIPE = [0xf472b6, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
     const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo", "Lia"];
-    const ROTINA_CICLO = ["lab", "deposito", "vendas", "album", "recepcao", "lazer", "diretoria"];
+    const ROTINA_CICLO = ["lab", "deposito", "vendas", "olfativa", "album", "recepcao", "lazer", "diretoria"];
     const PERIODOS = ["Manhã", "Tarde", "Noite"];
 
     const economiaPadrao = () => ({
-      caixa: 5000,
-      faturamento: 0,
-      despesas: 0,
-      vendas: 0,
-      clientes: 0,
-      xp: 0,
-      gemas: 18,
-      dia: 1,
-      periodoIdx: 0,
-      metaAlvo: 11,
+      caixa: 5000, faturamento: 0, despesas: 0, vendas: 0, clientes: 0, xp: 0, gemas: 18, dia: 1, periodoIdx: 0, metaAlvo: 11,
       mercadorias: [
         { id: "essencia", nome: "Essência Concentrada", tipo: "Insumo Químico", estoque: 24, precoCompra: 35, lote: 10 },
         { id: "frascos", nome: "Frascos de Vidro", tipo: "Embalagem", estoque: 20, precoCompra: 18, lote: 10 },
-        { id: "embalagem", nome: "Caixas & Tampas Ouro", tipo: "Acabamento", estoque: 18, precoCompra: 12, lote: 10 },
+        { id: "embalagem", nome: "Caixas & Laços Ouro", tipo: "Acabamento", estoque: 18, precoCompra: 12, lote: 10 },
         { id: "fixador", nome: "Fixador Botânico", tipo: "Insumo Químico", estoque: 12, precoCompra: 28, lote: 5 }
       ],
       produtos: [
@@ -1589,7 +1035,7 @@
       ],
       extras: [
         { id: "balanca", nome: "Balança de Precisão", desc: "Aumenta lotes do Lab", preco: 450, comprado: 0 },
-        { id: "vitrine_led", nome: "Vitrine LED Extra", desc: "Atrai mais clientes", preco: 680, comprado: 0 },
+        { id: "vitrine_led", nome: "Ilha Olfativa VIP", desc: "Atrai mais clientes", preco: 680, comprado: 0 },
         { id: "campanha", nome: "Campanha Digital", desc: "Impulso de vendas", preco: 320, comprado: 0 }
       ],
       salarios: { Ana: 1200, Leo: 1050, Bia: 1150, Theo: 950 }
@@ -1611,9 +1057,12 @@
 
     let inicializado = false, pausado = false, rotinaAtiva = true, somGame = true, rafId = 0, ultimoFrame3D = 0;
     let scene, camera, renderer, controls;
-    const funcionarios = [], filaTarefas = [], placasFlutuantes = [], luminarias = [], caixasDeposito = [], clientes3D = [];
-    const logs = ["♡ Malu Essence Lab pronta no modo boutique."];
-    let timerCliente = 9, timerCicloDia = 26, flashSaleTimer = 0;
+    const funcionarios = [], filaTarefas = [], placasFlutuantes = [], luminarias = [], caixasDeposito = [], clientes3D = [], particulas3D = [], zonasInterativas = [];
+    const logs = ["♡ Malu Essence Lab pronta com móveis interativos."];
+    let timerCliente = 7, timerCicloDia = 26, flashSaleTimer = 0;
+    let alambiqueLiquido = null, ilhaPerfumes = [];
+    const raycaster = new THREE.Raycaster(), pointerNDC = new THREE.Vector2();
+    let pointerDownPos = { x: 0, y: 0 };
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1623,29 +1072,71 @@
     }
 
     function totalDeposito() { return econ.mercadorias.reduce((acc, m) => acc + Number(m.estoque || 0), 0); }
-    function totalVitrine() { return econ.produtos.reduce((acc, p) => acc + Number(p.estoque || 0), 0); }
     function totalFolha() { return funcionarios.reduce((acc, f) => acc + Number(econ.salarios[f.nome] ?? 1000), 0); }
 
     function atualizarCaixasDeposito3D() {
       if (!caixasDeposito.length) return;
       const total = totalDeposito();
-      caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 8)); });
+      caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 7)); });
     }
 
     function ganharXp(qtd) {
       econ.xp = Number(econ.xp || 0) + qtd;
-      if (econ.xp >= 120) {
-        econ.xp -= 120;
-        econ.gemas = Number(econ.gemas || 0) + 5;
-        addLog("Subiu de nível! +5 gemas 💎");
+      if (econ.xp >= 120) { econ.xp -= 120; econ.gemas = Number(econ.gemas || 0) + 5; addLog("Subiu de nível! +5 gemas 💎"); }
+    }
+
+    function criarSpriteTexto(texto, corBorda = 0xf472b6, escalaX = 2.6, escalaY = 0.72) {
+      const canvas = document.createElement("canvas"); canvas.width = 320; canvas.height = 84;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(26, 13, 24, 0.88)";
+      ctx.beginPath(); ctx.roundRect(10, 10, 300, 64, 32); ctx.fill();
+      ctx.strokeStyle = `#${corBorda.toString(16).padStart(6, "0")}`; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#fff6fa"; ctx.font = "700 26px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(texto, 160, 43);
+      const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+      sp.scale.set(escalaX, escalaY, 1);
+      return sp;
+    }
+
+    function atualizarBalaoNPC(npc, texto, cor = 0xf472b6) {
+      if (!npc.balao) {
+        npc.balao = criarSpriteTexto(texto, cor, 2.35, 0.62);
+        npc.balao.position.set(0, 2.38, 0);
+        npc.grupo.add(npc.balao);
+        npc.balaoTexto = texto;
+        return;
+      }
+      if (npc.balaoTexto === texto) return;
+      npc.balaoTexto = texto;
+      const canvas = npc.balao.material.map.image;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(26, 13, 24, 0.9)";
+      ctx.beginPath(); ctx.roundRect(10, 10, 300, 64, 32); ctx.fill();
+      ctx.strokeStyle = `#${cor.toString(16).padStart(6, "0")}`; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = "#fff6fa"; ctx.font = "700 26px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(texto, 160, 43);
+      npc.balao.material.map.needsUpdate = true;
+    }
+
+    function spawnParticula3D(pos, cor = 0xf472b6, qtd = 6) {
+      if (!scene) return;
+      const geo = new THREE.OctahedronGeometry(0.11, 0);
+      for (let i = 0; i < qtd; i++) {
+        const mat = new THREE.MeshBasicMaterial({ color: cor, transparent: true, opacity: 1 });
+        const m = new THREE.Mesh(geo, mat);
+        m.position.set(pos.x + (Math.random() - 0.5) * 0.6, pos.y + 1.4 + Math.random() * 0.5, pos.z + (Math.random() - 0.5) * 0.6);
+        scene.add(m);
+        particulas3D.push({ mesh: m, vy: 1.2 + Math.random() * 1.1, vx: (Math.random() - 0.5) * 0.8, vz: (Math.random() - 0.5) * 0.8, vida: 0.95 });
       }
     }
 
     function pagarFuncionario(nome) {
       const valor = Math.max(0, Number(econ.salarios[nome] ?? 1000));
       if (econ.caixa < valor) { addLog(`Caixa insuficiente para pagar ${nome} (${fmtBRL(valor)}).`); return false; }
-      econ.caixa -= valor; econ.despesas += valor;
-      addLog(`Salário pago: ${nome} (-${fmtBRL(valor)}).`);
+      econ.caixa -= valor; econ.despesas += valor; addLog(`Salário pago: ${nome} (-${fmtBRL(valor)}).`);
       renderEconomiaUI(); renderStaffUI(); return true;
     }
 
@@ -1653,8 +1144,7 @@
       if (!funcionarios.length) return;
       const total = totalFolha();
       if (econ.caixa < total) { addLog(`Caixa insuficiente para folha completa (${fmtBRL(total)}).`); return; }
-      econ.caixa -= total; econ.despesas += total;
-      addLog(`Folha paga para ${funcionarios.length} funcionários (-${fmtBRL(total)}).`);
+      econ.caixa -= total; econ.despesas += total; addLog(`Folha paga para ${funcionarios.length} funcionários (-${fmtBRL(total)}).`);
       renderEconomiaUI(); renderStaffUI();
     }
 
@@ -1663,17 +1153,16 @@
       if (econ.caixa < ex.preco) { addLog(`Caixa insuficiente para ${ex.nome} (${fmtBRL(ex.preco)}).`); return; }
       econ.caixa -= ex.preco; econ.despesas += ex.preco; ex.comprado += 1; ganharXp(25);
       if (ex.id === "campanha") venderProduto(null, true);
-      addLog(`Comprou ${ex.nome} (-${fmtBRL(ex.preco)}).`);
-      renderEconomiaUI();
+      addLog(`Comprou ${ex.nome} (-${fmtBRL(ex.preco)}).`); renderEconomiaUI();
     }
 
     function ativarHype() {
       const custo = 180;
       if (econ.caixa < custo) { addLog("Caixa insuficiente para Hype (R$ 180)."); return; }
       econ.caixa -= custo; econ.despesas += custo; ganharXp(20);
-      spawnCliente3D(); spawnCliente3D();
-      venderProduto(null, true);
-      addLog("Hype ativado! Clientes correram para a boutique 🔥");
+      spawnCliente3D(); spawnCliente3D(); venderProduto(null, true);
+      spawnParticula3D(SALAS.olfativa.pos, 0xf472b6, 12);
+      addLog("Hype ativado! Clientes correram para a ilha olfativa 🔥");
       renderEconomiaUI();
     }
 
@@ -1681,7 +1170,7 @@
       const custo = 60;
       if (econ.caixa < custo) { addLog("Caixa insuficiente para Café (R$ 60)."); return; }
       econ.caixa -= custo; econ.despesas += custo; ganharXp(10);
-      funcionarios.forEach((f) => { f.duracao = Math.max(0.4, f.duracao * 0.65); });
+      funcionarios.forEach((f) => { f.duracao = Math.max(0.4, f.duracao * 0.65); atualizarBalaoNPC(f, "Cafezinho ☕", 0x34d399); spawnParticula3D(f.grupo.position, 0xfbbf24, 5); });
       addLog("Café servido! Equipe acelerada ☕");
       renderEconomiaUI(); renderStaffUI();
     }
@@ -1689,8 +1178,7 @@
     function ativarFlashSale() {
       flashSaleTimer = 25;
       addLog("⚡ Flash sale ativa por 25s! +20% de giro nas vendas.");
-      spawnCliente3D();
-      renderEconomiaUI();
+      spawnCliente3D(); renderEconomiaUI();
     }
 
     function renderEconomiaUI() {
@@ -1708,15 +1196,10 @@
       btnFlashSale.textContent = flashSaleTimer > 0 ? `⚡ Flash ${Math.ceil(flashSaleTimer)}s` : "⚡ Flash sale";
 
       const naBoutique = clientes3D.length;
-      txtClientesBanner.textContent = naBoutique > 0
-        ? `${naBoutique} ${naBoutique === 1 ? "cliente" : "clientes"} na boutique — toque para atender`
-        : "Boutique aberta — toque para chamar clientes";
+      txtClientesBanner.textContent = naBoutique > 0 ? `${naBoutique} ${naBoutique === 1 ? "cliente" : "clientes"} na boutique — toque para atender` : "Boutique aberta — toque para chamar clientes";
 
-      finCaixa.textContent = fmtBRL(econ.caixa);
-      finCaixa.className = `fin-val ${econ.caixa >= 400 ? "verde" : "vermelho"}`;
-      finFat.textContent = fmtBRL(econ.faturamento);
-      finDesp.textContent = fmtBRL(econ.despesas);
-      finFolha.textContent = fmtBRL(totalFolha());
+      finCaixa.textContent = fmtBRL(econ.caixa); finCaixa.className = `fin-val ${econ.caixa >= 400 ? "verde" : "vermelho"}`;
+      finFat.textContent = fmtBRL(econ.faturamento); finDesp.textContent = fmtBRL(econ.despesas); finFolha.textContent = fmtBRL(totalFolha());
 
       listaProdutosEl.innerHTML = econ.produtos.map((p, idx) => `<div class="item-linha"><div class="item-topo"><span>${p.nome}</span><span>Estoque: ${p.estoque}</span></div><div class="item-controles"><label>Venda R$ <input type="number" min="1" step="1" data-prod-preco="${idx}" value="${p.precoVenda}" /></label><button type="button" data-vender-idx="${idx}">Vender 1</button></div></div>`).join("");
       listaComprasMercadoriasEl.innerHTML = econ.mercadorias.map((m, idx) => `<div class="item-linha"><div class="item-topo"><span>${m.nome}</span><span>Depósito: ${m.estoque}</span></div><div class="item-sub">${m.tipo} • Unit: ${fmtBRL(m.precoCompra)}</div><div class="item-controles"><label>Qtd <input type="number" min="1" max="200" step="1" data-qtd-merc="${idx}" value="${m.lote}" /></label><button type="button" data-comprar-qtd-idx="${idx}">Comprar separado</button></div></div>`).join("");
@@ -1724,8 +1207,8 @@
       tabelaPrecosEl.innerHTML = econ.produtos.map((p) => { const margem = p.precoVenda - (p.custoBase || 80); return `<div class="item-linha"><div class="item-topo"><span>${p.nome}</span><span>${fmtBRL(p.precoVenda)}</span></div><div class="item-sub">Custo ref: ${fmtBRL(p.custoBase || 80)} • Margem est: <strong style="color:${margem >= 0 ? "#6ee7b7" : "#fca5a5"}">${fmtBRL(margem)}</strong></div></div>`; }).join("");
       listaMercadoriasEl.innerHTML = econ.mercadorias.map((m, idx) => `<div class="item-linha"><div class="item-topo"><span>${m.nome}</span><span>Depósito: ${m.estoque}</span></div><div class="item-controles"><label>Compra R$ <input type="number" min="1" step="1" data-merc-preco="${idx}" value="${m.precoCompra}" /></label><button type="button" data-comprar-idx="${idx}">Comprar +${m.lote} (${fmtBRL(m.precoCompra * m.lote)})</button></div></div>`).join("");
 
-      listaProdutosEl.querySelectorAll("input[data-prod-preco]").forEach((inp) => inp.addEventListener("change", () => { const i = Number(inp.dataset.prodPreco); econ.produtos[i].precoVenda = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
-      listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => inp.addEventListener("change", () => { const i = Number(inp.dataset.mercPreco); econ.mercadorias[i].precoCompra = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
+      listaProdutosEl.querySelectorAll("input[data-prod-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.produtos[Number(inp.dataset.prodPreco)].precoVenda = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
+      listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.mercadorias[Number(inp.dataset.mercPreco)].precoCompra = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
       listaProdutosEl.querySelectorAll("button[data-vender-idx]").forEach((btn) => btn.addEventListener("click", () => venderProduto(Number(btn.dataset.venderIdx))));
       listaComprasMercadoriasEl.querySelectorAll("button[data-comprar-qtd-idx]").forEach((btn) => btn.addEventListener("click", () => { const idx = Number(btn.dataset.comprarQtdIdx); const inp = listaComprasMercadoriasEl.querySelector(`input[data-qtd-merc="${idx}"]`); comprarMercadoria(idx, Math.max(1, Number(inp && inp.value) || 1)); }));
       listaExtrasCompraEl.querySelectorAll("button[data-extra-idx]").forEach((btn) => btn.addEventListener("click", () => comprarExtra(Number(btn.dataset.extraIdx))));
@@ -1738,6 +1221,7 @@
       const qtd = Math.max(1, Number(qtdExtra || m.lote)), custo = m.precoCompra * qtd;
       if (econ.caixa < custo) { addLog(`Caixa insuficiente para ${qtd}x ${m.nome}.`); return false; }
       econ.caixa -= custo; econ.despesas += custo; m.estoque += qtd; ganharXp(8);
+      spawnParticula3D(SALAS.deposito.pos, 0xf59e0b, 7);
       addLog(`Comprou ${qtd}x ${m.nome} (-${fmtBRL(custo)}).`); renderEconomiaUI(); return true;
     }
 
@@ -1749,6 +1233,7 @@
       econ.mercadorias.forEach((m) => { m.estoque -= 1; });
       const prod = econ.produtos[Math.floor(Math.random() * econ.produtos.length)];
       const qtd = 3 + bonus; prod.estoque += qtd; ganharXp(14);
+      spawnParticula3D(SALAS.lab.pos, 0x38bdf8, 9);
       addLog(`Lab fabricou +${qtd} ${prod.nome}.`); renderEconomiaUI(); return true;
     }
 
@@ -1761,6 +1246,7 @@
       escolhido.p.estoque -= 1; econ.caixa += valor; econ.faturamento += valor; econ.vendas += 1;
       if (veioCliente) econ.clientes += 1;
       ganharXp(16);
+      spawnParticula3D(SALAS.recepcao.pos, 0x6ee7b7, 8);
       addLog(`${veioCliente ? "Cliente comprou" : "Venda direta"}: 1x ${escolhido.p.nome} (+${fmtBRL(valor)}).`);
       renderEconomiaUI(); return true;
     }
@@ -1768,7 +1254,7 @@
     function criarTexturaPiso(tipo) {
       const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
       const ctx = canvas.getContext("2d");
-      const palettes = { madeira: ["#8b6049", "#a8795d"], lab: ["#dce5ee", "#f4f7fa"], deposito: ["#76675c", "#8d7a6a"], marmore: ["#eadfe8", "#fff9fc"], lazer: ["#c8e0d5", "#e8f4ee"] };
+      const palettes = { madeira: ["#865842", "#a57459"], lab: ["#dce8f2", "#f5f9fc"], deposito: ["#6e5e52", "#877465"], marmore: ["#eadbe6", "#fff9fc"], lazer: ["#c5dfd3", "#eaf5ef"] };
       const pal = palettes[tipo] || palettes.marmore;
       ctx.fillStyle = pal[0]; ctx.fillRect(0, 0, 256, 256);
       ctx.fillStyle = pal[1]; ctx.fillRect(4, 4, 122, 122); ctx.fillRect(130, 130, 122, 122);
@@ -1780,7 +1266,7 @@
     function geometriaSuave(w, h, d, raio = 0.07) { return new RoundedBoxGeometry(w, h, d, IS_MOBILE ? 2 : 4, Math.min(raio, w * 0.2, h * 0.2, d * 0.2)); }
 
     function criarPisoSala(x, z, w, d, tipo, corLed = 0xf472b6) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ map: criarTexturaPiso(tipo), roughness: tipo === "madeira" ? 0.5 : 0.28, metalness: 0.06 }));
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ map: criarTexturaPiso(tipo), roughness: tipo === "madeira" ? 0.52 : 0.26, metalness: 0.06 }));
       mesh.position.set(x, 0.08, z); mesh.receiveShadow = !IS_MOBILE; scene.add(mesh);
       const led = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), new THREE.MeshBasicMaterial({ color: corLed }));
       led.position.set(x, 0.02, z); scene.add(led);
@@ -1792,51 +1278,96 @@
       base.position.y = 0.19; g.add(base);
       const vidro = new THREE.Mesh(new THREE.BoxGeometry(w * 0.96, altura - 0.48, Math.max(0.05, d * 0.3)), new THREE.MeshStandardMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.18, roughness: 0.1 }));
       vidro.position.y = 0.38 + (altura - 0.48) / 2; g.add(vidro);
-      const topo = new THREE.Mesh(geometriaSuave(w + 0.05, 0.1, d + 0.05, 0.03), new THREE.MeshStandardMaterial({ color: 0xe8c878, metalness: 0.75, roughness: 0.25 }));
+      const topo = new THREE.Mesh(geometriaSuave(w + 0.05, 0.1, d + 0.05, 0.03), new THREE.MeshStandardMaterial({ color: 0xe8c878, metalness: 0.78, roughness: 0.24 }));
       topo.position.y = altura; g.add(topo);
       g.position.set(x, 0, z); scene.add(g);
     }
 
-    function criarPlacaFlutuante(titulo, x, y, z, corAccent) {
-      const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 72;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "rgba(25, 13, 24, 0.9)"; ctx.beginPath(); ctx.roundRect(8, 10, 240, 52, 26); ctx.fill();
-      ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`; ctx.lineWidth = 2.5; ctx.stroke();
-      ctx.fillStyle = "#fff5fa"; ctx.font = "700 24px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(titulo, 128, 37);
-      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true }));
-      sprite.position.set(x, y, z); sprite.scale.set(3.1, 0.88, 1); scene.add(sprite); placasFlutuantes.push(sprite);
-    }
-
     function criarPlantaVaso(x, z, escala = 1) {
       const g = new THREE.Group();
-      const vaso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.56, 10), new THREE.MeshStandardMaterial({ color: 0x3b2538, roughness: 0.5 }));
+      const vaso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.56, 12), new THREE.MeshStandardMaterial({ color: 0x4a293d, roughness: 0.45 }));
       vaso.position.y = 0.28; g.add(vaso);
+      const anel = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.03, 8, 16), new THREE.MeshStandardMaterial({ color: 0xe5c174, metalness: 0.8, roughness: 0.25 }));
+      anel.rotation.x = Math.PI / 2; anel.position.y = 0.54; g.add(anel);
       const copa = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), new THREE.MeshStandardMaterial({ color: 0x1fa36b, roughness: 0.65 }));
-      copa.position.y = 0.92; g.add(copa);
+      copa.position.y = 0.95; g.add(copa);
       g.scale.setScalar(escala); g.position.set(x, 0, z); scene.add(g);
     }
 
-    function criarFrascoPerfume(x, y, z, corLiquido) {
+    function criarFrascoPerfume(x, y, z, corLiquido, escala = 1) {
       const g = new THREE.Group();
-      const corpo = new THREE.Mesh(geometriaSuave(0.38, 0.5, 0.24, 0.06), new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.2, metalness: 0.15 }));
-      corpo.position.y = 0.31; g.add(corpo);
-      const tampa = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.18, 12), new THREE.MeshStandardMaterial({ color: 0xe8c77d, metalness: 0.85, roughness: 0.2 }));
-      tampa.position.y = 0.66; g.add(tampa);
-      g.position.set(x, y, z); scene.add(g);
+      const corpo = new THREE.Mesh(geometriaSuave(0.36, 0.48, 0.24, 0.07), new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.18, metalness: 0.2 }));
+      corpo.position.y = 0.28; g.add(corpo);
+      const gargalo = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.1, 10), new THREE.MeshStandardMaterial({ color: 0xe8c77d, metalness: 0.85, roughness: 0.2 }));
+      gargalo.position.y = 0.56; g.add(gargalo);
+      const tampa = new THREE.Mesh(geometriaSuave(0.2, 0.16, 0.16, 0.04), new THREE.MeshStandardMaterial({ color: 0xf4d28a, metalness: 0.9, roughness: 0.18 }));
+      tampa.position.y = 0.68; g.add(tampa);
+      g.scale.setScalar(escala); g.position.set(x, y, z); scene.add(g);
+      return g;
     }
 
-    function criarEstacaoTrabalho(x, z, corMesa = 0x2c2233, corCadeira = 0xe11d48) {
+    function criarIlhaOlfativa(x, z) {
       const g = new THREE.Group();
-      const tampo = new THREE.Mesh(geometriaSuave(2.8, 0.16, 1.18, 0.08), new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.35 }));
-      tampo.position.y = 0.94; tampo.castShadow = !IS_MOBILE; g.add(tampo);
-      [-0.82, 0.82].forEach((ox) => {
-        const monitor = new THREE.Mesh(geometriaSuave(0.82, 0.52, 0.07, 0.03), new THREE.MeshStandardMaterial({ color: 0x171521, roughness: 0.3 }));
-        monitor.position.set(ox, 1.48, -0.25); g.add(monitor);
-        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.42), new THREE.MeshBasicMaterial({ color: 0x9de8f0 }));
-        tela.position.set(ox, 1.48, -0.21); g.add(tela);
-        const assento = new THREE.Mesh(geometriaSuave(0.66, 0.18, 0.6, 0.07), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.6 }));
-        assento.position.set(ox, 0.55, 0.9); g.add(assento);
-      });
+      const dourado = new THREE.MeshStandardMaterial({ color: 0xe5c174, metalness: 0.88, roughness: 0.2 });
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.46, 0.88, 24), new THREE.MeshStandardMaterial({ color: 0x3b2236, roughness: 0.35 }));
+      base.position.y = 0.44; g.add(base);
+      const tampo = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.52, 0.12, 24), new THREE.MeshStandardMaterial({ color: 0xfff8fb, roughness: 0.2 }));
+      tampo.position.y = 0.92; g.add(tampo);
+      const aro = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.045, 10, 32), dourado);
+      aro.rotation.x = Math.PI / 2; aro.position.y = 0.98; g.add(aro);
+
+      const espelho = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 24), new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.92, roughness: 0.08 }));
+      espelho.rotation.x = Math.PI / 2; espelho.position.set(0, 1.85, -0.55); g.add(espelho);
+      const moldura = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.06, 10, 28), dourado);
+      moldura.position.set(0, 1.85, -0.5); g.add(moldura);
+
+      const cores = [0xf472b6, 0xfbbf24, 0xc084fc, 0x38bdf8, 0xfb7185, 0x34d399];
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const fr = criarFrascoPerfume(Math.cos(ang) * 0.92, 0.98, Math.sin(ang) * 0.92, cores[i], 0.72);
+        g.add(fr); ilhaPerfumes.push(fr);
+      }
+      g.position.set(x, 0, z); scene.add(g);
+    }
+
+    function criarEstanteParedePerfumes(x, y, z, rotY = 0) {
+      const g = new THREE.Group();
+      const tabua = new THREE.Mesh(geometriaSuave(3.6, 0.14, 0.68, 0.04), new THREE.MeshStandardMaterial({ color: 0x3b2236, roughness: 0.4 }));
+      g.add(tabua);
+      const led = new THREE.Mesh(new THREE.BoxGeometry(3.48, 0.04, 0.08), new THREE.MeshBasicMaterial({ color: 0xfde68a }));
+      led.position.set(0, -0.08, 0.28); g.add(led);
+      const cores = [0xf9a8d4, 0xfcd34d, 0xd8b4fe, 0x93c5fd, 0xfda4af, 0x6ee7b7, 0xf472b6, 0xfbbf24];
+      for (let i = 0; i < 8; i++) {
+        const fr = criarFrascoPerfume(-1.5 + i * 0.43, 0.07, 0.04, cores[i], 0.66);
+        g.add(fr);
+      }
+      g.rotation.y = rotY; g.position.set(x, y, z); scene.add(g);
+    }
+
+    function criarAlambiqueLab(x, z) {
+      const g = new THREE.Group();
+      const bancada = new THREE.Mesh(geometriaSuave(2.4, 0.88, 1.05, 0.08), new THREE.MeshStandardMaterial({ color: 0x253244, roughness: 0.35 }));
+      bancada.position.y = 0.44; g.add(bancada);
+      const balao = new THREE.Mesh(new THREE.SphereGeometry(0.36, 16, 14), new THREE.MeshStandardMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.62, roughness: 0.1 }));
+      balao.position.set(-0.55, 1.24, 0); g.add(balao);
+      alambiqueLiquido = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 12), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, roughness: 0.2 }));
+      alambiqueLiquido.position.set(-0.55, 1.18, 0); g.add(alambiqueLiquido);
+      const tubo = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.85, 10), new THREE.MeshStandardMaterial({ color: 0xe5c174, metalness: 0.85, roughness: 0.22 }));
+      tubo.rotation.z = Math.PI / 2; tubo.position.set(0.05, 1.38, 0); g.add(tubo);
+      criarFrascoPerfume(0.72, 0.88, 0.05, 0xf472b6, 0.9);
+      g.position.set(x, 0, z); scene.add(g);
+    }
+
+    function criarMesaEmbalagem(x, z) {
+      const g = new THREE.Group();
+      const mesa = new THREE.Mesh(geometriaSuave(2.5, 0.84, 1.15, 0.08), new THREE.MeshStandardMaterial({ color: 0x5c3648, roughness: 0.45 }));
+      mesa.position.y = 0.42; g.add(mesa);
+      const roloFita = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 14), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.5 }));
+      roloFita.rotation.z = Math.PI / 2; roloFita.position.set(-0.78, 1.04, -0.1); g.add(roloFita);
+      const caixa1 = new THREE.Mesh(geometriaSuave(0.55, 0.32, 0.45, 0.05), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.35 }));
+      caixa1.position.set(0.25, 1.0, 0.05); g.add(caixa1);
+      const laco = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.04, 8, 16), new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.4 }));
+      laco.position.set(0.25, 1.2, 0.05); g.add(laco);
       g.position.set(x, 0, z); scene.add(g);
     }
 
@@ -1850,15 +1381,16 @@
       const cores = [0xe9a4bd, 0xe9c27d, 0xc3a5e8, 0x9ecfd0, 0xf0b5a1, 0xd9b2c8];
       for (let i = 0; i < 6; i++) {
         const bx = -largura / 2 + 0.42 + i * ((largura - 0.84) / 5);
-        const frasco = new THREE.Mesh(geometriaSuave(0.24, 0.34, 0.18, 0.04), new THREE.MeshStandardMaterial({ color: cores[i], roughness: 0.22 }));
-        frasco.position.set(bx, 0.72, 0); g.add(frasco);
+        criarFrascoPerfume(bx, 0.52, 0, cores[i], 0.72);
       }
       g.position.set(x, 0, z); scene.add(g);
     }
 
     function criarLuminariaPendente(x, y, z) {
       const g = new THREE.Group();
-      const cupola = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.26, 12), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.25 }));
+      const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.4, 6), new THREE.MeshBasicMaterial({ color: 0x2b1a24 }));
+      fio.position.y = 0.7; g.add(fio);
+      const cupola = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.26, 14), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.22 }));
       g.add(cupola); g.position.set(x, y, z); scene.add(g); luminarias.push(g);
     }
 
@@ -1892,19 +1424,28 @@
       const cabelo = new THREE.Mesh(new THREE.SphereGeometry(0.265, 12, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), cabeloMat); cabelo.position.set(0, 1.68, -0.02); grupo.add(cabelo);
       grupo.scale.setScalar(ehCliente ? 0.96 : 1.0);
       scene.add(grupo);
-      return { nome, cargo, grupo, pernaE, pernaD, bracoE, bracoD, alvo: posInicial.clone(), tarefa: ehCliente ? "Comprando" : "Rotina: Lab", progresso: 0, duracao: 0, acaoAoConcluir: null, etapaRotina: etapaInicial, timerRotina: 5 + Math.random() * 6, fasePasso: Math.random() * Math.PI * 2, prioridadeDono: false, ehCliente };
+      const npc = { nome, cargo, grupo, pernaE, pernaD, bracoE, bracoD, alvo: posInicial.clone(), tarefa: ehCliente ? "Provando aroma ✨" : "Rotina: Lab", progresso: 0, duracao: 0, acaoAoConcluir: null, etapaRotina: etapaInicial, timerRotina: 5 + Math.random() * 6, fasePasso: Math.random() * Math.PI * 2, prioridadeDono: false, ehCliente, balao: null, balaoTexto: "" };
+      atualizarBalaoNPC(npc, npc.tarefa, ehCliente ? 0xfde047 : corTorso);
+      return npc;
     }
 
     function spawnCliente3D() {
       const maxClientes = 2 + (econ.extras.find((e) => e.id === "vitrine_led")?.comprado || 0);
       if (clientes3D.length >= Math.min(4, maxClientes)) return;
       const cli = criarMinifiguraLego("Cliente", "Comprador", 0xfde047, 0x1e293b, new THREE.Vector3(11.5, 0, 1.2), 0, true);
-      cli.alvo = SALAS.recepcao.pos.clone().add(new THREE.Vector3(-1.2, 0, (Math.random() - 0.5) * 1.4));
-      cli.duracao = 2.6;
+      cli.alvo = SALAS.olfativa.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, 1.3));
+      cli.duracao = 2.4;
       cli.acaoAoConcluir = () => {
-        venderProduto(null, true);
-        cli.alvo = new THREE.Vector3(13.5, 0, 1.2); cli.duracao = 0.01;
-        setTimeout(() => { scene.remove(cli.grupo); const idx = clientes3D.indexOf(cli); if (idx >= 0) clientes3D.splice(idx, 1); renderEconomiaUI(); }, 1400);
+        spawnParticula3D(cli.grupo.position, 0xf472b6, 6);
+        atualizarBalaoNPC(cli, "Pagando 💳", 0x6ee7b7);
+        cli.alvo = SALAS.recepcao.pos.clone().add(new THREE.Vector3(-1.3, 0, (Math.random() - 0.5) * 1.1));
+        cli.duracao = 1.6;
+        cli.acaoAoConcluir = () => {
+          venderProduto(null, true);
+          atualizarBalaoNPC(cli, "Amei! ♡", 0x6ee7b7);
+          cli.alvo = new THREE.Vector3(13.8, 0, 1.2); cli.duracao = 0.01;
+          setTimeout(() => { scene.remove(cli.grupo); const idx = clientes3D.indexOf(cli); if (idx >= 0) clientes3D.splice(idx, 1); renderEconomiaUI(); }, 1300);
+        };
       };
       clientes3D.push(cli);
       renderEconomiaUI();
@@ -1922,7 +1463,7 @@
       renderer.shadowMap.enabled = !IS_MOBILE;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.22;
+      renderer.toneMappingExposure = 1.24;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       wrap.appendChild(renderer.domElement);
 
@@ -1930,14 +1471,10 @@
       controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44;
       controls.minDistance = 8; controls.maxDistance = 38; controls.target.set(0.6, 0.4, -0.2);
 
-      scene.add(new THREE.HemisphereLight(0xfff1e8, 0x5c3e4c, 1.35));
-      const luzSol = new THREE.DirectionalLight(0xfff3e6, 1.85);
+      scene.add(new THREE.HemisphereLight(0xfff1e8, 0x5c3e4c, 1.4));
+      const luzSol = new THREE.DirectionalLight(0xfff3e6, 1.9);
       luzSol.position.set(14, 24, 15);
-      if (!IS_MOBILE) {
-        luzSol.castShadow = true;
-        luzSol.shadow.mapSize.set(1024, 1024);
-        const d = 19; luzSol.shadow.camera.left = -d; luzSol.shadow.camera.right = d; luzSol.shadow.camera.top = d; luzSol.shadow.camera.bottom = -d;
-      }
+      if (!IS_MOBILE) { luzSol.castShadow = true; luzSol.shadow.mapSize.set(1024, 1024); }
       scene.add(luzSol);
 
       const terreno = new THREE.Mesh(new THREE.BoxGeometry(46, 0.4, 36), new THREE.MeshStandardMaterial({ color: 0x3b353c, roughness: 0.92 }));
@@ -1953,18 +1490,37 @@
       criarPisoSala(7.4, 1.0, 4.2, 7.2, "marmore", 0xf472b6);
       criarPisoSala(6.8, 5.6, 5.6, 3.6, "deposito", 0xf59e0b);
 
+      // Tapete de entrada na recepção
+      const tapete = new THREE.Mesh(geometriaSuave(2.2, 0.05, 1.4, 0.02), new THREE.MeshStandardMaterial({ color: 0xbe3b69, roughness: 0.85 }));
+      tapete.position.set(9.8, 0.05, 1.1); scene.add(tapete);
+
       criarParedeVidro(0.5, -7.4, 19.2, 0.34, 1.95);
       criarParedeVidro(0.5, 7.6, 19.2, 0.34, 1.95);
       criarParedeVidro(-9.2, 0.1, 0.34, 15.2, 1.95);
       criarParedeVidro(10.0, 0.1, 0.34, 15.2, 1.95);
 
-      criarEstacaoTrabalho(-6.2, -5.4, 0x1e293b, 0x0284c7);
-      criarEstacaoTrabalho(-0.5, -5.4, 0x3b1d2e, 0xdb2777);
-      criarEstacaoTrabalho(5.4, -5.4, 0x2e1e42, 0x9333ea);
-      criarEstacaoTrabalho(-5.6, 2.2, 0x3f2a1d, 0xb45309);
-
+      // Móveis especializados de perfumaria
+      criarAlambiqueLab(-6.2, -5.5);
+      criarMesaEmbalagem(-0.5, -5.5);
       criarVitrineLuxo(5.4, -2.55, 3.65);
       criarVitrineLuxo(-0.5, -2.55, 3.15);
+      criarIlhaOlfativa(1.6, -0.4);
+
+      criarEstanteParedePerfumes(5.4, 1.45, -7.05, 0);
+      criarEstanteParedePerfumes(-6.2, 1.45, -7.05, 0);
+
+      // Mesa de café na área de lazer
+      const mesaCafe = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.55, 0.56, 18), new THREE.MeshStandardMaterial({ color: 0xe8c77d, metalness: 0.65, roughness: 0.3 }));
+      mesaCafe.position.set(1.2, 0.42, 3.5); scene.add(mesaCafe);
+      const xicara = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.14, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }));
+      xicara.position.set(1.2, 0.77, 3.5); scene.add(xicara);
+
+      const sofa = new THREE.Mesh(geometriaSuave(2.75, 0.65, 0.98, 0.12), new THREE.MeshStandardMaterial({ color: 0xb94f83, roughness: 0.75 }));
+      sofa.position.set(1.2, 0.5, 4.85); scene.add(sofa);
+      const balcao = new THREE.Mesh(geometriaSuave(1.35, 1.08, 3.35, 0.12), new THREE.MeshStandardMaterial({ color: 0x39243a, roughness: 0.35 }));
+      balcao.position.set(7.3, 0.66, 1.0); scene.add(balcao);
+      const posMaquininha = new THREE.Mesh(geometriaSuave(0.28, 0.14, 0.2, 0.03), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.4 }));
+      posMaquininha.position.set(6.95, 1.26, 0.5); scene.add(posMaquininha);
 
       const matCaixa = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.72 });
       for (let i = 0; i < 10; i++) {
@@ -1973,28 +1529,17 @@
         scene.add(cx); caixasDeposito.push(cx);
       }
 
-      [4.1, 4.75, 5.4, 6.05, 6.7].forEach((fx, i) => criarFrascoPerfume(fx, 0.9, -6.75, [0xfb7185, 0xf59e0b, 0xec4899, 0x8b5cf6, 0x14b8a6][i]));
-
-      const sofa = new THREE.Mesh(geometriaSuave(2.75, 0.65, 0.98, 0.12), new THREE.MeshStandardMaterial({ color: 0xb94f83, roughness: 0.75 }));
-      sofa.position.set(1.2, 0.5, 4.85); scene.add(sofa);
-      const balcao = new THREE.Mesh(geometriaSuave(1.35, 1.08, 3.35, 0.12), new THREE.MeshStandardMaterial({ color: 0x39243a, roughness: 0.35 }));
-      balcao.position.set(7.3, 0.66, 1.0); scene.add(balcao);
-
-      criarPlantaVaso(-8.5, -6.5, 1.05); criarPlantaVaso(9.1, 6.6, 1.1);
+      criarPlantaVaso(-8.5, -6.5, 1.05); criarPlantaVaso(9.1, 6.6, 1.1); criarPlantaVaso(-8.4, 6.4, 0.95); criarPlantaVaso(9.2, -6.2, 0.95);
       [[-12.2, -9.8], [-2.0, -10.2], [8.8, -10.0], [13.2, 9.4]].forEach(([tx, tz]) => criarArvoreDecorativa(tx, tz, 1));
 
-      criarLuminariaPendente(-6.2, 3.1, -4.4);
-      criarLuminariaPendente(5.4, 3.1, -4.4);
-      criarLuminariaPendente(6.8, 2.9, 5.6);
-      criarLuminariaPendente(7.4, 3.1, 1.0);
+      criarLuminariaPendente(-6.2, 3.1, -4.4); criarLuminariaPendente(5.4, 3.1, -4.4); criarLuminariaPendente(6.8, 2.9, 5.6); criarLuminariaPendente(7.4, 3.1, 1.0); criarLuminariaPendente(1.6, 3.3, -0.4);
 
-      criarPlacaFlutuante("Lab", -6.2, 2.55, -4.4, SALAS.lab.cor);
-      criarPlacaFlutuante("Álbum", -0.5, 2.55, -4.4, SALAS.album.cor);
-      criarPlacaFlutuante("Vitrine", 5.4, 2.55, -4.4, SALAS.vendas.cor);
-      criarPlacaFlutuante("Diretoria", -5.6, 2.55, 3.6, SALAS.diretoria.cor);
-      criarPlacaFlutuante("Lazer", 1.2, 2.55, 3.6, SALAS.lazer.cor);
-      criarPlacaFlutuante("Recepção", 7.4, 2.55, 1.0, SALAS.recepcao.cor);
-      criarPlacaFlutuante("Depósito", 6.8, 2.35, 5.6, SALAS.deposito.cor);
+      Object.entries(SALAS).forEach(([chave, sala]) => {
+        const sp = criarSpriteTexto(sala.nome, sala.cor, 2.85, 0.78);
+        sp.position.set(sala.pos.x, 2.55, sala.pos.z);
+        sp.userData.salaKey = chave;
+        scene.add(sp); placasFlutuantes.push(sp); zonasInterativas.push(sp);
+      });
 
       funcionarios.push(
         criarMinifiguraLego("Ana", "Perfumes", 0xf472b6, 0x4a192c, SALAS.lab.pos.clone(), 0),
@@ -2012,22 +1557,23 @@
         const sal = Number(econ.salarios[f.nome] ?? 1000);
         return `<div class="staff-card"><div class="staff-topo"><span>${f.nome}</span><span>${f.cargo}</span></div><div class="staff-sub"><span>${f.prioridadeDono ? "👑 Ordem" : "🔄 Rotina"}</span><span>${Math.round(f.progresso * 100)}%</span></div><div class="staff-tarefa">${f.tarefa}</div><div class="item-controles" style="margin-top:5px"><label>R$ <input type="number" min="100" step="50" data-sal-idx="${idx}" value="${sal}" style="width:58px" /></label><button type="button" data-pagar-idx="${idx}">Pagar</button></div><div class="staff-barra"><div style="width:${Math.round(f.progresso * 100)}%"></div></div></div>`;
       }).join("");
-      staffEl.querySelectorAll("input[data-sal-idx]").forEach((inp) => inp.addEventListener("change", () => { const f = funcionarios[Number(inp.dataset.salIdx)]; if (!f) return; econ.salarios[f.nome] = Math.max(100, Number(inp.value) || 100); salvarEconomia(); renderEconomiaUI(); }));
-      staffEl.querySelectorAll("button[data-pagar-idx]").forEach((btn) => btn.addEventListener("click", () => { const f = funcionarios[Number(btn.dataset.pagarIdx)]; if (f) pagarFuncionario(f.nome); }));
+      staffEl.querySelectorAll("input[data-sal-idx]").forEach((inp) => inp.addEventListener("change", () => { econ.salarios[funcionarios[Number(inp.dataset.salIdx)].nome] = Math.max(100, Number(inp.value) || 100); salvarEconomia(); renderEconomiaUI(); }));
+      staffEl.querySelectorAll("button[data-pagar-idx]").forEach((btn) => btn.addEventListener("click", () => pagarFuncionario(funcionarios[Number(btn.dataset.pagarIdx)].nome)));
     }
 
     function interpretarComandoDono(texto) {
       const t = texto.toLowerCase();
-      if (t.includes("pagar") || t.includes("salário") || t.includes("salario") || t.includes("folha")) return { sala: "diretoria", label: "Pagando Equipe", acao: () => pagarTodaEquipe() };
-      if (t.includes("reabastec")) return { sala: "deposito", label: "Reabastecendo Depósito", acao: () => reabastecerEstoque() };
-      if (t.includes("comprar") || t.includes("mercadoria") || t.includes("insumo") || t.includes("essênc") || t.includes("essenc") || t.includes("frasco") || t.includes("fixador")) {
-        const idx = t.includes("frasco") ? 1 : t.includes("caixa") || t.includes("embal") ? 2 : t.includes("fixador") ? 3 : 0;
-        return { sala: "deposito", label: `Comprando ${econ.mercadorias[idx].nome}`, acao: () => comprarMercadoria(idx) };
+      if (t.includes("pagar") || t.includes("folha")) return { sala: "diretoria", label: "Pagando Equipe 💸", acao: () => pagarTodaEquipe() };
+      if (t.includes("embal") || t.includes("presente") || t.includes("laço")) return { sala: "album", label: "Embalando Presente 🎀", acao: () => ganharXp(12) };
+      if (t.includes("reabastec")) return { sala: "deposito", label: "Reabastecendo 📦", acao: () => reabastecerEstoque() };
+      if (t.includes("comprar") || t.includes("essênc") || t.includes("essenc") || t.includes("frasco")) {
+        const idx = t.includes("frasco") ? 1 : t.includes("caixa") ? 2 : t.includes("fixador") ? 3 : 0;
+        return { sala: "deposito", label: `Comprando ${econ.mercadorias[idx].nome} 📦`, acao: () => comprarMercadoria(idx) };
       }
-      if (t.includes("produz") || t.includes("fabric") || t.includes("perfume") || t.includes("lote")) return { sala: "lab", label: "Produzindo Perfumes", acao: () => produzirPerfume() };
-      if (t.includes("vend") || t.includes("client")) return { sala: "vendas", label: "Vendendo na Vitrine", acao: () => venderProduto(null, true) };
-      if (t.includes("lazer") || t.includes("descans")) return { sala: "lazer", label: "Curtindo o Lazer", acao: null };
-      return { sala: "recepcao", label: `Ordem: "${texto}"`, acao: null };
+      if (t.includes("produz") || t.includes("fabric") || t.includes("perfume")) return { sala: "lab", label: "Produzindo ⚗️", acao: () => produzirPerfume() };
+      if (t.includes("vend") || t.includes("client")) return { sala: "vendas", label: "Vendendo na Vitrine 🛍️", acao: () => venderProduto(null, true) };
+      if (t.includes("lazer") || t.includes("café") || t.includes("cafe")) return { sala: "lazer", label: "Pausa p/ Café ☕", acao: null };
+      return { sala: "olfativa", label: "Organizando Ilha ✨", acao: null };
     }
 
     function despacharComandoDono(texto) {
@@ -2040,6 +1586,7 @@
         livre.prioridadeDono = true;
         livre.alvo = SALAS[tarefa.plano.sala].pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, 0, (Math.random() - 0.5) * 0.9));
         livre.tarefa = tarefa.plano.label; livre.progresso = 0; livre.duracao = 2.6; livre.acaoAoConcluir = tarefa.plano.acao;
+        atualizarBalaoNPC(livre, tarefa.plano.label, SALAS[tarefa.plano.sala].cor);
       }
       renderStaffUI();
     }
@@ -2047,19 +1594,20 @@
     function moverPersonagem(f, dt, ehCliente = false) {
       const dx = f.alvo.x - f.grupo.position.x, dz = f.alvo.z - f.grupo.position.z, dist = Math.hypot(dx, dz);
       if (dist > 0.16) {
-        const passo = Math.min(dist, 4.2 * dt);
+        const passo = Math.min(dist, 4.3 * dt);
         f.grupo.position.x += (dx / dist) * passo; f.grupo.position.z += (dz / dist) * passo;
         f.grupo.rotation.y = Math.atan2(dx, dz);
-        f.fasePasso += dt * 11; const sw = Math.sin(f.fasePasso) * 0.58;
+        f.fasePasso += dt * 11.5; const sw = Math.sin(f.fasePasso) * 0.6;
         f.pernaE.rotation.x = sw; f.pernaD.rotation.x = -sw; f.bracoE.rotation.x = -sw * 0.85; f.bracoD.rotation.x = sw * 0.85;
         return false;
       }
       f.pernaE.rotation.x *= 0.82; f.pernaD.rotation.x *= 0.82;
       if (f.duracao > 0) {
         f.duracao = Math.max(0, f.duracao - dt); f.progresso = 1 - f.duracao / 2.6;
+        f.bracoD.rotation.x = Math.sin(performance.now() * 0.012) * 0.45;
         if (f.duracao === 0) {
           if (typeof f.acaoAoConcluir === "function") f.acaoAoConcluir();
-          if (!ehCliente) addLog(`${f.nome} concluiu: ${f.tarefa}`);
+          if (!ehCliente) { addLog(`${f.nome} concluiu: ${f.tarefa}`); spawnParticula3D(f.grupo.position, 0xfde68a, 5); }
           f.acaoAoConcluir = null; f.prioridadeDono = false; f.timerRotina = 6 + Math.random() * 6;
         }
         return true;
@@ -2074,25 +1622,24 @@
       ultimoFrame3D = now;
       controls.update();
 
+      if (alambiqueLiquido) alambiqueLiquido.scale.setScalar(1 + Math.sin(now * 0.004) * 0.08);
+      ilhaPerfumes.forEach((fr, i) => { fr.rotation.y = now * 0.001 + i; });
+
+      for (let i = particulas3D.length - 1; i >= 0; i--) {
+        const p = particulas3D[i];
+        p.vida -= dt; p.mesh.position.y += p.vy * dt; p.mesh.position.x += p.vx * dt; p.mesh.position.z += p.vz * dt;
+        p.mesh.rotation.y += dt * 4; p.mesh.material.opacity = Math.max(0, p.vida);
+        if (p.vida <= 0) { scene.remove(p.mesh); particulas3D.splice(i, 1); }
+      }
+
       if (!pausado) {
         let mudouUI = false;
         luminarias.forEach((l, idx) => { l.rotation.z = Math.sin(now * 0.0012 + idx) * 0.025; });
-
-        if (flashSaleTimer > 0) {
-          flashSaleTimer = Math.max(0, flashSaleTimer - dt);
-          if (flashSaleTimer === 0) mudouUI = true;
-        }
-
+        if (flashSaleTimer > 0) { flashSaleTimer = Math.max(0, flashSaleTimer - dt); if (flashSaleTimer === 0) mudouUI = true; }
         timerCicloDia -= dt;
-        if (timerCicloDia <= 0) {
-          timerCicloDia = 26;
-          econ.periodoIdx = ((econ.periodoIdx || 0) + 1) % 3;
-          if (econ.periodoIdx === 0) econ.dia = (econ.dia || 1) + 1;
-          mudouUI = true;
-        }
-
+        if (timerCicloDia <= 0) { timerCicloDia = 26; econ.periodoIdx = ((econ.periodoIdx || 0) + 1) % 3; if (econ.periodoIdx === 0) econ.dia = (econ.dia || 1) + 1; mudouUI = true; }
         timerCliente -= dt;
-        if (timerCliente <= 0) { timerCliente = flashSaleTimer > 0 ? 7 : 15; spawnCliente3D(); }
+        if (timerCliente <= 0) { timerCliente = flashSaleTimer > 0 ? 7 : 14; spawnCliente3D(); }
 
         clientes3D.forEach((c) => moverPersonagem(c, dt, true));
         funcionarios.forEach((f) => {
@@ -2105,6 +1652,7 @@
               const sala = SALAS[ROTINA_CICLO[f.etapaRotina]];
               f.alvo = sala.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, 0, (Math.random() - 0.5) * 0.9));
               f.tarefa = `Rotina: ${sala.nome}`; f.progresso = 0.2; f.timerRotina = 8 + Math.random() * 6;
+              atualizarBalaoNPC(f, `${sala.nome} ✨`, sala.cor);
               mudouUI = true;
             }
           }
@@ -2114,67 +1662,47 @@
       renderer.render(scene, camera);
     }
 
+    wrap.addEventListener("pointerdown", (e) => { pointerDownPos = { x: e.clientX, y: e.clientY }; });
+    wrap.addEventListener("pointerup", (e) => {
+      if (!scene || !camera || Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y) > 7) return;
+      const rect = renderer.domElement.getBoundingClientRect();
+      pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNDC, camera);
+      const hits = raycaster.intersectObjects(zonasInterativas, false);
+      if (hits.length > 0) {
+        const key = hits[0].object.userData.salaKey;
+        if (key === "lab") despacharComandoDono("fabricar perfumes com o depósito");
+        else if (key === "deposito") despacharComandoDono("comprar lote de essência no depósito");
+        else if (key === "album") despacharComandoDono("embalar presente na boutique");
+        else if (key === "vendas" || key === "olfativa") { spawnCliente3D(); venderProduto(null, true); }
+        else if (key === "diretoria") pagarTodaEquipe();
+        else if (key === "lazer") ativarCafe();
+      }
+    });
+
     function setPainelAba(aba) {
       abaFinancas.classList.toggle("ativa", aba === "fin"); abaCompras.classList.toggle("ativa", aba === "cmp"); abaDeposito.classList.toggle("ativa", aba === "dep"); abaEquipe.classList.toggle("ativa", aba === "eq");
       visaoFinancas.style.display = aba === "fin" ? "block" : "none"; visaoCompras.style.display = aba === "cmp" ? "block" : "none"; visaoDeposito.style.display = aba === "dep" ? "block" : "none"; visaoEquipe.style.display = aba === "eq" ? "block" : "none";
     }
+    abaFinancas.onclick = () => setPainelAba("fin"); abaCompras.onclick = () => setPainelAba("cmp"); abaDeposito.onclick = () => setPainelAba("dep"); abaEquipe.onclick = () => setPainelAba("eq");
+    btnPagarTodos.onclick = pagarTodaEquipe;
 
-    abaFinancas.addEventListener("click", () => setPainelAba("fin")); abaCompras.addEventListener("click", () => setPainelAba("cmp")); abaDeposito.addEventListener("click", () => setPainelAba("dep")); abaEquipe.addEventListener("click", () => setPainelAba("eq"));
-    btnPagarTodos.addEventListener("click", pagarTodaEquipe);
+    function toggleGaveta(forcar = null) { const abrir = forcar !== null ? forcar : !painel.classList.contains("aberto"); painel.classList.toggle("aberto", abrir); dockGestao.classList.toggle("ativo-drawer", abrir); }
+    function abrirEmpresa() { modal.classList.add("aberto"); if (!inicializado) { initCena3D(); inicializado = true; } else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); } renderStaffUI(); renderEconomiaUI(); ultimoFrame3D = performance.now(); if (!rafId) rafId = requestAnimationFrame(animar3D); }
+    function fecharEmpresa() { toggleGaveta(false); modal.classList.remove("aberto"); if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
 
-    function toggleGaveta(forcarEstado = null) {
-      const abrir = forcarEstado !== null ? forcarEstado : !painel.classList.contains("aberto");
-      painel.classList.toggle("aberto", abrir);
-      dockGestao.classList.toggle("ativo-drawer", abrir);
-    }
-
-    function abrirEmpresa() {
-      modal.classList.add("aberto");
-      window.__mimiPausadoPor3D = true;
-      if (!inicializado) { initCena3D(); inicializado = true; }
-      else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
-      renderStaffUI(); renderEconomiaUI();
-      ultimoFrame3D = performance.now();
-      if (!rafId) rafId = requestAnimationFrame(animar3D);
-    }
-
-    function fecharEmpresa() {
-      toggleGaveta(false);
-      modal.classList.remove("aberto");
-      window.__mimiPausadoPor3D = false;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
-    }
-
-    btnAbrir.addEventListener("click", abrirEmpresa);
-    btnFechar.addEventListener("click", fecharEmpresa);
-    dockGestao.addEventListener("click", () => toggleGaveta());
-    dockProduzir.addEventListener("click", () => { despacharComandoDono("fabricar perfumes com o depósito"); });
-    dockHype.addEventListener("click", ativarHype);
-    dockCafe.addEventListener("click", ativarCafe);
-    btnFlashSale.addEventListener("click", ativarFlashSale);
-    bannerClientes.addEventListener("click", () => {
-      if (clientes3D.length > 0) venderProduto(null, true);
-      else spawnCliente3D();
-    });
-    btnSom3D.addEventListener("click", () => {
-      somGame = !somGame;
-      btnSom3D.textContent = somGame ? "🔊" : "🔇";
-      addLog(somGame ? "Som do jogo ativado." : "Som do jogo silenciado.");
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && modal.classList.contains("aberto") && !rafId) {
-        ultimoFrame3D = performance.now();
-        rafId = requestAnimationFrame(animar3D);
-      }
-    });
-    btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.6, 23, 0.01); controls.target.set(0.6, 0, 0); controls.update(); });
-    btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada"; addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada."); });
-    btnAddFunc.addEventListener("click", () => { if (!inicializado) return; const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : ""); const cor = CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length]; const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6)); if (econ.salarios[nome] === undefined) econ.salarios[nome] = 1000; funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x3b1d2e, pos, funcionarios.length)); addLog(`${nome} entrou na equipe.`); renderStaffUI(); renderEconomiaUI(); });
-    btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶ Retomar" : "⏸ Pausar"; addLog(pausado ? "Simulação pausada." : "Simulação retomada."); });
-    form.addEventListener("submit", (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; });
+    btnAbrir.onclick = abrirEmpresa; btnFechar.onclick = fecharEmpresa; dockGestao.onclick = () => toggleGaveta();
+    dockProduzir.onclick = () => despacharComandoDono("fabricar perfumes com o depósito");
+    dockHype.onclick = ativarHype; dockCafe.onclick = ativarCafe; btnFlashSale.onclick = ativarFlashSale;
+    bannerClientes.onclick = () => (clientes3D.length > 0 ? venderProduto(null, true) : spawnCliente3D());
+    btnSom3D.onclick = () => { somGame = !somGame; btnSom3D.textContent = somGame ? "🔊" : "🔇"; };
+    btnVistaTopo.onclick = () => { if (!camera || !controls) return; camera.position.set(0.6, 23, 0.01); controls.target.set(0.6, 0, 0); controls.update(); };
+    btnRotina.onclick = () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); };
+    btnAddFunc.onclick = () => { if (!inicializado) return; const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : ""); if (econ.salarios[nome] === undefined) econ.salarios[nome] = 1000; funcionarios.push(criarMinifiguraLego(nome, "Perfumes", CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length], 0x3b1d2e, SALAS.recepcao.pos.clone(), funcionarios.length)); addLog(`${nome} entrou na equipe.`); renderStaffUI(); renderEconomiaUI(); };
+    btnPausar.onclick = () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶ Retomar" : "⏸ Pausar"; };
+    form.onsubmit = (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; };
     document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd || "")));
-
     window.addEventListener("resize", () => { if (!inicializado || !modal.classList.contains("aberto")) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); });
   </script>
 </body>
