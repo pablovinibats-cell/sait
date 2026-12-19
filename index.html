@@ -318,15 +318,15 @@
       text-align: center;
     }
 
-    /* === MODAL EMPRESA LEGO 3D === */
+    /* === MODAL EMPRESA 3D === */
     .empresa-modal {
       position: fixed;
       inset: 0;
       z-index: 80;
       display: none;
       flex-direction: column;
-      background: linear-gradient(165deg, #fff5f8, #fde7f0 55%, #f9d8e6);
-      color: var(--ink);
+      background: linear-gradient(165deg, #1a0f18, #271322 55%, #190e19);
+      color: #fff6fa;
     }
 
     .empresa-modal.aberto { display: flex; }
@@ -338,9 +338,9 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(28, 14, 25, 0.92);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(255, 165, 200, 0.2);
     }
 
     .empresa-titulo {
@@ -350,16 +350,16 @@
       gap: 8px;
       font-weight: 700;
       font-size: 0.96rem;
-      color: #65203f;
+      color: #ffe3ee;
     }
 
     .empresa-pill {
       font-size: 0.7rem;
       padding: 3px 9px;
       border-radius: 999px;
-      background: #ffe3ed;
-      color: var(--rose-deep);
-      border: 1px solid var(--line);
+      background: rgba(227, 93, 138, 0.24);
+      color: #ff9ec0;
+      border: 1px solid rgba(255, 158, 192, 0.35);
     }
 
     .empresa-controles {
@@ -371,10 +371,10 @@
     .empresa-controles button {
       padding: 6px 11px;
       font-size: 0.76rem;
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      box-shadow: 0 4px 10px rgba(190, 59, 105, 0.06);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 175, 205, 0.25);
+      box-shadow: none;
     }
 
     .empresa-controles button.ativo {
@@ -384,9 +384,9 @@
     }
 
     .empresa-controles button.fechar {
-      background: #ffe0e9;
-      color: #9f1d4b;
-      border-color: rgba(159, 29, 75, 0.2);
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border-color: rgba(254, 202, 202, 0.25);
     }
 
     .empresa-corpo {
@@ -402,7 +402,7 @@
     @media (max-width: 820px) {
       .empresa-corpo {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(270px, 46vh) 1fr;
+        grid-template-rows: minmax(290px, 48vh) 1fr;
         padding: 10px;
         gap: 10px;
       }
@@ -412,12 +412,12 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 250px;
+      min-height: 260px;
       border-radius: 24px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-      background: #dceeff;
+      border: 1px solid rgba(255, 175, 205, 0.24);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
+      background: #120b14;
     }
 
     .empresa-hud {
@@ -433,33 +433,33 @@
     }
 
     .empresa-hud span {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(26, 13, 24, 0.82);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(190, 59, 105, 0.16);
+      border: 1px solid rgba(255, 175, 205, 0.26);
       padding: 4px 9px;
       border-radius: 999px;
       font-size: 0.69rem;
       font-weight: 700;
-      color: #65203f;
+      color: #ffe6f0;
     }
 
     .empresa-painel {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(29, 15, 27, 0.92);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
+      border: 1px solid rgba(255, 175, 205, 0.2);
       border-radius: 24px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       overflow-y: auto;
-      box-shadow: 0 12px 28px rgba(178, 66, 111, 0.1);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
     .empresa-painel h3 {
       margin: 0 0 6px;
       font-size: 0.8rem;
-      color: var(--rose-deep);
+      color: #ff9ec0;
       letter-spacing: 0.02em;
     }
 
@@ -470,18 +470,15 @@
       min-width: 0;
       padding: 8px 12px;
       border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #fff;
-      color: var(--ink);
+      border: 1px solid rgba(255, 175, 205, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
       font-family: inherit;
       font-size: 0.8rem;
       outline: none;
     }
 
-    .empresa-form input:focus {
-      border-color: var(--rose);
-      box-shadow: 0 0 0 3px rgba(227, 93, 138, 0.15);
-    }
+    .empresa-form input::placeholder { color: rgba(255, 220, 234, 0.5); }
 
     .empresa-form button {
       padding: 8px 14px;
@@ -499,9 +496,9 @@
       padding: 5px 10px;
       font-size: 0.71rem;
       border-radius: 999px;
-      background: #fff5f8;
-      color: var(--ink);
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffe8f1;
+      border: 1px solid rgba(255, 175, 205, 0.22);
       box-shadow: none;
     }
 
@@ -512,12 +509,11 @@
     }
 
     .staff-card {
-      background: #fff;
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 175, 205, 0.18);
       border-radius: 16px;
       padding: 8px 10px;
       font-size: 0.73rem;
-      box-shadow: 0 4px 12px rgba(178, 66, 111, 0.05);
     }
 
     .staff-topo {
@@ -525,20 +521,20 @@
       justify-content: space-between;
       gap: 4px;
       font-weight: 700;
-      color: #65203f;
+      color: #ffe6f0;
       margin-bottom: 2px;
     }
 
     .staff-sub {
       display: flex;
       justify-content: space-between;
-      color: var(--muted);
+      color: #d9a7be;
       font-size: 0.67rem;
       margin-bottom: 3px;
     }
 
     .staff-tarefa {
-      color: var(--ink);
+      color: #fff6fa;
       font-size: 0.69rem;
       white-space: nowrap;
       overflow: hidden;
@@ -549,13 +545,13 @@
       margin-top: 5px;
       height: 5px;
       border-radius: 999px;
-      background: #fce4ee;
+      background: rgba(255, 255, 255, 0.14);
       overflow: hidden;
     }
 
     .staff-barra > div {
       height: 100%;
-      background: linear-gradient(90deg, #f47aa4, #be3b69);
+      background: linear-gradient(90deg, #f47aa4, #fbbf24);
       width: 0%;
       transition: width 0.2s ease;
     }
@@ -564,122 +560,42 @@
       min-height: 76px;
       max-height: 140px;
       overflow-y: auto;
-      background: #fff7fa;
-      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 175, 205, 0.18);
       border-radius: 16px;
       padding: 8px 10px;
       font-size: 0.71rem;
-      color: var(--muted);
+      color: #f3c8dc;
       line-height: 1.5;
     }
 
     /* === MASCOTE MIMI & EFEITOS === */
     .linha-lateral-gato {
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 66px;
-      width: 4px;
-      z-index: 44;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(227, 93, 138, 0.92) 0px,
-        rgba(227, 93, 138, 0.92) 10px,
-        rgba(255, 255, 255, 0.85) 10px,
-        rgba(255, 255, 255, 0.85) 18px
-      );
-      box-shadow: 0 0 12px rgba(227, 93, 138, 0.55);
-      border-radius: 999px;
+      position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
+      background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px);
+      box-shadow: 0 0 12px rgba(227, 93, 138, 0.55); border-radius: 999px;
     }
-
     .linha-lateral-gato.visivel { opacity: 1; }
-
-    .camada-trincados {
-      position: fixed;
-      inset: 0;
-      z-index: 46;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .trincado-item {
-      position: absolute;
-      width: 104px;
-      height: 104px;
-      transform: translate(-50%, -50%);
-      opacity: 0.94;
-      transition: opacity 0.65s ease;
-      filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8));
-    }
-
+    .camada-trincados { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
+    .trincado-item { position: absolute; width: 104px; height: 104px; transform: translate(-50%, -50%); opacity: 0.94; transition: opacity 0.65s ease; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
     .trincado-item.sumindo { opacity: 0; }
-
-    .caminha-wrap {
-      position: fixed;
-      bottom: 8px;
-      right: 12px;
-      width: 142px;
-      height: 76px;
-      z-index: 42;
-      pointer-events: auto;
-      cursor: pointer;
-      filter: drop-shadow(0 10px 14px rgba(87, 35, 59, 0.2));
-    }
-
-    .gato-wrap {
-      position: fixed;
-      bottom: 8px;
-      left: 16px;
-      width: 144px;
-      height: 148px;
-      z-index: 45;
-      pointer-events: auto;
-      cursor: grab;
-      user-select: none;
-      touch-action: none;
-      filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22));
-      transition: transform 0.2s ease;
-    }
-
+    .caminha-wrap { position: fixed; bottom: 8px; right: 12px; width: 142px; height: 76px; z-index: 42; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 10px 14px rgba(87, 35, 59, 0.2)); }
+    .gato-wrap { position: fixed; bottom: 8px; left: 16px; width: 144px; height: 148px; z-index: 45; pointer-events: auto; cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22)); transition: transform 0.2s ease; }
     .gato-wrap.segurando { cursor: grabbing; transform: scale(1.09) rotate(-4deg); }
     .gato-wrap.flip { transform: scaleX(-1); }
     .gato-wrap.segurando.flip { transform: scale(-1.09, 1.09) rotate(-4deg); }
     .gato-wrap.escalando { transform: rotate(90deg) scale(1.04); }
     .gato-wrap.raiva-vidro { transform: scale(1.16) translateY(-10px); }
     .gato-wrap.raiva-vidro.flip { transform: scale(-1.16, 1.16) translateY(-10px); }
-
-    .balao-gato {
-      position: absolute;
-      top: -32px;
-      left: 50%;
-      transform: translateX(-50%);
-      white-space: nowrap;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--line);
-      color: var(--rose-deep);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 8px 18px rgba(178, 66, 111, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-    }
-
+    .balao-gato { position: absolute; top: -32px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); color: var(--rose-deep); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 8px 18px rgba(178, 66, 111, 0.18); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
     .balao-gato.visivel { opacity: 1; transform: translateX(-50%) translateY(-4px); }
     .gato-wrap.flip .balao-gato { transform: translateX(-50%) scaleX(-1); }
     .gato-wrap.flip .balao-gato.visivel { transform: translateX(-50%) translateY(-4px) scaleX(-1); }
     .gato-wrap.escalando .balao-gato { transform: translateX(-50%) rotate(-90deg); }
-
     .gato-svg { width: 100%; height: 100%; display: block; overflow: visible; }
     .rabo-hitbox { position: absolute; right: 2px; top: 34px; width: 44px; height: 92px; z-index: 5; cursor: pointer; background: transparent; }
     .gato-alerta { position: absolute; top: 2px; right: 14px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: none; z-index: 6; }
     .gato-alerta.visivel { display: block; }
-
     @keyframes andarGato { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
     @keyframes dormirGato { 0%, 100% { transform: scale(1, 0.96); } 50% { transform: scale(1.04, 1.02); } }
     @keyframes farejarGato { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(-3px) rotate(-5deg); } 70% { transform: translateY(2px) rotate(4deg); } }
@@ -689,7 +605,6 @@
     @keyframes cacaInvisivel { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-8px, -12px) rotate(-9deg); } 50% { transform: translate(8px, -4px) rotate(7deg); } 75% { transform: translate(-4px, -14px) rotate(-5deg); } }
     @keyframes saltoPirracento { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-24px) scale(0.94, 1.12); } 75% { transform: translateY(2px) scale(1.08, 0.9); } }
     @keyframes arranharVidro { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 25% { transform: translate(-4px, -5px) rotate(5deg); } 50% { transform: translate(4px, 2px) rotate(-5deg); } 75% { transform: translate(-3px, -3px) rotate(4deg); } }
-
     .gato-wrap.andando .gato-svg { animation: andarGato 0.55s ease-in-out infinite; }
     .gato-wrap.dormindo .gato-svg { animation: dormirGato 2.2s ease-in-out infinite; }
     .gato-wrap.farejando .gato-svg { animation: farejarGato 0.9s ease-in-out infinite; }
@@ -700,12 +615,10 @@
     .gato-wrap.agitado_caca .gato-svg { animation: cacaInvisivel 0.38s ease-in-out infinite; }
     .gato-wrap.agitado_salto .gato-svg { animation: saltoPirracento 0.58s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .gato-svg { animation: arranharVidro 0.24s linear infinite; }
-
     .pata-raspa-e { transform-origin: 51px 104px; transition: transform 0.2s ease; }
     .pata-raspa-d { transform-origin: 69px 105px; transition: transform 0.2s ease; }
     .cabeca-anim { transform-origin: 68px 66px; transition: transform 0.22s ease; }
     .lingua-gato { opacity: 0; transition: opacity 0.16s ease; }
-
     .gato-wrap.acordando-lingua .lingua-gato { opacity: 1; transform: translateY(1.5px) scale(1.12); }
     .gato-wrap.lambendo .pata-raspa-e { animation: lamberPata 0.72s ease-in-out infinite; }
     .gato-wrap.lambendo .cabeca-anim { animation: cabecaLamber 0.72s ease-in-out infinite; }
@@ -715,26 +628,21 @@
     .gato-wrap.escalando .pata-raspa-d, .gato-wrap.agitado_caca .pata-raspa-d, .gato-wrap.agitado_zoomies .pata-raspa-d { animation: rasparD 0.24s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .pata-raspa-e { animation: rasparE 0.34s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .pata-raspa-d { animation: rasparD 0.34s ease-in-out infinite; }
-
     @keyframes lamberPata { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 45%, 65% { transform: translate(7px, -28px) rotate(-32deg); } }
     @keyframes cabecaLamber { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg) translateY(3px); } }
     @keyframes linguaPiscar { 0%, 35%, 100% { opacity: 0; } 50%, 70% { opacity: 1; } }
     @keyframes patinharSite { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-4px, -14px) rotate(18deg); } }
     @keyframes rasparE { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(8px, -24px) rotate(-28deg); } }
     @keyframes rasparD { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-6px, -26px) rotate(26deg); } }
-
     .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.24)); animation: potinhoEntrar 0.28s ease-out; }
     .potinho-racao.visivel { display: block; }
     @keyframes potinhoEntrar { from { transform: translateY(14px) scale(0.8); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
-
     .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 12px; height: 60px; pointer-events: none; z-index: 43; }
     .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); }
-
     .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 22px rgba(178, 66, 111, 0.2); }
     .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; box-shadow: 0 18px 36px rgba(178, 66, 111, 0.25); backdrop-filter: blur(10px); display: none; }
     .pet-painel.aberto { display: block; animation: petPop 0.2s ease; }
     @keyframes petPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-
     .pet-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .pet-nome { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #65203f; }
     .pet-acoes-topo { display: flex; gap: 4px; align-items: center; }
@@ -803,12 +711,12 @@
     </p>
   </div>
 
-  <!-- MODAL EMPRESA LEGO 3D -->
-  <section id="empresaModal" class="empresa-modal" aria-modal="true" aria-label="Malu Essence Lab LEGO 3D">
+  <!-- MODAL EMPRESA 3D -->
+  <section id="empresaModal" class="empresa-modal" aria-modal="true" aria-label="Malu Essence Lab 3D">
     <div class="empresa-topo">
       <div class="empresa-titulo">
         <span>🧴 Malu Essence Lab</span>
-        <span class="empresa-pill">Rotina Ativa</span>
+        <span class="empresa-pill">Estúdio 3D</span>
       </div>
       <div class="empresa-controles">
         <button id="btnVistaTopo" type="button">🔭 Topo</button>
@@ -844,13 +752,13 @@
         </div>
 
         <div>
-          <h3>Equipe LEGO</h3>
+          <h3>Equipe do Estúdio</h3>
           <div id="empresaStaff" class="empresa-staff"></div>
         </div>
 
         <div>
           <h3>Registro do estúdio</h3>
-          <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta e iluminada ♡</div>
+          <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta ♡</div>
         </div>
       </aside>
     </div>
@@ -1304,15 +1212,15 @@
     const hudPerfumes = document.getElementById("hudPerfumes");
 
     const SALAS = {
-      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xe35d8a },
-      lab: { nome: "Lab", pos: new THREE.Vector3(-6.2, 0, -4.4), cor: 0x0ea5e9 },
-      album: { nome: "Álbum", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xec4899 },
-      vendas: { nome: "Vitrine", pos: new THREE.Vector3(5.4, 0, -4.4), cor: 0xa855f7 },
-      diretoria: { nome: "Diretoria", pos: new THREE.Vector3(-5.6, 0, 3.6), cor: 0xd97706 },
-      lazer: { nome: "Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x10b981 }
+      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xf472b6 },
+      lab: { nome: "Lab", pos: new THREE.Vector3(-6.2, 0, -4.4), cor: 0x38bdf8 },
+      album: { nome: "Álbum", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xfb7185 },
+      vendas: { nome: "Vitrine", pos: new THREE.Vector3(5.4, 0, -4.4), cor: 0xc084fc },
+      diretoria: { nome: "Diretoria", pos: new THREE.Vector3(-5.6, 0, 3.6), cor: 0xfbbf24 },
+      lazer: { nome: "Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x34d399 }
     };
 
-    const CORES_LEGO = [0xf47aa4, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
+    const CORES_EQUIPE = [0xf472b6, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
     const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo", "Lia"];
     const ROTINA_CICLO = ["lab", "vendas", "album", "recepcao", "lazer", "diretoria"];
 
@@ -1334,38 +1242,39 @@
       const ctx = canvas.getContext("2d");
 
       if (tipo === "madeira") {
-        ctx.fillStyle = "#d8b48a";
+        ctx.fillStyle = "#5c3824";
         ctx.fillRect(0, 0, 256, 256);
         for (let y = 0; y < 256; y += 32) {
-          ctx.fillStyle = y % 64 === 0 ? "#cfa678" : "#dfbe97";
+          ctx.fillStyle = y % 64 === 0 ? "#4e2e1d" : "#6b422b";
           ctx.fillRect(0, y, 256, 30);
-          ctx.fillStyle = "rgba(110, 72, 38, 0.22)";
-          ctx.fillRect(0, y + 30, 256, 2);
+          ctx.fillStyle = "rgba(255, 214, 165, 0.08)";
+          ctx.fillRect(0, y + 2, 256, 2);
         }
       } else if (tipo === "lab") {
-        ctx.fillStyle = "#eef7fc";
+        ctx.fillStyle = "#172536";
         ctx.fillRect(0, 0, 256, 256);
-        ctx.strokeStyle = "rgba(14, 165, 233, 0.16)";
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
         ctx.lineWidth = 2;
         for (let i = 0; i <= 256; i += 32) {
           ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
         }
       } else if (tipo === "marmore") {
-        ctx.fillStyle = "#faf5f7";
+        ctx.fillStyle = "#2b1d2b";
         ctx.fillRect(0, 0, 256, 256);
-        ctx.strokeStyle = "rgba(219, 180, 198, 0.35)";
+        ctx.strokeStyle = "rgba(244, 114, 182, 0.14)";
         ctx.lineWidth = 2;
         for (let i = 0; i <= 256; i += 64) {
           ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
         }
       } else {
-        ctx.fillStyle = "#e6f4ec";
+        ctx.fillStyle = "#1a2e28";
         ctx.fillRect(0, 0, 256, 256);
-        for (let i = 0; i < 180; i++) {
-          ctx.fillStyle = i % 2 ? "rgba(16,185,129,0.08)" : "rgba(255,255,255,0.25)";
-          ctx.fillRect((i * 37) % 256, (i * 73) % 256, 6, 6);
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.12)";
+        ctx.lineWidth = 2;
+        for (let i = 0; i <= 256; i += 48) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
         }
       }
 
@@ -1375,55 +1284,63 @@
       return tex;
     }
 
-    function criarPisoSala(x, z, w, d, tipo) {
+    function criarPisoSala(x, z, w, d, tipo, corLed = 0xf472b6) {
       const tex = criarTexturaPiso(tipo);
       const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(w, 0.16, d),
-        new THREE.MeshStandardMaterial({ map: tex, roughness: tipo === "marmore" ? 0.25 : 0.55, metalness: tipo === "marmore" ? 0.08 : 0.02 })
+        new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: tipo === "marmore" ? 0.22 : 0.48,
+          metalness: tipo === "marmore" ? 0.25 : 0.12
+        })
       );
       mesh.position.set(x, 0.08, z);
       mesh.receiveShadow = true;
       scene.add(mesh);
 
-      // Borda sutil de acabamento
-      const borda = new THREE.Mesh(
-        new THREE.BoxGeometry(w + 0.04, 0.04, d + 0.04),
-        new THREE.MeshStandardMaterial({ color: 0xf4e4ec, roughness: 0.7 })
+      // Filete de LED sutil ao redor da sala
+      const led = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.08, 0.04, d + 0.08),
+        new THREE.MeshStandardMaterial({
+          color: corLed,
+          emissive: corLed,
+          emissiveIntensity: 0.45,
+          roughness: 0.3
+        })
       );
-      borda.position.set(x, 0.02, z);
-      borda.receiveShadow = true;
-      scene.add(borda);
+      led.position.set(x, 0.02, z);
+      scene.add(led);
     }
 
     function criarParedeVidro(x, z, w, d, altura = 1.95, comVidro = true) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.42, d),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })
+        new THREE.BoxGeometry(w, 0.38, d),
+        new THREE.MeshStandardMaterial({ color: 0x2f1d2d, roughness: 0.45, metalness: 0.2 })
       );
-      base.position.y = 0.21;
+      base.position.y = 0.19;
       base.castShadow = true; base.receiveShadow = true;
       g.add(base);
 
       if (comVidro) {
         const vidro = new THREE.Mesh(
-          new THREE.BoxGeometry(w * 0.96, altura - 0.5, Math.max(0.05, d * 0.35)),
+          new THREE.BoxGeometry(w * 0.96, altura - 0.48, Math.max(0.05, d * 0.32)),
           new THREE.MeshPhysicalMaterial({
-            color: 0xeaf6ff,
+            color: 0xdbeafe,
             transparent: true,
-            opacity: 0.24,
+            opacity: 0.18,
             roughness: 0.08,
-            metalness: 0.05,
-            reflectivity: 0.85
+            metalness: 0.1,
+            reflectivity: 0.9
           })
         );
-        vidro.position.y = 0.42 + (altura - 0.5) / 2;
+        vidro.position.y = 0.38 + (altura - 0.48) / 2;
         g.add(vidro);
       }
 
       const topo = new THREE.Mesh(
-        new THREE.BoxGeometry(w + 0.04, 0.1, d + 0.04),
-        new THREE.MeshStandardMaterial({ color: 0xf8e7ef, roughness: 0.4 })
+        new THREE.BoxGeometry(w + 0.05, 0.1, d + 0.05),
+        new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.72, roughness: 0.28 })
       );
       topo.position.y = altura;
       topo.castShadow = true;
@@ -1438,13 +1355,13 @@
       canvas.width = 256; canvas.height = 72;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+      ctx.fillStyle = "rgba(25, 13, 24, 0.9)";
       ctx.beginPath();
       ctx.roundRect(8, 10, 240, 52, 26);
       ctx.fill();
 
-      ctx.strokeStyle = "rgba(227, 93, 138, 0.22)";
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`;
+      ctx.lineWidth = 2.5;
       ctx.stroke();
 
       ctx.fillStyle = `#${corAccent.toString(16).padStart(6, "0")}`;
@@ -1452,7 +1369,7 @@
       ctx.arc(36, 36, 9, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#57233b";
+      ctx.fillStyle = "#fff5fa";
       ctx.font = "700 24px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
@@ -1470,22 +1387,22 @@
       const g = new THREE.Group();
       const vaso = new THREE.Mesh(
         new THREE.CylinderGeometry(0.32, 0.24, 0.56, 14),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })
+        new THREE.MeshStandardMaterial({ color: 0x3b2538, roughness: 0.4, metalness: 0.2 })
       );
       vaso.position.y = 0.28; vaso.castShadow = true;
-      const terra = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.28, 0.28, 0.06, 12),
-        new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.95 })
+      const anel = new THREE.Mesh(
+        new THREE.TorusGeometry(0.31, 0.025, 8, 20),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.25 })
       );
-      terra.position.y = 0.54;
-      g.add(vaso, terra);
+      anel.rotation.x = Math.PI / 2; anel.position.y = 0.55;
+      g.add(vaso, anel);
 
-      const matFolha = new THREE.MeshStandardMaterial({ color: 0x2f9e6e, roughness: 0.55 });
+      const matFolha = new THREE.MeshStandardMaterial({ color: 0x1fa36b, roughness: 0.5 });
       for (let i = 0; i < 6; i++) {
         const ang = (i / 6) * Math.PI * 2;
         const folha = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), matFolha);
         folha.scale.set(0.65, 1.45, 0.4);
-        folha.position.set(Math.cos(ang) * 0.18, 0.85 + (i % 2) * 0.14, Math.sin(ang) * 0.18);
+        folha.position.set(Math.cos(ang) * 0.18, 0.86 + (i % 2) * 0.14, Math.sin(ang) * 0.18);
         folha.rotation.z = -Math.cos(ang) * 0.45;
         folha.rotation.x = Math.sin(ang) * 0.45;
         folha.castShadow = true;
@@ -1502,39 +1419,35 @@
         new THREE.CylinderGeometry(0.14, 0.19, 0.38, 14),
         new THREE.MeshPhysicalMaterial({
           color: corLiquido,
-          roughness: 0.12,
-          metalness: 0.1,
-          transmission: 0.35,
+          emissive: corLiquido,
+          emissiveIntensity: 0.28,
+          roughness: 0.1,
+          metalness: 0.15,
+          transmission: 0.4,
           thickness: 0.3
         })
       );
       vidro.position.y = 0.19; vidro.castShadow = true;
-      const anel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.08, 0.08, 0.07, 12),
-        new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.85, roughness: 0.2 })
-      );
-      anel.position.y = 0.4;
       const tampa = new THREE.Mesh(
-        new THREE.BoxGeometry(0.16, 0.14, 0.16),
-        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.82, roughness: 0.22 })
+        new THREE.BoxGeometry(0.17, 0.16, 0.17),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.88, roughness: 0.2 })
       );
-      tampa.position.y = 0.49;
-      g.add(vidro, anel, tampa);
+      tampa.position.y = 0.47;
+      g.add(vidro, tampa);
       g.position.set(x, y, z);
       scene.add(g);
     }
 
-    function criarEstacaoTrabalho(x, z, corMesa = 0xffffff, corCadeira = 0xf4a8c4) {
+    function criarEstacaoTrabalho(x, z, corMesa = 0x2c2233, corCadeira = 0xe11d48) {
       const g = new THREE.Group();
       const tampo = new THREE.Mesh(
         new THREE.BoxGeometry(2.65, 0.12, 1.05),
-        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.35 })
+        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.32, metalness: 0.35 })
       );
       tampo.position.y = 0.82; tampo.castShadow = true; tampo.receiveShadow = true;
       g.add(tampo);
 
-      // Pernas metálicas
-      const matMetal = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.3 });
+      const matMetal = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.78, roughness: 0.25 });
       [[-1.2, -0.42], [1.2, -0.42], [-1.2, 0.42], [1.2, 0.42]].forEach(([px, pz]) => {
         const perna = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.76, 0.07), matMetal);
         perna.position.set(px, 0.38, pz);
@@ -1542,35 +1455,35 @@
       });
 
       [-0.85, 0.85].forEach((ox) => {
-        const baseMon = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.16), matMetal);
-        baseMon.position.set(ox, 0.9, -0.24);
-        const mon = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.44, 0.06), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3 }));
+        const mon = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.44, 0.06), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25 }));
         mon.position.set(ox, 1.2, -0.26); mon.castShadow = true;
-        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.36), new THREE.MeshBasicMaterial({ color: 0xdbeafe }));
+        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.36), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
         tela.position.set(ox, 1.2, -0.225);
 
-        const assento = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.54), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.6 }));
+        const assento = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.54), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.55 }));
         assento.position.set(ox, 0.48, 0.72); assento.castShadow = true;
-        const encosto = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.48, 0.09), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.6 }));
+        const encosto = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.48, 0.09), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.55 }));
         encosto.position.set(ox, 0.74, 0.96); encosto.castShadow = true;
-        g.add(baseMon, mon, tela, assento, encosto);
+        g.add(mon, tela, assento, encosto);
       });
 
       g.position.set(x, 0, z);
       scene.add(g);
     }
 
-    function criarLuminariaPendente(x, y, z, corLuz = 0xfff1dc) {
+    function criarLuminariaPendente(x, y, z, corLuz = 0xffd89b) {
       const g = new THREE.Group();
-      const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+      const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
       fio.position.y = 0.55;
       const cupola = new THREE.Mesh(
-        new THREE.ConeGeometry(0.36, 0.28, 16, 1, true),
-        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.75, roughness: 0.25, side: THREE.DoubleSide })
+        new THREE.ConeGeometry(0.38, 0.28, 16, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.22, side: THREE.DoubleSide })
       );
-      const lampada = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), new THREE.MeshBasicMaterial({ color: corLuz }));
+      const lampada = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), new THREE.MeshBasicMaterial({ color: corLuz }));
       lampada.position.y = -0.06;
-      g.add(fio, cupola, lampada);
+      const pt = new THREE.PointLight(corLuz, 3.2, 8.5, 1.6);
+      pt.position.y = -0.2;
+      g.add(fio, cupola, lampada, pt);
       g.position.set(x, y, z);
       scene.add(g);
       luminarias.push(g);
@@ -1580,12 +1493,12 @@
       const g = new THREE.Group();
       const tronco = new THREE.Mesh(
         new THREE.CylinderGeometry(0.18, 0.26, 1.15, 10),
-        new THREE.MeshStandardMaterial({ color: 0x7c5338, roughness: 0.85 })
+        new THREE.MeshStandardMaterial({ color: 0x4a2e1d, roughness: 0.85 })
       );
       tronco.position.y = 0.57; tronco.castShadow = true;
       g.add(tronco);
 
-      const tons = [0x34a872, 0x4bc389, 0x67d49e];
+      const tons = [0x146c4d, 0x1b8a63, 0x28a87a];
       [[1.35, 0.92, 0], [1.95, 0.72, 1], [2.45, 0.46, 2]].forEach(([y, r, idx]) => {
         const copa = new THREE.Mesh(
           new THREE.DodecahedronGeometry(r, 1),
@@ -1604,8 +1517,8 @@
       const grupo = new THREE.Group();
       grupo.position.copy(posInicial);
 
-      const matPele = new THREE.MeshStandardMaterial({ color: 0xf7cfa0, roughness: 0.42 });
-      const matTorso = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.35 });
+      const matPele = new THREE.MeshStandardMaterial({ color: 0xf4c79a, roughness: 0.42 });
+      const matTorso = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.35, metalness: 0.12 });
       const matPerna = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.55 });
 
       const pernaE = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.48, 0.32), matPerna);
@@ -1616,8 +1529,7 @@
       const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.46, 0.76, 4), matTorso);
       torso.rotation.y = Math.PI / 4; torso.position.set(0, 0.86, 0); torso.castShadow = true;
 
-      // Crachá dourado no peito
-      const cracha = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.05), new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.6, roughness: 0.3 }));
+      const cracha = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.05), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.22 }));
       cracha.position.set(0.12, 0.96, 0.33);
 
       const bracoE = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 0.24), matTorso);
@@ -1628,7 +1540,7 @@
       const cabeca = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.5, 22), matPele);
       cabeca.position.set(0, 1.5, 0); cabeca.castShadow = true;
 
-      const cabelo = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.76), new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.55 }));
+      const cabelo = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.76), new THREE.MeshStandardMaterial({ color: 0x2b1b14, roughness: 0.55 }));
       cabelo.position.set(0, 1.84, -0.04); cabelo.castShadow = true;
 
       const olhoMat = new THREE.MeshBasicMaterial({ color: 0x1e1b24 });
@@ -1649,12 +1561,12 @@
 
     function initCena3D() {
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xeaf4ff);
-      scene.fog = new THREE.FogExp2(0xeaf4ff, 0.013);
+      scene.background = new THREE.Color(0x140b15);
+      scene.fog = new THREE.FogExp2(0x140b15, 0.015);
 
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520;
       camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 180);
-      camera.position.set(4.5, 16.5, 18.5);
+      camera.position.set(4.5, 15.5, 18.0);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(w, h);
@@ -1662,7 +1574,7 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.06;
+      renderer.toneMappingExposure = 1.0;
       wrap.appendChild(renderer.domElement);
 
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -1675,9 +1587,9 @@
       controls.maxDistance = 36;
       controls.target.set(0.4, 0.4, -0.4);
 
-      scene.add(new THREE.HemisphereLight(0xffffff, 0xf3d5e2, 0.95));
-      const luzSol = new THREE.DirectionalLight(0xfff5e8, 1.55);
-      luzSol.position.set(14, 26, 16);
+      scene.add(new THREE.HemisphereLight(0xffe4f0, 0x1a0e1a, 0.55));
+      const luzSol = new THREE.DirectionalLight(0xffedd5, 1.35);
+      luzSol.position.set(14, 24, 15);
       luzSol.castShadow = true;
       luzSol.shadow.mapSize.set(2048, 2048);
       luzSol.shadow.camera.near = 2;
@@ -1688,24 +1600,24 @@
       luzSol.shadow.bias = -0.0005;
       scene.add(luzSol);
 
-      // Terreno + calçada externa
-      const terreno = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 34), new THREE.MeshStandardMaterial({ color: 0xcbe9d8, roughness: 0.9 }));
+      // Terreno + calçada
+      const terreno = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 34), new THREE.MeshStandardMaterial({ color: 0x162b23, roughness: 0.92 }));
       terreno.position.set(0, -0.24, 0); terreno.receiveShadow = true;
       scene.add(terreno);
 
-      const calcada = new THREE.Mesh(new THREE.BoxGeometry(23.5, 0.14, 17.5), new THREE.MeshStandardMaterial({ color: 0xf4eff2, roughness: 0.72 }));
+      const calcada = new THREE.Mesh(new THREE.BoxGeometry(23.5, 0.14, 17.5), new THREE.MeshStandardMaterial({ color: 0x261a26, roughness: 0.72, metalness: 0.15 }));
       calcada.position.set(0.3, -0.02, -0.4); calcada.receiveShadow = true;
       scene.add(calcada);
 
-      // Pisos das salas
-      criarPisoSala(-6.2, -4.4, 6.2, 5.6, "lab");
-      criarPisoSala(-0.5, -4.4, 5.6, 5.6, "marmore");
-      criarPisoSala(5.4, -4.4, 6.2, 5.6, "marmore");
-      criarPisoSala(-5.6, 3.6, 7.2, 5.4, "madeira");
-      criarPisoSala(1.2, 3.6, 6.4, 5.4, "lazer");
-      criarPisoSala(7.4, 1.0, 4.2, 8.6, "marmore");
+      // Pisos das salas com LED
+      criarPisoSala(-6.2, -4.4, 6.2, 5.6, "lab", 0x38bdf8);
+      criarPisoSala(-0.5, -4.4, 5.6, 5.6, "marmore", 0xfb7185);
+      criarPisoSala(5.4, -4.4, 6.2, 5.6, "marmore", 0xc084fc);
+      criarPisoSala(-5.6, 3.6, 7.2, 5.4, "madeira", 0xfbbf24);
+      criarPisoSala(1.2, 3.6, 6.4, 5.4, "lazer", 0x34d399);
+      criarPisoSala(7.4, 1.0, 4.2, 8.6, "marmore", 0xf472b6);
 
-      // Paredes externas e divisórias
+      // Paredes
       criarParedeVidro(0.5, -7.4, 19.2, 0.34, 1.95, true);
       criarParedeVidro(0.5, 6.5, 19.2, 0.34, 1.95, true);
       criarParedeVidro(-9.2, -0.4, 0.34, 14.0, 1.95, true);
@@ -1715,50 +1627,50 @@
       criarParedeVidro(-2.0, 3.6, 0.2, 5.2, 1.65, true);
       criarParedeVidro(5.1, -1.5, 9.4, 0.2, 1.55, false);
 
-      // Estações de trabalho
-      criarEstacaoTrabalho(-6.2, -5.4, 0xe0f2fe, 0x7dd3fc);
-      criarEstacaoTrabalho(-0.5, -5.4, 0xfff1f6, 0xf9a8d4);
-      criarEstacaoTrabalho(5.4, -5.4, 0xf5f3ff, 0xd8b4fe);
-      criarEstacaoTrabalho(-5.6, 2.2, 0xfef3c7, 0xd6b088);
+      // Estações
+      criarEstacaoTrabalho(-6.2, -5.4, 0x1e293b, 0x0284c7);
+      criarEstacaoTrabalho(-0.5, -5.4, 0x3b1d2e, 0xdb2777);
+      criarEstacaoTrabalho(5.4, -5.4, 0x2e1e42, 0x9333ea);
+      criarEstacaoTrabalho(-5.6, 2.2, 0x3f2a1d, 0xb45309);
 
-      // Prateleiras de essências e frascos
-      const prateleiraLab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 0.45), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }));
+      // Prateleiras e frascos iluminados
+      const prateleiraLab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 0.45), new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.3 }));
       prateleiraLab.position.set(-6.2, 1.35, -6.95); scene.add(prateleiraLab);
       [-7.3, -6.7, -6.2, -5.7, -5.1].forEach((fx, i) => criarFrascoPerfume(fx, 1.42, -6.95, [0xf472b6, 0x38bdf8, 0xfbbf24, 0x34d399, 0xc084fc][i]));
 
-      const vitrine = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.9, 0.65), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, roughness: 0.1 }));
+      const vitrine = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.9, 0.65), new THREE.MeshPhysicalMaterial({ color: 0xf5d0fe, transparent: true, opacity: 0.25, roughness: 0.08 }));
       vitrine.position.set(5.4, 0.45, -6.75); scene.add(vitrine);
       [4.1, 4.75, 5.4, 6.05, 6.7].forEach((fx, i) => criarFrascoPerfume(fx, 0.9, -6.75, [0xfb7185, 0xf59e0b, 0xec4899, 0x8b5cf6, 0x14b8a6][i]));
 
-      // Quadros decorativos no Álbum
+      // Quadros do Álbum
       [-1.5, -0.5, 0.5].forEach((qx, i) => {
-        const moldura = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.68, 0.08), new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.4, roughness: 0.4 }));
+        const moldura = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.68, 0.08), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.25 }));
         moldura.position.set(qx, 1.32, -7.15);
-        const foto = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.56), new THREE.MeshBasicMaterial({ color: [0xf9a8d4, 0xfbcfe8, 0xddd6fe][i] }));
+        const foto = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.56), new THREE.MeshBasicMaterial({ color: [0xf472b6, 0xfb7185, 0xc084fc][i] }));
         foto.position.set(qx, 1.32, -7.1);
         scene.add(moldura, foto);
       });
 
-      // Área de Lazer
-      const tapeteLazer = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.05, 3.0), new THREE.MeshStandardMaterial({ color: 0x99e2c4, roughness: 0.92 }));
+      // Lazer
+      const tapeteLazer = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.05, 3.0), new THREE.MeshStandardMaterial({ color: 0x115e59, roughness: 0.92 }));
       tapeteLazer.position.set(1.2, 0.18, 3.7); tapeteLazer.receiveShadow = true; scene.add(tapeteLazer);
 
-      const sofa = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.62, 0.92), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.72 }));
+      const sofa = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.62, 0.92), new THREE.MeshStandardMaterial({ color: 0xbe185d, roughness: 0.72 }));
       sofa.position.set(1.2, 0.48, 4.85); sofa.castShadow = true; scene.add(sofa);
       [-0.8, 0, 0.8].forEach((ax) => {
-        const alm = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.34, 0.22), new THREE.MeshStandardMaterial({ color: 0xfce7f3, roughness: 0.78 }));
+        const alm = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.34, 0.22), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.78 }));
         alm.position.set(1.2 + ax, 0.82, 5.15); scene.add(alm);
       });
-      const mesaLazer = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.32, 0.78), new THREE.MeshStandardMaterial({ color: 0xd9b382, roughness: 0.55 }));
+      const mesaLazer = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.32, 0.78), new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.55 }));
       mesaLazer.position.set(1.2, 0.34, 3.55); mesaLazer.castShadow = true; scene.add(mesaLazer);
 
       // Recepção
-      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.02, 3.4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38 }));
+      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.02, 3.4), new THREE.MeshStandardMaterial({ color: 0x2a1728, roughness: 0.35, metalness: 0.35 }));
       balcao.position.set(7.3, 0.66, 1.0); balcao.castShadow = true; scene.add(balcao);
-      const faixaBalcao = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.16, 3.44), new THREE.MeshStandardMaterial({ color: 0xe35d8a, roughness: 0.45 }));
+      const faixaBalcao = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.16, 3.44), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.82, roughness: 0.22 }));
       faixaBalcao.position.set(7.3, 0.92, 1.0); scene.add(faixaBalcao);
 
-      // Plantas internas e árvores externas
+      // Plantas e árvores
       criarPlantaVaso(-8.5, -6.5, 1.05);
       criarPlantaVaso(-8.5, 5.6, 1.15);
       criarPlantaVaso(8.9, 5.6, 1.1);
@@ -1769,11 +1681,11 @@
         criarArvoreDecorativa(tx, tz, 0.85 + (i % 3) * 0.14);
       });
 
-      // Luminárias pendentes
-      criarLuminariaPendente(-6.2, 3.1, -4.4, 0xdff4ff);
-      criarLuminariaPendente(5.4, 3.1, -4.4, 0xf8e8ff);
-      criarLuminariaPendente(-5.6, 3.1, 3.6, 0xfff1d0);
-      criarLuminariaPendente(7.4, 3.1, 1.0, 0xffe4ee);
+      // Luminárias com luz pontual
+      criarLuminariaPendente(-6.2, 3.1, -4.4, 0x38bdf8);
+      criarLuminariaPendente(5.4, 3.1, -4.4, 0xc084fc);
+      criarLuminariaPendente(-5.6, 3.1, 3.6, 0xfbbf24);
+      criarLuminariaPendente(7.4, 3.1, 1.0, 0xf472b6);
 
       // Placas
       criarPlacaFlutuante("Lab", -6.2, 2.55, -4.4, SALAS.lab.cor);
@@ -1784,10 +1696,10 @@
       criarPlacaFlutuante("Recepção", 7.4, 2.55, 1.0, SALAS.recepcao.cor);
 
       funcionarios.push(
-        criarMinifiguraLego("Ana", "Perfumes", 0xf47aa4, 0x65203f, SALAS.lab.pos.clone(), 0),
-        criarMinifiguraLego("Leo", "Álbum", 0x38bdf8, 0x1e3a8a, SALAS.album.pos.clone(), 2),
-        criarMinifiguraLego("Bia", "Vitrine", 0xc084fc, 0x581c87, SALAS.vendas.pos.clone(), 1),
-        criarMinifiguraLego("Theo", "Lazer", 0x34d399, 0x065f46, SALAS.lazer.pos.clone(), 4)
+        criarMinifiguraLego("Ana", "Perfumes", 0xf472b6, 0x4a192c, SALAS.lab.pos.clone(), 0),
+        criarMinifiguraLego("Leo", "Álbum", 0x38bdf8, 0x0f172a, SALAS.album.pos.clone(), 2),
+        criarMinifiguraLego("Bia", "Vitrine", 0xc084fc, 0x2e1065, SALAS.vendas.pos.clone(), 1),
+        criarMinifiguraLego("Theo", "Lazer", 0x34d399, 0x064e3b, SALAS.lazer.pos.clone(), 4)
       );
 
       renderStaffUI();
@@ -1906,7 +1818,7 @@
     btnFechar.addEventListener("click", () => modal.classList.remove("aberto"));
     btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.4, 22, 0.01); controls.target.set(0.4, 0, -0.4); controls.update(); });
     btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada"; addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada."); });
-    btnAddFunc.addEventListener("click", () => { if (!inicializado) return; const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : ""); const cor = CORES_LEGO[funcionarios.length % CORES_LEGO.length]; const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6)); funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x65203f, pos, funcionarios.length)); addLog(`${nome} entrou na equipe.`); renderStaffUI(); });
+    btnAddFunc.addEventListener("click", () => { if (!inicializado) return; const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : ""); const cor = CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length]; const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6)); funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x3b1d2e, pos, funcionarios.length)); addLog(`${nome} entrou na equipe.`); renderStaffUI(); });
     btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶ Retomar" : "⏸ Pausar"; addLog(pausado ? "Simulação pausada." : "Simulação retomada."); });
     form.addEventListener("submit", (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; });
     document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd || "")));
