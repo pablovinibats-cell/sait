@@ -20,14 +20,14 @@
       --bg-1: #fff6f9;
       --bg-2: #fde4ee;
       --bg-3: #f7d3e4;
-      --surface: rgba(255, 255, 255, 0.93);
+      --surface: rgba(255, 255, 255, 0.86);
       --surface-strong: #ffffff;
       --ink: #57233b;
       --muted: #935b74;
       --rose: #e35d8a;
       --rose-deep: #be3b69;
       --line: rgba(227, 93, 138, 0.22);
-      --shadow: 0 14px 30px rgba(178, 66, 111, 0.14);
+      --shadow: 0 18px 40px rgba(178, 66, 111, 0.16);
     }
 
     * { box-sizing: border-box; }
@@ -40,6 +40,7 @@
       background:
         radial-gradient(circle at 12% 10%, rgba(255, 206, 226, 0.85), transparent 44%),
         radial-gradient(circle at 90% 18%, rgba(255, 228, 238, 0.9), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(236, 166, 198, 0.55), transparent 55%),
         linear-gradient(165deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
       padding: 22px 16px 160px;
       overflow-x: hidden;
@@ -61,6 +62,7 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
+      box-shadow: 0 6px 18px rgba(190, 59, 105, 0.08);
     }
 
     h1 {
@@ -87,10 +89,14 @@
       border-radius: 28px;
       padding: 12px;
       box-shadow: var(--shadow);
-      transition: transform 0.2s ease;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .capa-card.gato-cheirando { transform: scale(1.01); }
+    .capa-card.gato-cheirando {
+      transform: scale(1.012);
+      box-shadow: 0 22px 46px rgba(227, 93, 138, 0.28);
+    }
 
     .capa-moldura {
       position: relative;
@@ -115,12 +121,14 @@
       bottom: 12px;
       padding: 10px 14px;
       border-radius: 16px;
-      background: rgba(87, 35, 59, 0.74);
+      background: rgba(87, 35, 59, 0.62);
+      backdrop-filter: blur(8px);
       color: #fff8fb;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-size: 1.25rem;
       text-align: center;
+      letter-spacing: 0.02em;
     }
 
     .barra-acoes {
@@ -141,13 +149,15 @@
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      box-shadow: 0 8px 20px rgba(190, 59, 105, 0.09);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
 
     button.principal {
       background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
       border-color: transparent;
       color: #fff;
+      box-shadow: 0 12px 26px rgba(190, 59, 105, 0.3);
     }
 
     button.empresa-btn {
@@ -155,9 +165,14 @@
       border-color: transparent;
       color: #fff;
       font-weight: 700;
+      box-shadow: 0 12px 24px rgba(227, 93, 138, 0.28);
     }
 
-    button.gato-destaque { transform: translateY(-2px) scale(1.02); }
+    button.gato-destaque {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 0 3px rgba(244, 122, 164, 0.4), 0 12px 24px rgba(190, 59, 105, 0.25);
+    }
+
     button:active { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -173,9 +188,31 @@
 
     .status.erro { color: #b91c1c; }
 
-    .abas { display: flex; justify-content: center; gap: 10px; margin: 6px 0 16px; }
-    .aba-btn { flex: 1; max-width: 200px; padding: 10px 16px; font-size: 0.9rem; background: var(--surface); color: var(--muted); }
-    .aba-btn.ativa { background: var(--rose-deep); color: #fff; border-color: transparent; }
+    .abas {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 6px 0 16px;
+    }
+
+    .aba-btn {
+      flex: 1;
+      max-width: 200px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .aba-btn.ativa {
+      background: var(--rose-deep);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(190, 59, 105, 0.25);
+    }
 
     .secao-titulo {
       display: flex;
@@ -200,72 +237,304 @@
       border-radius: 999px;
     }
 
-    .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-    .vazio { grid-column: 1 / -1; text-align: center; padding: 34px 20px; border-radius: 24px; background: var(--surface); border: 1px dashed rgba(190, 59, 105, 0.35); color: var(--muted); }
-    .cartao { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 7px; content-visibility: auto; contain-intrinsic-size: 240px; }
-    .cartao img { width: 100%; height: 175px; object-fit: cover; border-radius: 14px; display: block; cursor: zoom-in; }
-    .foto-data { margin-top: 6px; text-align: center; font-size: 0.72rem; font-weight: 600; color: var(--muted); }
-    .acoes-cartao { display: flex; gap: 6px; margin-top: 6px; }
-    .acoes-cartao button { flex: 1; padding: 7px 8px; font-size: 0.76rem; }
-    .acoes-cartao .excluir { flex: 0 0 auto; background: #ffe4ed; color: #9f1d4b; }
-
-    .lightbox { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(54, 16, 34, 0.86); z-index: 50; }
-    .lightbox.aberto { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 86vh; border-radius: 20px; }
-
-    .nota { margin-top: 24px; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.82); border: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); text-align: center; }
-
-    /* === MODAL EMPRESA 3D === */
-    .empresa-modal { position: fixed; inset: 0; z-index: 80; display: none; flex-direction: column; background: linear-gradient(165deg, #1a0f18, #271322 55%, #190e19); color: #fff6fa; }
-    .empresa-modal.aberto { display: flex; }
-
-    .empresa-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: rgba(28, 14, 25, 0.96); border-bottom: 1px solid rgba(255, 165, 200, 0.2); }
-    .empresa-titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 700; font-size: 0.96rem; color: #ffe3ee; }
-    .empresa-pill { font-size: 0.7rem; padding: 3px 9px; border-radius: 999px; background: rgba(227, 93, 138, 0.24); color: #ff9ec0; border: 1px solid rgba(255, 158, 192, 0.35); }
-    .empresa-controles { display: flex; flex-wrap: wrap; gap: 6px; }
-    .empresa-controles button { padding: 6px 11px; font-size: 0.76rem; background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 175, 205, 0.25); }
-    .empresa-controles button.ativo { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); border-color: transparent; }
-    .empresa-controles button.fechar { background: rgba(239, 68, 68, 0.22); color: #fecaca; }
-
-    .empresa-corpo { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1.2fr 395px; gap: 12px; padding: 12px; }
-    @media (max-width: 860px) {
-      .empresa-corpo { grid-template-columns: 1fr; grid-template-rows: minmax(250px, 42vh) 1fr; padding: 10px; gap: 10px; }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
     }
 
-    .empresa-canvas-wrap { position: relative; width: 100%; height: 100%; min-height: 240px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 175, 205, 0.24); background: #120b14; contain: strict; }
-    .empresa-hud { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 5px; pointer-events: none; z-index: 2; }
-    .empresa-hud span { background: rgba(26, 13, 24, 0.9); border: 1px solid rgba(255, 175, 205, 0.28); padding: 4px 9px; border-radius: 999px; font-size: 0.69rem; font-weight: 700; color: #ffe6f0; }
+    .vazio {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 34px 20px;
+      border-radius: 24px;
+      background: var(--surface);
+      border: 1px dashed rgba(190, 59, 105, 0.35);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cartao {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 7px;
+      box-shadow: 0 12px 26px rgba(178, 66, 111, 0.12);
+    }
+
+    .cartao img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .foto-data {
+      margin-top: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .acoes-cartao { display: flex; gap: 6px; margin-top: 6px; }
+    .acoes-cartao button { flex: 1; padding: 7px 8px; font-size: 0.76rem; box-shadow: none; }
+    .acoes-cartao .excluir { flex: 0 0 auto; background: #ffe4ed; color: #9f1d4b; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(54, 16, 34, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+    }
+
+    .lightbox.aberto { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .nota {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--line);
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* === MODAL EMPRESA 3D (OTIMIZADO) === */
+    .empresa-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      flex-direction: column;
+      background: linear-gradient(165deg, #1a0f18, #271322 55%, #190e19);
+      color: #fff6fa;
+      contain: layout style;
+    }
+
+    .empresa-modal.aberto { display: flex; }
+
+    .empresa-topo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(28, 14, 25, 0.96);
+      border-bottom: 1px solid rgba(255, 165, 200, 0.2);
+    }
+
+    .empresa-titulo {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #ffe3ee;
+    }
+
+    .empresa-pill {
+      font-size: 0.7rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(227, 93, 138, 0.24);
+      color: #ff9ec0;
+      border: 1px solid rgba(255, 158, 192, 0.35);
+    }
+
+    .empresa-controles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .empresa-controles button {
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 175, 205, 0.25);
+      box-shadow: none;
+    }
+
+    .empresa-controles button.ativo {
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .empresa-controles button.fechar {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border-color: rgba(254, 202, 202, 0.25);
+    }
+
+    .empresa-corpo {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1.2fr 395px;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .empresa-corpo {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(250px, 42vh) 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
+    }
+
+    .empresa-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 240px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 175, 205, 0.24);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      background: #120b14;
+      contain: strict;
+    }
+
+    .empresa-hud {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .empresa-hud span {
+      background: rgba(26, 13, 24, 0.9);
+      border: 1px solid rgba(255, 175, 205, 0.28);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #ffe6f0;
+    }
+
     .empresa-hud span.caixa-ok { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.4); }
     .empresa-hud span.caixa-baixo { color: #fca5a5; border-color: rgba(252, 165, 165, 0.45); }
 
-    .empresa-painel { background: rgba(29, 15, 27, 0.97); border: 1px solid rgba(255, 175, 205, 0.2); border-radius: 24px; padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
-    .empresa-painel h3 { margin: 0 0 6px; font-size: 0.8rem; color: #ff9ec0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .painel-abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .painel-abas button { padding: 7px 5px; font-size: 0.7rem; border-radius: 12px; background: rgba(255, 255, 255, 0.07); color: #f3c8dc; border: 1px solid rgba(255, 175, 205, 0.2); }
-    .painel-abas button.ativa { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
+    .empresa-painel {
+      background: rgba(29, 15, 27, 0.97);
+      border: 1px solid rgba(255, 175, 205, 0.2);
+      border-radius: 24px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.3);
+    }
 
-    .fin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
-    .fin-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.16); border-radius: 14px; padding: 7px 9px; }
+    .empresa-painel h3 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      color: #ff9ec0;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .painel-abas {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .painel-abas button {
+      padding: 7px 5px;
+      font-size: 0.7rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #f3c8dc;
+      border: 1px solid rgba(255, 175, 205, 0.2);
+      box-shadow: none;
+    }
+
+    .painel-abas button.ativa {
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .fin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .fin-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 175, 205, 0.16);
+      border-radius: 14px;
+      padding: 7px 9px;
+    }
+
     .fin-label { font-size: 0.65rem; color: #d9a7be; }
     .fin-val { font-size: 0.84rem; font-weight: 700; color: #fff6fa; margin-top: 2px; }
     .fin-val.verde { color: #6ee7b7; }
     .fin-val.vermelho { color: #fca5a5; }
 
     .lista-itens { display: flex; flex-direction: column; gap: 6px; }
-    .item-linha { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.16); border-radius: 14px; padding: 8px 9px; font-size: 0.72rem; }
+
+    .item-linha {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 175, 205, 0.16);
+      border-radius: 14px;
+      padding: 8px 9px;
+      font-size: 0.72rem;
+    }
+
     .item-topo { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; color: #ffe8f1; }
     .item-sub { font-size: 0.66rem; color: #d9a7be; margin-top: 2px; }
     .item-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
     .item-controles label { font-size: 0.66rem; color: #d9a7be; display: inline-flex; align-items: center; gap: 3px; }
     .item-controles input[type="number"] { width: 66px; padding: 3px 6px; border-radius: 8px; border: 1px solid rgba(255, 175, 205, 0.3); background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 0.7rem; }
-    .item-controles button { padding: 4px 8px; font-size: 0.68rem; border-radius: 999px; background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); }
-    .btn-acao-mini { padding: 4px 9px; font-size: 0.68rem; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; }
+    .item-controles button { padding: 4px 8px; font-size: 0.68rem; border-radius: 999px; background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); box-shadow: none; }
+
+    .btn-acao-mini { padding: 4px 9px; font-size: 0.68rem; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; box-shadow: none; }
 
     .empresa-form { display: flex; gap: 6px; }
     .empresa-form input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255, 175, 205, 0.28); background: rgba(255, 255, 255, 0.08); color: #fff; font-family: inherit; font-size: 0.8rem; outline: none; }
-    .empresa-form button { padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; font-size: 0.78rem; }
+    .empresa-form input::placeholder { color: rgba(255, 220, 234, 0.5); }
+    .empresa-form button { padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; font-size: 0.78rem; box-shadow: none; }
     .empresa-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-    .empresa-chips button { padding: 5px 9px; font-size: 0.7rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); }
+    .empresa-chips button { padding: 5px 9px; font-size: 0.7rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); box-shadow: none; }
 
     .empresa-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
     .staff-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.73rem; }
@@ -273,60 +542,99 @@
     .staff-sub { display: flex; justify-content: space-between; color: #d9a7be; font-size: 0.67rem; margin-bottom: 3px; }
     .staff-tarefa { color: #fff6fa; font-size: 0.69rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .staff-barra { margin-top: 5px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
-    .staff-barra > div { height: 100%; background: linear-gradient(90deg, #f47aa4, #fbbf24); width: 0%; }
+    .staff-barra > div { height: 100%; background: linear-gradient(90deg, #f47aa4, #fbbf24); width: 0%; transition: width 0.2s ease; }
     .empresa-log { min-height: 76px; max-height: 135px; overflow-y: auto; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.71rem; color: #f3c8dc; line-height: 1.5; }
 
-    /* === MASCOTE MIMI === */
-    .linha-lateral-gato { position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0; background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px); }
+    /* === MASCOTE MIMI & EFEITOS (ORIGINAL) === */
+    .linha-lateral-gato { position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px); box-shadow: 0 0 12px rgba(227, 93, 138, 0.55); border-radius: 999px; }
     .linha-lateral-gato.visivel { opacity: 1; }
     .camada-trincados { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
-    .trincado-item { position: absolute; width: 104px; height: 104px; transform: translate(-50%, -50%); opacity: 0.94; transition: opacity 0.65s ease; }
+    .trincado-item { position: absolute; width: 104px; height: 104px; transform: translate(-50%, -50%); opacity: 0.94; transition: opacity 0.65s ease; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
     .trincado-item.sumindo { opacity: 0; }
-    .caminha-wrap { position: fixed; bottom: 8px; right: 12px; width: 142px; height: 76px; z-index: 42; cursor: pointer; }
-    .gato-wrap { position: fixed; bottom: 8px; left: 16px; width: 144px; height: 148px; z-index: 45; cursor: grab; user-select: none; touch-action: none; will-change: left, bottom, transform; }
+    .caminha-wrap { position: fixed; bottom: 8px; right: 12px; width: 142px; height: 76px; z-index: 42; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 10px 14px rgba(87, 35, 59, 0.2)); }
+    .gato-wrap { position: fixed; bottom: 8px; left: 16px; width: 144px; height: 148px; z-index: 45; pointer-events: auto; cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22)); transition: transform 0.2s ease; }
     .gato-wrap.segurando { cursor: grabbing; transform: scale(1.09) rotate(-4deg); }
     .gato-wrap.flip { transform: scaleX(-1); }
+    .gato-wrap.segurando.flip { transform: scale(-1.09, 1.09) rotate(-4deg); }
     .gato-wrap.escalando { transform: rotate(90deg) scale(1.04); }
-    .gato-wrap.raiva-vidro { transform: scale(1.14) translateY(-8px); }
-    .balao-gato { position: absolute; top: -32px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, 0.97); border: 1px solid var(--line); color: var(--rose-deep); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; opacity: 0; pointer-events: none; }
-    .balao-gato.visivel { opacity: 1; }
+    .gato-wrap.raiva-vidro { transform: scale(1.16) translateY(-10px); }
+    .gato-wrap.raiva-vidro.flip { transform: scale(-1.16, 1.16) translateY(-10px); }
+    .balao-gato { position: absolute; top: -32px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); color: var(--rose-deep); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 8px 18px rgba(178, 66, 111, 0.18); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
+    .balao-gato.visivel { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+    .gato-wrap.flip .balao-gato { transform: translateX(-50%) scaleX(-1); }
+    .gato-wrap.flip .balao-gato.visivel { transform: translateX(-50%) translateY(-4px) scaleX(-1); }
+    .gato-wrap.escalando .balao-gato { transform: translateX(-50%) rotate(-90deg); }
     .gato-svg { width: 100%; height: 100%; display: block; overflow: visible; }
-    .rabo-hitbox { position: absolute; right: 2px; top: 34px; width: 44px; height: 92px; z-index: 5; cursor: pointer; }
+    .rabo-hitbox { position: absolute; right: 2px; top: 34px; width: 44px; height: 92px; z-index: 5; cursor: pointer; background: transparent; }
     .gato-alerta { position: absolute; top: 2px; right: 14px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: none; z-index: 6; }
     .gato-alerta.visivel { display: block; }
-    @keyframes andarGato { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes dormirGato { 0%, 100% { transform: scale(1, 0.96); } 50% { transform: scale(1.03, 1.01); } }
+    @keyframes andarGato { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+    @keyframes dormirGato { 0%, 100% { transform: scale(1, 0.96); } 50% { transform: scale(1.04, 1.02); } }
+    @keyframes farejarGato { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(-3px) rotate(-5deg); } 70% { transform: translateY(2px) rotate(4deg); } }
+    @keyframes espreguicarGato { 0%, 100% { transform: scale(1, 1) translateY(0); } 50% { transform: scale(1.08, 0.92) translateY(5px); } }
+    @keyframes zoomiesGato { 0%, 100% { transform: translateY(0) skewX(-6deg) scale(1.06); } 50% { transform: translateY(-9px) skewX(6deg) scale(1.1); } }
+    @keyframes costasArqueadas { 0%, 100% { transform: scale(1.04, 1.12) rotate(-3deg); } 50% { transform: scale(0.96, 1.18) rotate(3deg); } }
+    @keyframes cacaInvisivel { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-8px, -12px) rotate(-9deg); } 50% { transform: translate(8px, -4px) rotate(7deg); } 75% { transform: translate(-4px, -14px) rotate(-5deg); } }
+    @keyframes saltoPirracento { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-24px) scale(0.94, 1.12); } 75% { transform: translateY(2px) scale(1.08, 0.9); } }
+    @keyframes arranharVidro { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 25% { transform: translate(-4px, -5px) rotate(5deg); } 50% { transform: translate(4px, 2px) rotate(-5deg); } 75% { transform: translate(-3px, -3px) rotate(4deg); } }
     .gato-wrap.andando .gato-svg { animation: andarGato 0.55s ease-in-out infinite; }
     .gato-wrap.dormindo .gato-svg { animation: dormirGato 2.2s ease-in-out infinite; }
-    .lingua-gato { opacity: 0; }
-    .gato-wrap.acordando-lingua .lingua-gato, .gato-wrap.lambendo .lingua-gato { opacity: 1; }
-    .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; }
+    .gato-wrap.farejando .gato-svg { animation: farejarGato 0.9s ease-in-out infinite; }
+    .gato-wrap.espreguicando .gato-svg { animation: espreguicarGato 1.5s ease-in-out infinite; }
+    .gato-wrap.escalando .gato-svg { animation: cacaInvisivel 0.34s ease-in-out infinite; }
+    .gato-wrap.agitado_zoomies .gato-svg { animation: zoomiesGato 0.24s ease-in-out infinite; }
+    .gato-wrap.agitado_arrepiado .gato-svg { animation: costasArqueadas 0.42s ease-in-out infinite; }
+    .gato-wrap.agitado_caca .gato-svg { animation: cacaInvisivel 0.38s ease-in-out infinite; }
+    .gato-wrap.agitado_salto .gato-svg { animation: saltoPirracento 0.58s ease-in-out infinite; }
+    .gato-wrap.raiva-vidro .gato-svg { animation: arranharVidro 0.24s linear infinite; }
+    .pata-raspa-e { transform-origin: 51px 104px; transition: transform 0.2s ease; }
+    .pata-raspa-d { transform-origin: 69px 105px; transition: transform 0.2s ease; }
+    .cabeca-anim { transform-origin: 68px 66px; transition: transform 0.22s ease; }
+    .lingua-gato { opacity: 0; transition: opacity 0.16s ease; }
+    .gato-wrap.acordando-lingua .lingua-gato { opacity: 1; transform: translateY(1.5px) scale(1.12); }
+    .gato-wrap.lambendo .pata-raspa-e { animation: lamberPata 0.72s ease-in-out infinite; }
+    .gato-wrap.lambendo .cabeca-anim { animation: cabecaLamber 0.72s ease-in-out infinite; }
+    .gato-wrap.lambendo .lingua-gato { animation: linguaPiscar 0.72s ease-in-out infinite; }
+    .gato-wrap.interagindo .pata-raspa-d { animation: patinharSite 0.52s ease-in-out infinite; }
+    .gato-wrap.escalando .pata-raspa-e, .gato-wrap.agitado_caca .pata-raspa-e, .gato-wrap.agitado_zoomies .pata-raspa-e { animation: rasparE 0.24s ease-in-out infinite; }
+    .gato-wrap.escalando .pata-raspa-d, .gato-wrap.agitado_caca .pata-raspa-d, .gato-wrap.agitado_zoomies .pata-raspa-d { animation: rasparD 0.24s ease-in-out infinite; }
+    .gato-wrap.raiva-vidro .pata-raspa-e { animation: rasparE 0.34s ease-in-out infinite; }
+    .gato-wrap.raiva-vidro .pata-raspa-d { animation: rasparD 0.34s ease-in-out infinite; }
+    @keyframes lamberPata { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 45%, 65% { transform: translate(7px, -28px) rotate(-32deg); } }
+    @keyframes cabecaLamber { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg) translateY(3px); } }
+    @keyframes linguaPiscar { 0%, 35%, 100% { opacity: 0; } 50%, 70% { opacity: 1; } }
+    @keyframes patinharSite { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-4px, -14px) rotate(18deg); } }
+    @keyframes rasparE { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(8px, -24px) rotate(-28deg); } }
+    @keyframes rasparD { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-6px, -26px) rotate(26deg); } }
+    .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.24)); animation: potinhoEntrar 0.28s ease-out; }
     .potinho-racao.visivel { display: block; }
+    @keyframes potinhoEntrar { from { transform: translateY(14px) scale(0.8); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
     .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 12px; height: 60px; pointer-events: none; z-index: 43; }
-    .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; }
-    .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; background: rgba(255, 255, 255, 0.96); }
-    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.99); border: 1px solid var(--line); border-radius: 22px; padding: 12px; display: none; }
-    .pet-painel.aberto { display: block; }
+    .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); }
+    .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 22px rgba(178, 66, 111, 0.2); }
+    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; box-shadow: 0 18px 36px rgba(178, 66, 111, 0.25); backdrop-filter: blur(10px); display: none; }
+    .pet-painel.aberto { display: block; animation: petPop 0.2s ease; }
+    @keyframes petPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .pet-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .pet-nome { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #65203f; }
-    .pet-acoes-topo { display: flex; gap: 4px; }
-    .pet-fechar, .pet-som { padding: 3px 8px; font-size: 0.74rem; }
+    .pet-acoes-topo { display: flex; gap: 4px; align-items: center; }
+    .pet-fechar, .pet-som { padding: 3px 8px; font-size: 0.74rem; border-radius: 999px; box-shadow: none; }
     .pet-som.ativo { background: #ffe4ed; color: var(--rose-deep); }
     .pet-fala { font-size: 0.8rem; font-weight: 600; color: var(--rose-deep); background: #fff2f6; border-radius: 12px; padding: 7px 10px; margin-bottom: 9px; text-align: center; }
     .pet-abas { display: flex; gap: 6px; margin-bottom: 8px; }
-    .pet-abas button { flex: 1; padding: 5px 6px; font-size: 0.72rem; border-radius: 10px; background: #fff7fa; color: var(--muted); }
+    .pet-abas button { flex: 1; padding: 5px 6px; font-size: 0.72rem; border-radius: 10px; box-shadow: none; background: #fff7fa; color: var(--muted); }
     .pet-abas button.ativa { background: var(--rose-deep); color: #fff; border-color: transparent; }
     .pet-status-linha { margin-bottom: 6px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
     .pet-barra { width: 100%; height: 7px; background: #f8dce6; border-radius: 999px; overflow: hidden; margin-top: 3px; }
-    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); }
+    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); transition: width 0.3s ease; }
     .pet-barra.triste > div { background: linear-gradient(90deg, #f59e0b, #ef4444); }
     .pet-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-    .pet-botoes button { padding: 7px 6px; font-size: 0.73rem; border-radius: 12px; background: #fff7fa; }
+    .pet-botoes button { padding: 7px 6px; font-size: 0.73rem; border-radius: 12px; box-shadow: none; background: #fff7fa; }
     .pet-botoes .pet-btn-full { grid-column: 1 / -1; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
     .pet-log { max-height: 92px; overflow-y: auto; margin-top: 8px; padding: 6px 8px; border-radius: 12px; background: #fff7fa; border: 1px solid var(--line); font-size: 0.71rem; color: var(--muted); line-height: 1.45; }
     .pet-dica { margin-top: 6px; font-size: 0.68rem; color: var(--muted); text-align: center; }
-    .pet-particula { position: fixed; font-size: 1.3rem; pointer-events: none; z-index: 60; animation: subirParticula 0.8s ease-out forwards; }
-    @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-48px); } }
+    .pet-particula { position: fixed; font-size: 1.3rem; pointer-events: none; z-index: 60; animation: subirParticula 0.9s ease-out forwards; }
+    @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-58px) scale(1.35); } }
   </style>
 </head>
 <body>
@@ -478,15 +786,23 @@
       <ellipse cx="80" cy="64" rx="68" ry="18" fill="#f28cb0" stroke="#c84b7a" stroke-width="3"/>
       <ellipse cx="80" cy="54" rx="64" ry="17" fill="#f7a8c4" stroke="#c84b7a" stroke-width="3"/>
       <ellipse cx="80" cy="53" rx="46" ry="10.5" fill="#fff2f7" stroke="#e487a8" stroke-width="2"/>
+      <path d="M56 54 Q80 61 104 54" stroke="#f28cb0" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
   </div>
 
   <div id="potinhoRacao" class="potinho-racao" aria-hidden="true">
     <svg viewBox="0 0 64 40" fill="none">
       <ellipse cx="32" cy="18" rx="23" ry="7" fill="#9ca3af"/>
-      <g id="potinhoConteudoRacao"><circle cx="26" cy="18" r="4" fill="#78350f"/><circle cx="38" cy="18" r="4" fill="#92400e"/></g>
+      <g id="potinhoConteudoRacao">
+        <circle cx="22" cy="18" r="3.4" fill="#78350f"/>
+        <circle cx="30" cy="16.5" r="3.6" fill="#92400e"/>
+        <circle cx="39" cy="18" r="3.3" fill="#78350f"/>
+        <circle cx="26" cy="20.5" r="3" fill="#b45309"/>
+        <circle cx="35" cy="20.5" r="3.2" fill="#92400e"/>
+      </g>
       <ellipse id="potinhoConteudoLeite" cx="32" cy="18" rx="20" ry="5.5" fill="#fffdf9" style="display:none"/>
       <path d="M7 18 L12 35 Q32 39 52 35 L57 18 Q32 25 7 18 Z" fill="#f47aa4" stroke="#be3b69" stroke-width="2.2"/>
+      <path d="M25 27 Q32 34 39 27" stroke="#fff5f8" stroke-width="2" stroke-linecap="round"/>
     </svg>
   </div>
 
@@ -501,16 +817,51 @@
     <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
     <span id="petBadge" class="gato-alerta">!</span>
     <svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154" fill="none">
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#1e1e24" stroke-width="17" stroke-linecap="round"/>
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
-      <path d="M36 132 C34 102, 42 78, 63 75 C86 72, 106 88, 107 118 C108 132, 97 137, 72 137 C47 137, 37 136, 36 132 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2"/>
+      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#1e1e24" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M132 76 C128 63, 118 61, 115 69 C117 75, 123 79, 132 76 Z" fill="#1e1e24"/>
+      <path d="M36 132 C34 102, 42 78, 63 75 C86 72, 106 88, 107 118 C108 132, 97 137, 72 137 C47 137, 37 136, 36 132 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M77 95 C89 97, 96 109, 94 126" stroke="#1e1e24" stroke-width="3.6" stroke-linecap="round"/>
+      <g class="pata-raspa-e">
+        <path d="M46 102 L44 132 C44 136, 56 136, 57 132 L59 104 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M45 123 Q51 126 58 123 L57 132 Q50 136 44 132 Z" fill="#1e1e24"/>
+      </g>
+      <g class="pata-raspa-d">
+        <path d="M63 104 L62 133 C62 137, 75 137, 75 133 L76 105 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
+        <path d="M62 124 Q69 127 75 124 L75 133 Q68 137 62 133 Z" fill="#1e1e24"/>
+      </g>
+      <path d="M44 82 Q67 93 93 82" stroke="#1e1e24" stroke-width="11" stroke-linecap="round"/>
+      <path d="M44 82 Q67 93 93 82" stroke="#ff6b9d" stroke-width="6.5" stroke-linecap="round"/>
+      <g transform="translate(65, 88)">
+        <circle cx="0" cy="0" r="9.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
+        <path d="M-7 -4 L-9 -10 L-2 -7 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M7 -4 L9 -10 L2 -7 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="6.5" cy="-6.5" rx="3.4" ry="2.3" transform="rotate(-22 6.5 -6.5)" fill="#ef4444" stroke="#1e1e24" stroke-width="1.3"/>
+        <circle cx="-3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
+        <circle cx="3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
+        <ellipse cx="0" cy="2.6" rx="1.8" ry="1.2" fill="#fbbf24"/>
+      </g>
       <g id="cabecaGato" class="cabeca-anim">
-        <path d="M34 54 C31 32, 39 18, 49 20 C56 22, 60 33, 61 42 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2"/>
-        <path d="M74 42 C78 26, 89 17, 98 20 C107 23, 108 38, 104 54 Z" fill="#1e1e24" stroke="#1e1e24" stroke-width="4.2"/>
-        <path d="M30 66 C28 45, 46 35, 68 36 C91 37, 109 47, 108 69 C107 85, 92 92, 69 92 C44 92, 32 82, 30 66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2"/>
+        <path d="M34 54 C31 32, 39 18, 49 20 C56 22, 60 33, 61 42 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M39 48 C38 35, 43 27, 49 28 C53 29, 55 36, 56 42 Z" fill="#f497b6"/>
+        <path d="M74 42 C78 26, 89 17, 98 20 C107 23, 108 38, 104 54 Z" fill="#1e1e24" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M81 42 C84 31, 90 26, 95 28 C100 30, 100 39, 98 48 Z" fill="#f497b6"/>
+        <path d="M30 66 C28 45, 46 35, 68 36 C91 37, 109 47, 108 69 C107 85, 92 92, 69 92 C44 92, 32 82, 30 66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M82 40 C94 38, 107 45, 108 61 C102 61, 98 55, 94 56 C90 57, 88 50, 82 40 Z" fill="#1e1e24"/>
+        <g transform="translate(67, 35)">
+          <path d="M-2 0 C-14 -12, -24 -8, -21 2 C-18 11, -7 7, -2 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M4 0 C16 -12, 26 -8, 23 2 C20 11, 9 7, 4 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="1" cy="1" r="4.8" fill="#ef4444" stroke="#1e1e24" stroke-width="2.2"/>
+        </g>
+        <path d="M77 54 C71 48, 60 52, 60 63 C60 73, 72 80, 77 85 C82 80, 94 73, 94 63 C94 52, 83 48, 77 54 Z" fill="#1e1e24"/>
         <ellipse id="olhoE" cx="47" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
+        <circle cx="45.2" cy="62.8" r="1.8" fill="#ffffff"/>
         <ellipse id="olhoD" cx="77" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
-        <ellipse class="lingua-gato" cx="60.5" cy="79.5" rx="3.4" ry="4.6" fill="#ff75a0"/>
+        <circle cx="75.2" cy="62.8" r="1.8" fill="#ffffff"/>
+        <path d="M58 74 Q60.5 77 63 74" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse class="lingua-gato" cx="60.5" cy="79.5" rx="3.4" ry="4.6" fill="#ff75a0" stroke="#1e1e24" stroke-width="1.4"/>
+        <path d="M29 67 L22 65 M29 73 L21 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M95 67 L102 65 M95 73 L103 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
       </g>
     </svg>
   </div>
@@ -579,7 +930,6 @@
     let estado = { capa_url: null, fotos: [] };
     let abaAtual = "momentos";
     let operacaoEmAndamento = false;
-    window.__MALU_3D_ABERTO__ = false;
 
     function buildHeaders(extra = {}) {
       const jwt = (SUPABASE_JWT_KEY || "").trim();
@@ -598,7 +948,7 @@
     function setStatus(msg, erro = false) { statusEl.textContent = msg; statusEl.className = erro ? "status erro" : "status"; }
     function setOcupado(ocupado) { operacaoEmAndamento = ocupado; ["btnAdicionar", "btnTrocarCapa", "btnRestaurarCapa", "btnAtualizar"].forEach((id) => { document.getElementById(id).disabled = ocupado; }); }
 
-    function comprimirBlob(file, maxLado = 1024, qualidade = 0.76) {
+    function comprimirBlob(file, maxLado = 1280, qualidade = 0.8) {
       return new Promise((resolve, reject) => {
         const url = URL.createObjectURL(file); const img = new Image();
         img.onload = () => {
@@ -629,7 +979,7 @@
     }
 
     async function carregarEstado(silencioso = false) {
-      if (silencioso && (operacaoEmAndamento || document.hidden)) return;
+      if (silencioso && operacaoEmAndamento) return;
       try {
         const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`;
         const res = await fetch(url, { headers: buildHeaders({ "Cache-Control": "no-cache" }) });
@@ -658,13 +1008,12 @@
       contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
       if (!fotosDaAba.length) {
         const vazio = document.createElement("div"); vazio.className = "vazio";
-        vazio.textContent = abaAtual === "momentos" ? "Ainda não há fotos aqui." : "Nenhuma foto em Notícias ainda.";
+        vazio.textContent = abaAtual === "momentos" ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar." : "Nenhuma foto em Notícias ainda.";
         galeria.appendChild(vazio); return;
       }
-      const frag = document.createDocumentFragment();
       fotosDaAba.forEach((foto, i) => {
         const cartao = document.createElement("article"); cartao.className = "cartao";
-        const img = document.createElement("img"); img.src = foto.url; img.alt = `Foto ${i + 1}`; img.loading = "lazy"; img.decoding = "async";
+        const img = document.createElement("img"); img.src = foto.url; img.alt = `Foto ${i + 1}`;
         img.addEventListener("click", () => { lightboxImg.src = foto.url; lightbox.classList.add("aberto"); });
         cartao.appendChild(img);
         if (foto.data) { const d = document.createElement("div"); d.className = "foto-data"; d.textContent = foto.data; cartao.appendChild(d); }
@@ -673,9 +1022,8 @@
         btnVirarCapa.addEventListener("click", async () => { setOcupado(true); try { estado.capa_url = foto.url; await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Amei essa capa! Miau ♡", "💕"); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
         const btnExcluir = document.createElement("button"); btnExcluir.type = "button"; btnExcluir.className = "excluir"; btnExcluir.textContent = "Excluir";
         btnExcluir.addEventListener("click", async () => { setOcupado(true); try { estado.fotos.splice(foto.indexOriginal, 1); await salvarEstado(); renderTudo(); setStatus("Foto removida."); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
-        acoes.append(btnVirarCapa, btnExcluir); cartao.appendChild(acoes); frag.appendChild(cartao);
+        acoes.append(btnVirarCapa, btnExcluir); cartao.appendChild(acoes); galeria.appendChild(cartao);
       });
-      galeria.appendChild(frag);
     }
 
     abaMomentos.addEventListener("click", () => trocarAba("momentos"));
@@ -688,27 +1036,34 @@
     inputCapa.addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       setOcupado(true); setStatus("Enviando capa...");
-      try { const blob = await comprimirBlob(file, 1024, 0.76); estado.capa_url = await uploadImagem(blob, "capas"); await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Capa lindona! ♡", "✨"); } catch (err) { setStatus(err.message || "Erro ao trocar capa.", true); } finally { setOcupado(false); }
+      try { const blob = await comprimirBlob(file, 1280, 0.8); estado.capa_url = await uploadImagem(blob, "capas"); await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Capa lindona! ♡", "✨"); } catch (err) { setStatus(err.message || "Erro ao trocar capa.", true); } finally { setOcupado(false); }
     });
 
     inputFotos.addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []).reverse(); if (!files.length) return;
       setOcupado(true); setStatus(`Enviando ${files.length} foto(s)...`);
       const categoriaDestino = abaAtual; let okCount = 0; let ultimoErro = ""; const dataHoje = formatarDataHoje();
-      for (const file of files) { try { const blob = await comprimirBlob(file, 960, 0.74); const url = await uploadImagem(blob, categoriaDestino); estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino }); okCount += 1; } catch (err) { ultimoErro = err && err.message ? err.message : "Falha ao enviar foto."; } }
+      for (const file of files) { try { const blob = await comprimirBlob(file, 1080, 0.78); const url = await uploadImagem(blob, categoriaDestino); estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino }); okCount += 1; } catch (err) { ultimoErro = err && err.message ? err.message : "Falha ao enviar foto."; } }
       try { if (okCount > 0) { await salvarEstado(); renderTudo(); setStatus(`${okCount} foto(s) salva(s) ♡`); petEvento("Foto nova salva! ♡", "📸"); } else { renderTudo(); setStatus(ultimoErro || "Erro ao enviar.", true); } } catch (err) { setStatus(err.message || "Erro ao salvar.", true); } finally { setOcupado(false); }
     });
 
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
     fotoCapa.onerror = () => { if (!fotoCapa.src.endsWith(CAPA_PADRAO)) fotoCapa.src = CAPA_PADRAO; };
 
-    /* === MASCOTE MIMI === */
+    /* === MASCOTE MIMI (ORIGINAL) === */
     const PET_KEY = "mimi_album_pet_v7";
     const gatoWrap = document.getElementById("gatoWrap"), caminhaWrap = document.getElementById("caminhaWrap"), balaoGato = document.getElementById("balaoGato"), linhaLateralGato = document.getElementById("linhaLateralGato"), raboHitbox = document.getElementById("raboHitbox"), olhoE = document.getElementById("olhoE"), olhoD = document.getElementById("olhoD"), camadaTrincados = document.getElementById("camadaTrincados"), brinquedoItem = document.getElementById("brinquedoItem"), potinhoRacao = document.getElementById("potinhoRacao"), potinhoConteudoRacao = document.getElementById("potinhoConteudoRacao"), potinhoConteudoLeite = document.getElementById("potinhoConteudoLeite"), petFab = document.getElementById("petFab"), petPainel = document.getElementById("petPainel"), petFechar = document.getElementById("petFechar"), petSom = document.getElementById("petSom"), petAbaCuidar = document.getElementById("petAbaCuidar"), petAbaAcoes = document.getElementById("petAbaAcoes"), petVisaoCuidar = document.getElementById("petVisaoCuidar"), petVisaoAcoes = document.getElementById("petVisaoAcoes"), petLog = document.getElementById("petLog"), petFala = document.getElementById("petFala"), petFomeTxt = document.getElementById("petFomeTxt"), petHumorTxt = document.getElementById("petHumorTxt"), petFomeBarra = document.getElementById("petFomeBarra"), petHumorBarra = document.getElementById("petHumorBarra"), petFomeBarraWrap = document.getElementById("petFomeBarraWrap"), petHumorBarraWrap = document.getElementById("petHumorBarraWrap"), petBadge = document.getElementById("petBadge"), petBtnPeixe = document.getElementById("petBtnPeixe"), petBtnLeite = document.getElementById("petBtnLeite"), petBtnNovelo = document.getElementById("petBtnNovelo"), petBtnLaser = document.getElementById("petBtnLaser"), petBtnEscova = document.getElementById("petBtnEscova"), petBtnChamar = document.getElementById("petBtnChamar"), petBtnCafune = document.getElementById("petBtnCafune"), petBtnAcordar = document.getElementById("petBtnAcordar"), petBtnAgitar = document.getElementById("petBtnAgitar"), petBtnCaminha = document.getElementById("petBtnCaminha"), petBtnTrincados = document.getElementById("petBtnTrincados"), petBtnLimparLog = document.getElementById("petBtnLimparLog");
 
-    let pet = carregarPet(), somAtivo = true, audioCtx = null, posX = 16, posBottom = 8, alvoX = null, direcao = 1, estadoGato = "andando", energia = 88, timerEstado = 2.4, contadorBrincar = 0, tempoAgitadoRestante = 0, timerTrocaAgitacao = 0, timerBalao = null, timerVoltaCama = null, elementoDestaqueAtual = null, arrastando = false, moveuNoArraste = false, offsetPointerX = 0, offsetPointerY = 0;
+    let pet = carregarPet(), somAtivo = true, audioCtx = null, posX = 16, posBottom = 8, alvoX = null, direcao = 1, estadoGato = "andando", energia = 88, timerEstado = 2.4, contadorBrincar = 0, tempoAgitadoRestante = 0, timerTrocaAgitacao = 0, timerParticulaAgitado = null, timerRaivaArranhao = null, timerBalao = null, timerVoltaCama = null, elementoDestaqueAtual = null, arrastando = false, moveuNoArraste = false, offsetPointerX = 0, offsetPointerY = 0;
 
-    function tocarSomGato(tipo = "miau") { if (!somAtivo) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = tipo === "raiva" ? "sawtooth" : "sine"; osc.frequency.setValueAtTime(tipo === "raiva" ? 210 : 540, now); osc.frequency.exponentialRampToValueAtTime(tipo === "raiva" ? 110 : 420, now + 0.22); gain.gain.setValueAtTime(0.035, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.25); } catch (_) {} }
+    const ESTADOS_AGITADOS = [
+      { id: "agitado_zoomies", fala: "ZOOMIES! Correndo à toa 💨", emoji: "💨", duracao: 3.4 },
+      { id: "agitado_arrepiado", fala: "Costas arqueadas! Olha o tamanho 😾", emoji: "⚡", duracao: 3.2 },
+      { id: "agitado_caca", fala: "Caçando mosca invisível! 🐾", emoji: "🐾", duracao: 3.4 },
+      { id: "agitado_salto", fala: "Boing! Pulando sem motivo 🧶", emoji: "✨", duracao: 3.2 }
+    ];
+
+    function tocarSomGato(tipo = "miau") { if (!somAtivo) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); if (tipo === "raiva") { osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22); gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); } else if (tipo === "ronrom") { osc.type = "triangle"; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(590, now + 0.14); osc.frequency.exponentialRampToValueAtTime(380, now + 0.28); gain.gain.setValueAtTime(0.04, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); } else { osc.type = "sine"; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12); osc.frequency.exponentialRampToValueAtTime(460, now + 0.24); gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26); } osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.28); } catch (_) {} }
     function registrarLog(texto) { const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); pet.log = [{ hora, texto }, ...(pet.log || [])].slice(0, 14); salvarPet(); renderLog(); }
     function renderLog() { petLog.innerHTML = pet.log && pet.log.length ? pet.log.map((i) => `<div><strong>${i.hora}</strong> • ${i.texto}</div>`).join("") : "Sem registros ainda."; }
     function estaNaHoraDeDormirNoite() { const h = new Date().getHours(); return h >= 20 || h < 5; }
@@ -717,21 +1072,24 @@
     function getPosCaminhaX() { return Math.max(40, window.innerWidth - 154); }
     function carregarPet() { try { const s = JSON.parse(localStorage.getItem(PET_KEY) || "null"); if (s && typeof s.fome === "number") return { fome: s.fome, humor: s.humor, updatedAt: s.updatedAt || Date.now(), ateAcordado: Number(s.ateAcordado || 0), log: Array.isArray(s.log) ? s.log : [] }; } catch (_) {} return { fome: 90, humor: 95, updatedAt: Date.now(), ateAcordado: 0, log: [] }; }
     function salvarPet() { pet.updatedAt = Date.now(); localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
-    function mostrarBalao(t, d = 2200) { balaoGato.textContent = t; balaoGato.classList.add("visivel"); if (timerBalao) clearTimeout(timerBalao); timerBalao = setTimeout(() => balaoGato.classList.remove("visivel"), d); }
-    function soltarParticula(e) { const r = gatoWrap.getBoundingClientRect(), el = document.createElement("span"); el.className = "pet-particula"; el.textContent = e; el.style.left = `${r.left + r.width * 0.55}px`; el.style.top = `${r.top + 12}px`; document.body.appendChild(el); setTimeout(() => el.remove(), 820); }
+    function aplicarDecaimentoPet() { const h = Math.max(0, (Date.now() - (pet.updatedAt || Date.now())) / 3600000); if (h > 0.01) { pet.fome = Math.max(0, Math.round(pet.fome - h * 6)); pet.humor = Math.max(0, Math.round(pet.humor - h * 8)); salvarPet(); } }
+    function mostrarBalao(t, d = 2600) { balaoGato.textContent = t; balaoGato.classList.add("visivel"); if (timerBalao) clearTimeout(timerBalao); timerBalao = setTimeout(() => balaoGato.classList.remove("visivel"), d); }
+    function limparDestaquesSite() { capaCard.classList.remove("gato-cheirando"); if (elementoDestaqueAtual) { elementoDestaqueAtual.classList.remove("gato-destaque"); elementoDestaqueAtual = null; } }
+    function soltarParticula(e) { const r = gatoWrap.getBoundingClientRect(), el = document.createElement("span"); el.className = "pet-particula"; el.textContent = e; el.style.left = `${r.left + r.width * 0.55 + (Math.random() * 26 - 13)}px`; el.style.top = `${r.top + 12}px`; document.body.appendChild(el); setTimeout(() => el.remove(), 950); }
+    function criarTrincadoNaTela(x, y) { const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.className.baseVal = "trincado-item"; svg.style.left = `${x}px`; svg.style.top = `${y}px`; svg.innerHTML = `<path d="M50 50 L18 14 L34 32 L12 46 M50 50 L84 18 L66 38 L90 54 M50 50 L78 86 L56 68 L42 92 M50 50 L16 82 L32 62 L10 58" stroke="rgba(255,255,255,0.95)" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; camadaTrincados.appendChild(svg); setTimeout(() => { svg.classList.add("sumindo"); setTimeout(() => svg.remove(), 700); }, 5000); }
+    function limparTrincados() { camadaTrincados.innerHTML = ""; }
     function isEstadoAgitado() { return estadoGato === "escalando" || estadoGato.startsWith("agitado_"); }
 
     function sincronizarClassesGato() {
       const comRaiva = estadoGato === "raiva", escalando = estadoGato === "escalando";
-      gatoWrap.classList.toggle("segurando", arrastando);
-      gatoWrap.classList.toggle("acordando-lingua", estadoGato === "acordando_lingua");
-      gatoWrap.classList.toggle("flip", direcao === -1 && !comRaiva && !escalando);
-      gatoWrap.classList.toggle("escalando", escalando);
+      gatoWrap.classList.toggle("segurando", arrastando); gatoWrap.classList.toggle("acordando-lingua", estadoGato === "acordando_lingua");
+      gatoWrap.classList.toggle("flip", direcao === -1 && !comRaiva && !escalando); gatoWrap.classList.toggle("escalando", escalando);
+      ["agitado_zoomies", "agitado_arrepiado", "agitado_caca", "agitado_salto"].forEach((c) => gatoWrap.classList.toggle(c, estadoGato === c));
       gatoWrap.classList.toggle("raiva-vidro", comRaiva);
       gatoWrap.classList.toggle("andando", estadoGato === "andando" || estadoGato === "indo_caminha" || estadoGato === "perseguindo" || estadoGato === "indo_interagir" || estadoGato === "indo_chamar");
-      gatoWrap.classList.toggle("dormindo", estadoGato === "dormindo_caminha");
-      gatoWrap.classList.toggle("lambendo", estadoGato === "lambendo");
-      linhaLateralGato.classList.toggle("visivel", escalando);
+      gatoWrap.classList.toggle("dormindo", estadoGato === "dormindo_caminha"); gatoWrap.classList.toggle("lambendo", estadoGato === "lambendo");
+      gatoWrap.classList.toggle("farejando", estadoGato === "farejando"); gatoWrap.classList.toggle("espreguicando", estadoGato === "espreguicando");
+      gatoWrap.classList.toggle("interagindo", estadoGato === "interagindo"); linhaLateralGato.classList.toggle("visivel", escalando);
       petBtnPeixe.disabled = comRaiva; petBtnLeite.disabled = comRaiva;
     }
 
@@ -741,41 +1099,48 @@
       const triste = pet.humor < 45 || pet.fome < 30;
       petFomeBarraWrap.classList.toggle("triste", pet.fome < 40); petHumorBarraWrap.classList.toggle("triste", triste);
       petBadge.classList.toggle("visivel", triste || estadoGato === "raiva" || isEstadoAgitado());
+      petBtnAcordar.textContent = acordadoProgramadoAtivo() ? `⏰ Acordado (${Math.max(1, Math.ceil((pet.ateAcordado - Date.now()) / 60000))}m)` : "⏰ Acordar agora";
     }
 
-    function petEvento(msg, emoji) { if (estadoGato === "raiva") return; petFala.textContent = msg; mostrarBalao(msg, 2200); soltarParticula(emoji); registrarLog(msg); }
+    function petEvento(msg, emoji) { if (estadoGato === "raiva") return; petFala.textContent = msg; mostrarBalao(msg, 2400); soltarParticula(emoji); registrarLog(msg); }
+    function pararAgitacao() { tempoAgitadoRestante = 0; timerTrocaAgitacao = 0; if (timerParticulaAgitado) { clearInterval(timerParticulaAgitado); timerParticulaAgitado = null; } linhaLateralGato.classList.remove("visivel"); }
 
     function acordarPorHorario(minutos = 30) {
-      tempoAgitadoRestante = 0; pet.ateAcordado = Date.now() + minutos * 60 * 1000; salvarPet(); energia = Math.max(energia, 65);
+      if (timerVoltaCama) { clearTimeout(timerVoltaCama); timerVoltaCama = null; }
+      pararAgitacao(); pet.ateAcordado = Date.now() + minutos * 60 * 1000; salvarPet(); energia = Math.max(energia, 65);
       posBottom = 8; posX = Math.max(16, Math.min(window.innerWidth - 165, getPosCaminhaX() - 95)); direcao = -1;
       estadoGato = "acordando_lingua"; gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = "8px";
-      sincronizarClassesGato(); renderPet(); tocarSomGato("miau"); petEvento(`Acordei! ⏰`, "⏰");
+      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); sincronizarClassesGato(); renderPet(); tocarSomGato("miau");
+      const msg = `Acordei! Fico acordado ${minutos} min ⏰`; petFala.textContent = msg; mostrarBalao(msg, 2600); soltarParticula("⏰");
+      timerVoltaCama = setTimeout(() => { if (!arrastando && estadoGato === "acordando_lingua") { estadoGato = "espreguicando"; timerEstado = 2.0; sincronizarClassesGato(); } }, 1500);
     }
 
-    function ativarModoAgitadoPirracento() {
-      tempoAgitadoRestante = 12; timerTrocaAgitacao = 3; posX = 16; estadoGato = "escalando"; sincronizarClassesGato(); tocarSomGato("miau");
+    function acordarLinguaEVoltarPraCama() {
+      if (timerVoltaCama) clearTimeout(timerVoltaCama); estadoGato = "acordando_lingua"; sincronizarClassesGato();
+      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); tocarSomGato("miau"); mostrarBalao("Mlem! Tava dormindo... 👅", 1800); soltarParticula("👅");
+      timerVoltaCama = setTimeout(() => { if (!arrastando) { estadoGato = "indo_caminha"; sincronizarClassesGato(); } }, 1450);
     }
 
-    function chamarGatoPara(clientX) {
-      if (estadoGato === "raiva" || estadoGato === "comendo") return;
-      posBottom = 8; gatoWrap.style.bottom = "8px"; alvoX = Math.max(12, Math.min(window.innerWidth - 165, clientX - 72));
-      direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_chamar"; sincronizarClassesGato(); tocarSomGato("miau");
-    }
+    function sortearAnimacaoAgitada() { const pool = ESTADOS_AGITADOS.filter((i) => i.id !== estadoGato); const esc = pool[Math.floor(Math.random() * pool.length)] || ESTADOS_AGITADOS[0]; estadoGato = esc.id; timerTrocaAgitacao = esc.duracao; direcao = Math.random() > 0.5 ? 1 : -1; sincronizarClassesGato(); petFala.textContent = esc.fala; mostrarBalao(esc.fala, 2200); soltarParticula(esc.emoji); }
+    function ativarModoAgitadoPirracento() { limparDestaquesSite(); potinhoRacao.classList.remove("visivel"); contadorBrincar = 0; tempoAgitadoRestante = 20; timerTrocaAgitacao = 4.2; posX = 16; gatoWrap.style.left = `${posX}px`; estadoGato = "escalando"; sincronizarClassesGato(); renderPet(); tocarSomGato("miau"); if (timerParticulaAgitado) clearInterval(timerParticulaAgitado); timerParticulaAgitado = setInterval(() => { if (!isEstadoAgitado()) { clearInterval(timerParticulaAgitado); timerParticulaAgitado = null; return; } soltarParticula(["⚡", "🐾", "💨", "💢"][Math.floor(Math.random() * 4)]); }, 1150); }
+    function chamarGatoPara(clientX) { if (estadoGato === "raiva" || estadoGato === "comendo") return; if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; } pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; alvoX = Math.max(12, Math.min(Math.max(24, window.innerWidth - 165), clientX - 72)); direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_chamar"; sincronizarClassesGato(); tocarSomGato("miau"); }
+    function escolherInteracaoComSite() { const alvos = [capaCard, btnAdicionar, document.getElementById("btnAtualizar"), abaMomentos, abaNoticias]; const el = alvos[Math.floor(Math.random() * alvos.length)]; const r = el.getBoundingClientRect(); alvoX = Math.max(24, Math.min(Math.max(24, window.innerWidth - 165), r.left + r.width * 0.5 - 70)); direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_interagir"; sincronizarClassesGato(); gatoWrap.dataset.interacaoId = el.id || ""; }
+    function executarInteracaoNoElemento() { limparDestaquesSite(); estadoGato = "interagindo"; timerEstado = 2.6; sincronizarClassesGato(); const id = gatoWrap.dataset.interacaoId || ""; if (!id || id === "capaCard") capaCard.classList.add("gato-cheirando"); else { const el = document.getElementById(id); if (el) { el.classList.add("gato-destaque"); elementoDestaqueAtual = el; } } mostrarBalao("Cheirando o álbum ♡", 2200); soltarParticula("💕"); }
+    function irParaCaminha(motivo) { if (estadoGato === "raiva" || estadoGato === "comendo") return; pararAgitacao(); limparDestaquesSite(); estadoGato = "indo_caminha"; potinhoRacao.classList.remove("visivel"); sincronizarClassesGato(); mostrarBalao(motivo === "noite" ? "Indo pra caminha 🌙" : "Caminha 🛏️", 2200); }
+    function ativarModoRaiva() { if (estadoGato === "comendo") return; if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; } pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "raiva"; pet.humor = Math.max(0, pet.humor - 20); salvarPet(); renderPet(); sincronizarClassesGato(); tocarSomGato("raiva"); if (timerRaivaArranhao) clearInterval(timerRaivaArranhao); timerRaivaArranhao = setInterval(() => { if (estadoGato !== "raiva") { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; return; } const r = gatoWrap.getBoundingClientRect(); criarTrincadoNaTela(r.left + r.width * 0.5, r.top + r.height * 0.6); soltarParticula("🐾"); }, 780); }
+    function fazerCarinhoFofo() { if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; } pararAgitacao(); contadorBrincar = 0; posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "carinho"; limparTrincados(); sincronizarClassesGato(); pet.humor = Math.min(100, pet.humor + 24); salvarPet(); renderPet(); tocarSomGato("ronrom"); mostrarBalao("Ronrom ♡", 2200); ["💕", "♡", "✨"].forEach((em, i) => setTimeout(() => soltarParticula(em), i * 220)); setTimeout(() => { if (estadoGato === "carinho") { estadoGato = deveDormirPorHorario() ? "indo_caminha" : "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); } }, 2400); }
+    function escovarPelo() { pet.humor = Math.min(100, pet.humor + 18); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); tocarSomGato("ronrom"); petEvento("Pelo brilhando! ✨", "✨"); }
+    function alimentarComPotinho(tipo, dF, dH, frase) { if (estadoGato === "raiva" || estadoGato === "comendo") return; estadoGato = "comendo"; sincronizarClassesGato(); potinhoRacao.style.left = `${Math.min(Math.max(110, window.innerWidth - 235), Math.max(30, posX + 136))}px`; potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block"; potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none"; potinhoRacao.classList.add("visivel"); tocarSomGato("ronrom"); setTimeout(() => { potinhoRacao.classList.remove("visivel"); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.min(100, energia + 12); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.8; sincronizarClassesGato(); petEvento(frase, tipo === "leite" ? "🥛" : "🐟"); }, 2300); }
+    function soltarBrinquedo(emoji, dF, dH, frase) { if (estadoGato === "raiva") return; contadorBrincar += 1; if (contadorBrincar >= 6) { ativarModoAgitadoPirracento(); return; } estadoGato = "perseguindo"; sincronizarClassesGato(); const dest = Math.min(Math.max(90, window.innerWidth - 180), Math.max(24, posX + (Math.random() > 0.5 ? 150 : -150))); brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${dest}px`; direcao = dest >= posX ? 1 : -1; tocarSomGato("miau"); let i = 0; const step = (dest - posX) / 14; const t = setInterval(() => { i += 1; posX += step; gatoWrap.style.left = `${posX}px`; if (i >= 14) { clearInterval(t); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.max(0, energia - 18); salvarPet(); renderPet(); estadoGato = energia < 22 ? "indo_caminha" : "farejando"; timerEstado = 2.2; sincronizarClassesGato(); petEvento(`${frase} (${contadorBrincar}/6)`, emoji); setTimeout(() => { brinquedoItem.style.display = "none"; }, 900); } }, 45); }
 
-    function irParaCaminha() { if (estadoGato === "raiva" || estadoGato === "comendo") return; estadoGato = "indo_caminha"; sincronizarClassesGato(); }
-    function ativarModoRaiva() { if (estadoGato === "comendo") return; estadoGato = "raiva"; pet.humor = Math.max(0, pet.humor - 20); salvarPet(); renderPet(); sincronizarClassesGato(); tocarSomGato("raiva"); }
-    function fazerCarinhoFofo() { tempoAgitadoRestante = 0; estadoGato = "carinho"; camadaTrincados.innerHTML = ""; sincronizarClassesGato(); pet.humor = Math.min(100, pet.humor + 24); salvarPet(); renderPet(); tocarSomGato("ronrom"); mostrarBalao("Ronrom ♡", 2000); soltarParticula("💕"); setTimeout(() => { if (estadoGato === "carinho") { estadoGato = "lambendo"; sincronizarClassesGato(); } }, 2000); }
-    function escovarPelo() { pet.humor = Math.min(100, pet.humor + 18); salvarPet(); renderPet(); estadoGato = "lambendo"; sincronizarClassesGato(); petEvento("Pelo brilhando! ✨", "✨"); }
-    function alimentarComPotinho(tipo, dF, dH, frase) { if (estadoGato === "raiva" || estadoGato === "comendo") return; estadoGato = "comendo"; sincronizarClassesGato(); potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block"; potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none"; potinhoRacao.classList.add("visivel"); setTimeout(() => { potinhoRacao.classList.remove("visivel"); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); salvarPet(); renderPet(); estadoGato = "lambendo"; sincronizarClassesGato(); petEvento(frase, tipo === "leite" ? "🥛" : "🐟"); }, 1800); }
-    function soltarBrinquedo(emoji, dF, dH, frase) { if (estadoGato === "raiva") return; contadorBrincar += 1; if (contadorBrincar >= 6) { ativarModoAgitadoPirracento(); return; } pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); salvarPet(); renderPet(); petEvento(`${frase} (${contadorBrincar}/6)`, emoji); }
-
-    gatoWrap.addEventListener("pointerdown", (e) => { if (e.target === raboHitbox) return; arrastando = true; moveuNoArraste = false; const r = gatoWrap.getBoundingClientRect(); offsetPointerX = e.clientX - r.left; offsetPointerY = e.clientY - r.top; gatoWrap.setPointerCapture(e.pointerId); sincronizarClassesGato(); });
-    gatoWrap.addEventListener("pointermove", (e) => { if (!arrastando) return; moveuNoArraste = true; posX = Math.max(12, Math.min(window.innerWidth - 156, e.clientX - offsetPointerX)); posBottom = Math.max(8, window.innerHeight - Math.max(12, Math.min(window.innerHeight - 160, e.clientY - offsetPointerY)) - 148); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; });
-    gatoWrap.addEventListener("pointerup", (e) => { if (!arrastando) return; arrastando = false; if (gatoWrap.hasPointerCapture(e.pointerId)) gatoWrap.releasePointerCapture(e.pointerId); sincronizarClassesGato(); if (!moveuNoArraste) { renderPet(); renderLog(); petPainel.classList.toggle("aberto"); } });
+    gatoWrap.addEventListener("pointerdown", (e) => { if (e.target === raboHitbox) return; arrastando = true; moveuNoArraste = false; pararAgitacao(); const r = gatoWrap.getBoundingClientRect(); offsetPointerX = e.clientX - r.left; offsetPointerY = e.clientY - r.top; gatoWrap.setPointerCapture(e.pointerId); sincronizarClassesGato(); });
+    gatoWrap.addEventListener("pointermove", (e) => { if (!arrastando) return; moveuNoArraste = true; posX = Math.max(12, Math.min(Math.max(12, window.innerWidth - 156), e.clientX - offsetPointerX)); posBottom = Math.max(8, window.innerHeight - Math.max(12, Math.min(Math.max(12, window.innerHeight - 160), e.clientY - offsetPointerY)) - 148); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; });
+    gatoWrap.addEventListener("pointerup", (e) => { if (!arrastando) return; arrastando = false; if (gatoWrap.hasPointerCapture(e.pointerId)) gatoWrap.releasePointerCapture(e.pointerId); sincronizarClassesGato(); if (!moveuNoArraste) { aplicarDecaimentoPet(); renderPet(); renderLog(); petPainel.classList.toggle("aberto"); } });
     gatoWrap.addEventListener("dblclick", (e) => { e.stopPropagation(); fazerCarinhoFofo(); });
     caminhaWrap.addEventListener("dblclick", (e) => { e.stopPropagation(); acordarPorHorario(30); });
+    document.body.addEventListener("dblclick", (e) => { if (e.target.closest(".gato-wrap, .caminha-wrap, .pet-painel, .pet-fab, .empresa-modal, button, .cartao, .capa-card")) return; chamarGatoPara(e.clientX); });
     raboHitbox.addEventListener("click", (e) => { e.stopPropagation(); ativarModoRaiva(); });
-    petFab.addEventListener("click", () => { renderPet(); renderLog(); petPainel.classList.toggle("aberto"); });
+    petFab.addEventListener("click", () => { aplicarDecaimentoPet(); renderPet(); renderLog(); petPainel.classList.toggle("aberto"); });
     petFechar.addEventListener("click", () => petPainel.classList.remove("aberto"));
     petSom.addEventListener("click", () => { somAtivo = !somAtivo; petSom.classList.toggle("ativo", somAtivo); petSom.textContent = somAtivo ? "🔊" : "🔇"; });
     petAbaCuidar.addEventListener("click", () => { petAbaCuidar.classList.add("ativa"); petAbaAcoes.classList.remove("ativa"); petVisaoCuidar.style.display = "block"; petVisaoAcoes.style.display = "none"; });
@@ -789,46 +1154,51 @@
     petBtnCafune.addEventListener("click", fazerCarinhoFofo);
     petBtnAcordar.addEventListener("click", () => { petPainel.classList.remove("aberto"); acordarPorHorario(30); });
     petBtnAgitar.addEventListener("click", () => { petPainel.classList.remove("aberto"); ativarModoAgitadoPirracento(); });
-    petBtnCaminha.addEventListener("click", () => { petPainel.classList.remove("aberto"); pet.ateAcordado = 0; salvarPet(); irParaCaminha(); });
-    petBtnTrincados.addEventListener("click", () => { camadaTrincados.innerHTML = ""; });
+    petBtnCaminha.addEventListener("click", () => { petPainel.classList.remove("aberto"); pet.ateAcordado = 0; salvarPet(); renderPet(); irParaCaminha("cansaco"); });
+    petBtnTrincados.addEventListener("click", () => { limparTrincados(); mostrarBalao("Vidro limpinho ✨", 1800); });
     petBtnLimparLog.addEventListener("click", () => { pet.log = []; salvarPet(); renderLog(); });
+
+    setInterval(() => { const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho"; olhoE.setAttribute("ry", dormindo ? 1.1 : 6.4); olhoD.setAttribute("ry", dormindo ? 1.1 : 6.4); }, 3200);
 
     let lastTime = performance.now();
     function loopMovimento(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.05); lastTime = now;
-      // Pausa o loop 2D do Mimi quando o modal 3D está aberto ou a aba está oculta.
-      if (!document.hidden && !window.__MALU_3D_ABERTO__ && !arrastando && !petPainel.classList.contains("aberto")) {
+      if (arrastando) { requestAnimationFrame(loopMovimento); return; }
+      if (!petPainel.classList.contains("aberto")) {
         timerEstado -= dt;
-        if (estadoGato === "andando") {
-          posX += direcao * 52 * dt;
-          if (posX >= window.innerWidth - 165) direcao = -1;
-          if (posX <= 12) direcao = 1;
-          gatoWrap.style.left = `${posX}px`;
-          sincronizarClassesGato();
-        } else if (estadoGato === "indo_chamar") {
-          const dest = alvoX ?? posX;
-          direcao = dest >= posX ? 1 : -1;
-          posX += direcao * 135 * dt;
-          gatoWrap.style.left = `${posX}px`;
-          if (Math.abs(posX - dest) <= 10) estadoGato = "andando";
+        if (isEstadoAgitado()) {
+          tempoAgitadoRestante -= dt; timerTrocaAgitacao -= dt;
+          if (estadoGato === "escalando") { posBottom = Math.min(window.innerHeight - 170, posBottom + 230 * dt); if (posBottom >= window.innerHeight - 170) sortearAnimacaoAgitada(); }
+          else { posBottom = Math.max(8, posBottom - 260 * dt); if (estadoGato === "agitado_zoomies") { posX += direcao * 260 * dt; if (posX >= window.innerWidth - 165) direcao = -1; if (posX <= 12) direcao = 1; } if (timerTrocaAgitacao <= 0) sortearAnimacaoAgitada(); }
+          gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`;
+          if (tempoAgitadoRestante <= 0) { pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; irParaCaminha("agitado_fim"); }
+        } else if (estadoGato === "andando") {
+          posX += direcao * 56 * dt; energia = Math.max(0, energia - dt * 1.0); if (posX >= window.innerWidth - 165) direcao = -1; if (posX <= 12) direcao = 1;
+          gatoWrap.style.left = `${posX}px`; sincronizarClassesGato();
+          if (energia <= 18 && !acordadoProgramadoAtivo()) irParaCaminha("cansaco"); else if (timerEstado <= 0) { if (Math.random() < 0.36) escolherInteracaoComSite(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
+        } else if (estadoGato === "indo_chamar" || estadoGato === "indo_interagir") {
+          const dest = alvoX ?? posX; direcao = dest >= posX ? 1 : -1; posX += direcao * 140 * dt; gatoWrap.style.left = `${posX}px`; sincronizarClassesGato();
+          if (Math.abs(posX - dest) <= 10) { if (estadoGato === "indo_interagir") executarInteracaoNoElemento(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
         } else if (estadoGato === "indo_caminha") {
-          const dest = getPosCaminhaX();
-          direcao = dest >= posX ? 1 : -1;
-          posX += direcao * 82 * dt;
-          gatoWrap.style.left = `${posX}px`;
-          if (Math.abs(posX - dest) <= 8) estadoGato = "dormindo_caminha";
+          const dest = getPosCaminhaX(); direcao = dest >= posX ? 1 : -1; posX += direcao * 82 * dt; posBottom = Math.max(8, posBottom - 160 * dt); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; sincronizarClassesGato();
+          if (Math.abs(posX - dest) <= 8 && posBottom <= 10) { estadoGato = "dormindo_caminha"; timerEstado = deveDormirPorHorario() ? 999999 : 10.0; sincronizarClassesGato(); soltarParticula("💤"); }
+        } else if (estadoGato === "dormindo_caminha") {
+          energia = Math.min(100, energia + dt * 6.5); if (!deveDormirPorHorario() && timerEstado <= 0) { estadoGato = "espreguicando"; timerEstado = 1.8; sincronizarClassesGato(); }
+        } else if (timerEstado <= 0 && estadoGato !== "comendo" && estadoGato !== "raiva" && estadoGato !== "carinho") {
+          limparDestaquesSite(); estadoGato = "andando"; timerEstado = 2.6; sincronizarClassesGato();
         }
       }
       requestAnimationFrame(loopMovimento);
     }
 
-    renderPet(); renderLog(); sincronizarClassesGato();
-    if (deveDormirPorHorario()) irParaCaminha();
+    aplicarDecaimentoPet(); renderPet(); renderLog(); sincronizarClassesGato();
+    if (deveDormirPorHorario()) irParaCaminha("noite");
     requestAnimationFrame(loopMovimento);
     carregarEstado(true);
-    setInterval(() => carregarEstado(true), 35000);
+    setInterval(() => carregarEstado(true), 20000);
   </script>
 
+  <!-- === EMPRESA 3D (OTIMIZADO PARA MOBILE) === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -924,11 +1294,18 @@
     function salvarEconomia() { localStorage.setItem(ECON_KEY, JSON.stringify(econ)); }
     function fmtBRL(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
-    let inicializado = false, pausado = false, rotinaAtiva = true, rafId = null;
+    let inicializado = false, pausado = false, rotinaAtiva = true, rafId = null, aberto3D = false;
     let scene, camera, renderer, controls;
     const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [];
-    const logs = ["♡ Malu Essence Lab otimizada para 60 FPS no celular."];
-    let timerCliente = 15, tempoUiThrottle = 0;
+    const logs = ["♡ Malu Essence Lab otimizada."];
+    let timerCliente = 15, uiThrottle = 0, lastFrame = 0;
+
+    // Geometrias compartilhadas (evita alocação duplicada)
+    const geoCaixa = new THREE.BoxGeometry(0.72, 0.56, 0.72);
+    const geoPerna = new THREE.CylinderGeometry(0.09, 0.09, 0.62, 8);
+    const geoTronco = new THREE.CylinderGeometry(0.24, 0.27, 0.66, 10);
+    const geoBraco = new THREE.CylinderGeometry(0.075, 0.07, 0.52, 8);
+    const geoCabeca = new THREE.SphereGeometry(0.23, 12, 10);
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -952,8 +1329,7 @@
       if (econ.caixa < valor) { addLog(`Caixa insuficiente para pagar ${nome}.`); return false; }
       econ.caixa -= valor; econ.despesas += valor;
       addLog(`Salário pago: ${nome} (-${fmtBRL(valor)}).`);
-      renderEconomiaUI(); renderStaffUI();
-      return true;
+      renderEconomiaUI(); renderStaffUI(); return true;
     }
 
     function pagarTodaEquipe() {
@@ -1077,22 +1453,8 @@
       renderEconomiaUI(); return true;
     }
 
-    function criarTexturaPisoLeve(corBase, corBorda) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 128; canvas.height = 128;
-      const ctx = canvas.getContext("2d");
-      ctx.fillStyle = corBase; ctx.fillRect(0, 0, 128, 128);
-      ctx.strokeStyle = corBorda; ctx.lineWidth = 3; ctx.strokeRect(2, 2, 124, 124);
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(2, 2);
-      return tex;
-    }
-
     function criarPisoSala(x, z, w, d, corHex, corLed) {
-      const tex = criarTexturaPisoLeve(corHex, "rgba(255,255,255,0.16)");
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.45, metalness: 0.08 }));
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.48, metalness: 0.06 }));
       mesh.position.set(x, 0.08, z); mesh.receiveShadow = true; scene.add(mesh);
       const led = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), new THREE.MeshBasicMaterial({ color: corLed }));
       led.position.set(x, 0.02, z); scene.add(led);
@@ -1104,13 +1466,14 @@
       ctx.fillStyle = "rgba(25, 13, 24, 0.92)"; ctx.beginPath(); ctx.roundRect(6, 6, 180, 44, 22); ctx.fill();
       ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#fff5fa"; ctx.font = "700 20px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(titulo, 96, 29);
-      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true }));
+      const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
       sprite.position.set(x, y, z); sprite.scale.set(2.9, 0.85, 1); scene.add(sprite);
     }
 
     function criarEstacaoTrabalhoLeve(x, z, corMesa, corCadeira) {
       const g = new THREE.Group();
-      const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.1), new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.4, metalness: 0.15 }));
+      const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.1), new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.42, metalness: 0.14 }));
       tampo.position.y = 0.94; tampo.castShadow = true; g.add(tampo);
       [-0.82, 0.82].forEach((ox) => {
         const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.48, 0.07), new THREE.MeshStandardMaterial({ color: 0x171521, roughness: 0.3 }));
@@ -1125,7 +1488,7 @@
       const g = new THREE.Group();
       const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.55, 0.85), new THREE.MeshStandardMaterial({ color: 0x392337, roughness: 0.35 }));
       base.position.y = 0.35; base.castShadow = true; g.add(base);
-      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.22, roughness: 0.1 }));
+      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.22, roughness: 0.12 }));
       vidro.position.y = 1.08; g.add(vidro);
       g.position.set(x, 0, z); scene.add(g);
     }
@@ -1137,18 +1500,18 @@
       const calca = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.78 });
       const pernaE = new THREE.Group(), pernaD = new THREE.Group(), bracoE = new THREE.Group(), bracoD = new THREE.Group();
 
-      const pMeshE = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.62, 8), calca); pMeshE.position.y = -0.31; pMeshE.castShadow = true; pernaE.add(pMeshE);
-      const pMeshD = pMeshE.clone(); pernaD.add(pMeshD);
+      const pMeshE = new THREE.Mesh(geoPerna, calca); pMeshE.position.y = -0.31; pMeshE.castShadow = true; pernaE.add(pMeshE);
+      const pMeshD = new THREE.Mesh(geoPerna, calca); pMeshD.position.y = -0.31; pMeshD.castShadow = true; pernaD.add(pMeshD);
       pernaE.position.set(-0.16, 0.72, 0); pernaD.position.set(0.16, 0.72, 0);
       grupo.add(pernaE, pernaD);
 
-      const tronco = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.66, 10), roupa); tronco.position.y = 1.08; tronco.castShadow = true; grupo.add(tronco);
-      const bMeshE = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.07, 0.52, 8), pele); bMeshE.position.y = -0.24; bracoE.add(bMeshE);
-      const bMeshD = bMeshE.clone(); bracoD.add(bMeshD);
+      const tronco = new THREE.Mesh(geoTronco, roupa); tronco.position.y = 1.08; tronco.castShadow = true; grupo.add(tronco);
+      const bMeshE = new THREE.Mesh(geoBraco, pele); bMeshE.position.y = -0.24; bracoE.add(bMeshE);
+      const bMeshD = new THREE.Mesh(geoBraco, pele); bMeshD.position.y = -0.24; bracoD.add(bMeshD);
       bracoE.position.set(-0.34, 1.34, 0); bracoD.position.set(0.34, 1.34, 0);
       grupo.add(bracoE, bracoD);
 
-      const cabeca = new THREE.Mesh(new THREE.SphereGeometry(0.23, 12, 10), pele); cabeca.position.y = 1.66; cabeca.castShadow = true; grupo.add(cabeca);
+      const cabeca = new THREE.Mesh(geoCabeca, pele); cabeca.position.y = 1.66; cabeca.castShadow = true; grupo.add(cabeca);
       if (ehCliente) grupo.scale.setScalar(0.95);
       scene.add(grupo);
       return { nome, cargo, grupo, pernaE, pernaD, bracoE, bracoD, alvo: posInicial.clone(), tarefa: ehCliente ? "Comprando" : "Rotina: Lab", progresso: 0, duracao: 0, acaoAoConcluir: null, etapaRotina: etapaInicial, timerRotina: 5 + Math.random() * 6, fasePasso: Math.random() * Math.PI * 2, prioridadeDono: false, ehCliente };
@@ -1182,7 +1545,7 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.BasicShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.25;
+      renderer.toneMappingExposure = 1.22;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       wrap.appendChild(renderer.domElement);
 
@@ -1203,13 +1566,13 @@
       const calcada = new THREE.Mesh(new THREE.BoxGeometry(24.2, 0.14, 19.2), new THREE.MeshStandardMaterial({ color: 0x261a26, roughness: 0.75 }));
       calcada.position.set(0.5, -0.02, 0.1); calcada.receiveShadow = true; scene.add(calcada);
 
-      criarPisoSala(-6.2, -4.4, 6.2, 5.6, "#c9d9e6", 0x38bdf8);
-      criarPisoSala(-0.5, -4.4, 5.6, 5.6, "#eedce6", 0xfb7185);
-      criarPisoSala(5.4, -4.4, 6.2, 5.6, "#e8d9eb", 0xc084fc);
-      criarPisoSala(-5.6, 3.6, 7.2, 5.4, "#9a6b52", 0xfbbf24);
-      criarPisoSala(1.2, 3.6, 5.2, 5.4, "#c8e0d5", 0x34d399);
-      criarPisoSala(7.4, 1.0, 4.2, 7.2, "#eedce6", 0xf472b6);
-      criarPisoSala(6.8, 5.6, 5.6, 3.6, "#7d6c60", 0xf59e0b);
+      criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xc9d9e6, 0x38bdf8);
+      criarPisoSala(-0.5, -4.4, 5.6, 5.6, 0xeedce6, 0xfb7185);
+      criarPisoSala(5.4, -4.4, 6.2, 5.6, 0xe8d9eb, 0xc084fc);
+      criarPisoSala(-5.6, 3.6, 7.2, 5.4, 0x9a6b52, 0xfbbf24);
+      criarPisoSala(1.2, 3.6, 5.2, 5.4, 0xc8e0d5, 0x34d399);
+      criarPisoSala(7.4, 1.0, 4.2, 7.2, 0xeedce6, 0xf472b6);
+      criarPisoSala(6.8, 5.6, 5.6, 3.6, 0x7d6c60, 0xf59e0b);
 
       criarEstacaoTrabalhoLeve(-6.2, -5.4, 0x1e293b, 0x0284c7);
       criarEstacaoTrabalhoLeve(-0.5, -5.4, 0x3b1d2e, 0xdb2777);
@@ -1221,7 +1584,7 @@
 
       const matCaixa = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.72 });
       for (let i = 0; i < 8; i++) {
-        const cx = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.56, 0.72), matCaixa);
+        const cx = new THREE.Mesh(geoCaixa, matCaixa);
         cx.position.set(4.6 + (i % 4) * 1.1, 0.45 + Math.floor(i / 4) * 0.58, 5.8);
         cx.castShadow = true; scene.add(cx); caixasDeposito.push(cx);
       }
@@ -1322,12 +1685,11 @@
       return false;
     }
 
-    let lastFrame3D = performance.now();
     function animar3D(now = performance.now()) {
-      if (!window.__MALU_3D_ABERTO__ || document.hidden) { rafId = null; return; }
+      if (!aberto3D || document.hidden) { rafId = null; return; }
       rafId = requestAnimationFrame(animar3D);
-      const dt = Math.min((now - lastFrame3D) / 1000, 0.05);
-      lastFrame3D = now;
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
       controls.update();
 
       if (!pausado) {
@@ -1349,8 +1711,8 @@
             }
           }
         });
-        tempoUiThrottle += dt;
-        if (mudouUI && tempoUiThrottle > 0.6) { tempoUiThrottle = 0; renderStaffUI(); }
+        uiThrottle += dt;
+        if (mudouUI && uiThrottle > 0.6) { uiThrottle = 0; renderStaffUI(); }
       }
       renderer.render(scene, camera);
     }
@@ -1368,24 +1730,24 @@
 
     function abrirEmpresa() {
       modal.classList.add("aberto");
-      window.__MALU_3D_ABERTO__ = true;
+      aberto3D = true;
       if (!inicializado) { initCena3D(); inicializado = true; }
       else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
       renderStaffUI(); renderEconomiaUI();
-      lastFrame3D = performance.now();
+      lastFrame = performance.now();
       if (!rafId) rafId = requestAnimationFrame(animar3D);
     }
 
     function fecharEmpresa() {
       modal.classList.remove("aberto");
-      window.__MALU_3D_ABERTO__ = false;
+      aberto3D = false;
       if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
     }
 
     btnAbrir.addEventListener("click", abrirEmpresa);
     btnFechar.addEventListener("click", fecharEmpresa);
     document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && window.__MALU_3D_ABERTO__ && !rafId) { lastFrame3D = performance.now(); rafId = requestAnimationFrame(animar3D); }
+      if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); }
     });
     btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.6, 23, 0.01); controls.target.set(0.6, 0, 0); controls.update(); });
     btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada"; });
@@ -1394,7 +1756,7 @@
     form.addEventListener("submit", (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; });
     document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd || "")));
 
-    window.addEventListener("resize", () => { if (!inicializado || !window.__MALU_3D_ABERTO__) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); });
+    window.addEventListener("resize", () => { if (!inicializado || !aberto3D) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); });
   </script>
 </body>
 </html>
