@@ -362,6 +362,12 @@
       border: 1px solid rgba(255, 158, 192, 0.35);
     }
 
+    .empresa-pill.reputacao {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border-color: rgba(110, 231, 183, 0.35);
+    }
+
     .empresa-controles {
       display: flex;
       flex-wrap: wrap;
@@ -394,12 +400,12 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1.2fr 395px;
+      grid-template-columns: 1.2fr 415px;
       gap: 12px;
       padding: 12px;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .empresa-corpo {
         grid-template-columns: 1fr;
         grid-template-rows: minmax(250px, 42vh) 1fr;
@@ -526,6 +532,7 @@
     .item-controles label { font-size: 0.66rem; color: #d9a7be; display: inline-flex; align-items: center; gap: 3px; }
     .item-controles input[type="number"] { width: 66px; padding: 3px 6px; border-radius: 8px; border: 1px solid rgba(255, 175, 205, 0.3); background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 0.7rem; }
     .item-controles button { padding: 4px 8px; font-size: 0.68rem; border-radius: 999px; background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); box-shadow: none; }
+    .item-controles button.perigo { background: rgba(239, 68, 68, 0.24); color: #fecaca; border-color: rgba(254, 202, 202, 0.3); }
 
     .btn-acao-mini { padding: 4px 9px; font-size: 0.68rem; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; box-shadow: none; }
 
@@ -536,8 +543,9 @@
     .empresa-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .empresa-chips button { padding: 5px 9px; font-size: 0.7rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); box-shadow: none; }
 
-    .empresa-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
+    .empresa-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 7px; }
     .staff-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.73rem; }
+    .staff-card.pendente { border-color: rgba(251, 191, 36, 0.65); }
     .staff-topo { display: flex; justify-content: space-between; gap: 4px; font-weight: 700; color: #ffe6f0; margin-bottom: 2px; }
     .staff-sub { display: flex; justify-content: space-between; color: #d9a7be; font-size: 0.67rem; margin-bottom: 3px; }
     .staff-tarefa { color: #fff6fa; font-size: 0.69rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -688,9 +696,11 @@
     <div class="empresa-topo">
       <div class="empresa-titulo">
         <span>🧴 Malu Essence Lab</span>
-        <span class="empresa-pill">Estúdio 3D Decorado</span>
+        <span id="hudDiaTurno" class="empresa-pill">Dia 1 • Manhã (Aberta)</span>
+        <span id="hudReputacao" class="empresa-pill reputacao">★ 4.8</span>
       </div>
       <div class="empresa-controles">
+        <button id="btnFecharDia" type="button">🌙 Fechar Dia</button>
         <button id="btnParedes3D" class="ativo" type="button">🧱 Paredes</button>
         <button id="btnVistaTopo" type="button">🔭 Topo</button>
         <button id="btnRotina3D" class="ativo" type="button">🔄 Rotina</button>
@@ -715,7 +725,7 @@
         <div>
           <h3>Comando da Malu Essence Lab</h3>
           <form id="empresaForm" class="empresa-form">
-            <input id="empresaInput" type="text" placeholder="Ex: comprar essência, pagar equipe, reabastecer..." autocomplete="off" />
+            <input id="empresaInput" type="text" placeholder="Ex: comprar essência, pagar equipe, produzir vanilla, fechar dia..." autocomplete="off" />
             <button type="submit">Enviar</button>
           </form>
           <div class="empresa-chips" style="margin-top:7px">
@@ -723,7 +733,7 @@
             <button type="button" data-cmd="pagar equipe">💸 Pagar Equipe</button>
             <button type="button" data-cmd="fabricar perfumes com o depósito">🧴 Produzir</button>
             <button type="button" data-cmd="atender clientes e vender na vitrine">🛍️ Vender</button>
-            <button type="button" data-cmd="ir para área de lazer">🎮 Lazer</button>
+            <button type="button" data-cmd="fechar dia">🌙 Fechar Dia</button>
           </div>
         </div>
 
@@ -740,8 +750,10 @@
             <div class="fin-card"><div class="fin-label">Faturamento</div><div id="finFat" class="fin-val verde">R$ 0,00</div></div>
             <div class="fin-card"><div class="fin-label">Despesas</div><div id="finDesp" class="fin-val vermelho">R$ 0,00</div></div>
             <div class="fin-card"><div class="fin-label">Folha Estimada</div><div id="finFolha" class="fin-val">R$ 0,00</div></div>
+            <div class="fin-card"><div class="fin-label">Contas Fixas/Dia</div><div id="finFixas" class="fin-val vermelho">R$ 0,00</div></div>
+            <div class="fin-card"><div class="fin-label">Lucro Líquido Est.</div><div id="finLucro" class="fin-val">R$ 0,00</div></div>
           </div>
-          <h3>Preços dos Produtos (Vitrine)</h3>
+          <h3>Preços &amp; Produção (Vitrine)</h3>
           <div id="listaProdutos" class="lista-itens"></div>
         </div>
 
@@ -812,60 +824,6 @@
   </div>
 
   <button id="petFab" class="pet-fab" type="button" title="Abrir painel ou chamar o Mimi">🐾 Mimi</button>
-
-  <div id="gatoWrap" class="gato-wrap andando" title="Arraste o Mimi, dê 2 cliques para carinho ou toque para abrir o painel">
-    <div id="balaoGato" class="balao-gato">Cheirando a capa ♡</div>
-    <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
-    <span id="petBadge" class="gato-alerta">!</span>
-    <svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154" fill="none">
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#1e1e24" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
-      <path d="M132 76 C128 63, 118 61, 115 69 C117 75, 123 79, 132 76 Z" fill="#1e1e24"/>
-      <path d="M36 132 C34 102, 42 78, 63 75 C86 72, 106 88, 107 118 C108 132, 97 137, 72 137 C47 137, 37 136, 36 132 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-      <path d="M77 95 C89 97, 96 109, 94 126" stroke="#1e1e24" stroke-width="3.6" stroke-linecap="round"/>
-      <g class="pata-raspa-e">
-        <path d="M46 102 L44 132 C44 136, 56 136, 57 132 L59 104 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
-        <path d="M45 123 Q51 126 58 123 L57 132 Q50 136 44 132 Z" fill="#1e1e24"/>
-      </g>
-      <g class="pata-raspa-d">
-        <path d="M63 104 L62 133 C62 137, 75 137, 75 133 L76 105 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
-        <path d="M62 124 Q69 127 75 124 L75 133 Q68 137 62 133 Z" fill="#1e1e24"/>
-      </g>
-      <path d="M44 82 Q67 93 93 82" stroke="#1e1e24" stroke-width="11" stroke-linecap="round"/>
-      <path d="M44 82 Q67 93 93 82" stroke="#ff6b9d" stroke-width="6.5" stroke-linecap="round"/>
-      <g transform="translate(65, 88)">
-        <circle cx="0" cy="0" r="9.5" fill="#ffffff" stroke="#1e1e24" stroke-width="2.6"/>
-        <path d="M-7 -4 L-9 -10 L-2 -7 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M7 -4 L9 -10 L2 -7 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="2" stroke-linejoin="round"/>
-        <ellipse cx="6.5" cy="-6.5" rx="3.4" ry="2.3" transform="rotate(-22 6.5 -6.5)" fill="#ef4444" stroke="#1e1e24" stroke-width="1.3"/>
-        <circle cx="-3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
-        <circle cx="3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
-        <ellipse cx="0" cy="2.6" rx="1.8" ry="1.2" fill="#fbbf24"/>
-      </g>
-      <g id="cabecaGato" class="cabeca-anim">
-        <path d="M34 54 C31 32, 39 18, 49 20 C56 22, 60 33, 61 42 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M39 48 C38 35, 43 27, 49 28 C53 29, 55 36, 56 42 Z" fill="#f497b6"/>
-        <path d="M74 42 C78 26, 89 17, 98 20 C107 23, 108 38, 104 54 Z" fill="#1e1e24" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M81 42 C84 31, 90 26, 95 28 C100 30, 100 39, 98 48 Z" fill="#f497b6"/>
-        <path d="M30 66 C28 45, 46 35, 68 36 C91 37, 109 47, 108 69 C107 85, 92 92, 69 92 C44 92, 32 82, 30 66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-        <path d="M82 40 C94 38, 107 45, 108 61 C102 61, 98 55, 94 56 C90 57, 88 50, 82 40 Z" fill="#1e1e24"/>
-        <g transform="translate(67, 35)">
-          <path d="M-2 0 C-14 -12, -24 -8, -21 2 C-18 11, -7 7, -2 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
-          <path d="M4 0 C16 -12, 26 -8, 23 2 C20 11, 9 7, 4 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
-          <circle cx="1" cy="1" r="4.8" fill="#ef4444" stroke="#1e1e24" stroke-width="2.2"/>
-        </g>
-        <path d="M77 54 C71 48, 60 52, 60 63 C60 73, 72 80, 77 85 C82 80, 94 73, 94 63 C94 52, 83 48, 77 54 Z" fill="#1e1e24"/>
-        <ellipse id="olhoE" cx="47" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
-        <circle cx="45.2" cy="62.8" r="1.8" fill="#ffffff"/>
-        <ellipse id="olhoD" cx="77" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
-        <circle cx="75.2" cy="62.8" r="1.8" fill="#ffffff"/>
-        <path d="M58 74 Q60.5 77 63 74" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse class="lingua-gato" cx="60.5" cy="79.5" rx="3.4" ry="4.6" fill="#ff75a0" stroke="#1e1e24" stroke-width="1.4"/>
-        <path d="M29 67 L22 65 M29 73 L21 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M95 67 L102 65 M95 73 L103 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
-      </g>
-    </svg>
-  </div>
 
   <div id="petPainel" class="pet-painel">
     <div class="pet-topo">
@@ -1199,16 +1157,17 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D (ARQUITETURA FECHADA + VIDROS + PISCA-PISCA) === -->
+  <!-- === EMPRESA 3D REALISTA (RECEITAS, TURNOS, RH, CLIENTES & 3D) === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-    const ECON_KEY = "malu_essence_economia_v2";
+    const ECON_KEY = "malu_essence_economia_v3";
 
     const modal = document.getElementById("empresaModal");
     const btnAbrir = document.getElementById("btnEmpresa3D");
     const btnFechar = document.getElementById("btnFechar3D");
+    const btnFecharDia = document.getElementById("btnFecharDia");
     const btnParedes = document.getElementById("btnParedes3D");
     const btnVistaTopo = document.getElementById("btnVistaTopo");
     const btnRotina = document.getElementById("btnRotina3D");
@@ -1236,6 +1195,8 @@
     const listaMercadoriasEl = document.getElementById("listaMercadorias");
     const btnPagarTodos = document.getElementById("btnPagarTodos");
 
+    const hudDiaTurno = document.getElementById("hudDiaTurno");
+    const hudReputacao = document.getElementById("hudReputacao");
     const hudCaixa = document.getElementById("hudCaixa");
     const hudFaturamento = document.getElementById("hudFaturamento");
     const hudDespesas = document.getElementById("hudDespesas");
@@ -1248,6 +1209,8 @@
     const finFat = document.getElementById("finFat");
     const finDesp = document.getElementById("finDesp");
     const finFolha = document.getElementById("finFolha");
+    const finFixas = document.getElementById("finFixas");
+    const finLucro = document.getElementById("finLucro");
 
     const SALAS = {
       recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xf472b6 },
@@ -1261,33 +1224,76 @@
 
     const CORES_EQUIPE = [0xf472b6, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
     const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo", "Lia"];
+    const CARGOS_DISP = ["Perfumes", "Depósito", "Vitrine", "Recepção", "Lazer"];
     const ROTINA_CICLO = ["lab", "deposito", "vendas", "album", "recepcao", "lazer", "diretoria"];
+    const TURNOS = ["Manhã", "Tarde", "Noite"];
 
     const economiaPadrao = () => ({
-      caixa: 5000, faturamento: 0, despesas: 0, vendas: 0, clientes: 0,
+      caixa: 5000,
+      faturamento: 0,
+      despesas: 0,
+      vendas: 0,
+      clientes: 0,
+      clientesPerdidos: 0,
+      dia: 1,
+      turnoIdx: 0,
+      lojaAberta: true,
+      reputacao: 4.8,
+      custosFixosDia: 190, // aluguel + energia + internet rateados
+      aliquotaImposto: 0.06,
       mercadorias: [
         { id: "essencia", nome: "Essência Concentrada", tipo: "Insumo Químico", estoque: 24, precoCompra: 35, lote: 10 },
         { id: "frascos", nome: "Frascos de Vidro", tipo: "Embalagem", estoque: 20, precoCompra: 18, lote: 10 },
         { id: "embalagem", nome: "Caixas & Tampas Ouro", tipo: "Acabamento", estoque: 18, precoCompra: 12, lote: 10 },
-        { id: "fixador", nome: "Fixador Botânico", tipo: "Insumo Químico", estoque: 12, precoCompra: 28, lote: 5 }
+        { id: "fixador", nome: "Fixador Botânico", tipo: "Insumo Químico", estoque: 12, precoCompra: 28, lote: 6 }
       ],
       produtos: [
-        { id: "baunilha", nome: "Malu Vanilla Gold", estoque: 6, precoVenda: 149, custoBase: 83 },
-        { id: "rosa", nome: "Malu Rose Velvet", estoque: 4, precoVenda: 169, custoBase: 93 },
-        { id: "noite", nome: "Malu Noir Elixir", estoque: 2, precoVenda: 199, custoBase: 108 }
+        {
+          id: "baunilha",
+          nome: "Malu Vanilla Gold",
+          estoque: 6,
+          precoVenda: 149,
+          receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 }
+        },
+        {
+          id: "rosa",
+          nome: "Malu Rose Velvet",
+          estoque: 4,
+          precoVenda: 169,
+          receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 2 }
+        },
+        {
+          id: "noite",
+          nome: "Malu Noir Elixir",
+          estoque: 2,
+          precoVenda: 199,
+          receita: { essencia: 3, frascos: 1, embalagem: 1, fixador: 2 }
+        }
       ],
       extras: [
-        { id: "balanca", nome: "Balança de Precisão", desc: "Aumenta lotes do Lab", preco: 450, comprado: 0 },
-        { id: "vitrine_led", nome: "Vitrine LED Extra", desc: "Atrai mais clientes", preco: 680, comprado: 0 },
-        { id: "campanha", nome: "Campanha Digital", desc: "Impulso de vendas", preco: 320, comprado: 0 }
+        { id: "balanca", nome: "Balança de Precisão", desc: "+1 unidade por lote no Lab", preco: 450, comprado: 0 },
+        { id: "vitrine_led", nome: "Vitrine LED Extra", desc: "+1 cliente simultâneo e +reputação", preco: 680, comprado: 0 },
+        { id: "campanha", nome: "Campanha Digital", desc: "Atraí clientes e impulsiona vendas", preco: 320, comprado: 0 }
       ],
-      salarios: { Ana: 1200, Leo: 1050, Bia: 1150, Theo: 950 }
+      salarios: { Ana: 1200, Leo: 1050, Bia: 1150, Theo: 950 },
+      pagosNoDia: {}
     });
 
     function carregarEconomia() {
       try {
         const raw = JSON.parse(localStorage.getItem(ECON_KEY) || "null");
-        if (raw && typeof raw.caixa === "number") return { ...economiaPadrao(), ...raw, salarios: { ...economiaPadrao().salarios, ...(raw.salarios || {}) } };
+        const base = economiaPadrao();
+        if (raw && typeof raw.caixa === "number") {
+          return {
+            ...base,
+            ...raw,
+            mercadorias: Array.isArray(raw.mercadorias) && raw.mercadorias.length ? raw.mercadorias : base.mercadorias,
+            produtos: Array.isArray(raw.produtos) && raw.produtos.length ? raw.produtos.map((p, i) => ({ ...base.produtos[i], ...p, receita: p.receita || base.produtos[i]?.receita || { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 } })) : base.produtos,
+            extras: Array.isArray(raw.extras) && raw.extras.length ? raw.extras : base.extras,
+            salarios: { ...base.salarios, ...(raw.salarios || {}) },
+            pagosNoDia: raw.pagosNoDia || {}
+          };
+        }
       } catch (_) {}
       return economiaPadrao();
     }
@@ -1296,11 +1302,24 @@
     function salvarEconomia() { localStorage.setItem(ECON_KEY, JSON.stringify(econ)); }
     function fmtBRL(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
+    function custoUnitarioProduto(prod) {
+      const rec = prod.receita || {};
+      return econ.mercadorias.reduce((soma, m) => soma + Number(rec[m.id] || 0) * Number(m.precoCompra || 0), 0);
+    }
+
+    function resumoReceita(prod) {
+      const rec = prod.receita || {};
+      return econ.mercadorias
+        .filter((m) => Number(rec[m.id] || 0) > 0)
+        .map((m) => `${rec[m.id]}× ${m.nome.split(" ")[0]}`)
+        .join(" + ");
+    }
+
     let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, rafId = null, aberto3D = false;
     let scene, camera, renderer, controls, grupoArquitetura, luzEntradaPisca;
     const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], lampadasPisca = [];
-    const logs = ["♡ Malu Essence Lab decorada e pronta."];
-    let timerCliente = 15, uiThrottle = 0, lastFrame = 0, tempoPisca = 0;
+    const logs = ["♡ Malu Essence Lab em operação real."];
+    let timerCliente = 10, timerTurno = 45, uiThrottle = 0, lastFrame = 0, tempoPisca = 0;
 
     const geoCaixa = new THREE.BoxGeometry(0.72, 0.56, 0.72);
     const geoPerna = new THREE.CylinderGeometry(0.09, 0.09, 0.62, 8);
@@ -1314,8 +1333,8 @@
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
-      logs.unshift(`[${hora}] ${msg}`);
-      if (logs.length > 30) logs.pop();
+      logs.unshift(`[D${econ.dia} ${hora}] ${msg}`);
+      if (logs.length > 36) logs.pop();
       logEl.innerHTML = logs.map((l) => `<div>${l}</div>`).join("");
     }
 
@@ -1326,23 +1345,61 @@
     function atualizarCaixasDeposito3D() {
       if (!caixasDeposito.length) return;
       const total = totalDeposito();
-      caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 7)); });
+      caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 8)); });
+    }
+
+    function ajustarReputacao(delta) {
+      econ.reputacao = Math.max(1.0, Math.min(5.0, Number((econ.reputacao + delta).toFixed(2))));
     }
 
     function pagarFuncionario(nome) {
       const valor = Math.max(0, Number(econ.salarios[nome] ?? 1000));
-      if (econ.caixa < valor) { addLog(`Caixa insuficiente para pagar ${nome}.`); return false; }
-      econ.caixa -= valor; econ.despesas += valor;
+      if (econ.caixa < valor) {
+        ajustarReputacao(-0.15);
+        addLog(`Caixa insuficiente para pagar ${nome} (reputação caiu).`);
+        renderEconomiaUI(); renderStaffUI();
+        return false;
+      }
+      econ.caixa -= valor;
+      econ.despesas += valor;
+      econ.pagosNoDia[nome] = true;
+      ajustarReputacao(0.05);
       addLog(`Salário pago: ${nome} (-${fmtBRL(valor)}).`);
-      renderEconomiaUI(); renderStaffUI(); return true;
+      renderEconomiaUI(); renderStaffUI();
+      return true;
     }
 
     function pagarTodaEquipe() {
       if (!funcionarios.length) return;
-      const total = totalFolha();
-      if (econ.caixa < total) { addLog(`Caixa insuficiente para folha completa.`); return; }
-      econ.caixa -= total; econ.despesas += total;
-      addLog(`Folha paga (-${fmtBRL(total)}).`);
+      const pendentes = funcionarios.filter((f) => !econ.pagosNoDia[f.nome]);
+      if (!pendentes.length) { addLog("Toda a equipe já recebeu no dia de hoje."); return; }
+      const total = pendentes.reduce((s, f) => s + Number(econ.salarios[f.nome] ?? 1000), 0);
+      if (econ.caixa < total) {
+        ajustarReputacao(-0.2);
+        addLog(`Caixa insuficiente para folha pendente (${fmtBRL(total)}).`);
+        renderEconomiaUI(); renderStaffUI();
+        return;
+      }
+      econ.caixa -= total;
+      econ.despesas += total;
+      pendentes.forEach((f) => { econ.pagosNoDia[f.nome] = true; });
+      ajustarReputacao(0.08);
+      addLog(`Folha paga a ${pendentes.length} pessoa(s) (-${fmtBRL(total)}).`);
+      renderEconomiaUI(); renderStaffUI();
+    }
+
+    function demitirFuncionario(idx) {
+      const f = funcionarios[idx];
+      if (!f) return;
+      if (funcionarios.length <= 1) { addLog("Mantenha ao menos 1 pessoa na equipe."); return; }
+      const rescisao = Math.round((econ.salarios[f.nome] ?? 1000) * 0.35);
+      if (econ.caixa < rescisao) { addLog(`Sem caixa para rescisão (${fmtBRL(rescisao)}).`); return; }
+      econ.caixa -= rescisao;
+      econ.despesas += rescisao;
+      delete econ.pagosNoDia[f.nome];
+      scene.remove(f.grupo);
+      funcionarios.splice(idx, 1);
+      addLog(`${f.nome} desligado(a) • Rescisão: -${fmtBRL(rescisao)}.`);
       renderEconomiaUI(); renderStaffUI();
     }
 
@@ -1350,15 +1407,131 @@
       const ex = econ.extras[idx]; if (!ex) return;
       if (econ.caixa < ex.preco) { addLog(`Caixa insuficiente para ${ex.nome}.`); return; }
       econ.caixa -= ex.preco; econ.despesas += ex.preco; ex.comprado += 1;
-      if (ex.id === "campanha") venderProduto(null, true);
-      addLog(`Comprou ${ex.nome} (-${fmtBRL(ex.preco)}).`);
+      if (ex.id === "vitrine_led") ajustarReputacao(0.15);
+      if (ex.id === "campanha") {
+        ajustarReputacao(0.1);
+        addLog(`Campanha digital ativada! Clientes devem aumentar.`);
+        for (let i = 0; i < 2; i++) setTimeout(() => spawnCliente3D(), i * 600);
+      } else {
+        addLog(`Comprou ${ex.nome} (-${fmtBRL(ex.preco)}).`);
+      }
       renderEconomiaUI();
     }
 
+    function comprarMercadoria(idx, qtdExtra = null) {
+      const m = econ.mercadorias[idx]; if (!m) return false;
+      const qtd = Math.max(1, Number(qtdExtra || m.lote));
+      const custo = m.precoCompra * qtd;
+      if (econ.caixa < custo) { addLog(`Caixa insuficiente para ${qtd}x ${m.nome}.`); return false; }
+      econ.caixa -= custo; econ.despesas += custo; m.estoque += qtd;
+      addLog(`Comprou ${qtd}x ${m.nome} (-${fmtBRL(custo)}).`);
+      renderEconomiaUI(); return true;
+    }
+
+    function reabastecerEstoque() { econ.mercadorias.forEach((_, idx) => comprarMercadoria(idx)); }
+
+    function produzirPerfume(prodIdx = null) {
+      const idx = prodIdx !== null && econ.produtos[prodIdx] ? prodIdx : Math.floor(Math.random() * econ.produtos.length);
+      const prod = econ.produtos[idx];
+      const rec = prod.receita || { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 };
+      const faltando = econ.mercadorias.filter((m) => Number(m.estoque || 0) < Number(rec[m.id] || 0));
+      if (faltando.length) {
+        addLog(`Faltam insumos p/ ${prod.nome}: ${faltando.map((f) => f.nome.split(" ")[0]).join(", ")}.`);
+        return false;
+      }
+      econ.mercadorias.forEach((m) => { m.estoque -= Number(rec[m.id] || 0); });
+      const bonusBalanca = econ.extras.find((e) => e.id === "balanca")?.comprado || 0;
+      const qtdGerada = 1 + bonusBalanca;
+      prod.estoque += qtdGerada;
+      addLog(`Lab produziu +${qtdGerada} ${prod.nome} (CMV unit: ${fmtBRL(custoUnitarioProduto(prod))}).`);
+      renderEconomiaUI();
+      return true;
+    }
+
+    function venderProduto(idx = null, veioCliente = false) {
+      const disponiveis = econ.produtos.map((p, i) => ({ p, i })).filter((x) => x.p.estoque > 0);
+      if (!disponiveis.length) {
+        if (veioCliente) { econ.clientesPerdidos += 1; ajustarReputacao(-0.12); addLog("Cliente foi embora: vitrine sem estoque!"); }
+        else addLog("Vitrine zerada!");
+        renderEconomiaUI();
+        return false;
+      }
+      const escolhido = idx !== null && econ.produtos[idx]?.estoque > 0
+        ? { p: econ.produtos[idx], i: idx }
+        : disponiveis[Math.floor(Math.random() * disponiveis.length)];
+
+      const cmv = custoUnitarioProduto(escolhido.p);
+      const preco = escolhido.p.precoVenda;
+      // Sensibilidade a preço: se margem for abusiva (> 3.2x CMV), chance de desistir
+      if (veioCliente && cmv > 0 && preco > cmv * 3.2 && Math.random() < 0.45) {
+        econ.clientesPerdidos += 1;
+        ajustarReputacao(-0.08);
+        addLog(`Cliente achou ${escolhido.p.nome} caro (${fmtBRL(preco)}) e não levou.`);
+        renderEconomiaUI();
+        return false;
+      }
+
+      const imposto = Number((preco * econ.aliquotaImposto).toFixed(2));
+      escolhido.p.estoque -= 1;
+      econ.caixa += preco - imposto;
+      econ.faturamento += preco;
+      econ.despesas += imposto;
+      econ.vendas += 1;
+      if (veioCliente) { econ.clientes += 1; ajustarReputacao(0.03); }
+      addLog(`${veioCliente ? "Cliente comprou" : "Venda"}: ${escolhido.p.nome} (+${fmtBRL(preco)}, trib ${fmtBRL(imposto)}).`);
+      renderEconomiaUI();
+      return true;
+    }
+
+    function fecharDiaOperacional() {
+      const pendentes = funcionarios.filter((f) => !econ.pagosNoDia[f.nome]);
+      const folhaPendente = pendentes.reduce((s, f) => s + Number(econ.salarios[f.nome] ?? 1000), 0);
+      const fixas = econ.custosFixosDia;
+
+      econ.caixa -= fixas;
+      econ.despesas += fixas;
+
+      if (folhaPendente > 0) {
+        if (econ.caixa >= folhaPendente) {
+          econ.caixa -= folhaPendente;
+          econ.despesas += folhaPendente;
+          pendentes.forEach((f) => { econ.pagosNoDia[f.nome] = true; });
+          addLog(`Fechamento Dia ${econ.dia}: fixas -${fmtBRL(fixas)} e folha -${fmtBRL(folhaPendente)} quitadas.`);
+        } else {
+          ajustarReputacao(-0.35);
+          addLog(`Fechamento Dia ${econ.dia}: fixas -${fmtBRL(fixas)}, mas FALTOU caixa p/ folha (${fmtBRL(folhaPendente)})!`);
+        }
+      } else {
+        addLog(`Fechamento Dia ${econ.dia}: fixas -${fmtBRL(fixas)}. Folha já estava em dia.`);
+      }
+
+      econ.dia += 1;
+      econ.turnoIdx = 0;
+      econ.lojaAberta = true;
+      econ.pagosNoDia = {};
+      renderEconomiaUI();
+      renderStaffUI();
+    }
+
+    function avancarTurno() {
+      if (econ.turnoIdx < TURNOS.length - 1) {
+        econ.turnoIdx += 1;
+        addLog(`Turno alterado para ${TURNOS[econ.turnoIdx]} (Dia ${econ.dia}).`);
+        renderEconomiaUI();
+      } else {
+        fecharDiaOperacional();
+      }
+    }
+
     function renderEconomiaUI() {
-      const totDep = totalDeposito(), totVit = totalVitrine();
+      const totDep = totalDeposito(), totVit = totalVitrine(), folha = totalFolha();
+      const lucroEst = econ.faturamento - econ.despesas - folha;
+
+      hudDiaTurno.textContent = `Dia ${econ.dia} • ${TURNOS[econ.turnoIdx]} (${econ.lojaAberta ? "Aberta" : "Fechada"})`;
+      hudReputacao.textContent = `★ ${econ.reputacao.toFixed(1)} (${econ.clientesPerdidos} perdidos)`;
+
       hudCaixa.textContent = `Caixa: ${fmtBRL(econ.caixa)}`;
-      hudCaixa.className = econ.caixa >= 400 ? "caixa-ok" : "caixa-baixo";
+      hudCaixa.className = econ.caixa >= 500 ? "caixa-ok" : "caixa-baixo";
       hudFaturamento.textContent = `Fat: ${fmtBRL(econ.faturamento)}`;
       hudDespesas.textContent = `Desp: ${fmtBRL(econ.despesas)}`;
       hudVendas.textContent = `Vendas: ${econ.vendas}`;
@@ -1367,20 +1540,29 @@
       hudPerfumes.textContent = `Vitrine: ${totVit}`;
 
       finCaixa.textContent = fmtBRL(econ.caixa);
-      finCaixa.className = `fin-val ${econ.caixa >= 400 ? "verde" : "vermelho"}`;
+      finCaixa.className = `fin-val ${econ.caixa >= 500 ? "verde" : "vermelho"}`;
       finFat.textContent = fmtBRL(econ.faturamento);
       finDesp.textContent = fmtBRL(econ.despesas);
-      finFolha.textContent = fmtBRL(totalFolha());
+      finFolha.textContent = fmtBRL(folha);
+      finFixas.textContent = fmtBRL(econ.custosFixosDia);
+      finLucro.textContent = fmtBRL(lucroEst);
+      finLucro.className = `fin-val ${lucroEst >= 0 ? "verde" : "vermelho"}`;
 
-      listaProdutosEl.innerHTML = econ.produtos.map((p, idx) => `
-        <div class="item-linha">
-          <div class="item-topo"><span>${p.nome}</span><span>Estoque: ${p.estoque}</span></div>
-          <div class="item-controles">
-            <label>Venda R$ <input type="number" min="1" step="1" data-prod-preco="${idx}" value="${p.precoVenda}" /></label>
-            <button type="button" data-vender-idx="${idx}">Vender 1</button>
+      listaProdutosEl.innerHTML = econ.produtos.map((p, idx) => {
+        const cmv = custoUnitarioProduto(p);
+        const margem = p.precoVenda - cmv;
+        return `
+          <div class="item-linha">
+            <div class="item-topo"><span>${p.nome}</span><span>Vitrine: ${p.estoque}</span></div>
+            <div class="item-sub">Receita: ${resumoReceita(p)} • CMV: ${fmtBRL(cmv)} • Margem: <strong>${fmtBRL(margem)}</strong></div>
+            <div class="item-controles">
+              <label>Venda R$ <input type="number" min="1" step="1" data-prod-preco="${idx}" value="${p.precoVenda}" /></label>
+              <button type="button" data-produzir-idx="${idx}">Produzir</button>
+              <button type="button" data-vender-idx="${idx}">Vender 1</button>
+            </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       listaComprasMercadoriasEl.innerHTML = econ.mercadorias.map((m, idx) => `
         <div class="item-linha">
@@ -1402,8 +1584,10 @@
       `).join("");
 
       tabelaPrecosEl.innerHTML = econ.produtos.map((p) => {
-        const margem = p.precoVenda - (p.custoBase || 80);
-        return `<div class="item-linha"><div class="item-topo"><span>${p.nome}</span><span>${fmtBRL(p.precoVenda)}</span></div><div class="item-sub">Margem: <strong>${fmtBRL(margem)}</strong></div></div>`;
+        const cmv = custoUnitarioProduto(p);
+        const trib = p.precoVenda * econ.aliquotaImposto;
+        const margem = p.precoVenda - cmv - trib;
+        return `<div class="item-linha"><div class="item-topo"><span>${p.nome}</span><span>${fmtBRL(p.precoVenda)}</span></div><div class="item-sub">CMV ${fmtBRL(cmv)} • Imposto ${fmtBRL(trib)} • Líquido <strong>${fmtBRL(margem)}</strong></div></div>`;
       }).join("");
 
       listaMercadoriasEl.innerHTML = econ.mercadorias.map((m, idx) => `
@@ -1417,45 +1601,15 @@
       `).join("");
 
       listaProdutosEl.querySelectorAll("input[data-prod-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.produtos[Number(inp.dataset.prodPreco)].precoVenda = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
-      listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.mercadorias[Number(inp.dataset.mercPreco)].precoCompra = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
+      listaProdutosEl.querySelectorAll("button[data-produzir-idx]").forEach((btn) => btn.addEventListener("click", () => produzirPerfume(Number(btn.dataset.produzirIdx))));
       listaProdutosEl.querySelectorAll("button[data-vender-idx]").forEach((btn) => btn.addEventListener("click", () => venderProduto(Number(btn.dataset.venderIdx))));
+      listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.mercadorias[Number(inp.dataset.mercPreco)].precoCompra = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
       listaComprasMercadoriasEl.querySelectorAll("button[data-comprar-qtd-idx]").forEach((btn) => btn.addEventListener("click", () => { const idx = Number(btn.dataset.comprarQtdIdx); const qtd = Math.max(1, Number(listaComprasMercadoriasEl.querySelector(`input[data-qtd-merc="${idx}"]`)?.value) || 1); comprarMercadoria(idx, qtd); }));
       listaExtrasCompraEl.querySelectorAll("button[data-extra-idx]").forEach((btn) => btn.addEventListener("click", () => comprarExtra(Number(btn.dataset.extraIdx))));
       listaMercadoriasEl.querySelectorAll("button[data-comprar-idx]").forEach((btn) => btn.addEventListener("click", () => comprarMercadoria(Number(btn.dataset.comprarIdx))));
 
       atualizarCaixasDeposito3D();
       salvarEconomia();
-    }
-
-    function comprarMercadoria(idx, qtdExtra = null) {
-      const m = econ.mercadorias[idx]; if (!m) return false;
-      const qtd = Math.max(1, Number(qtdExtra || m.lote)), custo = m.precoCompra * qtd;
-      if (econ.caixa < custo) { addLog(`Caixa insuficiente para ${m.nome}.`); return false; }
-      econ.caixa -= custo; econ.despesas += custo; m.estoque += qtd;
-      addLog(`Comprou ${qtd}x ${m.nome} (-${fmtBRL(custo)}).`);
-      renderEconomiaUI(); return true;
-    }
-
-    function reabastecerEstoque() { econ.mercadorias.forEach((_, idx) => comprarMercadoria(idx)); }
-
-    function produzirPerfume() {
-      if (!econ.mercadorias.every((m) => m.estoque >= 1)) { addLog("Faltam insumos no depósito."); return false; }
-      const bonus = (econ.extras.find((e) => e.id === "balanca")?.comprado || 0) * 2;
-      econ.mercadorias.forEach((m) => { m.estoque -= 1; });
-      const prod = econ.produtos[Math.floor(Math.random() * econ.produtos.length)];
-      prod.estoque += 3 + bonus;
-      addLog(`Lab fabricou +${3 + bonus} ${prod.nome}.`);
-      renderEconomiaUI(); return true;
-    }
-
-    function venderProduto(idx = null, veioCliente = false) {
-      const disponiveis = econ.produtos.map((p, i) => ({ p, i })).filter((x) => x.p.estoque > 0);
-      if (!disponiveis.length) { addLog("Vitrine zerada!"); return false; }
-      const escolhido = idx !== null && econ.produtos[idx]?.estoque > 0 ? { p: econ.produtos[idx], i: idx } : disponiveis[Math.floor(Math.random() * disponiveis.length)];
-      escolhido.p.estoque -= 1; econ.caixa += escolhido.p.precoVenda; econ.faturamento += escolhido.p.precoVenda; econ.vendas += 1;
-      if (veioCliente) econ.clientes += 1;
-      addLog(`${veioCliente ? "Cliente comprou" : "Venda"}: ${escolhido.p.nome} (+${fmtBRL(escolhido.p.precoVenda)}).`);
-      renderEconomiaUI(); return true;
     }
 
     function criarPisoSala(x, z, w, d, corHex, corLed) {
@@ -1465,67 +1619,34 @@
       led.position.set(x, 0.02, z); scene.add(led);
     }
 
-    // === PAREDES FECHADAS POR COORDENADAS, PORTAS, VIDROS E PISCA-PISCA ===
     const matParedeExt = new THREE.MeshStandardMaterial({ color: 0x5c2c4a, roughness: 0.65, metalness: 0.05 });
     const matParedeInt = new THREE.MeshStandardMaterial({ color: 0x47283d, roughness: 0.68, metalness: 0.05 });
     const matMoldura = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.32, metalness: 0.32 });
-    const matVidro = new THREE.MeshPhysicalMaterial({
-      color: 0xdff4ff,
-      transparent: true,
-      opacity: 0.42,
-      roughness: 0.06,
-      metalness: 0.12,
-      reflectivity: 0.95,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-      depthWrite: false
-    });
+    const matVidro = new THREE.MeshPhysicalMaterial({ color: 0xdff4ff, transparent: true, opacity: 0.42, roughness: 0.06, metalness: 0.12, reflectivity: 0.95, clearcoat: 1.0, clearcoatRoughness: 0.05, depthWrite: false });
     const matReflexoVidro = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false });
     const matPorta = new THREE.MeshStandardMaterial({ color: 0x8b4a6b, roughness: 0.55, metalness: 0.1 });
     const matMacaneta = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.8 });
 
     function addParedeEntre(x1, z1, x2, z2, h = 2.05, interna = false, espessura = 0.26) {
-      const dx = x2 - x1;
-      const dz = z2 - z1;
-      const comp = Math.hypot(dx, dz);
-      const horizontal = Math.abs(dx) >= Math.abs(dz);
-      const w = horizontal ? comp + espessura : espessura;
-      const d = horizontal ? espessura : comp + espessura;
-
-      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), interna ? matParedeInt : matParedeExt);
-      m.position.set((x1 + x2) / 2, 0.16 + h / 2, (z1 + z2) / 2);
-      m.castShadow = true;
-      m.receiveShadow = true;
-      grupoArquitetura.add(m);
+      const dx = x2 - x1, dz = z2 - z1, comp = Math.hypot(dx, dz), horizontal = Math.abs(dx) >= Math.abs(dz);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(horizontal ? comp + espessura : espessura, h, horizontal ? espessura : comp + espessura), interna ? matParedeInt : matParedeExt);
+      m.position.set((x1 + x2) / 2, 0.16 + h / 2, (z1 + z2) / 2); m.castShadow = true; m.receiveShadow = true; grupoArquitetura.add(m);
     }
 
     function addPilar(x, z, h = 2.15, interna = false, tam = 0.32) {
       const m = new THREE.Mesh(new THREE.BoxGeometry(tam, h, tam), interna ? matParedeInt : matParedeExt);
-      m.position.set(x, 0.16 + h / 2, z);
-      m.castShadow = true;
-      m.receiveShadow = true;
-      grupoArquitetura.add(m);
+      m.position.set(x, 0.16 + h / 2, z); m.castShadow = true; m.receiveShadow = true; grupoArquitetura.add(m);
     }
 
     function addPortaEntre(x1, z1, x2, z2, largura = 1.24, altura = 1.84, hParede = 1.98, interna = true, aberta = true) {
-      const dx = x2 - x1;
-      const dz = z2 - z1;
-      const horizontal = Math.abs(dx) >= Math.abs(dz);
-      const esp = interna ? 0.24 : 0.26;
-
+      const dx = x2 - x1, dz = z2 - z1, horizontal = Math.abs(dx) >= Math.abs(dz), esp = interna ? 0.24 : 0.26;
       if (horizontal) {
-        const cx = (x1 + x2) / 2;
-        const z = z1;
-        const e1 = cx - largura / 2;
-        const e2 = cx + largura / 2;
+        const cx = (x1 + x2) / 2, z = z1, e1 = cx - largura / 2, e2 = cx + largura / 2;
         if (e1 - x1 > 0.05) addParedeEntre(x1, z, e1, z, hParede, interna, esp);
         if (x2 - e2 > 0.05) addParedeEntre(e2, z, x2, z, hParede, interna, esp);
         addVergaEPorta(cx, z, largura, altura, hParede, 0, aberta, interna);
       } else {
-        const cz = (z1 + z2) / 2;
-        const x = x1;
-        const e1 = cz - largura / 2;
-        const e2 = cz + largura / 2;
+        const cz = (z1 + z2) / 2, x = x1, e1 = cz - largura / 2, e2 = cz + largura / 2;
         if (e1 - z1 > 0.05) addParedeEntre(x, z1, x, e1, hParede, interna, esp);
         if (z2 - e2 > 0.05) addParedeEntre(x, e2, x, z2, hParede, interna, esp);
         addVergaEPorta(x, cz, largura, altura, hParede, Math.PI / 2, aberta, interna);
@@ -1534,169 +1655,66 @@
 
     function addVergaEPorta(x, z, largura, altura, hParede, rotY, aberta, interna) {
       const alturaVerga = Math.max(0.08, hParede - altura);
-      const verga = new THREE.Mesh(
-        new THREE.BoxGeometry(largura + 0.06, alturaVerga, interna ? 0.24 : 0.26),
-        interna ? matParedeInt : matParedeExt
-      );
-      verga.position.set(x, 0.16 + altura + alturaVerga / 2, z);
-      verga.rotation.y = rotY;
-      verga.castShadow = true;
-      verga.receiveShadow = true;
-      grupoArquitetura.add(verga);
-
+      const verga = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.06, alturaVerga, interna ? 0.24 : 0.26), interna ? matParedeInt : matParedeExt);
+      verga.position.set(x, 0.16 + altura + alturaVerga / 2, z); verga.rotation.y = rotY; verga.castShadow = true; verga.receiveShadow = true; grupoArquitetura.add(verga);
       const g = new THREE.Group();
-      const batenteE = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.28), matMoldura);
-      batenteE.position.set(-largura / 2, altura / 2, 0);
-      const batenteD = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.28), matMoldura);
-      batenteD.position.set(largura / 2, altura / 2, 0);
+      const batenteE = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.28), matMoldura); batenteE.position.set(-largura / 2, altura / 2, 0);
+      const batenteD = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.28), matMoldura); batenteD.position.set(largura / 2, altura / 2, 0);
       g.add(batenteE, batenteD);
-
-      const folhaPivot = new THREE.Group();
-      folhaPivot.position.set(-largura / 2 + 0.06, 0, 0);
-      const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.08), matPorta);
-      folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0);
-      folha.castShadow = true;
-      const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), matMacaneta);
-      macaneta.position.set(largura - 0.24, 0.92, 0.07);
-      folhaPivot.add(folha, macaneta);
-      folhaPivot.rotation.y = aberta ? 1.12 : 0;
-
-      g.add(folhaPivot);
-      g.position.set(x, 0.16, z);
-      g.rotation.y = rotY;
-      grupoArquitetura.add(g);
+      const folhaPivot = new THREE.Group(); folhaPivot.position.set(-largura / 2 + 0.06, 0, 0);
+      const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.08), matPorta); folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0); folha.castShadow = true;
+      const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), matMacaneta); macaneta.position.set(largura - 0.24, 0.92, 0.07);
+      folhaPivot.add(folha, macaneta); folhaPivot.rotation.y = aberta ? 1.12 : 0;
+      g.add(folhaPivot); g.position.set(x, 0.16, z); g.rotation.y = rotY; grupoArquitetura.add(g);
     }
 
     function addJanela(x, z, largura, altura, rotY = 0) {
       const g = new THREE.Group();
       const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura, altura, 0.07), matVidro);
-      const faixaReflexo = new THREE.Mesh(new THREE.PlaneGeometry(largura * 0.22, altura * 0.86), matReflexoVidro);
-      faixaReflexo.position.set(-largura * 0.2, 0, 0.042);
-      faixaReflexo.rotation.z = -0.18;
-      const faixaReflexo2 = new THREE.Mesh(new THREE.PlaneGeometry(largura * 0.08, altura * 0.82), matReflexoVidro);
-      faixaReflexo2.position.set(-largura * 0.05, 0, 0.042);
-      faixaReflexo2.rotation.z = -0.18;
+      const faixaReflexo = new THREE.Mesh(new THREE.PlaneGeometry(largura * 0.22, altura * 0.86), matReflexoVidro); faixaReflexo.position.set(-largura * 0.2, 0, 0.042); faixaReflexo.rotation.z = -0.18;
+      const faixaReflexo2 = new THREE.Mesh(new THREE.PlaneGeometry(largura * 0.08, altura * 0.82), matReflexoVidro); faixaReflexo2.position.set(-largura * 0.05, 0, 0.042); faixaReflexo2.rotation.z = -0.18;
       const topo = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.16, 0.1, 0.2), matMoldura); topo.position.y = altura / 2 + 0.03;
       const base = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.16, 0.11, 0.24), matMoldura); base.position.y = -altura / 2 - 0.03;
       const esq = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.18), matMoldura); esq.position.x = -largura / 2;
       const dir = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.18), matMoldura); dir.position.x = largura / 2;
       const barra = new THREE.Mesh(new THREE.BoxGeometry(0.05, altura, 0.09), matMoldura);
-      g.add(vidro, faixaReflexo, faixaReflexo2, topo, base, esq, dir, barra);
-      g.position.set(x, 0.16 + 1.15, z);
-      g.rotation.y = rotY;
-      grupoArquitetura.add(g);
+      g.add(vidro, faixaReflexo, faixaReflexo2, topo, base, esq, dir, barra); g.position.set(x, 0.16 + 1.15, z); g.rotation.y = rotY; grupoArquitetura.add(g);
     }
 
     function criarPiscaPiscaEntrada() {
-      const g = new THREE.Group();
-      const xPortal = 9.84;
-      const zMin = -0.18;
-      const zMax = 2.18;
-      const yTopo = 2.26;
-      const yBase = 0.28;
-
+      const g = new THREE.Group(), xPortal = 9.84, zMin = -0.18, zMax = 2.18, yTopo = 2.26, yBase = 0.28;
       const fioMat = new THREE.MeshBasicMaterial({ color: 0x2a1b28 });
-      const fioTopo = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, zMax - zMin, 6), fioMat);
-      fioTopo.rotation.x = Math.PI / 2;
-      fioTopo.position.set(xPortal, yTopo, (zMin + zMax) / 2);
-      g.add(fioTopo);
-
-      const fioEsq = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, yTopo - yBase, 6), fioMat);
-      fioEsq.position.set(xPortal, (yTopo + yBase) / 2, zMin);
-      const fioDir = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, yTopo - yBase, 6), fioMat);
-      fioDir.position.set(xPortal, (yTopo + yBase) / 2, zMax);
-      g.add(fioEsq, fioDir);
-
-      const coresLuz = [0xff7eb6, 0xffe066, 0xffb3c6, 0x72efdd, 0xfbbf24];
-      const geoBulbo = new THREE.SphereGeometry(0.095, 10, 10);
-      const pontos = [];
-
+      const fioTopo = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, zMax - zMin, 6), fioMat); fioTopo.rotation.x = Math.PI / 2; fioTopo.position.set(xPortal, yTopo, (zMin + zMax) / 2); g.add(fioTopo);
+      const fioEsq = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, yTopo - yBase, 6), fioMat); fioEsq.position.set(xPortal, (yTopo + yBase) / 2, zMin);
+      const fioDir = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, yTopo - yBase, 6), fioMat); fioDir.position.set(xPortal, (yTopo + yBase) / 2, zMax); g.add(fioEsq, fioDir);
+      const coresLuz = [0xff7eb6, 0xffe066, 0xffb3c6, 0x72efdd, 0xfbbf24], geoBulbo = new THREE.SphereGeometry(0.095, 10, 10), pontos = [];
       for (let i = 0; i <= 9; i++) pontos.push([xPortal, yTopo - Math.sin((i / 9) * Math.PI) * 0.12, zMin + (i / 9) * (zMax - zMin)]);
       for (let i = 1; i <= 6; i++) pontos.push([xPortal, yTopo - (i / 6) * (yTopo - yBase), zMin]);
       for (let i = 1; i <= 6; i++) pontos.push([xPortal, yTopo - (i / 6) * (yTopo - yBase), zMax]);
-
-      pontos.forEach(([px, py, pz], idx) => {
-        const cor = coresLuz[idx % coresLuz.length];
-        const mat = new THREE.MeshBasicMaterial({ color: cor });
-        const bulbo = new THREE.Mesh(geoBulbo, mat);
-        bulbo.position.set(px + 0.04, py, pz);
-        g.add(bulbo);
-        lampadasPisca.push({ mesh: bulbo, mat, cor, fase: idx * 0.65 });
-      });
-
-      luzEntradaPisca = new THREE.PointLight(0xff9ec7, 2.4, 7.5);
-      luzEntradaPisca.position.set(10.55, 1.9, 1.0);
-      g.add(luzEntradaPisca);
-
-      grupoArquitetura.add(g);
+      pontos.forEach(([px, py, pz], idx) => { const cor = coresLuz[idx % coresLuz.length]; const mat = new THREE.MeshBasicMaterial({ color: cor }); const bulbo = new THREE.Mesh(geoBulbo, mat); bulbo.position.set(px + 0.04, py, pz); g.add(bulbo); lampadasPisca.push({ mesh: bulbo, mat, cor, fase: idx * 0.65 }); });
+      luzEntradaPisca = new THREE.PointLight(0xff9ec7, 2.4, 7.5); luzEntradaPisca.position.set(10.55, 1.9, 1.0); g.add(luzEntradaPisca); grupoArquitetura.add(g);
     }
 
     function criarArquiteturaCompleta() {
       grupoArquitetura = new THREE.Group();
-      const hExt = 2.15;
-      const hInt = 1.96;
-
-      const xMin = -9.45;
-      const xMax = 9.65;
-      const zMin = -7.35;
-      const zMax = 7.55;
-
-      // Perímetro externo fechado (sem vãos acidentais)
-      addParedeEntre(xMin, zMin, xMax, zMin, hExt, false);
-      addParedeEntre(xMin, zMax, xMax, zMax, hExt, false);
-      addParedeEntre(xMin, zMin, xMin, zMax, hExt, false);
-      addParedeEntre(xMax, zMin, xMax, -0.18, hExt, false);
-      addParedeEntre(xMax, 2.18, xMax, zMax, hExt, false);
-      addVergaEPorta(xMax, 1.0, 2.36, 1.92, hExt, Math.PI / 2, true, false);
-
-      // Pilares de amarração nos cantos externos
-      addPilar(xMin, zMin, hExt, false, 0.36);
-      addPilar(xMax, zMin, hExt, false, 0.36);
-      addPilar(xMin, zMax, hExt, false, 0.36);
-      addPilar(xMax, zMax, hExt, false, 0.36);
-
-      // Divisória horizontal superior (separa Lab / Álbum / Vitrine da área inferior)
-      addPortaEntre(xMin, -1.55, -3.1, -1.55, 1.24, 1.84, hInt, true, true);
-      addPortaEntre(-3.1, -1.55, 2.3, -1.55, 1.24, 1.84, hInt, true, true);
-      addParedeEntre(2.3, -1.55, 5.4, -1.55, hInt, true);
-
-      // Divisórias verticais superiores (Lab | Álbum | Vitrine)
-      addParedeEntre(-3.1, zMin, -3.1, -1.55, hInt, true);
-      addParedeEntre(2.3, zMin, 2.3, -1.55, hInt, true);
-      addPilar(-3.1, -1.55, hInt, true, 0.32);
-      addPilar(2.3, -1.55, hInt, true, 0.32);
-
-      // Divisórias inferiores (Diretoria | Lazer | Recepção / Depósito)
+      const hExt = 2.15, hInt = 1.96, xMin = -9.45, xMax = 9.65, zMin = -7.35, zMax = 7.55;
+      addParedeEntre(xMin, zMin, xMax, zMin, hExt, false); addParedeEntre(xMin, zMax, xMax, zMax, hExt, false);
+      addParedeEntre(xMin, zMin, xMin, zMax, hExt, false); addParedeEntre(xMax, zMin, xMax, -0.18, hExt, false);
+      addParedeEntre(xMax, 2.18, xMax, zMax, hExt, false); addVergaEPorta(xMax, 1.0, 2.36, 1.92, hExt, Math.PI / 2, true, false);
+      addPilar(xMin, zMin, hExt, false, 0.36); addPilar(xMax, zMin, hExt, false, 0.36); addPilar(xMin, zMax, hExt, false, 0.36); addPilar(xMax, zMax, hExt, false, 0.36);
+      addPortaEntre(xMin, -1.55, -3.1, -1.55, 1.24, 1.84, hInt, true, true); addPortaEntre(-3.1, -1.55, 2.3, -1.55, 1.24, 1.84, hInt, true, true); addParedeEntre(2.3, -1.55, 5.4, -1.55, hInt, true);
+      addParedeEntre(-3.1, zMin, -3.1, -1.55, hInt, true); addParedeEntre(2.3, zMin, 2.3, -1.55, hInt, true);
+      addPilar(-3.1, -1.55, hInt, true, 0.32); addPilar(2.3, -1.55, hInt, true, 0.32);
       addPortaEntre(-1.6, -1.55, -1.6, zMax, 1.26, 1.84, hInt, true, true);
-      addPortaEntre(4.1, -1.55, 4.1, 3.8, 1.26, 1.84, hInt, true, true);
-      addParedeEntre(4.1, 3.8, 4.1, zMax, hInt, true);
+      addPortaEntre(4.1, -1.55, 4.1, 3.8, 1.26, 1.84, hInt, true, true); addParedeEntre(4.1, 3.8, 4.1, zMax, hInt, true);
       addPortaEntre(4.1, 3.8, xMax, 3.8, 1.24, 1.84, hInt, true, true);
-
-      addPilar(-1.6, -1.55, hInt, true, 0.32);
-      addPilar(4.1, -1.55, hInt, true, 0.32);
-      addPilar(4.1, 3.8, hInt, true, 0.32);
-
-      // Janelas nas fachadas externas
-      addJanela(-6.2, zMin, 3.2, 0.95, 0);
-      addJanela(-0.5, zMin, 2.8, 0.95, 0);
-      addJanela(5.4, zMin, 3.2, 0.95, 0);
-
-      addJanela(xMin, -4.4, 2.8, 0.95, Math.PI / 2);
-      addJanela(xMin, 3.6, 2.6, 0.95, Math.PI / 2);
-
-      addJanela(-5.6, zMax, 3.2, 0.95, 0);
-      addJanela(1.2, zMax, 2.6, 0.95, 0);
-      addJanela(6.8, zMax, 2.8, 0.95, 0);
-
-      addJanela(xMax, -4.4, 2.8, 0.95, Math.PI / 2);
-      addJanela(xMax, 5.6, 2.2, 0.95, Math.PI / 2);
-
-      // Janelas internas alinhadas às divisórias
-      addJanela(-3.1, -4.4, 1.8, 0.85, Math.PI / 2);
-      addJanela(2.3, -4.4, 1.8, 0.85, Math.PI / 2);
-
-      criarPiscaPiscaEntrada();
-      scene.add(grupoArquitetura);
+      addPilar(-1.6, -1.55, hInt, true, 0.32); addPilar(4.1, -1.55, hInt, true, 0.32); addPilar(4.1, 3.8, hInt, true, 0.32);
+      addJanela(-6.2, zMin, 3.2, 0.95, 0); addJanela(-0.5, zMin, 2.8, 0.95, 0); addJanela(5.4, zMin, 3.2, 0.95, 0);
+      addJanela(xMin, -4.4, 2.8, 0.95, Math.PI / 2); addJanela(xMin, 3.6, 2.6, 0.95, Math.PI / 2);
+      addJanela(-5.6, zMax, 3.2, 0.95, 0); addJanela(1.2, zMax, 2.6, 0.95, 0); addJanela(6.8, zMax, 2.8, 0.95, 0);
+      addJanela(xMax, -4.4, 2.8, 0.95, Math.PI / 2); addJanela(xMax, 5.6, 2.2, 0.95, Math.PI / 2);
+      addJanela(-3.1, -4.4, 1.8, 0.85, Math.PI / 2); addJanela(2.3, -4.4, 1.8, 0.85, Math.PI / 2);
+      criarPiscaPiscaEntrada(); scene.add(grupoArquitetura);
     }
 
     function criarTapete(x, z, w, d, corHex) {
@@ -1706,22 +1724,17 @@
 
     function criarPlanta(x, z, corFolha = 0x22c55e) {
       const g = new THREE.Group();
-      const vaso = new THREE.Mesh(geoVaso, new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.5 }));
-      vaso.position.y = 0.21; vaso.castShadow = true; g.add(vaso);
-      const copa = new THREE.Mesh(geoCopa, new THREE.MeshStandardMaterial({ color: corFolha, roughness: 0.78 }));
-      copa.position.y = 0.68; copa.castShadow = true; g.add(copa);
+      const vaso = new THREE.Mesh(geoVaso, new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.5 })); vaso.position.y = 0.21; vaso.castShadow = true; g.add(vaso);
+      const copa = new THREE.Mesh(geoCopa, new THREE.MeshStandardMaterial({ color: corFolha, roughness: 0.78 })); copa.position.y = 0.68; copa.castShadow = true; g.add(copa);
       g.position.set(x, 0, z); scene.add(g);
     }
 
     function criarFrascosEmLinha(x, y, z, qtd, espaco, cores) {
       const matOuro = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 });
       for (let i = 0; i < qtd; i++) {
-        const cor = cores[i % cores.length];
-        const f = new THREE.Mesh(geoFrasco, new THREE.MeshStandardMaterial({ color: cor, roughness: 0.2, metalness: 0.15 }));
-        const ox = (i - (qtd - 1) / 2) * espaco;
-        f.position.set(x + ox, y + 0.17, z);
-        const tampa = new THREE.Mesh(geoTampaOuro, matOuro);
-        tampa.position.set(x + ox, y + 0.39, z);
+        const f = new THREE.Mesh(geoFrasco, new THREE.MeshStandardMaterial({ color: cores[i % cores.length], roughness: 0.2, metalness: 0.15 }));
+        const ox = (i - (qtd - 1) / 2) * espaco; f.position.set(x + ox, y + 0.17, z);
+        const tampa = new THREE.Mesh(geoTampaOuro, matOuro); tampa.position.set(x + ox, y + 0.39, z);
         scene.add(f, tampa);
       }
     }
@@ -1739,27 +1752,20 @@
 
     function criarEstacaoTrabalhoLeve(x, z, corMesa, corCadeira) {
       const g = new THREE.Group();
-      const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.1), new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.42, metalness: 0.14 }));
-      tampo.position.y = 0.94; tampo.castShadow = true; g.add(tampo);
+      const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.1), new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.42, metalness: 0.14 })); tampo.position.y = 0.94; tampo.castShadow = true; g.add(tampo);
       [-0.82, 0.82].forEach((ox) => {
-        const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.48, 0.07), new THREE.MeshStandardMaterial({ color: 0x171521, roughness: 0.3 }));
-        monitor.position.set(ox, 1.48, -0.25); g.add(monitor);
-        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.38), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-        tela.position.set(ox, 1.48, -0.21); g.add(tela);
-        const assento = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.56), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.65 }));
-        assento.position.set(ox, 0.55, 0.85); g.add(assento);
+        const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.48, 0.07), new THREE.MeshStandardMaterial({ color: 0x171521, roughness: 0.3 })); monitor.position.set(ox, 1.48, -0.25); g.add(monitor);
+        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.38), new THREE.MeshBasicMaterial({ color: 0x38bdf8 })); tela.position.set(ox, 1.48, -0.21); g.add(tela);
+        const assento = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.56), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.65 })); assento.position.set(ox, 0.55, 0.85); g.add(assento);
       });
       g.position.set(x, 0, z); scene.add(g);
     }
 
     function criarVitrineLeve(x, z, largura = 3.4) {
       const g = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.58, 0.9), new THREE.MeshStandardMaterial({ color: 0x392337, roughness: 0.35 }));
-      base.position.y = 0.38; base.castShadow = true; g.add(base);
-      const prateleira = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.3, 0.06, 0.56), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.3 }));
-      prateleira.position.y = 0.96; g.add(prateleira);
-      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.28, roughness: 0.12 }));
-      vidro.position.y = 1.12; g.add(vidro);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.58, 0.9), new THREE.MeshStandardMaterial({ color: 0x392337, roughness: 0.35 })); base.position.y = 0.38; base.castShadow = true; g.add(base);
+      const prateleira = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.3, 0.06, 0.56), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.3 })); prateleira.position.y = 0.96; g.add(prateleira);
+      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.28, roughness: 0.12 })); vidro.position.y = 1.12; g.add(vidro);
       g.position.set(x, 0, z); scene.add(g);
       criarFrascosEmLinha(x, 0.67, z, 5, 0.56, [0xfbbf24, 0xf472b6, 0xc084fc, 0xfb7185, 0x38bdf8]);
     }
@@ -1770,18 +1776,13 @@
       const roupa = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.65 });
       const calca = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.78 });
       const pernaE = new THREE.Group(), pernaD = new THREE.Group(), bracoE = new THREE.Group(), bracoD = new THREE.Group();
-
       const pMeshE = new THREE.Mesh(geoPerna, calca); pMeshE.position.y = -0.31; pMeshE.castShadow = true; pernaE.add(pMeshE);
       const pMeshD = new THREE.Mesh(geoPerna, calca); pMeshD.position.y = -0.31; pMeshD.castShadow = true; pernaD.add(pMeshD);
-      pernaE.position.set(-0.16, 0.72, 0); pernaD.position.set(0.16, 0.72, 0);
-      grupo.add(pernaE, pernaD);
-
+      pernaE.position.set(-0.16, 0.72, 0); pernaD.position.set(0.16, 0.72, 0); grupo.add(pernaE, pernaD);
       const tronco = new THREE.Mesh(geoTronco, roupa); tronco.position.y = 1.08; tronco.castShadow = true; grupo.add(tronco);
       const bMeshE = new THREE.Mesh(geoBraco, pele); bMeshE.position.y = -0.24; bracoE.add(bMeshE);
       const bMeshD = new THREE.Mesh(geoBraco, pele); bMeshD.position.y = -0.24; bracoD.add(bMeshD);
-      bracoE.position.set(-0.34, 1.34, 0); bracoD.position.set(0.34, 1.34, 0);
-      grupo.add(bracoE, bracoD);
-
+      bracoE.position.set(-0.34, 1.34, 0); bracoD.position.set(0.34, 1.34, 0); grupo.add(bracoE, bracoD);
       const cabeca = new THREE.Mesh(geoCabeca, pele); cabeca.position.y = 1.66; cabeca.castShadow = true; grupo.add(cabeca);
       if (ehCliente) grupo.scale.setScalar(0.95);
       scene.add(grupo);
@@ -1789,14 +1790,17 @@
     }
 
     function spawnCliente3D() {
-      const maxClientes = 2 + (econ.extras.find((e) => e.id === "vitrine_led")?.comprado || 0);
-      if (clientes3D.length >= Math.min(3, maxClientes)) return;
+      if (!econ.lojaAberta) return;
+      const ledBonus = econ.extras.find((e) => e.id === "vitrine_led")?.comprado || 0;
+      const maxClientes = Math.min(4, 2 + ledBonus);
+      if (clientes3D.length >= maxClientes) return;
+
       const cli = criarPersonagemLeve("Cliente", "Comprador", 0xfde047, 0x1e293b, new THREE.Vector3(11.6, 0, 1.0), 0, true);
-      cli.alvo = SALAS.recepcao.pos.clone().add(new THREE.Vector3(-0.9, 0, (Math.random() - 0.5) * 1.1));
-      cli.duracao = 2.4;
+      cli.alvo = SALAS.vendas.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.6, 0, 1.1));
+      cli.duracao = 2.6;
       cli.acaoAoConcluir = () => {
         venderProduto(null, true);
-        cli.alvo = new THREE.Vector3(13.6, 0, 1.0);
+        cli.alvo = new THREE.Vector3(13.8, 0, 1.0);
         setTimeout(() => { scene.remove(cli.grupo); const idx = clientes3D.indexOf(cli); if (idx >= 0) clientes3D.splice(idx, 1); }, 1400);
       };
       clientes3D.push(cli);
@@ -1811,14 +1815,10 @@
       camera.position.set(3.8, 15.2, 22.0);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-      renderer.setSize(w, h);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.BasicShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.24;
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      wrap.appendChild(renderer.domElement);
+      renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.24;
+      renderer.outputColorSpace = THREE.SRGBColorSpace; wrap.appendChild(renderer.domElement);
 
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44;
@@ -1826,8 +1826,7 @@
 
       scene.add(new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.25));
       const luzSol = new THREE.DirectionalLight(0xfff2e8, 1.85);
-      luzSol.position.set(14, 24, 15); luzSol.castShadow = true;
-      luzSol.shadow.mapSize.set(1024, 1024);
+      luzSol.position.set(14, 24, 15); luzSol.castShadow = true; luzSol.shadow.mapSize.set(1024, 1024);
       const d = 18; luzSol.shadow.camera.left = -d; luzSol.shadow.camera.right = d; luzSol.shadow.camera.top = d; luzSol.shadow.camera.bottom = -d;
       scene.add(luzSol);
 
@@ -1839,7 +1838,6 @@
 
       criarArquiteturaCompleta();
 
-      // Salas
       criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xc9d9e6, 0x38bdf8);
       criarPisoSala(-0.5, -4.4, 5.2, 5.6, 0xeedce6, 0xfb7185);
       criarPisoSala(5.4, -4.4, 6.0, 5.6, 0xe8d9eb, 0xc084fc);
@@ -1848,19 +1846,12 @@
       criarPisoSala(7.4, 1.0, 4.0, 6.8, 0xeedce6, 0xf472b6);
       criarPisoSala(6.8, 5.6, 5.2, 3.4, 0x7d6c60, 0xf59e0b);
 
-      // Tapetes decorativos
-      criarTapete(-6.2, -3.5, 4.2, 2.2, 0x7dd3fc);
-      criarTapete(-0.5, -3.7, 3.8, 2.2, 0xf9a8d4);
-      criarTapete(5.4, -3.6, 4.4, 2.2, 0xd8b4fe);
-      criarTapete(-5.6, 3.6, 4.6, 3.0, 0xb45309);
-      criarTapete(1.2, 3.7, 3.6, 2.8, 0x6ee7b7);
-      criarTapete(7.4, 1.0, 2.4, 4.2, 0xf472b6);
+      criarTapete(-6.2, -3.5, 4.2, 2.2, 0x7dd3fc); criarTapete(-0.5, -3.7, 3.8, 2.2, 0xf9a8d4);
+      criarTapete(5.4, -3.6, 4.4, 2.2, 0xd8b4fe); criarTapete(-5.6, 3.6, 4.6, 3.0, 0xb45309);
+      criarTapete(1.2, 3.7, 3.6, 2.8, 0x6ee7b7); criarTapete(7.4, 1.0, 2.4, 4.2, 0xf472b6);
 
-      // Estações e vitrines
-      criarEstacaoTrabalhoLeve(-6.2, -5.4, 0x1e293b, 0x0284c7);
-      criarEstacaoTrabalhoLeve(-0.5, -5.4, 0x3b1d2e, 0xdb2777);
-      criarEstacaoTrabalhoLeve(5.4, -5.4, 0x2e1e42, 0x9333ea);
-      criarEstacaoTrabalhoLeve(-5.6, 2.2, 0x3f2a1d, 0xb45309);
+      criarEstacaoTrabalhoLeve(-6.2, -5.4, 0x1e293b, 0x0284c7); criarEstacaoTrabalhoLeve(-0.5, -5.4, 0x3b1d2e, 0xdb2777);
+      criarEstacaoTrabalhoLeve(5.4, -5.4, 0x2e1e42, 0x9333ea); criarEstacaoTrabalhoLeve(-5.6, 2.2, 0x3f2a1d, 0xb45309);
 
       const alambique = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.58, 1.15, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.75, roughness: 0.25 }));
       alambique.position.set(-8.4, 0.72, -5.6); alambique.castShadow = true; scene.add(alambique);
@@ -1871,22 +1862,17 @@
       const trofeu = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 }));
       trofeu.position.set(-5.6, 2.2, 5.8); scene.add(trofeu);
 
-      criarVitrineLeve(5.4, -2.55, 3.6);
-      criarVitrineLeve(-0.5, -2.55, 3.1);
+      criarVitrineLeve(5.4, -2.55, 3.6); criarVitrineLeve(-0.5, -2.55, 3.1);
 
       const matEstante = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.5 });
       [4.5, 6.7, 8.9].forEach((x) => {
-        const posteE = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 1.1), matEstante);
-        posteE.position.set(x - 0.55, 1.15, 6.8);
-        const posteD = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 1.1), matEstante);
-        posteD.position.set(x + 0.55, 1.15, 6.8);
+        const posteE = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 1.1), matEstante); posteE.position.set(x - 0.55, 1.15, 6.8);
+        const posteD = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 1.1), matEstante); posteD.position.set(x + 0.55, 1.15, 6.8);
         scene.add(posteE, posteD);
       });
       const matCaixa = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.72 });
       for (let i = 0; i < 8; i++) {
-        const cx = new THREE.Mesh(geoCaixa, matCaixa);
-        cx.position.set(4.5 + (i % 4) * 1.12, 0.45 + Math.floor(i / 4) * 0.58, 6.2);
-        cx.castShadow = true; scene.add(cx); caixasDeposito.push(cx);
+        const cx = new THREE.Mesh(geoCaixa, matCaixa); cx.position.set(4.5 + (i % 4) * 1.12, 0.45 + Math.floor(i / 4) * 0.58, 6.2); cx.castShadow = true; scene.add(cx); caixasDeposito.push(cx);
       }
 
       const matSofa = new THREE.MeshStandardMaterial({ color: 0xb94f83, roughness: 0.78 });
@@ -1898,25 +1884,15 @@
       const arcade = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.65, 0.72), new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.4 })); arcade.position.set(-0.7, 0.98, 5.2); arcade.castShadow = true;
       scene.add(sofa, sofaL, mesaCentro, tv, telaTv, arcade);
 
-      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.1, 3.35), new THREE.MeshStandardMaterial({ color: 0x39243a, roughness: 0.35 }));
-      balcao.position.set(7.4, 0.68, 1.0); balcao.castShadow = true; scene.add(balcao);
-      const poltrona = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.56, 0.95), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.7 }));
-      poltrona.position.set(8.6, 0.44, -1.6); poltrona.castShadow = true; scene.add(poltrona);
+      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.1, 3.35), new THREE.MeshStandardMaterial({ color: 0x39243a, roughness: 0.35 })); balcao.position.set(7.4, 0.68, 1.0); balcao.castShadow = true; scene.add(balcao);
+      const poltrona = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.56, 0.95), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.7 })); poltrona.position.set(8.6, 0.44, -1.6); poltrona.castShadow = true; scene.add(poltrona);
 
-      criarPlanta(-8.6, -6.5, 0x22c55e);
-      criarPlanta(8.1, -6.5, 0x10b981);
-      criarPlanta(8.8, 3.9, 0x34d399);
-      criarPlanta(-8.6, 5.7, 0x16a34a);
-      criarPlanta(-10.8, -8.6, 0x4ade80);
-      criarPlanta(12.0, -8.6, 0x4ade80);
-      criarPlanta(12.0, 8.8, 0x4ade80);
+      criarPlanta(-8.6, -6.5, 0x22c55e); criarPlanta(8.1, -6.5, 0x10b981); criarPlanta(8.8, 3.9, 0x34d399); criarPlanta(-8.6, 5.7, 0x16a34a);
+      criarPlanta(-10.8, -8.6, 0x4ade80); criarPlanta(12.0, -8.6, 0x4ade80); criarPlanta(12.0, 8.8, 0x4ade80);
 
-      criarPlacaFlutuante("Lab", -6.2, 2.75, -4.4, SALAS.lab.cor);
-      criarPlacaFlutuante("Álbum", -0.5, 2.75, -4.4, SALAS.album.cor);
-      criarPlacaFlutuante("Vitrine", 5.4, 2.75, -4.4, SALAS.vendas.cor);
-      criarPlacaFlutuante("Diretoria", -5.6, 2.85, 3.6, SALAS.diretoria.cor);
-      criarPlacaFlutuante("Lazer", 1.2, 2.75, 3.6, SALAS.lazer.cor);
-      criarPlacaFlutuante("Recepção", 7.4, 2.75, 1.0, SALAS.recepcao.cor);
+      criarPlacaFlutuante("Lab", -6.2, 2.75, -4.4, SALAS.lab.cor); criarPlacaFlutuante("Álbum", -0.5, 2.75, -4.4, SALAS.album.cor);
+      criarPlacaFlutuante("Vitrine", 5.4, 2.75, -4.4, SALAS.vendas.cor); criarPlacaFlutuante("Diretoria", -5.6, 2.85, 3.6, SALAS.diretoria.cor);
+      criarPlacaFlutuante("Lazer", 1.2, 2.75, 3.6, SALAS.lazer.cor); criarPlacaFlutuante("Recepção", 7.4, 2.75, 1.0, SALAS.recepcao.cor);
       criarPlacaFlutuante("Depósito", 6.8, 2.75, 5.8, SALAS.deposito.cor);
 
       funcionarios.push(
@@ -1933,14 +1909,16 @@
     function renderStaffUI() {
       staffEl.innerHTML = funcionarios.map((f, idx) => {
         const sal = Number(econ.salarios[f.nome] ?? 1000);
+        const pago = Boolean(econ.pagosNoDia[f.nome]);
         return `
-          <div class="staff-card">
+          <div class="staff-card ${pago ? "" : "pendente"}">
             <div class="staff-topo"><span>${f.nome}</span><span>${f.cargo}</span></div>
-            <div class="staff-sub"><span>${f.prioridadeDono ? "👑 Ordem" : "🔄 Rotina"}</span><span>${Math.round(f.progresso * 100)}%</span></div>
+            <div class="staff-sub"><span>${pago ? "✅ Pago" : "⏳ Pendente"}</span><span>${Math.round(f.progresso * 100)}%</span></div>
             <div class="staff-tarefa">${f.tarefa}</div>
             <div class="item-controles" style="margin-top:5px">
-              <label>R$ <input type="number" min="100" step="50" data-sal-idx="${idx}" value="${sal}" style="width:58px" /></label>
-              <button type="button" data-pagar-idx="${idx}">Pagar</button>
+              <label>R$ <input type="number" min="100" step="50" data-sal-idx="${idx}" value="${sal}" style="width:54px" /></label>
+              <button type="button" data-pagar-idx="${idx}">${pago ? "OK" : "Pagar"}</button>
+              <button type="button" class="perigo" data-demitir-idx="${idx}" title="Desligar">✕</button>
             </div>
             <div class="staff-barra"><div style="width:${Math.round(f.progresso * 100)}%"></div></div>
           </div>
@@ -1948,17 +1926,22 @@
       }).join("");
       staffEl.querySelectorAll("input[data-sal-idx]").forEach((inp) => inp.addEventListener("change", () => { const f = funcionarios[Number(inp.dataset.salIdx)]; if (f) { econ.salarios[f.nome] = Math.max(100, Number(inp.value) || 100); salvarEconomia(); renderEconomiaUI(); } }));
       staffEl.querySelectorAll("button[data-pagar-idx]").forEach((btn) => btn.addEventListener("click", () => { const f = funcionarios[Number(btn.dataset.pagarIdx)]; if (f) pagarFuncionario(f.nome); }));
+      staffEl.querySelectorAll("button[data-demitir-idx]").forEach((btn) => btn.addEventListener("click", () => demitirFuncionario(Number(btn.dataset.demitirIdx))));
     }
 
     function interpretarComandoDono(texto) {
       const t = texto.toLowerCase();
+      if (t.includes("fechar dia") || t.includes("encerrar dia")) return { sala: "diretoria", label: "Fechando Dia", acao: () => fecharDiaOperacional() };
       if (t.includes("pagar") || t.includes("folha")) return { sala: "diretoria", label: "Pagando Equipe", acao: () => pagarTodaEquipe() };
       if (t.includes("reabastec")) return { sala: "deposito", label: "Reabastecendo Depósito", acao: () => reabastecerEstoque() };
       if (t.includes("comprar") || t.includes("essênc") || t.includes("essenc") || t.includes("frasco") || t.includes("fixador")) {
         const idx = t.includes("frasco") ? 1 : t.includes("caixa") ? 2 : t.includes("fixador") ? 3 : 0;
         return { sala: "deposito", label: `Comprando ${econ.mercadorias[idx].nome}`, acao: () => comprarMercadoria(idx) };
       }
-      if (t.includes("produz") || t.includes("fabric") || t.includes("perfume")) return { sala: "lab", label: "Produzindo Perfumes", acao: () => produzirPerfume() };
+      if (t.includes("produz") || t.includes("fabric") || t.includes("perfume") || t.includes("vanilla") || t.includes("rose") || t.includes("noir")) {
+        const pIdx = t.includes("rose") ? 1 : t.includes("noir") ? 2 : t.includes("vanilla") ? 0 : null;
+        return { sala: "lab", label: "Produzindo Perfumes", acao: () => produzirPerfume(pIdx) };
+      }
       if (t.includes("vend") || t.includes("client")) return { sala: "vendas", label: "Vendendo na Vitrine", acao: () => venderProduto(null, true) };
       if (t.includes("lazer")) return { sala: "lazer", label: "Curtindo o Lazer", acao: null };
       return { sala: "recepcao", label: `Ordem: "${texto}"`, acao: null };
@@ -2004,21 +1987,22 @@
     function animar3D(now = performance.now()) {
       if (!aberto3D || document.hidden) { rafId = null; return; }
       rafId = requestAnimationFrame(animar3D);
-      const dt = Math.min((now - lastFrame) / 1000, 0.05);
-      lastFrame = now;
+      const dt = Math.min((now - lastFrame) / 1000, 0.05); lastFrame = now;
       controls.update();
 
       tempoPisca += dt * 4.5;
-      lampadasPisca.forEach((l) => {
-        const pulso = 0.45 + 0.55 * Math.max(0, Math.sin(tempoPisca + l.fase));
-        l.mesh.scale.setScalar(0.85 + pulso * 0.35);
-      });
+      lampadasPisca.forEach((l) => { const pulso = 0.45 + 0.55 * Math.max(0, Math.sin(tempoPisca + l.fase)); l.mesh.scale.setScalar(0.85 + pulso * 0.35); });
       if (luzEntradaPisca) luzEntradaPisca.intensity = 1.6 + Math.sin(tempoPisca * 0.8) * 0.9;
 
       if (!pausado) {
         let mudouUI = false;
+        timerTurno -= dt;
+        if (timerTurno <= 0) { timerTurno = 45; avancarTurno(); mudouUI = true; }
+
+        const freqCliente = Math.max(5.5, 13.5 - (econ.reputacao - 3.0) * 2.2);
         timerCliente -= dt;
-        if (timerCliente <= 0) { timerCliente = 16; spawnCliente3D(); }
+        if (timerCliente <= 0) { timerCliente = freqCliente; spawnCliente3D(); }
+
         clientes3D.forEach((c) => moverPersonagem(c, dt, true));
         funcionarios.forEach((f) => {
           const concluiu = moverPersonagem(f, dt, false);
@@ -2050,47 +2034,38 @@
     abaDeposito.addEventListener("click", () => setPainelAba("dep"));
     abaEquipe.addEventListener("click", () => setPainelAba("eq"));
     btnPagarTodos.addEventListener("click", pagarTodaEquipe);
+    btnFecharDia.addEventListener("click", fecharDiaOperacional);
 
     function abrirEmpresa() {
-      modal.classList.add("aberto");
-      aberto3D = true;
+      modal.classList.add("aberto"); aberto3D = true;
       if (!inicializado) {
-        try {
-          initCena3D();
-          inicializado = true;
-        } catch (err) {
-          addLog(`Erro 3D: ${err && err.message ? err.message : "falha ao iniciar"}`);
-          return;
-        }
+        try { initCena3D(); inicializado = true; } catch (err) { addLog(`Erro 3D: ${err && err.message ? err.message : "falha ao iniciar"}`); return; }
       } else {
         const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480;
         camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
       }
-      renderStaffUI(); renderEconomiaUI();
-      lastFrame = performance.now();
+      renderStaffUI(); renderEconomiaUI(); lastFrame = performance.now();
       if (!rafId) rafId = requestAnimationFrame(animar3D);
     }
 
-    function fecharEmpresa() {
-      modal.classList.remove("aberto");
-      aberto3D = false;
-      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
-    }
+    function fecharEmpresa() { modal.classList.remove("aberto"); aberto3D = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
 
     btnAbrir.addEventListener("click", abrirEmpresa);
     btnFechar.addEventListener("click", fecharEmpresa);
-    btnParedes.addEventListener("click", () => {
-      paredesVisiveis = !paredesVisiveis;
-      if (grupoArquitetura) grupoArquitetura.visible = paredesVisiveis;
-      btnParedes.classList.toggle("ativo", paredesVisiveis);
-      btnParedes.textContent = paredesVisiveis ? "🧱 Paredes" : "🧱 Sem Paredes";
-    });
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); }
-    });
+    btnParedes.addEventListener("click", () => { paredesVisiveis = !paredesVisiveis; if (grupoArquitetura) grupoArquitetura.visible = paredesVisiveis; btnParedes.classList.toggle("ativo", paredesVisiveis); btnParedes.textContent = paredesVisiveis ? "🧱 Paredes" : "🧱 Sem Paredes"; });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); } });
     btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.6, 25, 0.01); controls.target.set(0.6, 0, 0); controls.update(); });
     btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada"; });
-    btnAddFunc.addEventListener("click", () => { if (!inicializado) return; const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : ""); const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6)); if (econ.salarios[nome] === undefined) econ.salarios[nome] = 1000; funcionarios.push(criarPersonagemLeve(nome, "Perfumes", CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length], 0x3b1d2e, pos, funcionarios.length)); addLog(`${nome} entrou na equipe.`); renderStaffUI(); renderEconomiaUI(); });
+    btnAddFunc.addEventListener("click", () => {
+      if (!inicializado) return;
+      const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : "");
+      const cargo = CARGOS_DISP[funcionarios.length % CARGOS_DISP.length];
+      const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6));
+      if (econ.salarios[nome] === undefined) econ.salarios[nome] = 1000;
+      funcionarios.push(criarPersonagemLeve(nome, cargo, CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length], 0x3b1d2e, pos, funcionarios.length));
+      addLog(`${nome} contratado(a) para ${cargo}.`);
+      renderStaffUI(); renderEconomiaUI();
+    });
     btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶ Retomar" : "⏸ Pausar"; });
     form.addEventListener("submit", (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; });
     document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd || "")));
