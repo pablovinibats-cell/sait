@@ -94,6 +94,7 @@
       box-shadow: var(--shadow);
       backdrop-filter: blur(12px);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
     }
 
     .capa-card.gato-cheirando {
@@ -103,6 +104,8 @@
 
     .capa-moldura {
       position: relative;
+      width: 100%;
+      max-width: 100%;
       border-radius: 20px;
       overflow: hidden;
       background: #f9dfe9;
@@ -110,6 +113,7 @@
 
     .capa-img {
       width: 100%;
+      max-width: 100%;
       aspect-ratio: 4 / 4.3;
       max-height: 500px;
       object-fit: cover;
@@ -702,7 +706,7 @@
     .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 12px; height: 60px; pointer-events: none; z-index: 43; }
     .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; }
     .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); }
-    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; display: none; }
+    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; display: none; box-shadow: 0 18px 42px rgba(87, 35, 59, 0.24); }
     .pet-painel.aberto { display: block; }
     .pet-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .pet-nome { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #65203f; }
@@ -714,7 +718,7 @@
     .pet-abas button.ativa { background: var(--rose-deep); color: #fff; }
     .pet-status-linha { margin-bottom: 6px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
     .pet-barra { width: 100%; height: 7px; background: #f8dce6; border-radius: 999px; overflow: hidden; margin-top: 3px; }
-    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); }
+    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); transition: width 0.25s ease; }
     .pet-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
     .pet-botoes button { padding: 7px 6px; font-size: 0.73rem; border-radius: 12px; box-shadow: none; }
     .pet-botoes .pet-btn-full { grid-column: 1 / -1; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; }
@@ -722,6 +726,9 @@
     .pet-dica { margin-top: 6px; font-size: 0.68rem; color: var(--muted); text-align: center; }
     .pet-particula { position: fixed; font-size: 1.3rem; pointer-events: none; z-index: 60; animation: subirParticula 0.9s ease-out forwards; }
     @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-58px) scale(1.35); } }
+    @keyframes raboAgitar { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
+    .gato-rabo { transform-origin: 112px 104px; animation: raboAgitar 2.2s ease-in-out infinite; }
+    .gato-wrap.agitado .gato-rabo { animation: raboAgitar 0.32s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -909,11 +916,54 @@
   <div id="lightbox" class="lightbox"><img id="lightboxImg" src="" alt="Foto ampliada" /></div>
   <div id="linhaLateralGato" class="linha-lateral-gato" aria-hidden="true"></div>
   <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
-  <div id="caminhaWrap" class="caminha-wrap"></div>
-  <div id="potinhoRacao" class="potinho-racao"><div id="potinhoConteudoRacao"></div><div id="potinhoConteudoLeite"></div></div>
+  <div id="caminhaWrap" class="caminha-wrap" title="Caminha da Mimi">
+    <svg viewBox="0 0 150 82" width="100%" height="100%">
+      <ellipse cx="75" cy="54" rx="64" ry="22" fill="#e9a9c4" stroke="#65203f" stroke-width="3" />
+      <ellipse cx="75" cy="50" rx="50" ry="15" fill="#fff3f8" stroke="#d4729d" stroke-width="2" />
+      <path d="M26 42 Q75 68 124 42" fill="none" stroke="#be3b69" stroke-width="2.5" stroke-dasharray="6 5" />
+    </svg>
+  </div>
+  <div id="potinhoRacao" class="potinho-racao">
+    <svg viewBox="0 0 70 44" width="100%" height="100%">
+      <path d="M10 18 L60 18 L52 38 L18 38 Z" fill="#f472b6" stroke="#57233b" stroke-width="2.5" />
+      <ellipse cx="35" cy="18" rx="25" ry="6" fill="#fde4ee" stroke="#57233b" stroke-width="2" />
+      <g id="potinhoConteudoRacao"></g>
+      <g id="potinhoConteudoLeite"></g>
+    </svg>
+  </div>
   <div class="brinquedo-campo"><div id="brinquedoItem" class="brinquedo-item"></div></div>
   <button id="petFab" class="pet-fab" type="button">🐾 Mimi</button>
-  <div id="gatoWrap" class="gato-wrap"><div id="balaoGato" class="balao-gato"></div><div id="raboHitbox" class="rabo-hitbox"></div><span id="petBadge" class="gato-alerta">!</span><svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154"><circle cx="75" cy="80" r="36" fill="#fff" stroke="#1e1e24" stroke-width="4"/></svg></div>
+  <div id="gatoWrap" class="gato-wrap">
+    <div id="balaoGato" class="balao-gato"></div>
+    <div id="raboHitbox" class="rabo-hitbox" title="Puxar/afagar o rabinho"></div>
+    <span id="petBadge" class="gato-alerta">!</span>
+    <svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154">
+      <path class="gato-rabo" d="M106 108 C134 106, 142 74, 128 56 C121 48, 114 57, 120 65 C127 74, 122 93, 102 98" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" />
+      <path class="gato-rabo" d="M106 108 C134 106, 142 74, 128 56 C121 48, 114 57, 120 65 C127 74, 122 93, 102 98" fill="none" stroke="#1e1e24" stroke-width="3.5" stroke-linecap="round" />
+      <ellipse cx="75" cy="108" rx="34" ry="28" fill="#fff" stroke="#1e1e24" stroke-width="3.8" />
+      <ellipse cx="75" cy="113" rx="19" ry="16" fill="#ffe6ef" />
+      <ellipse cx="56" cy="133" rx="11" ry="7" fill="#fff" stroke="#1e1e24" stroke-width="3.2" />
+      <ellipse cx="94" cy="133" rx="11" ry="7" fill="#fff" stroke="#1e1e24" stroke-width="3.2" />
+      <path d="M46 58 L38 22 L66 44 Z" fill="#fff" stroke="#1e1e24" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M49 52 L44 31 L61 45 Z" fill="#f9a8c9" />
+      <path d="M104 58 L112 22 L84 44 Z" fill="#fff" stroke="#1e1e24" stroke-width="3.6" stroke-linejoin="round" />
+      <path d="M101 52 L106 31 L89 45 Z" fill="#f9a8c9" />
+      <circle cx="75" cy="68" r="34" fill="#fff" stroke="#1e1e24" stroke-width="3.8" />
+      <path d="M44 86 Q75 96 106 86" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" />
+      <g id="gatoOlhos">
+        <ellipse cx="61" cy="67" rx="6.5" ry="7.5" fill="#1e1e24" />
+        <circle cx="59" cy="64" r="2.5" fill="#fff" />
+        <ellipse cx="89" cy="67" rx="6.5" ry="7.5" fill="#1e1e24" />
+        <circle cx="87" cy="64" r="2.5" fill="#fff" />
+      </g>
+      <path id="gatoOlhosDormindo" d="M54 68 Q61 73 68 68 M82 68 Q89 73 96 68" fill="none" stroke="#1e1e24" stroke-width="3.2" stroke-linecap="round" style="display:none" />
+      <ellipse cx="52" cy="76" rx="5.5" ry="3.4" fill="#f9a8c9" opacity="0.7" />
+      <ellipse cx="98" cy="76" rx="5.5" ry="3.4" fill="#f9a8c9" opacity="0.7" />
+      <polygon points="75,74 71,79 79,79" fill="#e35d8a" />
+      <path id="gatoBoca" d="M68 82 Q75 88 82 82" fill="none" stroke="#1e1e24" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M35 69 L51 71 M35 77 L51 76 M115 69 L99 71 M115 77 L99 76" stroke="#1e1e24" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
+  </div>
   <div id="petPainel" class="pet-painel">
     <div class="pet-topo"><span class="pet-nome">Mimi ♡</span><div class="pet-acoes-topo"><button id="petSom" class="pet-som" type="button">🔊</button><button id="petFechar" class="pet-fechar" type="button">✕</button></div></div>
     <div id="petFala" class="pet-fala">Miau!</div>
@@ -928,19 +978,381 @@
     const SUPABASE_ANON_KEY = "sb_publishable_h0E0q41pK60o5LQX1MXLfQ_gwHcpFc5";
     const SUPABASE_JWT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml2dmV6bm5lcnN5aHBza21xanhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NTk4MzAsImV4cCI6MjExMzEzNTgzMH0.BN8VJyoix_9jiPBsMsngKQGQzApd2PmhTQhHPu_DHCA";
     const BUCKET = "album", ALBUM_ID = "nosso-album", CAPA_PADRAO = "Lumii_20261217_183308897.jpg";
-    const fotoCapa = document.getElementById("fotoCapa"), galeria = document.getElementById("galeria"), contador = document.getElementById("contador"), tituloSecao = document.getElementById("tituloSecao"), btnAdicionar = document.getElementById("btnAdicionar"), abaMomentos = document.getElementById("abaMomentos"), abaNoticias = document.getElementById("abaNoticias"), statusEl = document.getElementById("status"), inputFotos = document.getElementById("inputFotos"), inputCapa = document.getElementById("inputCapa"), lightbox = document.getElementById("lightbox"), lightboxImg = document.getElementById("lightboxImg");
+    const fotoCapa = document.getElementById("fotoCapa"), capaCard = document.getElementById("capaCard"), galeria = document.getElementById("galeria"), contador = document.getElementById("contador"), tituloSecao = document.getElementById("tituloSecao"), btnAdicionar = document.getElementById("btnAdicionar"), btnTrocarCapa = document.getElementById("btnTrocarCapa"), btnRestaurarCapa = document.getElementById("btnRestaurarCapa"), btnAtualizar = document.getElementById("btnAtualizar"), abaMomentos = document.getElementById("abaMomentos"), abaNoticias = document.getElementById("abaNoticias"), statusEl = document.getElementById("status"), inputFotos = document.getElementById("inputFotos"), inputCapa = document.getElementById("inputCapa"), lightbox = document.getElementById("lightbox"), lightboxImg = document.getElementById("lightboxImg");
     let estado = { capa_url: null, fotos: [] }, abaAtual = "momentos";
-    function buildHeaders(extra = {}) { const jwt = (SUPABASE_JWT_KEY || "").trim(); const apiKey = jwt.startsWith("eyJ") ? jwt : SUPABASE_ANON_KEY; return { apikey: apiKey, ...(apiKey.startsWith("eyJ") ? { Authorization: `Bearer ${apiKey}` } : {}), ...extra }; }
-    function normalizarFoto(item) { return typeof item === "string" ? { url: item, data: "", categoria: "momentos" } : { url: item?.url || "", data: item?.data || "", categoria: item?.categoria || "momentos" }; }
+
+    function buildHeaders(extra = {}) {
+      const jwt = (SUPABASE_JWT_KEY || "").trim();
+      const apiKey = jwt.startsWith("eyJ") ? jwt : SUPABASE_ANON_KEY;
+      return { apikey: apiKey, ...(apiKey.startsWith("eyJ") ? { Authorization: `Bearer ${apiKey}` } : {}), ...extra };
+    }
+    function normalizarFoto(item) {
+      return typeof item === "string"
+        ? { url: item, data: "", categoria: "momentos" }
+        : { url: item?.url || "", data: item?.data || "", categoria: item?.categoria || "momentos" };
+    }
     function formatarDataHoje() { return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }); }
     function setStatus(msg, erro = false) { statusEl.textContent = msg; statusEl.className = erro ? "status erro" : "status"; }
-    async function carregarEstado(silencioso = false) { try { const res = await fetch(`${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`, { headers: buildHeaders({ "Cache-Control": "no-cache" }) }); if (!res.ok) return; const rows = await res.json(); if (rows?.[0]) estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] }; renderTudo(); if (!silencioso) setStatus("Sincronizado ♡"); } catch (_) {} }
-    function renderTudo() { fotoCapa.src = estado.capa_url || CAPA_PADRAO; galeria.innerHTML = ""; const fotos = estado.fotos.filter((f) => f.categoria === abaAtual); contador.textContent = `${fotos.length} foto(s)`; fotos.forEach((f) => { const c = document.createElement("article"); c.className = "cartao"; const img = document.createElement("img"); img.src = f.url; img.onclick = () => { lightboxImg.src = f.url; lightbox.classList.add("aberto"); }; c.appendChild(img); galeria.appendChild(c); }); }
+
+    async function carregarEstado(silencioso = false) {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}&select=capa_url,fotos`, { headers: buildHeaders({ "Cache-Control": "no-cache" }) });
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (rows?.[0]) estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] };
+        renderTudo();
+        if (!silencioso) setStatus("Sincronizado ♡");
+      } catch (_) {}
+    }
+
+    async function salvarEstado(msg = "Salvo ♡") {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}`, {
+          method: "PATCH",
+          headers: buildHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
+          body: JSON.stringify({ capa_url: estado.capa_url, fotos: estado.fotos })
+        });
+        if (!res.ok) throw new Error("Falha ao salvar");
+        setStatus(msg);
+      } catch (_) { setStatus("Não foi possível salvar no servidor.", true); }
+    }
+
+    async function uploadArquivo(file, pasta) {
+      const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+      const path = `${ALBUM_ID}/${pasta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+      const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
+        method: "POST",
+        headers: buildHeaders({ "Content-Type": file.type || "image/jpeg", "x-upsert": "true" }),
+        body: file
+      });
+      if (!res.ok) throw new Error("Upload falhou");
+      return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${path}`;
+    }
+
+    function renderTudo() {
+      fotoCapa.src = estado.capa_url || CAPA_PADRAO;
+      galeria.innerHTML = "";
+      const fotos = estado.fotos.filter((f) => f.categoria === abaAtual);
+      contador.textContent = `${fotos.length} foto(s)`;
+      if (!fotos.length) {
+        const vazio = document.createElement("div");
+        vazio.className = "vazio";
+        vazio.textContent = "Nenhuma foto por aqui ainda.";
+        galeria.appendChild(vazio);
+        return;
+      }
+      fotos.forEach((f) => {
+        const c = document.createElement("article");
+        c.className = "cartao";
+        const img = document.createElement("img");
+        img.src = f.url;
+        img.alt = "Foto do álbum";
+        img.loading = "lazy";
+        img.onclick = () => { lightboxImg.src = f.url; lightbox.classList.add("aberto"); };
+        c.appendChild(img);
+        if (f.data) {
+          const dt = document.createElement("div");
+          dt.className = "foto-data";
+          dt.textContent = f.data;
+          c.appendChild(dt);
+        }
+        galeria.appendChild(c);
+      });
+    }
+
+    btnAdicionar.onclick = () => inputFotos.click();
+    btnTrocarCapa.onclick = () => inputCapa.click();
+    btnRestaurarCapa.onclick = async () => { estado.capa_url = null; renderTudo(); await salvarEstado("Capa original restaurada ♡"); };
+    btnAtualizar.onclick = () => carregarEstado(false);
+
+    inputFotos.onchange = async () => {
+      const files = Array.from(inputFotos.files || []);
+      if (!files.length) return;
+      setStatus("Enviando fotos...");
+      for (const file of files) {
+        try {
+          const url = await uploadArquivo(file, abaAtual);
+          estado.fotos.unshift({ url, data: formatarDataHoje(), categoria: abaAtual });
+        } catch (_) { setStatus("Erro ao enviar uma das fotos.", true); }
+      }
+      inputFotos.value = "";
+      renderTudo();
+      await salvarEstado("Fotos adicionadas ♡");
+    };
+
+    inputCapa.onchange = async () => {
+      const file = inputCapa.files?.[0];
+      if (!file) return;
+      setStatus("Atualizando capa...");
+      try {
+        estado.capa_url = await uploadArquivo(file, "capa");
+        renderTudo();
+        await salvarEstado("Capa atualizada ♡");
+      } catch (_) { setStatus("Erro ao trocar capa.", true); }
+      inputCapa.value = "";
+    };
+
     abaMomentos.onclick = () => { abaAtual = "momentos"; abaMomentos.classList.add("ativa"); abaNoticias.classList.remove("ativa"); tituloSecao.textContent = "Nossos momentos"; renderTudo(); };
     abaNoticias.onclick = () => { abaAtual = "noticias"; abaNoticias.classList.add("ativa"); abaMomentos.classList.remove("ativa"); tituloSecao.textContent = "Notícias"; renderTudo(); };
     lightbox.onclick = () => lightbox.classList.remove("aberto");
-    document.getElementById("petFab").onclick = () => document.getElementById("petPainel").classList.toggle("aberto");
-    document.getElementById("petFechar").onclick = () => document.getElementById("petPainel").classList.remove("aberto");
+
+    /* === MASCOTE MIMI COMPLETO === */
+    (() => {
+      const PET_KEY = "nosso_album_mimi_v1";
+      const gatoWrap = document.getElementById("gatoWrap");
+      const balaoGato = document.getElementById("balaoGato");
+      const raboHitbox = document.getElementById("raboHitbox");
+      const petBadge = document.getElementById("petBadge");
+      const gatoOlhos = document.getElementById("gatoOlhos");
+      const gatoOlhosDormindo = document.getElementById("gatoOlhosDormindo");
+      const gatoBoca = document.getElementById("gatoBoca");
+      const caminhaWrap = document.getElementById("caminhaWrap");
+      const potinhoRacao = document.getElementById("potinhoRacao");
+      const potinhoRacaoConteudo = document.getElementById("potinhoConteudoRacao");
+      const potinhoLeiteConteudo = document.getElementById("potinhoConteudoLeite");
+      const brinquedoItem = document.getElementById("brinquedoItem");
+      const linhaLateral = document.getElementById("linhaLateralGato");
+      const camadaTrincados = document.getElementById("camadaTrincados");
+      const petFab = document.getElementById("petFab");
+      const petPainel = document.getElementById("petPainel");
+      const petFechar = document.getElementById("petFechar");
+      const petSomBtn = document.getElementById("petSom");
+      const petFala = document.getElementById("petFala");
+      const petAbaCuidar = document.getElementById("petAbaCuidar");
+      const petAbaAcoes = document.getElementById("petAbaAcoes");
+      const petVisaoCuidar = document.getElementById("petVisaoCuidar");
+      const petVisaoAcoes = document.getElementById("petVisaoAcoes");
+      const petFomeTxt = document.getElementById("petFomeTxt");
+      const petHumorTxt = document.getElementById("petHumorTxt");
+      const petFomeBarra = document.getElementById("petFomeBarra");
+      const petHumorBarra = document.getElementById("petHumorBarra");
+      const petLog = document.getElementById("petLog");
+
+      const pet = { fome: 92, humor: 95, dormindo: false, som: true, logs: ["Mimi acordou fofinha ♡"] };
+      try {
+        const saved = JSON.parse(localStorage.getItem(PET_KEY) || "null");
+        if (saved) Object.assign(pet, saved);
+      } catch (_) {}
+
+      let audioCtx = null;
+      let balaoTimer = null;
+      let acordarTimer = null;
+      let arrastando = false;
+      let dragOffset = { x: 0, y: 0 };
+      let moveuNoDrag = false;
+
+      function salvarPet() { localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
+      function tocarSom(freq = 520, dur = 0.14) {
+        if (!pet.som) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(); osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      function spawnParticula(emoji, x, y) {
+        const el = document.createElement("div");
+        el.className = "pet-particula";
+        el.textContent = emoji;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+
+      function falarMimi(msg, somFreq = 580) {
+        petFala.textContent = msg;
+        balaoGato.textContent = msg;
+        balaoGato.classList.add("visivel");
+        clearTimeout(balaoTimer);
+        balaoTimer = setTimeout(() => balaoGato.classList.remove("visivel"), 2400);
+        const h = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+        pet.logs.unshift(`[${h}] ${msg}`);
+        if (pet.logs.length > 25) pet.logs.pop();
+        tocarSom(somFreq, 0.14);
+        renderPetUI();
+      }
+
+      function renderPetUI() {
+        pet.fome = Math.max(0, Math.min(100, pet.fome));
+        pet.humor = Math.max(0, Math.min(100, pet.humor));
+        petFomeTxt.textContent = `${Math.round(pet.fome)}%`;
+        petHumorTxt.textContent = `${Math.round(pet.humor)}%`;
+        petFomeBarra.style.width = `${pet.fome}%`;
+        petHumorBarra.style.width = `${pet.humor}%`;
+        petSomBtn.textContent = pet.som ? "🔊" : "🔇";
+        petBadge.classList.toggle("visivel", pet.fome < 35 || pet.humor < 35);
+        gatoOlhos.style.display = pet.dormindo ? "none" : "block";
+        gatoOlhosDormindo.style.display = pet.dormindo ? "block" : "none";
+        gatoBoca.setAttribute("d", pet.dormindo ? "M71 84 Q75 87 79 84" : "M68 82 Q75 88 82 82");
+        petLog.innerHTML = pet.logs.map((l) => `<div>${l}</div>`).join("");
+        salvarPet();
+      }
+
+      function criarTrincado() {
+        const x = 90 + Math.random() * (window.innerWidth - 180);
+        const y = 90 + Math.random() * (window.innerHeight - 240);
+        const div = document.createElement("div");
+        div.className = "trincado-item";
+        div.style.left = `${x}px`;
+        div.style.top = `${y}px`;
+        div.innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 50 L20 18 L34 45 L12 62 L44 58 L62 88 L56 56 L86 42 L58 44 Z" fill="none" stroke="#be3b69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        camadaTrincados.appendChild(div);
+      }
+
+      function acordarMimi(msg = "Miau! Acordei ♡") {
+        pet.dormindo = false;
+        clearTimeout(acordarTimer);
+        falarMimi(msg, 640);
+      }
+
+      function irParaCaminha() {
+        pet.dormindo = true;
+        gatoWrap.style.left = "";
+        gatoWrap.style.top = "";
+        gatoWrap.style.right = "22px";
+        gatoWrap.style.bottom = "28px";
+        falarMimi("Zzz... na caminha ♡", 380);
+      }
+
+      petFab.onclick = () => petPainel.classList.toggle("aberto");
+      petFechar.onclick = () => petPainel.classList.remove("aberto");
+      petSomBtn.onclick = () => { pet.som = !pet.som; renderPetUI(); };
+      petAbaCuidar.onclick = () => { petAbaCuidar.classList.add("ativa"); petAbaAcoes.classList.remove("ativa"); petVisaoCuidar.style.display = "block"; petVisaoAcoes.style.display = "none"; };
+      petAbaAcoes.onclick = () => { petAbaAcoes.classList.add("ativa"); petAbaCuidar.classList.remove("ativa"); petVisaoCuidar.style.display = "none"; petVisaoAcoes.style.display = "block"; };
+
+      document.getElementById("petBtnPeixe").onclick = () => {
+        acordarMimi("Peixinho! Nhac 🐟", 720);
+        pet.fome += 22; pet.humor += 8;
+        potinhoRacao.classList.add("visivel");
+        potinhoRacaoConteudo.innerHTML = `<circle cx="28" cy="18" r="3" fill="#b45309"/><circle cx="37" cy="17" r="3" fill="#92400e"/><circle cx="44" cy="19" r="2.8" fill="#b45309"/>`;
+        const r = gatoWrap.getBoundingClientRect();
+        spawnParticula("🐟", r.left + 50, r.top);
+        renderPetUI();
+      };
+
+      document.getElementById("petBtnLeite").onclick = () => {
+        acordarMimi("Leitinho quentinho 🥛", 690);
+        pet.fome += 16; pet.humor += 10;
+        potinhoRacao.classList.add("visivel");
+        potinhoLeiteConteudo.innerHTML = `<ellipse cx="35" cy="18" rx="18" ry="4" fill="#ffffff" opacity="0.9"/>`;
+        const r = gatoWrap.getBoundingClientRect();
+        spawnParticula("🥛", r.left + 50, r.top);
+        renderPetUI();
+      };
+
+      document.getElementById("petBtnNovelo").onclick = () => {
+        acordarMimi("Olha o novelo! 🧶", 780);
+        pet.humor += 18; pet.fome -= 5;
+        brinquedoItem.textContent = "🧶";
+        brinquedoItem.style.left = `${Math.min(window.innerWidth - 180, Math.max(120, gatoWrap.offsetLeft + 140))}px`;
+        const r = gatoWrap.getBoundingClientRect();
+        spawnParticula("🧶", r.left + 60, r.top);
+        renderPetUI();
+      };
+
+      document.getElementById("petBtnLaser").onclick = () => {
+        acordarMimi("Peguei o laser! 🔴", 860);
+        pet.humor += 20; pet.fome -= 6;
+        brinquedoItem.textContent = "🔴";
+        brinquedoItem.style.left = `${Math.min(window.innerWidth - 220, Math.max(80, Math.random() * (window.innerWidth - 260)))}px`;
+        renderPetUI();
+      };
+
+      document.getElementById("petBtnEscova").onclick = () => {
+        acordarMimi("Que escovação gostosa 🪮", 660);
+        pet.humor += 14;
+        capaCard.classList.add("gato-cheirando");
+        setTimeout(() => capaCard.classList.remove("gato-cheirando"), 900);
+        renderPetUI();
+      };
+
+      document.getElementById("petBtnChamar").onclick = () => {
+        gatoWrap.style.right = "";
+        gatoWrap.style.top = "";
+        gatoWrap.style.left = "16px";
+        gatoWrap.style.bottom = "8px";
+        acordarMimi("Estou aqui! 📣", 750);
+      };
+
+      document.getElementById("petBtnCafune").onclick = () => {
+        acordarMimi("Ronron... amo cafuné 💕", 820);
+        pet.humor += 22;
+        const r = gatoWrap.getBoundingClientRect();
+        spawnParticula("💕", r.left + 55, r.top - 10);
+        renderPetUI();
+      };
+
+      document.getElementById("petBtnAcordar").onclick = () => acordarMimi("Acordei! Pronta ♡");
+      document.getElementById("petBtnAgitar").onclick = () => {
+        acordarMimi("Eita! Energia máxima ⚡", 920);
+        gatoWrap.classList.add("agitado");
+        linhaLateral.classList.add("visivel");
+        criarTrincado();
+        setTimeout(() => { gatoWrap.classList.remove("agitado"); linhaLateral.classList.remove("visivel"); }, 1600);
+      };
+      document.getElementById("petBtnCaminha").onclick = irParaCaminha;
+      document.getElementById("petBtnTrincados").onclick = () => {
+        camadaTrincados.querySelectorAll(".trincado-item").forEach((el) => { el.classList.add("sumindo"); setTimeout(() => el.remove(), 650); });
+        falarMimi("Tudo limpinho 🧹", 610);
+      };
+      document.getElementById("petBtnLimparLog").onclick = () => { pet.logs = []; renderPetUI(); };
+      caminhaWrap.onclick = irParaCaminha;
+      raboHitbox.onclick = (e) => { e.stopPropagation(); acordarMimi("Ei, meu rabinho! 🐾", 880); gatoWrap.classList.add("agitado"); setTimeout(() => gatoWrap.classList.remove("agitado"), 900); };
+
+      gatoWrap.addEventListener("pointerdown", (e) => {
+        if (e.target === raboHitbox) return;
+        arrastando = true;
+        moveuNoDrag = false;
+        gatoWrap.classList.add("segurando");
+        const rect = gatoWrap.getBoundingClientRect();
+        dragOffset = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        gatoWrap.style.right = "";
+        gatoWrap.style.bottom = "";
+        gatoWrap.style.left = `${rect.left}px`;
+        gatoWrap.style.top = `${rect.top}px`;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!arrastando) return;
+        moveuNoDrag = true;
+        const x = Math.max(8, Math.min(window.innerWidth - 152, e.clientX - dragOffset.x));
+        const y = Math.max(8, Math.min(window.innerHeight - 156, e.clientY - dragOffset.y));
+        gatoWrap.style.left = `${x}px`;
+        gatoWrap.style.top = `${y}px`;
+      });
+
+      window.addEventListener("pointerup", () => {
+        if (!arrastando) return;
+        arrastando = false;
+        gatoWrap.classList.remove("segurando");
+        if (!moveuNoDrag) {
+          acordarMimi("Miau! ♡", 700);
+          pet.humor += 6;
+          const r = gatoWrap.getBoundingClientRect();
+          spawnParticula("♡", r.left + 60, r.top);
+          renderPetUI();
+        }
+      });
+
+      setInterval(() => {
+        if (pet.dormindo) return;
+        pet.fome = Math.max(15, pet.fome - 1);
+        pet.humor = Math.max(20, pet.humor - 0.5);
+        renderPetUI();
+      }, 28000);
+
+      renderPetUI();
+    })();
+
     carregarEstado(true);
   </script>
 
@@ -1490,7 +1902,6 @@
       criarPisoSala(7.4, 1.0, 4.2, 7.2, "marmore", 0xf472b6);
       criarPisoSala(6.8, 5.6, 5.6, 3.6, "deposito", 0xf59e0b);
 
-      // Tapete de entrada na recepção
       const tapete = new THREE.Mesh(geometriaSuave(2.2, 0.05, 1.4, 0.02), new THREE.MeshStandardMaterial({ color: 0xbe3b69, roughness: 0.85 }));
       tapete.position.set(9.8, 0.05, 1.1); scene.add(tapete);
 
@@ -1499,7 +1910,6 @@
       criarParedeVidro(-9.2, 0.1, 0.34, 15.2, 1.95);
       criarParedeVidro(10.0, 0.1, 0.34, 15.2, 1.95);
 
-      // Móveis especializados de perfumaria
       criarAlambiqueLab(-6.2, -5.5);
       criarMesaEmbalagem(-0.5, -5.5);
       criarVitrineLuxo(5.4, -2.55, 3.65);
@@ -1509,7 +1919,6 @@
       criarEstanteParedePerfumes(5.4, 1.45, -7.05, 0);
       criarEstanteParedePerfumes(-6.2, 1.45, -7.05, 0);
 
-      // Mesa de café na área de lazer
       const mesaCafe = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.55, 0.56, 18), new THREE.MeshStandardMaterial({ color: 0xe8c77d, metalness: 0.65, roughness: 0.3 }));
       mesaCafe.position.set(1.2, 0.42, 3.5); scene.add(mesaCafe);
       const xicara = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.14, 12), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.3 }));
