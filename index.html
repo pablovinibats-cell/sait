@@ -20,13 +20,13 @@
       --bg-1: #fff6f9;
       --bg-2: #fde4ee;
       --bg-3: #f7d3e4;
-      --surface: rgba(255, 255, 255, 0.84);
+      --surface: rgba(255, 255, 255, 0.86);
       --surface-strong: #ffffff;
       --ink: #57233b;
       --muted: #935b74;
       --rose: #e35d8a;
       --rose-deep: #be3b69;
-      --line: rgba(227, 93, 138, 0.24);
+      --line: rgba(227, 93, 138, 0.22);
       --shadow: 0 18px 40px rgba(178, 66, 111, 0.16);
     }
 
@@ -161,11 +161,11 @@
     }
 
     button.empresa-btn {
-      background: linear-gradient(135deg, #ffbe0b, #fb5607);
+      background: linear-gradient(135deg, #ff9ebb, #e35d8a);
       border-color: transparent;
-      color: #24130b;
+      color: #fff;
       font-weight: 700;
-      box-shadow: 0 12px 24px rgba(251, 86, 7, 0.25);
+      box-shadow: 0 12px 24px rgba(227, 93, 138, 0.28);
     }
 
     button.gato-destaque {
@@ -318,15 +318,15 @@
       text-align: center;
     }
 
-    /* === MODAL EMPRESA LEGO 3D === */
+    /* === MODAL EMPRESA LEGO 3D (TEMA ROSA/CLARO HARMONIOSO) === */
     .empresa-modal {
       position: fixed;
       inset: 0;
       z-index: 80;
       display: none;
       flex-direction: column;
-      background: #141824;
-      color: #f8fafc;
+      background: linear-gradient(165deg, #fff5f8, #fde7f0 55%, #f9d8e6);
+      color: var(--ink);
     }
 
     .empresa-modal.aberto { display: flex; }
@@ -336,10 +336,11 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      background: rgba(20, 24, 36, 0.96);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
     }
 
     .empresa-titulo {
@@ -348,42 +349,44 @@
       align-items: center;
       gap: 8px;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.96rem;
+      color: #65203f;
     }
 
     .empresa-pill {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(255, 190, 11, 0.18);
-      color: #ffbe0b;
-      border: 1px solid rgba(255, 190, 11, 0.35);
+      background: #ffe3ed;
+      color: var(--rose-deep);
+      border: 1px solid var(--line);
     }
 
     .empresa-controles {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
     }
 
     .empresa-controles button {
-      padding: 8px 13px;
-      font-size: 0.8rem;
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: none;
+      padding: 6px 11px;
+      font-size: 0.76rem;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 10px rgba(190, 59, 105, 0.06);
     }
 
     .empresa-controles button.ativo {
-      background: #ffbe0b;
-      color: #1f1308;
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
+      color: #fff;
       border-color: transparent;
     }
 
     .empresa-controles button.fechar {
-      background: #ef4444;
-      border-color: transparent;
+      background: #ffe0e9;
+      color: #9f1d4b;
+      border-color: rgba(159, 29, 75, 0.2);
     }
 
     .empresa-corpo {
@@ -391,55 +394,72 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 325px;
+      grid-template-columns: 1.2fr 330px;
+      gap: 12px;
+      padding: 12px;
     }
 
     @media (max-width: 820px) {
-      .empresa-corpo { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
-      .empresa-painel { max-height: 46vh; border-left: none !important; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+      .empresa-corpo {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(250px, 44vh) 1fr;
+        padding: 10px;
+        gap: 10px;
+      }
     }
 
     .empresa-canvas-wrap {
       position: relative;
       width: 100%;
       height: 100%;
+      min-height: 240px;
+      border-radius: 24px;
       overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      background: #dceeff;
     }
 
     .empresa-hud {
       position: absolute;
-      left: 12px;
-      top: 12px;
+      left: 10px;
+      right: 10px;
+      top: 10px;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       pointer-events: none;
     }
 
     .empresa-hud span {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(190, 59, 105, 0.16);
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      color: #e2e8f0;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #65203f;
     }
 
     .empresa-painel {
-      background: rgba(24, 30, 46, 0.98);
-      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
       padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 10px;
       overflow-y: auto;
+      box-shadow: 0 12px 28px rgba(178, 66, 111, 0.1);
     }
 
     .empresa-painel h3 {
-      margin: 0;
-      font-size: 0.84rem;
-      color: #ffbe0b;
-      letter-spacing: 0.03em;
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      color: var(--rose-deep);
+      letter-spacing: 0.02em;
     }
 
     .empresa-form {
@@ -450,22 +470,28 @@
     .empresa-form input {
       flex: 1;
       min-width: 0;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.9);
-      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    .empresa-form input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(227, 93, 138, 0.15);
     }
 
     .empresa-form button {
-      padding: 9px 12px;
-      border-radius: 12px;
-      background: #ffbe0b;
-      color: #1f1308;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
+      color: #fff;
       border: none;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       box-shadow: none;
     }
 
@@ -476,75 +502,84 @@
     }
 
     .empresa-chips button {
-      padding: 5px 9px;
+      padding: 5px 10px;
       font-size: 0.71rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e2e8f0;
-      border-color: rgba(255, 255, 255, 0.14);
+      background: #fff5f8;
+      color: var(--ink);
+      border: 1px solid var(--line);
       box-shadow: none;
     }
 
     .empresa-staff {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 7px;
     }
 
     .staff-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       padding: 8px 10px;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
+      box-shadow: 0 4px 12px rgba(178, 66, 111, 0.05);
     }
 
     .staff-topo {
       display: flex;
       justify-content: space-between;
+      gap: 4px;
       font-weight: 700;
+      color: #65203f;
       margin-bottom: 2px;
     }
 
     .staff-sub {
       display: flex;
       justify-content: space-between;
-      color: #94a3b8;
-      font-size: 0.69rem;
+      color: var(--muted);
+      font-size: 0.67rem;
       margin-bottom: 3px;
     }
 
-    .staff-tarefa { color: #e2e8f0; font-size: 0.71rem; }
+    .staff-tarefa {
+      color: var(--ink);
+      font-size: 0.69rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .staff-barra {
       margin-top: 5px;
       height: 5px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: #fce4ee;
       overflow: hidden;
     }
 
     .staff-barra > div {
       height: 100%;
-      background: linear-gradient(90deg, #f47aa4, #ffbe0b);
+      background: linear-gradient(90deg, #f47aa4, #be3b69);
       width: 0%;
       transition: width 0.2s ease;
     }
 
     .empresa-log {
-      flex: 1;
-      min-height: 90px;
-      max-height: 180px;
+      min-height: 76px;
+      max-height: 140px;
       overflow-y: auto;
-      background: rgba(10, 14, 24, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 8px;
-      font-size: 0.72rem;
-      color: #cbd5e1;
-      line-height: 1.45;
+      background: #fff7fa;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 8px 10px;
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.5;
     }
 
+    /* === MASCOTE MIMI & EFEITOS === */
     .linha-lateral-gato {
       position: fixed;
       top: 0;
@@ -1056,13 +1091,13 @@
   <section id="empresaModal" class="empresa-modal" aria-modal="true" aria-label="Malu Essence Lab LEGO 3D">
     <div class="empresa-topo">
       <div class="empresa-titulo">
-        <span>🧴 Malu Essence Lab • LEGO 3D</span>
-        <span class="empresa-pill">Dono: Você • Rotina Ativa</span>
+        <span>🧴 Malu Essence Lab</span>
+        <span class="empresa-pill">Rotina Ativa</span>
       </div>
       <div class="empresa-controles">
-        <button id="btnVistaTopo" type="button">🔭 Vista de cima</button>
-        <button id="btnRotina3D" class="ativo" type="button">🔄 Rotina: ON</button>
-        <button id="btnAddFunc" type="button">+ Funcionário</button>
+        <button id="btnVistaTopo" type="button">🔭 Topo</button>
+        <button id="btnRotina3D" class="ativo" type="button">🔄 Rotina</button>
+        <button id="btnAddFunc" type="button">+ Equipe</button>
         <button id="btnPausar3D" type="button">⏸ Pausar</button>
         <button id="btnFechar3D" class="fechar" type="button">✕ Fechar</button>
       </div>
@@ -1074,18 +1109,17 @@
           <span id="hudTarefas">Fila: 0</span>
           <span id="hudAlbum">Álbum: 0 fotos</span>
           <span id="hudPerfumes">Frascos: 12</span>
-          <span>Arraste: girar • Scroll: zoom</span>
         </div>
       </div>
       <aside class="empresa-painel">
         <div>
-          <h3>Ordem do Dono (Malu Essence Lab)</h3>
+          <h3>Comando da Malu Essence Lab</h3>
           <form id="empresaForm" class="empresa-form">
             <input id="empresaInput" type="text" placeholder="Ex: criar perfume de baunilha, ir pro lazer..." autocomplete="off" />
-            <button type="submit">Mandar</button>
+            <button type="submit">Enviar</button>
           </form>
-          <div class="empresa-chips" style="margin-top:6px">
-            <button type="button" data-cmd="criar lote de perfumes Malu">🧴 Criar perfume</button>
+          <div class="empresa-chips" style="margin-top:7px">
+            <button type="button" data-cmd="criar lote de perfumes Malu">🧴 Perfume</button>
             <button type="button" data-cmd="ir para área de lazer">🎮 Lazer</button>
             <button type="button" data-cmd="organizar fotos do álbum">📸 Álbum</button>
             <button type="button" data-cmd="abrir aba de notícias">📰 Notícias</button>
@@ -1094,13 +1128,13 @@
         </div>
 
         <div>
-          <h3>Funcionários LEGO &amp; Rotina</h3>
+          <h3>Equipe LEGO</h3>
           <div id="empresaStaff" class="empresa-staff"></div>
         </div>
 
         <div>
-          <h3>Diário de bordo do Dono</h3>
-          <div id="empresaLog" class="empresa-log">Bem-vindo, Dono! A Malu Essence Lab está operando com rotina automática.</div>
+          <h3>Registro do estúdio</h3>
+          <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta e iluminada ♡</div>
         </div>
       </aside>
     </div>
@@ -1795,22 +1829,22 @@
     const hudPerfumes = document.getElementById("hudPerfumes");
 
     const SALAS = {
-      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.6, 0, 1.2), cor: 0xb07d56, piso: 0x9c6b43 },
-      lab: { nome: "Lab de Essências", pos: new THREE.Vector3(-6.4, 0, -4.6), cor: 0x2a9d8f, piso: 0xdbeafe },
-      album: { nome: "Estúdio & Álbum", pos: new THREE.Vector3(-0.6, 0, -4.6), cor: 0xe35d8a, piso: 0xfce7f3 },
-      vendas: { nome: "Vitrine Malu", pos: new THREE.Vector3(5.6, 0, -4.6), cor: 0x2563eb, piso: 0xe0e7ff },
-      diretoria: { nome: "Diretoria do Dono", pos: new THREE.Vector3(-5.8, 0, 3.8), cor: 0xd97706, piso: 0x451a03 },
-      lazer: { nome: "Área de Lazer", pos: new THREE.Vector3(1.2, 0, 3.8), cor: 0x7c3aed, piso: 0x1e293b }
+      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xe35d8a, piso: 0xf7d6c4 },
+      lab: { nome: "Lab", pos: new THREE.Vector3(-6.2, 0, -4.4), cor: 0x38bdf8, piso: 0xe0f2fe },
+      album: { nome: "Álbum", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xf472b6, piso: 0xfce7f3 },
+      vendas: { nome: "Vitrine", pos: new THREE.Vector3(5.4, 0, -4.4), cor: 0xc084fc, piso: 0xf3e8ff },
+      diretoria: { nome: "Diretoria", pos: new THREE.Vector3(-5.6, 0, 3.6), cor: 0xfbbf24, piso: 0xfef3c7 },
+      lazer: { nome: "Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x34d399, piso: 0xdcfce7 }
     };
 
-    const CORES_LEGO = [0xe63946, 0x2a9d8f, 0x3a86ff, 0xffbe0b, 0x9b5de5, 0xf15bb5, 0xf97316];
+    const CORES_LEGO = [0xf47aa4, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
     const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo", "Lia"];
     const ROTINA_CICLO = ["lab", "vendas", "album", "recepcao", "lazer", "diretoria"];
 
     let inicializado = false, pausado = false, rotinaAtiva = true, frascosMalu = 12;
     let scene, camera, renderer, controls;
     const funcionarios = [], filaTarefas = [], placasFlutuantes = [];
-    const logs = ["👑 Dono conectado na Malu Essence Lab. Arquitetura 3D ativada!"];
+    const logs = ["♡ Malu Essence Lab conectada com visual claro."];
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1821,39 +1855,37 @@
 
     function criarPisoSala(x, z, w, d, corHex) {
       const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.14, d),
-        new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.55, metalness: 0.05 })
+        new THREE.BoxGeometry(w, 0.16, d),
+        new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.45, metalness: 0.04 })
       );
-      mesh.position.set(x, 0.07, z);
+      mesh.position.set(x, 0.08, z);
       mesh.receiveShadow = true;
       scene.add(mesh);
     }
 
-    function criarParedeVidro(x, z, w, d, altura = 2.1) {
+    function criarParedeVidro(x, z, w, d, altura = 1.95) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.55, d),
-        new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 })
+        new THREE.BoxGeometry(w, 0.48, d),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
       );
-      base.position.y = 0.275;
+      base.position.y = 0.24;
       base.castShadow = true;
-      base.receiveShadow = true;
 
       const vidro = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.96, altura - 0.65, Math.max(0.06, d * 0.45)),
+        new THREE.BoxGeometry(w * 0.96, altura - 0.56, Math.max(0.06, d * 0.4)),
         new THREE.MeshPhysicalMaterial({
-          color: 0xe2e8f0,
+          color: 0xe0f2fe,
           transparent: true,
-          opacity: 0.26,
-          roughness: 0.12,
-          metalness: 0.1
+          opacity: 0.28,
+          roughness: 0.1
         })
       );
-      vidro.position.y = 0.55 + (altura - 0.65) / 2;
+      vidro.position.y = 0.48 + (altura - 0.56) / 2;
 
       const topo = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.14, d),
-        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.5 })
+        new THREE.BoxGeometry(w, 0.12, d),
+        new THREE.MeshStandardMaterial({ color: 0xf47aa4, roughness: 0.45 })
       );
       topo.position.y = altura;
 
@@ -1862,67 +1894,64 @@
       scene.add(g);
     }
 
-    function criarPlacaFlutuante(titulo, sub, x, y, z, corAccent) {
+    function criarPlacaFlutuante(titulo, x, y, z, corAccent) {
       const canvas = document.createElement("canvas");
-      canvas.width = 360;
-      canvas.height = 112;
+      canvas.width = 240;
+      canvas.height = 68;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "rgba(24, 28, 38, 0.92)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
       ctx.beginPath();
-      ctx.roundRect(8, 12, 344, 88, 16);
+      ctx.roundRect(6, 8, 228, 52, 26);
       ctx.fill();
 
       ctx.fillStyle = `#${corAccent.toString(16).padStart(6, "0")}`;
       ctx.beginPath();
-      ctx.roundRect(22, 26, 8, 60, 4);
+      ctx.arc(34, 34, 9, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px sans-serif";
+      ctx.fillStyle = "#57233b";
+      ctx.font = "700 24px sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(titulo, 44, 60);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "600 20px sans-serif";
-      ctx.fillText(sub, 44, 88);
+      ctx.textBaseline = "middle";
+      ctx.fillText(titulo, 54, 35);
 
       const tex = new THREE.CanvasTexture(canvas);
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
       sprite.position.set(x, y, z);
-      sprite.scale.set(4.6, 1.42, 1);
+      sprite.scale.set(3.2, 0.92, 1);
       scene.add(sprite);
-      placasFlutuantes.push({ sprite, titulo });
+      placasFlutuantes.push(sprite);
     }
 
     function criarEstacaoTrabalho(x, z, rotY = 0, corMesa = 0xffffff) {
       const g = new THREE.Group();
       const tampo = new THREE.Mesh(
-        new THREE.BoxGeometry(2.6, 0.14, 1.05),
-        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.45 })
+        new THREE.BoxGeometry(2.5, 0.14, 1.02),
+        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.4 })
       );
       tampo.position.y = 0.85;
       tampo.castShadow = true;
       g.add(tampo);
 
-      [-0.9, 0.9].forEach((ox) => {
+      [-0.85, 0.85].forEach((ox) => {
         const mon = new THREE.Mesh(
-          new THREE.BoxGeometry(0.76, 0.44, 0.08),
-          new THREE.MeshStandardMaterial({ color: 0x0f172a })
+          new THREE.BoxGeometry(0.72, 0.42, 0.08),
+          new THREE.MeshStandardMaterial({ color: 0x334155 })
         );
-        mon.position.set(ox, 1.2, -0.25);
+        mon.position.set(ox, 1.18, -0.24);
         const tela = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.66, 0.34),
-          new THREE.MeshBasicMaterial({ color: 0x7dd3fc })
+          new THREE.PlaneGeometry(0.62, 0.32),
+          new THREE.MeshBasicMaterial({ color: 0xbae6fd })
         );
-        tela.position.set(ox, 1.2, -0.2);
+        tela.position.set(ox, 1.18, -0.19);
         g.add(mon, tela);
 
         const cadeira = new THREE.Mesh(
-          new THREE.BoxGeometry(0.55, 0.55, 0.52),
-          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 })
+          new THREE.BoxGeometry(0.54, 0.52, 0.52),
+          new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.55 })
         );
-        cadeira.position.set(ox, 0.45, 0.72);
+        cadeira.position.set(ox, 0.44, 0.72);
         g.add(cadeira);
       });
 
@@ -1934,13 +1963,13 @@
     function criarArvoreLego(x, z, escala = 1) {
       const g = new THREE.Group();
       const tronco = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.24, 0.3, 1.1, 8),
-        new THREE.MeshStandardMaterial({ color: 0x6b4423 })
+        new THREE.CylinderGeometry(0.22, 0.28, 1.05, 8),
+        new THREE.MeshStandardMaterial({ color: 0xa16207 })
       );
-      tronco.position.y = 0.55;
-      const matCopa = new THREE.MeshStandardMaterial({ color: 0x2f6f4e, roughness: 0.7 });
-      [[1.35, 1.25], [2.1, 0.95], [2.75, 0.62]].forEach(([y, r]) => {
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(r, 1.1, 7), matCopa);
+      tronco.position.y = 0.52;
+      const matCopa = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.6 });
+      [[1.3, 1.18], [2.0, 0.9], [2.6, 0.58]].forEach(([y, r]) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(r, 1.05, 7), matCopa);
         cone.position.y = y;
         cone.castShadow = true;
         g.add(cone);
@@ -1954,12 +1983,12 @@
       const g = new THREE.Group();
       const vidro = new THREE.Mesh(
         new THREE.CylinderGeometry(0.16, 0.21, 0.42, 12),
-        new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.18, metalness: 0.15 })
+        new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.18, metalness: 0.12 })
       );
       vidro.position.y = 0.21;
       const tampa = new THREE.Mesh(
         new THREE.BoxGeometry(0.2, 0.16, 0.2),
-        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.2 })
+        new THREE.MeshStandardMaterial({ color: 0xfde047, metalness: 0.65, roughness: 0.2 })
       );
       tampa.position.y = 0.5;
       g.add(vidro, tampa);
@@ -1993,11 +2022,11 @@
 
       const cabelo = new THREE.Mesh(
         new THREE.BoxGeometry(0.8, 0.22, 0.8),
-        new THREE.MeshStandardMaterial({ color: 0x291d18, roughness: 0.5 })
+        new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.5 })
       );
       cabelo.position.set(0, 1.92, -0.04);
 
-      const olhoMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+      const olhoMat = new THREE.MeshBasicMaterial({ color: 0x1e1b24 });
       const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat);
       olhoE.position.set(-0.14, 1.6, 0.35);
       const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat);
@@ -2009,7 +2038,7 @@
       return {
         nome, cargo, grupo, pernaE, pernaD, bracoE, bracoD,
         alvo: posInicial.clone(),
-        tarefa: "Rotina: Lab de Essências",
+        tarefa: "Rotina: Lab",
         progresso: 0, duracao: 0, acaoAoConcluir: null,
         etapaRotina: etapaInicial, timerRotina: 5 + Math.random() * 6,
         fasePasso: Math.random() * Math.PI * 2, prioridadeDono: false
@@ -2018,12 +2047,12 @@
 
     function initCena3D() {
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x1b2232);
+      scene.background = new THREE.Color(0xedf6ff);
 
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520;
       camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 180);
-      const distZ = w < 640 ? 24 : 19;
-      camera.position.set(4, 21, distZ);
+      const distZ = w < 640 ? 18.5 : 17.5;
+      camera.position.set(2.5, 16.5, distZ);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(w, h);
@@ -2033,93 +2062,93 @@
 
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
-      controls.maxPolarAngle = Math.PI * 0.45;
-      controls.minDistance = 9;
-      controls.maxDistance = 42;
-      controls.target.set(0.5, 0.5, -0.4);
+      controls.maxPolarAngle = Math.PI * 0.44;
+      controls.minDistance = 8;
+      controls.maxDistance = 36;
+      controls.target.set(0.4, 0.4, -0.4);
 
-      scene.add(new THREE.AmbientLight(0xfff7ed, 0.85));
-      const luzSol = new THREE.DirectionalLight(0xffedd5, 1.65);
-      luzSol.position.set(14, 26, 16);
+      scene.add(new THREE.AmbientLight(0xffffff, 1.05));
+      const luzSol = new THREE.DirectionalLight(0xfff4ea, 1.35);
+      luzSol.position.set(12, 24, 15);
       luzSol.castShadow = true;
       scene.add(luzSol);
 
       const chaoExterno = new THREE.Mesh(
         new THREE.BoxGeometry(34, 0.4, 24),
-        new THREE.MeshStandardMaterial({ color: 0x263244, roughness: 0.9 })
+        new THREE.MeshStandardMaterial({ color: 0xd9f2e6, roughness: 0.85 })
       );
       chaoExterno.position.set(0, -0.22, 0);
       chaoExterno.receiveShadow = true;
       scene.add(chaoExterno);
 
-      criarPisoSala(-6.4, -4.6, 6.2, 5.8, SALAS.lab.piso);
-      criarPisoSala(-0.6, -4.6, 5.6, 5.8, SALAS.album.piso);
-      criarPisoSala(5.6, -4.6, 6.4, 5.8, SALAS.vendas.piso);
-      criarPisoSala(-5.8, 3.8, 7.4, 5.6, SALAS.diretoria.piso);
-      criarPisoSala(1.2, 3.8, 6.6, 5.6, SALAS.lazer.piso);
-      criarPisoSala(7.6, 1.2, 4.4, 8.8, SALAS.recepcao.piso);
+      criarPisoSala(-6.2, -4.4, 6.2, 5.6, SALAS.lab.piso);
+      criarPisoSala(-0.5, -4.4, 5.6, 5.6, SALAS.album.piso);
+      criarPisoSala(5.4, -4.4, 6.2, 5.6, SALAS.vendas.piso);
+      criarPisoSala(-5.6, 3.6, 7.2, 5.4, SALAS.diretoria.piso);
+      criarPisoSala(1.2, 3.6, 6.4, 5.4, SALAS.lazer.piso);
+      criarPisoSala(7.4, 1.0, 4.2, 8.6, SALAS.recepcao.piso);
 
-      criarParedeVidro(0.5, -7.6, 19.6, 0.36, 2.2);
-      criarParedeVidro(0.5, 6.7, 19.6, 0.36, 2.2);
-      criarParedeVidro(-9.4, -0.4, 0.36, 14.4, 2.2);
-      criarParedeVidro(10.1, -0.4, 0.36, 14.4, 2.2);
-      criarParedeVidro(-3.3, -4.6, 0.24, 5.6, 1.9);
-      criarParedeVidro(2.3, -4.6, 0.24, 5.6, 1.9);
-      criarParedeVidro(-2.1, 3.8, 0.24, 5.4, 1.9);
-      criarParedeVidro(5.2, -1.5, 9.6, 0.24, 1.8);
+      criarParedeVidro(0.5, -7.4, 19.2, 0.34, 1.9);
+      criarParedeVidro(0.5, 6.5, 19.2, 0.34, 1.9);
+      criarParedeVidro(-9.2, -0.4, 0.34, 14.0, 1.9);
+      criarParedeVidro(9.8, -0.4, 0.34, 14.0, 1.9);
+      criarParedeVidro(-3.2, -4.4, 0.22, 5.4, 1.65);
+      criarParedeVidro(2.2, -4.4, 0.22, 5.4, 1.65);
+      criarParedeVidro(-2.0, 3.6, 0.22, 5.2, 1.65);
+      criarParedeVidro(5.1, -1.5, 9.4, 0.22, 1.55);
 
-      criarEstacaoTrabalho(-6.4, -5.6, 0, 0xf8fafc);
-      criarEstacaoTrabalho(-0.6, -5.6, 0, 0xfdf2f8);
-      criarEstacaoTrabalho(5.6, -5.6, 0, 0xeff6ff);
-      criarEstacaoTrabalho(-5.8, 2.3, 0, 0xfef3c7);
+      criarEstacaoTrabalho(-6.2, -5.4, 0, 0xffffff);
+      criarEstacaoTrabalho(-0.5, -5.4, 0, 0xfff1f6);
+      criarEstacaoTrabalho(5.4, -5.4, 0, 0xf5f3ff);
+      criarEstacaoTrabalho(-5.6, 2.2, 0, 0xfffbeb);
 
-      [-7.4, -6.4, -5.4].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.6, [0xff75a0, 0x38bdf8, 0xfbbf24][i]));
-      [4.4, 5.6, 6.8].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.6, [0xc084fc, 0xf472b6, 0x34d399][i]));
+      [-7.2, -6.2, -5.2].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.4, [0xf472b6, 0x38bdf8, 0xfbbf24][i]));
+      [4.3, 5.4, 6.5].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.4, [0xc084fc, 0xfb7185, 0x34d399][i]));
 
       const tapeteLazer = new THREE.Mesh(
-        new THREE.BoxGeometry(4.4, 0.06, 3.1),
-        new THREE.MeshStandardMaterial({ color: 0x334155 })
+        new THREE.BoxGeometry(4.2, 0.06, 2.9),
+        new THREE.MeshStandardMaterial({ color: 0xa7f3d0 })
       );
-      tapeteLazer.position.set(1.2, 0.16, 3.9);
+      tapeteLazer.position.set(1.2, 0.17, 3.7);
       scene.add(tapeteLazer);
 
       const sofa = new THREE.Mesh(
-        new THREE.BoxGeometry(2.8, 0.72, 0.95),
-        new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.65 })
+        new THREE.BoxGeometry(2.7, 0.7, 0.92),
+        new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.6 })
       );
-      sofa.position.set(1.2, 0.5, 4.9);
+      sofa.position.set(1.2, 0.5, 4.7);
       sofa.castShadow = true;
       scene.add(sofa);
 
       const mesaLazer = new THREE.Mesh(
-        new THREE.BoxGeometry(1.5, 0.36, 0.8),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 })
+        new THREE.BoxGeometry(1.45, 0.34, 0.78),
+        new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
       );
-      mesaLazer.position.set(1.2, 0.32, 3.5);
+      mesaLazer.position.set(1.2, 0.32, 3.4);
       scene.add(mesaLazer);
 
       const balcao = new THREE.Mesh(
-        new THREE.BoxGeometry(1.1, 1.05, 3.2),
-        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.6 })
+        new THREE.BoxGeometry(1.05, 1.0, 3.0),
+        new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.55 })
       );
-      balcao.position.set(7.4, 0.62, 1.2);
+      balcao.position.set(7.2, 0.62, 1.0);
       balcao.castShadow = true;
       scene.add(balcao);
 
-      [-11.8, -8.5, -4.5, 0.5, 5.5, 11.8].forEach((tx, i) => criarArvoreLego(tx, -9.5, 0.85 + (i % 3) * 0.15));
+      [-11.2, -7.2, -2.5, 2.5, 7.2, 11.2].forEach((tx, i) => criarArvoreLego(tx, -9.2, 0.8 + (i % 3) * 0.12));
 
-      criarPlacaFlutuante("Lab de Essências", "Perfumaria Malu", -6.4, 3.1, -4.6, SALAS.lab.cor);
-      criarPlacaFlutuante("Estúdio & Álbum", "Momentos", -0.6, 3.1, -4.6, SALAS.album.cor);
-      criarPlacaFlutuante("Vitrine Malu", "Lançamentos", 5.6, 3.1, -4.6, SALAS.vendas.cor);
-      criarPlacaFlutuante("Diretoria", "Dono VIP", -5.8, 3.1, 3.8, SALAS.diretoria.cor);
-      criarPlacaFlutuante("Área de Lazer", "Descanso & Jogos", 1.2, 3.1, 3.8, SALAS.lazer.cor);
-      criarPlacaFlutuante("Recepção", "Boas-vindas", 7.6, 3.1, 1.2, SALAS.recepcao.cor);
+      criarPlacaFlutuante("Lab", -6.2, 2.55, -4.4, SALAS.lab.cor);
+      criarPlacaFlutuante("Álbum", -0.5, 2.55, -4.4, SALAS.album.cor);
+      criarPlacaFlutuante("Vitrine", 5.4, 2.55, -4.4, SALAS.vendas.cor);
+      criarPlacaFlutuante("Diretoria", -5.6, 2.55, 3.6, SALAS.diretoria.cor);
+      criarPlacaFlutuante("Lazer", 1.2, 2.55, 3.6, SALAS.lazer.cor);
+      criarPlacaFlutuante("Recepção", 7.4, 2.55, 1.0, SALAS.recepcao.cor);
 
       funcionarios.push(
-        criarMinifiguraLego("Ana", "Perfumista", 0xe63946, 0x1d3557, SALAS.lab.pos.clone(), 0),
-        criarMinifiguraLego("Leo", "Álbum & Mídia", 0xf47aa4, 0x264653, SALAS.album.pos.clone(), 2),
-        criarMinifiguraLego("Bia", "Vendas Malu", 0x3a86ff, 0x1e293b, SALAS.vendas.pos.clone(), 1),
-        criarMinifiguraLego("Theo", "Lazer & Ops", 0x2a9d8f, 0x334155, SALAS.lazer.pos.clone(), 4)
+        criarMinifiguraLego("Ana", "Perfumes", 0xf47aa4, 0x65203f, SALAS.lab.pos.clone(), 0),
+        criarMinifiguraLego("Leo", "Álbum", 0x38bdf8, 0x1e3a8a, SALAS.album.pos.clone(), 2),
+        criarMinifiguraLego("Bia", "Vitrine", 0xc084fc, 0x581c87, SALAS.vendas.pos.clone(), 1),
+        criarMinifiguraLego("Theo", "Lazer", 0x34d399, 0x065f46, SALAS.lazer.pos.clone(), 4)
       );
 
       renderStaffUI();
@@ -2133,8 +2162,8 @@
 
       staffEl.innerHTML = funcionarios.map((f) => `
         <div class="staff-card">
-          <div class="staff-topo"><span>🧱 ${f.nome}</span><span>${f.cargo}</span></div>
-          <div class="staff-sub"><span>${f.prioridadeDono ? "👑 Ordem do Dono" : "🔄 Rotina"}</span><span>${Math.round(f.progresso * 100)}%</span></div>
+          <div class="staff-topo"><span>${f.nome}</span><span>${f.cargo}</span></div>
+          <div class="staff-sub"><span>${f.prioridadeDono ? "👑 Ordem" : "🔄 Rotina"}</span><span>${Math.round(f.progresso * 100)}%</span></div>
           <div class="staff-tarefa">${f.tarefa}</div>
           <div class="staff-barra"><div style="width:${Math.round(f.progresso * 100)}%"></div></div>
         </div>
@@ -2144,21 +2173,21 @@
     function interpretarComandoDono(texto) {
       const t = texto.toLowerCase();
       if (t.includes("lazer") || t.includes("descans") || t.includes("jogar") || t.includes("distra")) {
-        return { sala: "lazer", label: "Curtindo a Área de Lazer (ordem do Dono)", acao: null };
+        return { sala: "lazer", label: "Curtindo o Lazer", acao: null };
       }
       if (t.includes("diret") || t.includes("dono") || t.includes("reuni")) {
-        return { sala: "diretoria", label: "Reunião na Diretoria do Dono", acao: null };
+        return { sala: "diretoria", label: "Reunião na Diretoria", acao: null };
       }
       if (t.includes("perfume") || t.includes("essênc") || t.includes("essenc") || t.includes("lote") || t.includes("lab")) {
-        return { sala: "lab", label: `Fabricando lote Malu: "${texto}"`, acao: () => { frascosMalu += 3; } };
+        return { sala: "lab", label: `Lote Malu: "${texto}"`, acao: () => { frascosMalu += 3; } };
       }
       if (t.includes("notíc") || t.includes("noticia")) {
-        return { sala: "album", label: "Abrindo aba Notícias", acao: () => { if (typeof trocarAba === "function") trocarAba("noticias"); } };
+        return { sala: "album", label: "Abrindo Notícias", acao: () => { if (typeof trocarAba === "function") trocarAba("noticias"); } };
       }
       if (t.includes("foto") || t.includes("álbum") || t.includes("album") || t.includes("organizar")) {
-        return { sala: "album", label: "Organizando Momentos do álbum", acao: () => { if (typeof trocarAba === "function") trocarAba("momentos"); } };
+        return { sala: "album", label: "Organizando Álbum", acao: () => { if (typeof trocarAba === "function") trocarAba("momentos"); } };
       }
-      return { sala: "vendas", label: `Executando ordem: "${texto}"`, acao: null };
+      return { sala: "vendas", label: `Ordem: "${texto}"`, acao: null };
     }
 
     function despacharComandoDono(texto) {
@@ -2166,7 +2195,7 @@
       if (!limpo) return;
       const plano = interpretarComandoDono(limpo);
       filaTarefas.push({ limpo, plano });
-      addLog(`👑 Você ordenou: "${limpo}"`);
+      addLog(`Ordem enviada: "${limpo}"`);
 
       const livre = funcionarios.find((f) => !f.prioridadeDono && f.duracao <= 0) || funcionarios[0];
       const tarefa = filaTarefas.shift();
@@ -2213,7 +2242,7 @@
               mudouUI = true;
               if (f.duracao === 0) {
                 if (typeof f.acaoAoConcluir === "function") f.acaoAoConcluir();
-                addLog(`✅ ${f.nome} concluiu: ${f.tarefa}`);
+                addLog(`${f.nome} concluiu: ${f.tarefa}`);
                 f.acaoAoConcluir = null;
                 f.prioridadeDono = false;
                 f.timerRotina = 4.5 + Math.random() * 5;
@@ -2225,7 +2254,7 @@
                 const chaveSala = ROTINA_CICLO[f.etapaRotina];
                 const sala = SALAS[chaveSala];
                 f.alvo = sala.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, 0, (Math.random() - 0.5) * 0.9));
-                f.tarefa = chaveSala === "lazer" ? "Rotina: Lazer & descanso" : `Rotina: ${sala.nome}`;
+                f.tarefa = `Rotina: ${sala.nome}`;
                 f.progresso = 0.2;
                 f.timerRotina = 7.5 + Math.random() * 6;
                 mudouUI = true;
@@ -2255,13 +2284,13 @@
 
     btnVistaTopo.addEventListener("click", () => {
       if (!camera || !controls) return;
-      camera.position.set(0.5, 25, 0.01); controls.target.set(0.5, 0, -0.4); controls.update();
+      camera.position.set(0.4, 22, 0.01); controls.target.set(0.4, 0, -0.4); controls.update();
     });
 
     btnRotina.addEventListener("click", () => {
       rotinaAtiva = !rotinaAtiva;
       btnRotina.classList.toggle("ativo", rotinaAtiva);
-      btnRotina.textContent = rotinaAtiva ? "🔄 Rotina: ON" : "🔄 Rotina: OFF";
+      btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada";
       addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada.");
     });
 
@@ -2270,8 +2299,8 @@
       const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : "");
       const cor = CORES_LEGO[funcionarios.length % CORES_LEGO.length];
       const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6));
-      funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x1e293b, pos, funcionarios.length));
-      addLog(`Contratado ${nome} para a Malu Essence Lab.`);
+      funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x65203f, pos, funcionarios.length));
+      addLog(`${nome} entrou na equipe.`);
       renderStaffUI();
     });
 
