@@ -318,7 +318,7 @@
       text-align: center;
     }
 
-    /* === MODAL EMPRESA LEGO 3D (TEMA ROSA/CLARO HARMONIOSO) === */
+    /* === MODAL EMPRESA LEGO 3D === */
     .empresa-modal {
       position: fixed;
       inset: 0;
@@ -338,7 +338,7 @@
       justify-content: space-between;
       gap: 8px;
       padding: 10px 14px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
     }
@@ -394,7 +394,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1.2fr 330px;
+      grid-template-columns: 1.25fr 330px;
       gap: 12px;
       padding: 12px;
     }
@@ -402,7 +402,7 @@
     @media (max-width: 820px) {
       .empresa-corpo {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(250px, 44vh) 1fr;
+        grid-template-rows: minmax(270px, 46vh) 1fr;
         padding: 10px;
         gap: 10px;
       }
@@ -412,7 +412,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 240px;
+      min-height: 250px;
       border-radius: 24px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -429,10 +429,11 @@
       flex-wrap: wrap;
       gap: 5px;
       pointer-events: none;
+      z-index: 2;
     }
 
     .empresa-hud span {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(190, 59, 105, 0.16);
       padding: 4px 9px;
@@ -443,7 +444,7 @@
     }
 
     .empresa-painel {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border: 1px solid var(--line);
       border-radius: 24px;
@@ -462,10 +463,7 @@
       letter-spacing: 0.02em;
     }
 
-    .empresa-form {
-      display: flex;
-      gap: 6px;
-    }
+    .empresa-form { display: flex; gap: 6px; }
 
     .empresa-form input {
       flex: 1;
@@ -495,11 +493,7 @@
       box-shadow: none;
     }
 
-    .empresa-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
+    .empresa-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 
     .empresa-chips button {
       padding: 5px 10px;
@@ -676,99 +670,25 @@
       transition: opacity 0.22s ease, transform 0.22s ease;
     }
 
-    .balao-gato.visivel {
-      opacity: 1;
-      transform: translateX(-50%) translateY(-4px);
-    }
-
+    .balao-gato.visivel { opacity: 1; transform: translateX(-50%) translateY(-4px); }
     .gato-wrap.flip .balao-gato { transform: translateX(-50%) scaleX(-1); }
     .gato-wrap.flip .balao-gato.visivel { transform: translateX(-50%) translateY(-4px) scaleX(-1); }
     .gato-wrap.escalando .balao-gato { transform: translateX(-50%) rotate(-90deg); }
 
-    .gato-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      overflow: visible;
-    }
-
-    .rabo-hitbox {
-      position: absolute;
-      right: 2px;
-      top: 34px;
-      width: 44px;
-      height: 92px;
-      z-index: 5;
-      cursor: pointer;
-      background: transparent;
-    }
-
-    .gato-alerta {
-      position: absolute;
-      top: 2px;
-      right: 14px;
-      background: #ef4444;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      display: none;
-      z-index: 6;
-    }
-
+    .gato-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .rabo-hitbox { position: absolute; right: 2px; top: 34px; width: 44px; height: 92px; z-index: 5; cursor: pointer; background: transparent; }
+    .gato-alerta { position: absolute; top: 2px; right: 14px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: none; z-index: 6; }
     .gato-alerta.visivel { display: block; }
 
-    @keyframes andarGato {
-      0%, 100% { transform: translateY(0) rotate(-1deg); }
-      50% { transform: translateY(-5px) rotate(1.5deg); }
-    }
-
-    @keyframes dormirGato {
-      0%, 100% { transform: scale(1, 0.96); }
-      50% { transform: scale(1.04, 1.02); }
-    }
-
-    @keyframes farejarGato {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      35% { transform: translateY(-3px) rotate(-5deg); }
-      70% { transform: translateY(2px) rotate(4deg); }
-    }
-
-    @keyframes espreguicarGato {
-      0%, 100% { transform: scale(1, 1) translateY(0); }
-      50% { transform: scale(1.08, 0.92) translateY(5px); }
-    }
-
-    @keyframes zoomiesGato {
-      0%, 100% { transform: translateY(0) skewX(-6deg) scale(1.06); }
-      50% { transform: translateY(-9px) skewX(6deg) scale(1.1); }
-    }
-
-    @keyframes costasArqueadas {
-      0%, 100% { transform: scale(1.04, 1.12) rotate(-3deg); }
-      50% { transform: scale(0.96, 1.18) rotate(3deg); }
-    }
-
-    @keyframes cacaInvisivel {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(-8px, -12px) rotate(-9deg); }
-      50% { transform: translate(8px, -4px) rotate(7deg); }
-      75% { transform: translate(-4px, -14px) rotate(-5deg); }
-    }
-
-    @keyframes saltoPirracento {
-      0%, 100% { transform: translateY(0) scale(1, 1); }
-      40% { transform: translateY(-24px) scale(0.94, 1.12); }
-      75% { transform: translateY(2px) scale(1.08, 0.9); }
-    }
-
-    @keyframes arranharVidro {
-      0%, 100% { transform: translate(0, 0) rotate(-4deg); }
-      25% { transform: translate(-4px, -5px) rotate(5deg); }
-      50% { transform: translate(4px, 2px) rotate(-5deg); }
-      75% { transform: translate(-3px, -3px) rotate(4deg); }
-    }
+    @keyframes andarGato { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1.5deg); } }
+    @keyframes dormirGato { 0%, 100% { transform: scale(1, 0.96); } 50% { transform: scale(1.04, 1.02); } }
+    @keyframes farejarGato { 0%, 100% { transform: translateY(0) rotate(0deg); } 35% { transform: translateY(-3px) rotate(-5deg); } 70% { transform: translateY(2px) rotate(4deg); } }
+    @keyframes espreguicarGato { 0%, 100% { transform: scale(1, 1) translateY(0); } 50% { transform: scale(1.08, 0.92) translateY(5px); } }
+    @keyframes zoomiesGato { 0%, 100% { transform: translateY(0) skewX(-6deg) scale(1.06); } 50% { transform: translateY(-9px) skewX(6deg) scale(1.1); } }
+    @keyframes costasArqueadas { 0%, 100% { transform: scale(1.04, 1.12) rotate(-3deg); } 50% { transform: scale(0.96, 1.18) rotate(3deg); } }
+    @keyframes cacaInvisivel { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 25% { transform: translate(-8px, -12px) rotate(-9deg); } 50% { transform: translate(8px, -4px) rotate(7deg); } 75% { transform: translate(-4px, -14px) rotate(-5deg); } }
+    @keyframes saltoPirracento { 0%, 100% { transform: translateY(0) scale(1, 1); } 40% { transform: translateY(-24px) scale(0.94, 1.12); } 75% { transform: translateY(2px) scale(1.08, 0.9); } }
+    @keyframes arranharVidro { 0%, 100% { transform: translate(0, 0) rotate(-4deg); } 25% { transform: translate(-4px, -5px) rotate(5deg); } 50% { transform: translate(4px, 2px) rotate(-5deg); } 75% { transform: translate(-3px, -3px) rotate(4deg); } }
 
     .gato-wrap.andando .gato-svg { animation: andarGato 0.55s ease-in-out infinite; }
     .gato-wrap.dormindo .gato-svg { animation: dormirGato 2.2s ease-in-out infinite; }
@@ -791,254 +711,50 @@
     .gato-wrap.lambendo .cabeca-anim { animation: cabecaLamber 0.72s ease-in-out infinite; }
     .gato-wrap.lambendo .lingua-gato { animation: linguaPiscar 0.72s ease-in-out infinite; }
     .gato-wrap.interagindo .pata-raspa-d { animation: patinharSite 0.52s ease-in-out infinite; }
-
-    .gato-wrap.escalando .pata-raspa-e,
-    .gato-wrap.agitado_caca .pata-raspa-e,
-    .gato-wrap.agitado_zoomies .pata-raspa-e { animation: rasparE 0.24s ease-in-out infinite; }
-    .gato-wrap.escalando .pata-raspa-d,
-    .gato-wrap.agitado_caca .pata-raspa-d,
-    .gato-wrap.agitado_zoomies .pata-raspa-d { animation: rasparD 0.24s ease-in-out infinite; }
-
+    .gato-wrap.escalando .pata-raspa-e, .gato-wrap.agitado_caca .pata-raspa-e, .gato-wrap.agitado_zoomies .pata-raspa-e { animation: rasparE 0.24s ease-in-out infinite; }
+    .gato-wrap.escalando .pata-raspa-d, .gato-wrap.agitado_caca .pata-raspa-d, .gato-wrap.agitado_zoomies .pata-raspa-d { animation: rasparD 0.24s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .pata-raspa-e { animation: rasparE 0.34s ease-in-out infinite; }
     .gato-wrap.raiva-vidro .pata-raspa-d { animation: rasparD 0.34s ease-in-out infinite; }
 
-    @keyframes lamberPata {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      45%, 65% { transform: translate(7px, -28px) rotate(-32deg); }
-    }
-    @keyframes cabecaLamber {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-7deg) translateY(3px); }
-    }
-    @keyframes linguaPiscar {
-      0%, 35%, 100% { opacity: 0; }
-      50%, 70% { opacity: 1; }
-    }
-    @keyframes patinharSite {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-4px, -14px) rotate(18deg); }
-    }
-    @keyframes rasparE {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(8px, -24px) rotate(-28deg); }
-    }
-    @keyframes rasparD {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      50% { transform: translate(-6px, -26px) rotate(26deg); }
-    }
+    @keyframes lamberPata { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 45%, 65% { transform: translate(7px, -28px) rotate(-32deg); } }
+    @keyframes cabecaLamber { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg) translateY(3px); } }
+    @keyframes linguaPiscar { 0%, 35%, 100% { opacity: 0; } 50%, 70% { opacity: 1; } }
+    @keyframes patinharSite { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-4px, -14px) rotate(18deg); } }
+    @keyframes rasparE { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(8px, -24px) rotate(-28deg); } }
+    @keyframes rasparD { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-6px, -26px) rotate(26deg); } }
 
-    .potinho-racao {
-      position: fixed;
-      bottom: 14px;
-      left: 178px;
-      width: 62px;
-      height: 40px;
-      z-index: 43;
-      pointer-events: none;
-      display: none;
-      filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.24));
-      animation: potinhoEntrar 0.28s ease-out;
-    }
-
+    .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; filter: drop-shadow(0 6px 10px rgba(87, 35, 59, 0.24)); animation: potinhoEntrar 0.28s ease-out; }
     .potinho-racao.visivel { display: block; }
+    @keyframes potinhoEntrar { from { transform: translateY(14px) scale(0.8); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
 
-    @keyframes potinhoEntrar {
-      from { transform: translateY(14px) scale(0.8); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
-    }
+    .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 12px; height: 60px; pointer-events: none; z-index: 43; }
+    .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2)); }
 
-    .brinquedo-campo {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 12px;
-      height: 60px;
-      pointer-events: none;
-      z-index: 43;
-    }
-
-    .brinquedo-item {
-      position: absolute;
-      bottom: 10px;
-      font-size: 1.7rem;
-      transition: left 0.55s ease-out;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-    }
-
-    .pet-fab {
-      position: fixed;
-      right: 162px;
-      bottom: 16px;
-      z-index: 46;
-      padding: 8px 13px;
-      font-size: 0.78rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 10px 22px rgba(178, 66, 111, 0.2);
-    }
-
-    .pet-painel {
-      position: fixed;
-      right: 14px;
-      bottom: 112px;
-      width: 274px;
-      z-index: 47;
-      background: rgba(255, 255, 255, 0.98);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: 0 18px 36px rgba(178, 66, 111, 0.25);
-      backdrop-filter: blur(10px);
-      display: none;
-    }
-
+    .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); box-shadow: 0 10px 22px rgba(178, 66, 111, 0.2); }
+    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; box-shadow: 0 18px 36px rgba(178, 66, 111, 0.25); backdrop-filter: blur(10px); display: none; }
     .pet-painel.aberto { display: block; animation: petPop 0.2s ease; }
+    @keyframes petPop { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    @keyframes petPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .pet-topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .pet-nome {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #65203f;
-    }
-
+    .pet-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .pet-nome { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #65203f; }
     .pet-acoes-topo { display: flex; gap: 4px; align-items: center; }
-
-    .pet-fechar, .pet-som {
-      padding: 3px 8px;
-      font-size: 0.74rem;
-      border-radius: 999px;
-      box-shadow: none;
-    }
-
+    .pet-fechar, .pet-som { padding: 3px 8px; font-size: 0.74rem; border-radius: 999px; box-shadow: none; }
     .pet-som.ativo { background: #ffe4ed; color: var(--rose-deep); }
-
-    .pet-fala {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--rose-deep);
-      background: #fff2f6;
-      border-radius: 12px;
-      padding: 7px 10px;
-      margin-bottom: 9px;
-      text-align: center;
-    }
-
-    .pet-abas {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
-    .pet-abas button {
-      flex: 1;
-      padding: 5px 6px;
-      font-size: 0.72rem;
-      border-radius: 10px;
-      box-shadow: none;
-      background: #fff7fa;
-      color: var(--muted);
-    }
-
-    .pet-abas button.ativa {
-      background: var(--rose-deep);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .pet-status-linha {
-      margin-bottom: 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .pet-barra {
-      width: 100%;
-      height: 7px;
-      background: #f8dce6;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 3px;
-    }
-
-    .pet-barra > div {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #f47aa4, #be3b69);
-      transition: width 0.3s ease;
-    }
-
-    .pet-barra.triste > div {
-      background: linear-gradient(90deg, #f59e0b, #ef4444);
-    }
-
-    .pet-botoes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
-    }
-
-    .pet-botoes button {
-      padding: 7px 6px;
-      font-size: 0.73rem;
-      border-radius: 12px;
-      box-shadow: none;
-      background: #fff7fa;
-    }
-
-    .pet-botoes .pet-btn-full {
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .pet-log {
-      max-height: 92px;
-      overflow-y: auto;
-      margin-top: 8px;
-      padding: 6px 8px;
-      border-radius: 12px;
-      background: #fff7fa;
-      border: 1px solid var(--line);
-      font-size: 0.71rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .pet-dica {
-      margin-top: 6px;
-      font-size: 0.68rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .pet-particula {
-      position: fixed;
-      font-size: 1.3rem;
-      pointer-events: none;
-      z-index: 60;
-      animation: subirParticula 0.9s ease-out forwards;
-    }
-
-    @keyframes subirParticula {
-      0% { opacity: 1; transform: translateY(0) scale(0.8); }
-      100% { opacity: 0; transform: translateY(-58px) scale(1.35); }
-    }
+    .pet-fala { font-size: 0.8rem; font-weight: 600; color: var(--rose-deep); background: #fff2f6; border-radius: 12px; padding: 7px 10px; margin-bottom: 9px; text-align: center; }
+    .pet-abas { display: flex; gap: 6px; margin-bottom: 8px; }
+    .pet-abas button { flex: 1; padding: 5px 6px; font-size: 0.72rem; border-radius: 10px; box-shadow: none; background: #fff7fa; color: var(--muted); }
+    .pet-abas button.ativa { background: var(--rose-deep); color: #fff; border-color: transparent; }
+    .pet-status-linha { margin-bottom: 6px; font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+    .pet-barra { width: 100%; height: 7px; background: #f8dce6; border-radius: 999px; overflow: hidden; margin-top: 3px; }
+    .pet-barra > div { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #f47aa4, #be3b69); transition: width 0.3s ease; }
+    .pet-barra.triste > div { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+    .pet-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+    .pet-botoes button { padding: 7px 6px; font-size: 0.73rem; border-radius: 12px; box-shadow: none; background: #fff7fa; }
+    .pet-botoes .pet-btn-full { grid-column: 1 / -1; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
+    .pet-log { max-height: 92px; overflow-y: auto; margin-top: 8px; padding: 6px 8px; border-radius: 12px; background: #fff7fa; border: 1px solid var(--line); font-size: 0.71rem; color: var(--muted); line-height: 1.45; }
+    .pet-dica { margin-top: 6px; font-size: 0.68rem; color: var(--muted); text-align: center; }
+    .pet-particula { position: fixed; font-size: 1.3rem; pointer-events: none; z-index: 60; animation: subirParticula 0.9s ease-out forwards; }
+    @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-58px) scale(1.35); } }
   </style>
 </head>
 <body>
@@ -1183,16 +899,11 @@
     <div id="raboHitbox" class="rabo-hitbox" title="Clicou no rabo do Mimi!"></div>
     <span id="petBadge" class="gato-alerta">!</span>
     <svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154" fill="none">
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78"
-            stroke="#1e1e24" stroke-width="17" stroke-linecap="round" fill="none"/>
-      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78"
-            stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#1e1e24" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <path d="M98 118 C126 118, 134 96, 128 73 C124 59, 113 58, 111 69 C109 80, 120 85, 134 78" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
       <path d="M132 76 C128 63, 118 61, 115 69 C117 75, 123 79, 132 76 Z" fill="#1e1e24"/>
-
-      <path d="M36 132 C34 102, 42 78, 63 75 C86 72, 106 88, 107 118 C108 132, 97 137, 72 137 C47 137, 37 136, 36 132 Z"
-            fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
+      <path d="M36 132 C34 102, 42 78, 63 75 C86 72, 106 88, 107 118 C108 132, 97 137, 72 137 C47 137, 37 136, 36 132 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
       <path d="M77 95 C89 97, 96 109, 94 126" stroke="#1e1e24" stroke-width="3.6" stroke-linecap="round"/>
-
       <g class="pata-raspa-e">
         <path d="M46 102 L44 132 C44 136, 56 136, 57 132 L59 104 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
         <path d="M45 123 Q51 126 58 123 L57 132 Q50 136 44 132 Z" fill="#1e1e24"/>
@@ -1201,7 +912,6 @@
         <path d="M63 104 L62 133 C62 137, 75 137, 75 133 L76 105 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="3.8" stroke-linejoin="round"/>
         <path d="M62 124 Q69 127 75 124 L75 133 Q68 137 62 133 Z" fill="#1e1e24"/>
       </g>
-
       <path d="M44 82 Q67 93 93 82" stroke="#1e1e24" stroke-width="11" stroke-linecap="round"/>
       <path d="M44 82 Q67 93 93 82" stroke="#ff6b9d" stroke-width="6.5" stroke-linecap="round"/>
       <g transform="translate(65, 88)">
@@ -1213,35 +923,25 @@
         <circle cx="3.3" cy="0.5" r="1.4" fill="#1e1e24"/>
         <ellipse cx="0" cy="2.6" rx="1.8" ry="1.2" fill="#fbbf24"/>
       </g>
-
       <g id="cabecaGato" class="cabeca-anim">
         <path d="M34 54 C31 32, 39 18, 49 20 C56 22, 60 33, 61 42 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
         <path d="M39 48 C38 35, 43 27, 49 28 C53 29, 55 36, 56 42 Z" fill="#f497b6"/>
-
         <path d="M74 42 C78 26, 89 17, 98 20 C107 23, 108 38, 104 54 Z" fill="#1e1e24" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
         <path d="M81 42 C84 31, 90 26, 95 28 C100 30, 100 39, 98 48 Z" fill="#f497b6"/>
-
-        <path d="M30 66 C28 45, 46 35, 68 36 C91 37, 109 47, 108 69 C107 85, 92 92, 69 92 C44 92, 32 82, 30 66 Z"
-              fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
-
+        <path d="M30 66 C28 45, 46 35, 68 36 C91 37, 109 47, 108 69 C107 85, 92 92, 69 92 C44 92, 32 82, 30 66 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4.2" stroke-linejoin="round"/>
         <path d="M82 40 C94 38, 107 45, 108 61 C102 61, 98 55, 94 56 C90 57, 88 50, 82 40 Z" fill="#1e1e24"/>
-
         <g transform="translate(67, 35)">
           <path d="M-2 0 C-14 -12, -24 -8, -21 2 C-18 11, -7 7, -2 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
           <path d="M4 0 C16 -12, 26 -8, 23 2 C20 11, 9 7, 4 2 Z" fill="#ff75a0" stroke="#1e1e24" stroke-width="2.6" stroke-linejoin="round"/>
           <circle cx="1" cy="1" r="4.8" fill="#ef4444" stroke="#1e1e24" stroke-width="2.2"/>
         </g>
-
         <path d="M77 54 C71 48, 60 52, 60 63 C60 73, 72 80, 77 85 C82 80, 94 73, 94 63 C94 52, 83 48, 77 54 Z" fill="#1e1e24"/>
-
         <ellipse id="olhoE" cx="47" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
         <circle cx="45.2" cy="62.8" r="1.8" fill="#ffffff"/>
         <ellipse id="olhoD" cx="77" cy="65" rx="5.2" ry="6.4" fill="#1e1e24"/>
         <circle cx="75.2" cy="62.8" r="1.8" fill="#ffffff"/>
-
         <path d="M58 74 Q60.5 77 63 74" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round"/>
         <ellipse class="lingua-gato" cx="60.5" cy="79.5" rx="3.4" ry="4.6" fill="#ff75a0" stroke="#1e1e24" stroke-width="1.4"/>
-
         <path d="M29 67 L22 65 M29 73 L21 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M95 67 L102 65 M95 73 L103 75" stroke="#1e1e24" stroke-width="2.5" stroke-linecap="round"/>
       </g>
@@ -1257,23 +957,13 @@
       </div>
     </div>
     <div id="petFala" class="pet-fala">Miau! Tô explorando por aqui ♡</div>
-
     <div class="pet-abas">
       <button id="petAbaCuidar" class="ativa" type="button">Cuidar</button>
       <button id="petAbaAcoes" type="button">Ações &amp; Log</button>
     </div>
-
     <div id="petVisaoCuidar">
-      <div class="pet-status-linha">
-        Fome: <span id="petFomeTxt">100%</span>
-        <div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div>
-      </div>
-
-      <div class="pet-status-linha">
-        Felicidade: <span id="petHumorTxt">100%</span>
-        <div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div>
-      </div>
-
+      <div class="pet-status-linha">Fome: <span id="petFomeTxt">100%</span><div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width: 100%"></div></div></div>
+      <div class="pet-status-linha">Felicidade: <span id="petHumorTxt">100%</span><div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width: 100%"></div></div></div>
       <div class="pet-botoes">
         <button id="petBtnPeixe" type="button">🐟 Dar peixe</button>
         <button id="petBtnLeite" type="button">🥛 Dar leite</button>
@@ -1284,7 +974,6 @@
         <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Fazer cafuné</button>
       </div>
     </div>
-
     <div id="petVisaoAcoes" style="display:none">
       <div class="pet-botoes">
         <button id="petBtnAcordar" type="button">⏰ Acordar agora</button>
@@ -1295,7 +984,6 @@
       </div>
       <div id="petLog" class="pet-log">Sem registros ainda.</div>
     </div>
-
     <div class="pet-dica">Arraste o Mimi • 2x no gato = carinho • 2x na cama = acordar</div>
   </div>
 
@@ -1335,42 +1023,22 @@
 
     function normalizarFoto(item) {
       if (typeof item === "string") return { url: item, data: "", categoria: "momentos" };
-      return {
-        url: item && item.url ? item.url : "",
-        data: item && item.data ? item.data : "",
-        categoria: item && item.categoria ? item.categoria : "momentos"
-      };
+      return { url: item && item.url ? item.url : "", data: item && item.data ? item.data : "", categoria: item && item.categoria ? item.categoria : "momentos" };
     }
 
-    function formatarDataHoje() {
-      return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" });
-    }
-
-    function setStatus(msg, erro = false) {
-      statusEl.textContent = msg;
-      statusEl.className = erro ? "status erro" : "status";
-    }
-
-    function setOcupado(ocupado) {
-      operacaoEmAndamento = ocupado;
-      ["btnAdicionar", "btnTrocarCapa", "btnRestaurarCapa", "btnAtualizar"].forEach((id) => {
-        document.getElementById(id).disabled = ocupado;
-      });
-    }
+    function formatarDataHoje() { return new Date().toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric" }); }
+    function setStatus(msg, erro = false) { statusEl.textContent = msg; statusEl.className = erro ? "status erro" : "status"; }
+    function setOcupado(ocupado) { operacaoEmAndamento = ocupado; ["btnAdicionar", "btnTrocarCapa", "btnRestaurarCapa", "btnAtualizar"].forEach((id) => { document.getElementById(id).disabled = ocupado; }); }
 
     function comprimirBlob(file, maxLado = 1280, qualidade = 0.8) {
       return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file);
-        const img = new Image();
+        const url = URL.createObjectURL(file); const img = new Image();
         img.onload = () => {
-          URL.revokeObjectURL(url);
-          let { width, height } = img;
+          URL.revokeObjectURL(url); let { width, height } = img;
           if (width > height && width > maxLado) { height = Math.round((height * maxLado) / width); width = maxLado; }
           else if (height >= width && height > maxLado) { width = Math.round((width * maxLado) / height); height = maxLado; }
-          const canvas = document.createElement("canvas");
-          canvas.width = width; canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          if (!ctx) return reject(new Error("Falha ao processar imagem."));
+          const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+          const ctx = canvas.getContext("2d"); if (!ctx) return reject(new Error("Falha ao processar imagem."));
           ctx.drawImage(img, 0, 0, width, height);
           canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error("Falha ao gerar JPEG."))), "image/jpeg", qualidade);
         };
@@ -1380,21 +1048,14 @@
     }
 
     async function extrairErroResposta(res, fallback) {
-      try {
-        const texto = await res.text();
-        if (!texto) return `${fallback} (HTTP ${res.status})`;
-        try { const json = JSON.parse(texto); return `${json.message || json.error || texto} (HTTP ${res.status})`; }
-        catch (_) { return `${texto.slice(0, 120)} (HTTP ${res.status})`; }
-      } catch (_) { return `${fallback} (HTTP ${res.status})`; }
+      try { const texto = await res.text(); if (!texto) return `${fallback} (HTTP ${res.status})`; try { const json = JSON.parse(texto); return `${json.message || json.error || texto} (HTTP ${res.status})`; } catch (_) { return `${texto.slice(0, 120)} (HTTP ${res.status})`; } } catch (_) { return `${fallback} (HTTP ${res.status})`; }
     }
 
     async function uploadImagem(blob, pasta) {
       const nome = `${pasta}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
       const endpoint = `${SUPABASE_URL}/storage/v1/object/${BUCKET}/${nome}`;
       let res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg", "x-upsert": "true" }), body: blob });
-      if (!res.ok && (res.status === 400 || res.status === 403)) {
-        res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg" }), body: blob });
-      }
+      if (!res.ok && (res.status === 400 || res.status === 403)) res = await fetch(endpoint, { method: "POST", headers: buildHeaders({ "Content-Type": "image/jpeg" }), body: blob });
       if (!res.ok) throw new Error(await extrairErroResposta(res, "Falha ao enviar foto para o Storage"));
       return `${SUPABASE_URL}/storage/v1/object/public/${BUCKET}/${nome}`;
     }
@@ -1406,42 +1067,28 @@
         const res = await fetch(url, { headers: buildHeaders({ "Cache-Control": "no-cache" }) });
         if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao carregar álbum"));
         const rows = await res.json();
-        if (rows && rows[0]) {
-          estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] };
-        }
-        renderTudo();
-        if (!silencioso) setStatus("Álbum sincronizado ♡");
-      } catch (err) {
-        if (!silencioso) setStatus(err.message || "Erro ao sincronizar.", true);
-      }
+        if (rows && rows[0]) estado = { capa_url: rows[0].capa_url || null, fotos: Array.isArray(rows[0].fotos) ? rows[0].fotos.map(normalizarFoto) : [] };
+        renderTudo(); if (!silencioso) setStatus("Álbum sincronizado ♡");
+      } catch (err) { if (!silencioso) setStatus(err.message || "Erro ao sincronizar.", true); }
     }
 
     async function salvarEstado() {
       const url = `${SUPABASE_URL}/rest/v1/album_state?id=eq.${encodeURIComponent(ALBUM_ID)}`;
-      const res = await fetch(url, {
-        method: "PATCH",
-        headers: buildHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }),
-        body: JSON.stringify({ capa_url: estado.capa_url, fotos: estado.fotos, updated_at: new Date().toISOString() })
-      });
+      const res = await fetch(url, { method: "PATCH", headers: buildHeaders({ "Content-Type": "application/json", Prefer: "return=minimal" }), body: JSON.stringify({ capa_url: estado.capa_url, fotos: estado.fotos, updated_at: new Date().toISOString() }) });
       if (!res.ok) throw new Error(await extrairErroResposta(res, "Erro ao salvar álbum na nuvem"));
     }
 
     function trocarAba(novaAba) {
-      abaAtual = novaAba;
-      abaMomentos.classList.toggle("ativa", abaAtual === "momentos");
-      abaNoticias.classList.toggle("ativa", abaAtual === "noticias");
+      abaAtual = novaAba; abaMomentos.classList.toggle("ativa", abaAtual === "momentos"); abaNoticias.classList.toggle("ativa", abaAtual === "noticias");
       tituloSecao.textContent = abaAtual === "momentos" ? "Nossos momentos" : "Notícias";
-      btnAdicionar.textContent = abaAtual === "momentos" ? "+ Adicionar em Momentos" : "+ Adicionar em Notícias";
-      renderTudo();
+      btnAdicionar.textContent = abaAtual === "momentos" ? "+ Adicionar em Momentos" : "+ Adicionar em Notícias"; renderTudo();
     }
 
     function renderTudo() {
-      fotoCapa.src = estado.capa_url || CAPA_PADRAO;
-      galeria.innerHTML = "";
+      fotoCapa.src = estado.capa_url || CAPA_PADRAO; galeria.innerHTML = "";
       const fotosDaAba = estado.fotos.map((foto, indexOriginal) => ({ ...foto, indexOriginal })).filter((foto) => foto.categoria === abaAtual);
       contador.textContent = fotosDaAba.length === 1 ? "1 foto" : `${fotosDaAba.length} fotos`;
-      const hudAlbum = document.getElementById("hudAlbum");
-      if (hudAlbum) hudAlbum.textContent = `Álbum: ${estado.fotos.length} fotos`;
+      const hudAlbum = document.getElementById("hudAlbum"); if (hudAlbum) hudAlbum.textContent = `Álbum: ${estado.fotos.length} fotos`;
       if (!fotosDaAba.length) {
         const vazio = document.createElement("div"); vazio.className = "vazio";
         vazio.textContent = abaAtual === "momentos" ? "Ainda não há fotos aqui. Toque em “+ Adicionar em Momentos” para começar." : "Nenhuma foto em Notícias ainda.";
@@ -1455,17 +1102,9 @@
         if (foto.data) { const d = document.createElement("div"); d.className = "foto-data"; d.textContent = foto.data; cartao.appendChild(d); }
         const acoes = document.createElement("div"); acoes.className = "acoes-cartao";
         const btnVirarCapa = document.createElement("button"); btnVirarCapa.type = "button"; btnVirarCapa.textContent = "Virar capa";
-        btnVirarCapa.addEventListener("click", async () => {
-          setOcupado(true);
-          try { estado.capa_url = foto.url; await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Amei essa capa! Miau ♡", "💕"); }
-          catch (err) { setStatus(err.message, true); } finally { setOcupado(false); }
-        });
+        btnVirarCapa.addEventListener("click", async () => { setOcupado(true); try { estado.capa_url = foto.url; await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Amei essa capa! Miau ♡", "💕"); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
         const btnExcluir = document.createElement("button"); btnExcluir.type = "button"; btnExcluir.className = "excluir"; btnExcluir.textContent = "Excluir";
-        btnExcluir.addEventListener("click", async () => {
-          setOcupado(true);
-          try { estado.fotos.splice(foto.indexOriginal, 1); await salvarEstado(); renderTudo(); setStatus("Foto removida."); }
-          catch (err) { setStatus(err.message, true); } finally { setOcupado(false); }
-        });
+        btnExcluir.addEventListener("click", async () => { setOcupado(true); try { estado.fotos.splice(foto.indexOriginal, 1); await salvarEstado(); renderTudo(); setStatus("Foto removida."); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
         acoes.append(btnVirarCapa, btnExcluir); cartao.appendChild(acoes); galeria.appendChild(cartao);
       });
     }
@@ -1474,35 +1113,21 @@
     abaNoticias.addEventListener("click", () => trocarAba("noticias"));
     btnAdicionar.addEventListener("click", () => { inputFotos.value = ""; inputFotos.click(); });
     document.getElementById("btnTrocarCapa").addEventListener("click", () => { inputCapa.value = ""; inputCapa.click(); });
-    document.getElementById("btnRestaurarCapa").addEventListener("click", async () => {
-      setOcupado(true);
-      try { estado.capa_url = null; await salvarEstado(); renderTudo(); setStatus("Capa original restaurada."); }
-      catch (err) { setStatus(err.message, true); } finally { setOcupado(false); }
-    });
+    document.getElementById("btnRestaurarCapa").addEventListener("click", async () => { setOcupado(true); try { estado.capa_url = null; await salvarEstado(); renderTudo(); setStatus("Capa original restaurada."); } catch (err) { setStatus(err.message, true); } finally { setOcupado(false); } });
     document.getElementById("btnAtualizar").addEventListener("click", () => carregarEstado(false));
 
     inputCapa.addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
       setOcupado(true); setStatus("Enviando capa...");
-      try {
-        const blob = await comprimirBlob(file, 1280, 0.8);
-        estado.capa_url = await uploadImagem(blob, "capas");
-        await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Capa lindona! ♡", "✨");
-      } catch (err) { setStatus(err.message || "Erro ao trocar capa.", true); } finally { setOcupado(false); }
+      try { const blob = await comprimirBlob(file, 1280, 0.8); estado.capa_url = await uploadImagem(blob, "capas"); await salvarEstado(); renderTudo(); setStatus("Capa atualizada ♡"); petEvento("Capa lindona! ♡", "✨"); } catch (err) { setStatus(err.message || "Erro ao trocar capa.", true); } finally { setOcupado(false); }
     });
 
     inputFotos.addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []).reverse(); if (!files.length) return;
       setOcupado(true); setStatus(`Enviando ${files.length} foto(s)...`);
       const categoriaDestino = abaAtual; let okCount = 0; let ultimoErro = ""; const dataHoje = formatarDataHoje();
-      for (const file of files) {
-        try { const blob = await comprimirBlob(file, 1080, 0.78); const url = await uploadImagem(blob, categoriaDestino); estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino }); okCount += 1; }
-        catch (err) { ultimoErro = err && err.message ? err.message : "Falha ao enviar foto."; }
-      }
-      try {
-        if (okCount > 0) { await salvarEstado(); renderTudo(); setStatus(`${okCount} foto(s) salva(s) ♡`); petEvento("Foto nova salva! ♡", "📸"); }
-        else { renderTudo(); setStatus(ultimoErro || "Erro ao enviar.", true); }
-      } catch (err) { setStatus(err.message || "Erro ao salvar.", true); } finally { setOcupado(false); }
+      for (const file of files) { try { const blob = await comprimirBlob(file, 1080, 0.78); const url = await uploadImagem(blob, categoriaDestino); estado.fotos.unshift({ url, data: dataHoje, categoria: categoriaDestino }); okCount += 1; } catch (err) { ultimoErro = err && err.message ? err.message : "Falha ao enviar foto."; } }
+      try { if (okCount > 0) { await salvarEstado(); renderTudo(); setStatus(`${okCount} foto(s) salva(s) ♡`); petEvento("Foto nova salva! ♡", "📸"); } else { renderTudo(); setStatus(ultimoErro || "Erro ao enviar.", true); } } catch (err) { setStatus(err.message || "Erro ao salvar.", true); } finally { setOcupado(false); }
     });
 
     lightbox.addEventListener("click", () => lightbox.classList.remove("aberto"));
@@ -1510,54 +1135,9 @@
 
     /* === MASCOTE MIMI === */
     const PET_KEY = "mimi_album_pet_v7";
-    const gatoWrap = document.getElementById("gatoWrap");
-    const caminhaWrap = document.getElementById("caminhaWrap");
-    const balaoGato = document.getElementById("balaoGato");
-    const linhaLateralGato = document.getElementById("linhaLateralGato");
-    const raboHitbox = document.getElementById("raboHitbox");
-    const olhoE = document.getElementById("olhoE");
-    const olhoD = document.getElementById("olhoD");
-    const camadaTrincados = document.getElementById("camadaTrincados");
-    const brinquedoItem = document.getElementById("brinquedoItem");
-    const potinhoRacao = document.getElementById("potinhoRacao");
-    const potinhoConteudoRacao = document.getElementById("potinhoConteudoRacao");
-    const potinhoConteudoLeite = document.getElementById("potinhoConteudoLeite");
-    const petFab = document.getElementById("petFab");
-    const petPainel = document.getElementById("petPainel");
-    const petFechar = document.getElementById("petFechar");
-    const petSom = document.getElementById("petSom");
-    const petAbaCuidar = document.getElementById("petAbaCuidar");
-    const petAbaAcoes = document.getElementById("petAbaAcoes");
-    const petVisaoCuidar = document.getElementById("petVisaoCuidar");
-    const petVisaoAcoes = document.getElementById("petVisaoAcoes");
-    const petLog = document.getElementById("petLog");
-    const petFala = document.getElementById("petFala");
-    const petFomeTxt = document.getElementById("petFomeTxt");
-    const petHumorTxt = document.getElementById("petHumorTxt");
-    const petFomeBarra = document.getElementById("petFomeBarra");
-    const petHumorBarra = document.getElementById("petHumorBarra");
-    const petFomeBarraWrap = document.getElementById("petFomeBarraWrap");
-    const petHumorBarraWrap = document.getElementById("petHumorBarraWrap");
-    const petBadge = document.getElementById("petBadge");
-    const petBtnPeixe = document.getElementById("petBtnPeixe");
-    const petBtnLeite = document.getElementById("petBtnLeite");
-    const petBtnNovelo = document.getElementById("petBtnNovelo");
-    const petBtnLaser = document.getElementById("petBtnLaser");
-    const petBtnEscova = document.getElementById("petBtnEscova");
-    const petBtnChamar = document.getElementById("petBtnChamar");
-    const petBtnCafune = document.getElementById("petBtnCafune");
-    const petBtnAcordar = document.getElementById("petBtnAcordar");
-    const petBtnAgitar = document.getElementById("petBtnAgitar");
-    const petBtnCaminha = document.getElementById("petBtnCaminha");
-    const petBtnTrincados = document.getElementById("petBtnTrincados");
-    const petBtnLimparLog = document.getElementById("petBtnLimparLog");
+    const gatoWrap = document.getElementById("gatoWrap"), caminhaWrap = document.getElementById("caminhaWrap"), balaoGato = document.getElementById("balaoGato"), linhaLateralGato = document.getElementById("linhaLateralGato"), raboHitbox = document.getElementById("raboHitbox"), olhoE = document.getElementById("olhoE"), olhoD = document.getElementById("olhoD"), camadaTrincados = document.getElementById("camadaTrincados"), brinquedoItem = document.getElementById("brinquedoItem"), potinhoRacao = document.getElementById("potinhoRacao"), potinhoConteudoRacao = document.getElementById("potinhoConteudoRacao"), potinhoConteudoLeite = document.getElementById("potinhoConteudoLeite"), petFab = document.getElementById("petFab"), petPainel = document.getElementById("petPainel"), petFechar = document.getElementById("petFechar"), petSom = document.getElementById("petSom"), petAbaCuidar = document.getElementById("petAbaCuidar"), petAbaAcoes = document.getElementById("petAbaAcoes"), petVisaoCuidar = document.getElementById("petVisaoCuidar"), petVisaoAcoes = document.getElementById("petVisaoAcoes"), petLog = document.getElementById("petLog"), petFala = document.getElementById("petFala"), petFomeTxt = document.getElementById("petFomeTxt"), petHumorTxt = document.getElementById("petHumorTxt"), petFomeBarra = document.getElementById("petFomeBarra"), petHumorBarra = document.getElementById("petHumorBarra"), petFomeBarraWrap = document.getElementById("petFomeBarraWrap"), petHumorBarraWrap = document.getElementById("petHumorBarraWrap"), petBadge = document.getElementById("petBadge"), petBtnPeixe = document.getElementById("petBtnPeixe"), petBtnLeite = document.getElementById("petBtnLeite"), petBtnNovelo = document.getElementById("petBtnNovelo"), petBtnLaser = document.getElementById("petBtnLaser"), petBtnEscova = document.getElementById("petBtnEscova"), petBtnChamar = document.getElementById("petBtnChamar"), petBtnCafune = document.getElementById("petBtnCafune"), petBtnAcordar = document.getElementById("petBtnAcordar"), petBtnAgitar = document.getElementById("petBtnAgitar"), petBtnCaminha = document.getElementById("petBtnCaminha"), petBtnTrincados = document.getElementById("petBtnTrincados"), petBtnLimparLog = document.getElementById("petBtnLimparLog");
 
-    let pet = carregarPet();
-    let somAtivo = true;
-    let audioCtx = null;
-    let posX = 16, posBottom = 8, alvoX = null, direcao = 1, estadoGato = "andando", energia = 88, timerEstado = 2.4;
-    let contadorBrincar = 0, tempoAgitadoRestante = 0, timerTrocaAgitacao = 0, timerParticulaAgitado = null, timerRaivaArranhao = null, timerBalao = null, timerVoltaCama = null, elementoDestaqueAtual = null;
-    let arrastando = false, moveuNoArraste = false, offsetPointerX = 0, offsetPointerY = 0;
+    let pet = carregarPet(), somAtivo = true, audioCtx = null, posX = 16, posBottom = 8, alvoX = null, direcao = 1, estadoGato = "andando", energia = 88, timerEstado = 2.4, contadorBrincar = 0, tempoAgitadoRestante = 0, timerTrocaAgitacao = 0, timerParticulaAgitado = null, timerRaivaArranhao = null, timerBalao = null, timerVoltaCama = null, elementoDestaqueAtual = null, arrastando = false, moveuNoArraste = false, offsetPointerX = 0, offsetPointerY = 0;
 
     const ESTADOS_AGITADOS = [
       { id: "agitado_zoomies", fala: "ZOOMIES! Correndo à toa 💨", emoji: "💨", duracao: 3.4 },
@@ -1566,29 +1146,14 @@
       { id: "agitado_salto", fala: "Boing! Pulando sem motivo 🧶", emoji: "✨", duracao: 3.2 }
     ];
 
-    function tocarSomGato(tipo = "miau") {
-      if (!somAtivo) return;
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        if (tipo === "raiva") { osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22); gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); }
-        else if (tipo === "ronrom") { osc.type = "triangle"; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(590, now + 0.14); osc.frequency.exponentialRampToValueAtTime(380, now + 0.28); gain.gain.setValueAtTime(0.04, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); }
-        else { osc.type = "sine"; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12); osc.frequency.exponentialRampToValueAtTime(460, now + 0.24); gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26); }
-        osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.28);
-      } catch (_) {}
-    }
-
+    function tocarSomGato(tipo = "miau") { if (!somAtivo) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); if (tipo === "raiva") { osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22); gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); } else if (tipo === "ronrom") { osc.type = "triangle"; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(590, now + 0.14); osc.frequency.exponentialRampToValueAtTime(380, now + 0.28); gain.gain.setValueAtTime(0.04, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); } else { osc.type = "sine"; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12); osc.frequency.exponentialRampToValueAtTime(460, now + 0.24); gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26); } osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.28); } catch (_) {} }
     function registrarLog(texto) { const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); pet.log = [{ hora, texto }, ...(pet.log || [])].slice(0, 14); salvarPet(); renderLog(); }
     function renderLog() { petLog.innerHTML = pet.log && pet.log.length ? pet.log.map((i) => `<div><strong>${i.hora}</strong> • ${i.texto}</div>`).join("") : "Sem registros ainda."; }
     function estaNaHoraDeDormirNoite() { const h = new Date().getHours(); return h >= 20 || h < 5; }
     function acordadoProgramadoAtivo() { return Number(pet.ateAcordado || 0) > Date.now(); }
     function deveDormirPorHorario() { return estaNaHoraDeDormirNoite() && !acordadoProgramadoAtivo(); }
     function getPosCaminhaX() { return Math.max(40, window.innerWidth - 154); }
-
-    function carregarPet() {
-      try { const s = JSON.parse(localStorage.getItem(PET_KEY) || "null"); if (s && typeof s.fome === "number") return { fome: s.fome, humor: s.humor, updatedAt: s.updatedAt || Date.now(), ateAcordado: Number(s.ateAcordado || 0), log: Array.isArray(s.log) ? s.log : [] }; } catch (_) {}
-      return { fome: 90, humor: 95, updatedAt: Date.now(), ateAcordado: 0, log: [] };
-    }
+    function carregarPet() { try { const s = JSON.parse(localStorage.getItem(PET_KEY) || "null"); if (s && typeof s.fome === "number") return { fome: s.fome, humor: s.humor, updatedAt: s.updatedAt || Date.now(), ateAcordado: Number(s.ateAcordado || 0), log: Array.isArray(s.log) ? s.log : [] }; } catch (_) {} return { fome: 90, humor: 95, updatedAt: Date.now(), ateAcordado: 0, log: [] }; }
     function salvarPet() { pet.updatedAt = Date.now(); localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
     function aplicarDecaimentoPet() { const h = Math.max(0, (Date.now() - (pet.updatedAt || Date.now())) / 3600000); if (h > 0.01) { pet.fome = Math.max(0, Math.round(pet.fome - h * 6)); pet.humor = Math.max(0, Math.round(pet.humor - h * 8)); salvarPet(); } }
     function mostrarBalao(t, d = 2600) { balaoGato.textContent = t; balaoGato.classList.add("visivel"); if (timerBalao) clearTimeout(timerBalao); timerBalao = setTimeout(() => balaoGato.classList.remove("visivel"), d); }
@@ -1625,9 +1190,9 @@
 
     function acordarPorHorario(minutos = 30) {
       if (timerVoltaCama) { clearTimeout(timerVoltaCama); timerVoltaCama = null; }
-      pararAgitacao(); pet.ateAcordado = Date.now() + minutos * 60 * 1000; salvarPet();
-      energia = Math.max(energia, 65); posBottom = 8; posX = Math.max(16, Math.min(window.innerWidth - 165, getPosCaminhaX() - 95));
-      direcao = -1; estadoGato = "acordando_lingua"; gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = "8px";
+      pararAgitacao(); pet.ateAcordado = Date.now() + minutos * 60 * 1000; salvarPet(); energia = Math.max(energia, 65);
+      posBottom = 8; posX = Math.max(16, Math.min(window.innerWidth - 165, getPosCaminhaX() - 95)); direcao = -1;
+      estadoGato = "acordando_lingua"; gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = "8px";
       olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); sincronizarClassesGato(); renderPet(); tocarSomGato("miau");
       const msg = `Acordei! Fico acordado ${minutos} min ⏰`; petFala.textContent = msg; mostrarBalao(msg, 2600); soltarParticula("⏰");
       timerVoltaCama = setTimeout(() => { if (!arrastando && estadoGato === "acordando_lingua") { estadoGato = "espreguicando"; timerEstado = 2.0; sincronizarClassesGato(); } }, 1500);
@@ -1635,105 +1200,21 @@
 
     function acordarLinguaEVoltarPraCama() {
       if (timerVoltaCama) clearTimeout(timerVoltaCama); estadoGato = "acordando_lingua"; sincronizarClassesGato();
-      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); tocarSomGato("miau");
-      mostrarBalao("Mlem! Tava dormindo... 👅", 1800); soltarParticula("👅");
+      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); tocarSomGato("miau"); mostrarBalao("Mlem! Tava dormindo... 👅", 1800); soltarParticula("👅");
       timerVoltaCama = setTimeout(() => { if (!arrastando) { estadoGato = "indo_caminha"; sincronizarClassesGato(); } }, 1450);
     }
 
-    function sortearAnimacaoAgitada() {
-      const pool = ESTADOS_AGITADOS.filter((i) => i.id !== estadoGato);
-      const esc = pool[Math.floor(Math.random() * pool.length)] || ESTADOS_AGITADOS[0];
-      estadoGato = esc.id; timerTrocaAgitacao = esc.duracao; direcao = Math.random() > 0.5 ? 1 : -1;
-      sincronizarClassesGato(); petFala.textContent = esc.fala; mostrarBalao(esc.fala, 2200); soltarParticula(esc.emoji);
-    }
-
-    function ativarModoAgitadoPirracento() {
-      limparDestaquesSite(); potinhoRacao.classList.remove("visivel"); contadorBrincar = 0; tempoAgitadoRestante = 20; timerTrocaAgitacao = 4.2; posX = 16;
-      gatoWrap.style.left = `${posX}px`; estadoGato = "escalando"; sincronizarClassesGato(); renderPet(); tocarSomGato("miau");
-      if (timerParticulaAgitado) clearInterval(timerParticulaAgitado);
-      timerParticulaAgitado = setInterval(() => { if (!isEstadoAgitado()) { clearInterval(timerParticulaAgitado); timerParticulaAgitado = null; return; } soltarParticula(["⚡", "🐾", "💨", "💢"][Math.floor(Math.random() * 4)]); }, 1150);
-    }
-
-    function chamarGatoPara(clientX) {
-      if (estadoGato === "raiva" || estadoGato === "comendo") return;
-      if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; }
-      pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px";
-      alvoX = Math.max(12, Math.min(Math.max(24, window.innerWidth - 165), clientX - 72));
-      direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_chamar"; sincronizarClassesGato(); tocarSomGato("miau");
-    }
-
-    function escolherInteracaoComSite() {
-      const alvos = [capaCard, btnAdicionar, document.getElementById("btnAtualizar"), abaMomentos, abaNoticias];
-      const el = alvos[Math.floor(Math.random() * alvos.length)];
-      const r = el.getBoundingClientRect();
-      alvoX = Math.max(24, Math.min(Math.max(24, window.innerWidth - 165), r.left + r.width * 0.5 - 70));
-      direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_interagir"; sincronizarClassesGato();
-      gatoWrap.dataset.interacaoId = el.id || "";
-    }
-
-    function executarInteracaoNoElemento() {
-      limparDestaquesSite(); estadoGato = "interagindo"; timerEstado = 2.6; sincronizarClassesGato();
-      const id = gatoWrap.dataset.interacaoId || "";
-      if (!id || id === "capaCard") capaCard.classList.add("gato-cheirando");
-      else { const el = document.getElementById(id); if (el) { el.classList.add("gato-destaque"); elementoDestaqueAtual = el; } }
-      mostrarBalao("Cheirando o álbum ♡", 2200); soltarParticula("💕");
-    }
-
-    function irParaCaminha(motivo) {
-      if (estadoGato === "raiva" || estadoGato === "comendo") return;
-      pararAgitacao(); limparDestaquesSite(); estadoGato = "indo_caminha"; potinhoRacao.classList.remove("visivel"); sincronizarClassesGato();
-      mostrarBalao(motivo === "noite" ? "Indo pra caminha 🌙" : "Caminha 🛏️", 2200);
-    }
-
-    function ativarModoRaiva() {
-      if (estadoGato === "comendo") return;
-      if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; }
-      pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "raiva";
-      pet.humor = Math.max(0, pet.humor - 20); salvarPet(); renderPet(); sincronizarClassesGato(); tocarSomGato("raiva");
-      if (timerRaivaArranhao) clearInterval(timerRaivaArranhao);
-      timerRaivaArranhao = setInterval(() => {
-        if (estadoGato !== "raiva") { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; return; }
-        const r = gatoWrap.getBoundingClientRect();
-        criarTrincadoNaTela(r.left + r.width * 0.5, r.top + r.height * 0.6); soltarParticula("🐾");
-      }, 780);
-    }
-
-    function fazerCarinhoFofo() {
-      if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; }
-      pararAgitacao(); contadorBrincar = 0; posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "carinho";
-      limparTrincados(); sincronizarClassesGato(); pet.humor = Math.min(100, pet.humor + 24); salvarPet(); renderPet(); tocarSomGato("ronrom");
-      mostrarBalao("Ronrom ♡", 2200); ["💕", "♡", "✨"].forEach((em, i) => setTimeout(() => soltarParticula(em), i * 220));
-      setTimeout(() => { if (estadoGato === "carinho") { estadoGato = deveDormirPorHorario() ? "indo_caminha" : "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); } }, 2400);
-    }
-
+    function sortearAnimacaoAgitada() { const pool = ESTADOS_AGITADOS.filter((i) => i.id !== estadoGato); const esc = pool[Math.floor(Math.random() * pool.length)] || ESTADOS_AGITADOS[0]; estadoGato = esc.id; timerTrocaAgitacao = esc.duracao; direcao = Math.random() > 0.5 ? 1 : -1; sincronizarClassesGato(); petFala.textContent = esc.fala; mostrarBalao(esc.fala, 2200); soltarParticula(esc.emoji); }
+    function ativarModoAgitadoPirracento() { limparDestaquesSite(); potinhoRacao.classList.remove("visivel"); contadorBrincar = 0; tempoAgitadoRestante = 20; timerTrocaAgitacao = 4.2; posX = 16; gatoWrap.style.left = `${posX}px`; estadoGato = "escalando"; sincronizarClassesGato(); renderPet(); tocarSomGato("miau"); if (timerParticulaAgitado) clearInterval(timerParticulaAgitado); timerParticulaAgitado = setInterval(() => { if (!isEstadoAgitado()) { clearInterval(timerParticulaAgitado); timerParticulaAgitado = null; return; } soltarParticula(["⚡", "🐾", "💨", "💢"][Math.floor(Math.random() * 4)]); }, 1150); }
+    function chamarGatoPara(clientX) { if (estadoGato === "raiva" || estadoGato === "comendo") return; if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; } pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; alvoX = Math.max(12, Math.min(Math.max(24, window.innerWidth - 165), clientX - 72)); direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_chamar"; sincronizarClassesGato(); tocarSomGato("miau"); }
+    function escolherInteracaoComSite() { const alvos = [capaCard, btnAdicionar, document.getElementById("btnAtualizar"), abaMomentos, abaNoticias]; const el = alvos[Math.floor(Math.random() * alvos.length)]; const r = el.getBoundingClientRect(); alvoX = Math.max(24, Math.min(Math.max(24, window.innerWidth - 165), r.left + r.width * 0.5 - 70)); direcao = alvoX >= posX ? 1 : -1; estadoGato = "indo_interagir"; sincronizarClassesGato(); gatoWrap.dataset.interacaoId = el.id || ""; }
+    function executarInteracaoNoElemento() { limparDestaquesSite(); estadoGato = "interagindo"; timerEstado = 2.6; sincronizarClassesGato(); const id = gatoWrap.dataset.interacaoId || ""; if (!id || id === "capaCard") capaCard.classList.add("gato-cheirando"); else { const el = document.getElementById(id); if (el) { el.classList.add("gato-destaque"); elementoDestaqueAtual = el; } } mostrarBalao("Cheirando o álbum ♡", 2200); soltarParticula("💕"); }
+    function irParaCaminha(motivo) { if (estadoGato === "raiva" || estadoGato === "comendo") return; pararAgitacao(); limparDestaquesSite(); estadoGato = "indo_caminha"; potinhoRacao.classList.remove("visivel"); sincronizarClassesGato(); mostrarBalao(motivo === "noite" ? "Indo pra caminha 🌙" : "Caminha 🛏️", 2200); }
+    function ativarModoRaiva() { if (estadoGato === "comendo") return; if (estadoGato === "dormindo_caminha") { acordarLinguaEVoltarPraCama(); return; } pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "raiva"; pet.humor = Math.max(0, pet.humor - 20); salvarPet(); renderPet(); sincronizarClassesGato(); tocarSomGato("raiva"); if (timerRaivaArranhao) clearInterval(timerRaivaArranhao); timerRaivaArranhao = setInterval(() => { if (estadoGato !== "raiva") { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; return; } const r = gatoWrap.getBoundingClientRect(); criarTrincadoNaTela(r.left + r.width * 0.5, r.top + r.height * 0.6); soltarParticula("🐾"); }, 780); }
+    function fazerCarinhoFofo() { if (timerRaivaArranhao) { clearInterval(timerRaivaArranhao); timerRaivaArranhao = null; } pararAgitacao(); contadorBrincar = 0; posBottom = 8; gatoWrap.style.bottom = "8px"; limparDestaquesSite(); estadoGato = "carinho"; limparTrincados(); sincronizarClassesGato(); pet.humor = Math.min(100, pet.humor + 24); salvarPet(); renderPet(); tocarSomGato("ronrom"); mostrarBalao("Ronrom ♡", 2200); ["💕", "♡", "✨"].forEach((em, i) => setTimeout(() => soltarParticula(em), i * 220)); setTimeout(() => { if (estadoGato === "carinho") { estadoGato = deveDormirPorHorario() ? "indo_caminha" : "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); } }, 2400); }
     function escovarPelo() { pet.humor = Math.min(100, pet.humor + 18); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.4; sincronizarClassesGato(); tocarSomGato("ronrom"); petEvento("Pelo brilhando! ✨", "✨"); }
-
-    function alimentarComPotinho(tipo, dF, dH, frase) {
-      if (estadoGato === "raiva" || estadoGato === "comendo") return;
-      estadoGato = "comendo"; sincronizarClassesGato();
-      potinhoRacao.style.left = `${Math.min(Math.max(110, window.innerWidth - 235), Math.max(30, posX + 136))}px`;
-      potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block";
-      potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none";
-      potinhoRacao.classList.add("visivel"); tocarSomGato("ronrom");
-      setTimeout(() => {
-        potinhoRacao.classList.remove("visivel"); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH));
-        energia = Math.min(100, energia + 12); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.8; sincronizarClassesGato(); petEvento(frase, tipo === "leite" ? "🥛" : "🐟");
-      }, 2300);
-    }
-
-    function soltarBrinquedo(emoji, dF, dH, frase) {
-      if (estadoGato === "raiva") return;
-      contadorBrincar += 1; if (contadorBrincar >= 6) { ativarModoAgitadoPirracento(); return; }
-      estadoGato = "perseguindo"; sincronizarClassesGato();
-      const dest = Math.min(Math.max(90, window.innerWidth - 180), Math.max(24, posX + (Math.random() > 0.5 ? 150 : -150)));
-      brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${dest}px`;
-      direcao = dest >= posX ? 1 : -1; tocarSomGato("miau");
-      let i = 0; const step = (dest - posX) / 14;
-      const t = setInterval(() => {
-        i += 1; posX += step; gatoWrap.style.left = `${posX}px`;
-        if (i >= 14) { clearInterval(t); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.max(0, energia - 18); salvarPet(); renderPet(); estadoGato = energia < 22 ? "indo_caminha" : "farejando"; timerEstado = 2.2; sincronizarClassesGato(); petEvento(`${frase} (${contadorBrincar}/6)`, emoji); setTimeout(() => { brinquedoItem.style.display = "none"; }, 900); }
-      }, 45);
-    }
+    function alimentarComPotinho(tipo, dF, dH, frase) { if (estadoGato === "raiva" || estadoGato === "comendo") return; estadoGato = "comendo"; sincronizarClassesGato(); potinhoRacao.style.left = `${Math.min(Math.max(110, window.innerWidth - 235), Math.max(30, posX + 136))}px`; potinhoConteudoRacao.style.display = tipo === "leite" ? "none" : "block"; potinhoConteudoLeite.style.display = tipo === "leite" ? "block" : "none"; potinhoRacao.classList.add("visivel"); tocarSomGato("ronrom"); setTimeout(() => { potinhoRacao.classList.remove("visivel"); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.min(100, energia + 12); salvarPet(); renderPet(); estadoGato = "lambendo"; timerEstado = 2.8; sincronizarClassesGato(); petEvento(frase, tipo === "leite" ? "🥛" : "🐟"); }, 2300); }
+    function soltarBrinquedo(emoji, dF, dH, frase) { if (estadoGato === "raiva") return; contadorBrincar += 1; if (contadorBrincar >= 6) { ativarModoAgitadoPirracento(); return; } estadoGato = "perseguindo"; sincronizarClassesGato(); const dest = Math.min(Math.max(90, window.innerWidth - 180), Math.max(24, posX + (Math.random() > 0.5 ? 150 : -150))); brinquedoItem.textContent = emoji; brinquedoItem.style.display = "block"; brinquedoItem.style.left = `${dest}px`; direcao = dest >= posX ? 1 : -1; tocarSomGato("miau"); let i = 0; const step = (dest - posX) / 14; const t = setInterval(() => { i += 1; posX += step; gatoWrap.style.left = `${posX}px`; if (i >= 14) { clearInterval(t); pet.fome = Math.max(0, Math.min(100, pet.fome + dF)); pet.humor = Math.max(0, Math.min(100, pet.humor + dH)); energia = Math.max(0, energia - 18); salvarPet(); renderPet(); estadoGato = energia < 22 ? "indo_caminha" : "farejando"; timerEstado = 2.2; sincronizarClassesGato(); petEvento(`${frase} (${contadorBrincar}/6)`, emoji); setTimeout(() => { brinquedoItem.style.display = "none"; }, 900); } }, 45); }
 
     gatoWrap.addEventListener("pointerdown", (e) => { if (e.target === raboHitbox) return; arrastando = true; moveuNoArraste = false; pararAgitacao(); const r = gatoWrap.getBoundingClientRect(); offsetPointerX = e.clientX - r.left; offsetPointerY = e.clientY - r.top; gatoWrap.setPointerCapture(e.pointerId); sincronizarClassesGato(); });
     gatoWrap.addEventListener("pointermove", (e) => { if (!arrastando) return; moveuNoArraste = true; posX = Math.max(12, Math.min(Math.max(12, window.innerWidth - 156), e.clientX - offsetPointerX)); posBottom = Math.max(8, window.innerHeight - Math.max(12, Math.min(Math.max(12, window.innerHeight - 160), e.clientY - offsetPointerY)) - 148); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; });
@@ -1760,10 +1241,7 @@
     petBtnTrincados.addEventListener("click", () => { limparTrincados(); mostrarBalao("Vidro limpinho ✨", 1800); });
     petBtnLimparLog.addEventListener("click", () => { pet.log = []; salvarPet(); renderLog(); });
 
-    setInterval(() => {
-      const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho";
-      olhoE.setAttribute("ry", dormindo ? 1.1 : 6.4); olhoD.setAttribute("ry", dormindo ? 1.1 : 6.4);
-    }, 3200);
+    setInterval(() => { const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho"; olhoE.setAttribute("ry", dormindo ? 1.1 : 6.4); olhoD.setAttribute("ry", dormindo ? 1.1 : 6.4); }, 3200);
 
     let lastTime = performance.now();
     function loopMovimento(now) {
@@ -1778,21 +1256,17 @@
           gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`;
           if (tempoAgitadoRestante <= 0) { pararAgitacao(); posBottom = 8; gatoWrap.style.bottom = "8px"; irParaCaminha("agitado_fim"); }
         } else if (estadoGato === "andando") {
-          posX += direcao * 56 * dt; energia = Math.max(0, energia - dt * 1.0);
-          if (posX >= window.innerWidth - 165) direcao = -1; if (posX <= 12) direcao = 1;
+          posX += direcao * 56 * dt; energia = Math.max(0, energia - dt * 1.0); if (posX >= window.innerWidth - 165) direcao = -1; if (posX <= 12) direcao = 1;
           gatoWrap.style.left = `${posX}px`; sincronizarClassesGato();
-          if (energia <= 18 && !acordadoProgramadoAtivo()) irParaCaminha("cansaco");
-          else if (timerEstado <= 0) { if (Math.random() < 0.36) escolherInteracaoComSite(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
+          if (energia <= 18 && !acordadoProgramadoAtivo()) irParaCaminha("cansaco"); else if (timerEstado <= 0) { if (Math.random() < 0.36) escolherInteracaoComSite(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
         } else if (estadoGato === "indo_chamar" || estadoGato === "indo_interagir") {
           const dest = alvoX ?? posX; direcao = dest >= posX ? 1 : -1; posX += direcao * 140 * dt; gatoWrap.style.left = `${posX}px`; sincronizarClassesGato();
           if (Math.abs(posX - dest) <= 10) { if (estadoGato === "indo_interagir") executarInteracaoNoElemento(); else { estadoGato = "farejando"; timerEstado = 2.0; sincronizarClassesGato(); } }
         } else if (estadoGato === "indo_caminha") {
-          const dest = getPosCaminhaX(); direcao = dest >= posX ? 1 : -1; posX += direcao * 82 * dt; posBottom = Math.max(8, posBottom - 160 * dt);
-          gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; sincronizarClassesGato();
+          const dest = getPosCaminhaX(); direcao = dest >= posX ? 1 : -1; posX += direcao * 82 * dt; posBottom = Math.max(8, posBottom - 160 * dt); gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = `${posBottom}px`; sincronizarClassesGato();
           if (Math.abs(posX - dest) <= 8 && posBottom <= 10) { estadoGato = "dormindo_caminha"; timerEstado = deveDormirPorHorario() ? 999999 : 10.0; sincronizarClassesGato(); soltarParticula("💤"); }
         } else if (estadoGato === "dormindo_caminha") {
-          energia = Math.min(100, energia + dt * 6.5);
-          if (!deveDormirPorHorario() && timerEstado <= 0) { estadoGato = "espreguicando"; timerEstado = 1.8; sincronizarClassesGato(); }
+          energia = Math.min(100, energia + dt * 6.5); if (!deveDormirPorHorario() && timerEstado <= 0) { estadoGato = "espreguicando"; timerEstado = 1.8; sincronizarClassesGato(); }
         } else if (timerEstado <= 0 && estadoGato !== "comendo" && estadoGato !== "raiva" && estadoGato !== "carinho") {
           limparDestaquesSite(); estadoGato = "andando"; timerEstado = 2.6; sincronizarClassesGato();
         }
@@ -1810,6 +1284,7 @@
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
     const modal = document.getElementById("empresaModal");
     const btnAbrir = document.getElementById("btnEmpresa3D");
@@ -1829,12 +1304,12 @@
     const hudPerfumes = document.getElementById("hudPerfumes");
 
     const SALAS = {
-      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xe35d8a, piso: 0xf7d6c4 },
-      lab: { nome: "Lab", pos: new THREE.Vector3(-6.2, 0, -4.4), cor: 0x38bdf8, piso: 0xe0f2fe },
-      album: { nome: "Álbum", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xf472b6, piso: 0xfce7f3 },
-      vendas: { nome: "Vitrine", pos: new THREE.Vector3(5.4, 0, -4.4), cor: 0xc084fc, piso: 0xf3e8ff },
-      diretoria: { nome: "Diretoria", pos: new THREE.Vector3(-5.6, 0, 3.6), cor: 0xfbbf24, piso: 0xfef3c7 },
-      lazer: { nome: "Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x34d399, piso: 0xdcfce7 }
+      recepcao: { nome: "Recepção", pos: new THREE.Vector3(7.4, 0, 1.0), cor: 0xe35d8a },
+      lab: { nome: "Lab", pos: new THREE.Vector3(-6.2, 0, -4.4), cor: 0x0ea5e9 },
+      album: { nome: "Álbum", pos: new THREE.Vector3(-0.5, 0, -4.4), cor: 0xec4899 },
+      vendas: { nome: "Vitrine", pos: new THREE.Vector3(5.4, 0, -4.4), cor: 0xa855f7 },
+      diretoria: { nome: "Diretoria", pos: new THREE.Vector3(-5.6, 0, 3.6), cor: 0xd97706 },
+      lazer: { nome: "Lazer", pos: new THREE.Vector3(1.2, 0, 3.6), cor: 0x10b981 }
     };
 
     const CORES_LEGO = [0xf47aa4, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
@@ -1843,8 +1318,8 @@
 
     let inicializado = false, pausado = false, rotinaAtiva = true, frascosMalu = 12;
     let scene, camera, renderer, controls;
-    const funcionarios = [], filaTarefas = [], placasFlutuantes = [];
-    const logs = ["♡ Malu Essence Lab conectada com visual claro."];
+    const funcionarios = [], filaTarefas = [], placasFlutuantes = [], luminarias = [];
+    const logs = ["♡ Malu Essence Lab em modo estúdio decorado."];
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1853,127 +1328,169 @@
       logEl.innerHTML = logs.map((l) => `<div>${l}</div>`).join("");
     }
 
-    function criarPisoSala(x, z, w, d, corHex) {
+    function criarTexturaPiso(tipo) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256; canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+
+      if (tipo === "madeira") {
+        ctx.fillStyle = "#d8b48a";
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 32) {
+          ctx.fillStyle = y % 64 === 0 ? "#cfa678" : "#dfbe97";
+          ctx.fillRect(0, y, 256, 30);
+          ctx.fillStyle = "rgba(110, 72, 38, 0.22)";
+          ctx.fillRect(0, y + 30, 256, 2);
+        }
+      } else if (tipo === "lab") {
+        ctx.fillStyle = "#eef7fc";
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.strokeStyle = "rgba(14, 165, 233, 0.16)";
+        ctx.lineWidth = 2;
+        for (let i = 0; i <= 256; i += 32) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+        }
+      } else if (tipo === "marmore") {
+        ctx.fillStyle = "#faf5f7";
+        ctx.fillRect(0, 0, 256, 256);
+        ctx.strokeStyle = "rgba(219, 180, 198, 0.35)";
+        ctx.lineWidth = 2;
+        for (let i = 0; i <= 256; i += 64) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 256); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(256, i); ctx.stroke();
+        }
+      } else {
+        ctx.fillStyle = "#e6f4ec";
+        ctx.fillRect(0, 0, 256, 256);
+        for (let i = 0; i < 180; i++) {
+          ctx.fillStyle = i % 2 ? "rgba(16,185,129,0.08)" : "rgba(255,255,255,0.25)";
+          ctx.fillRect((i * 37) % 256, (i * 73) % 256, 6, 6);
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      return tex;
+    }
+
+    function criarPisoSala(x, z, w, d, tipo) {
+      const tex = criarTexturaPiso(tipo);
       const mesh = new THREE.Mesh(
         new THREE.BoxGeometry(w, 0.16, d),
-        new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.45, metalness: 0.04 })
+        new THREE.MeshStandardMaterial({ map: tex, roughness: tipo === "marmore" ? 0.25 : 0.55, metalness: tipo === "marmore" ? 0.08 : 0.02 })
       );
       mesh.position.set(x, 0.08, z);
       mesh.receiveShadow = true;
       scene.add(mesh);
+
+      // Borda sutil de acabamento
+      const borda = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.04, 0.04, d + 0.04),
+        new THREE.MeshStandardMaterial({ color: 0xf4e4ec, roughness: 0.7 })
+      );
+      borda.position.set(x, 0.02, z);
+      borda.receiveShadow = true;
+      scene.add(borda);
     }
 
-    function criarParedeVidro(x, z, w, d, altura = 1.95) {
+    function criarParedeVidro(x, z, w, d, altura = 1.95, comVidro = true) {
       const g = new THREE.Group();
       const base = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.48, d),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 })
+        new THREE.BoxGeometry(w, 0.42, d),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })
       );
-      base.position.y = 0.24;
-      base.castShadow = true;
+      base.position.y = 0.21;
+      base.castShadow = true; base.receiveShadow = true;
+      g.add(base);
 
-      const vidro = new THREE.Mesh(
-        new THREE.BoxGeometry(w * 0.96, altura - 0.56, Math.max(0.06, d * 0.4)),
-        new THREE.MeshPhysicalMaterial({
-          color: 0xe0f2fe,
-          transparent: true,
-          opacity: 0.28,
-          roughness: 0.1
-        })
-      );
-      vidro.position.y = 0.48 + (altura - 0.56) / 2;
+      if (comVidro) {
+        const vidro = new THREE.Mesh(
+          new THREE.BoxGeometry(w * 0.96, altura - 0.5, Math.max(0.05, d * 0.35)),
+          new THREE.MeshPhysicalMaterial({
+            color: 0xeaf6ff,
+            transparent: true,
+            opacity: 0.24,
+            roughness: 0.08,
+            metalness: 0.05,
+            reflectivity: 0.85
+          })
+        );
+        vidro.position.y = 0.42 + (altura - 0.5) / 2;
+        g.add(vidro);
+      }
 
       const topo = new THREE.Mesh(
-        new THREE.BoxGeometry(w, 0.12, d),
-        new THREE.MeshStandardMaterial({ color: 0xf47aa4, roughness: 0.45 })
+        new THREE.BoxGeometry(w + 0.04, 0.1, d + 0.04),
+        new THREE.MeshStandardMaterial({ color: 0xf8e7ef, roughness: 0.4 })
       );
       topo.position.y = altura;
+      topo.castShadow = true;
+      g.add(topo);
 
-      g.add(base, vidro, topo);
       g.position.set(x, 0, z);
       scene.add(g);
     }
 
     function criarPlacaFlutuante(titulo, x, y, z, corAccent) {
       const canvas = document.createElement("canvas");
-      canvas.width = 240;
-      canvas.height = 68;
+      canvas.width = 256; canvas.height = 72;
       const ctx = canvas.getContext("2d");
 
-      ctx.fillStyle = "rgba(255, 255, 255, 0.94)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
       ctx.beginPath();
-      ctx.roundRect(6, 8, 228, 52, 26);
+      ctx.roundRect(8, 10, 240, 52, 26);
       ctx.fill();
+
+      ctx.strokeStyle = "rgba(227, 93, 138, 0.22)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
 
       ctx.fillStyle = `#${corAccent.toString(16).padStart(6, "0")}`;
       ctx.beginPath();
-      ctx.arc(34, 34, 9, 0, Math.PI * 2);
+      ctx.arc(36, 36, 9, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = "#57233b";
       ctx.font = "700 24px sans-serif";
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(titulo, 54, 35);
+      ctx.fillText(titulo, 56, 37);
 
       const tex = new THREE.CanvasTexture(canvas);
       const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
       sprite.position.set(x, y, z);
-      sprite.scale.set(3.2, 0.92, 1);
+      sprite.scale.set(3.2, 0.9, 1);
       scene.add(sprite);
       placasFlutuantes.push(sprite);
     }
 
-    function criarEstacaoTrabalho(x, z, rotY = 0, corMesa = 0xffffff) {
+    function criarPlantaVaso(x, z, escala = 1) {
       const g = new THREE.Group();
-      const tampo = new THREE.Mesh(
-        new THREE.BoxGeometry(2.5, 0.14, 1.02),
-        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.4 })
+      const vaso = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.32, 0.24, 0.56, 14),
+        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 })
       );
-      tampo.position.y = 0.85;
-      tampo.castShadow = true;
-      g.add(tampo);
-
-      [-0.85, 0.85].forEach((ox) => {
-        const mon = new THREE.Mesh(
-          new THREE.BoxGeometry(0.72, 0.42, 0.08),
-          new THREE.MeshStandardMaterial({ color: 0x334155 })
-        );
-        mon.position.set(ox, 1.18, -0.24);
-        const tela = new THREE.Mesh(
-          new THREE.PlaneGeometry(0.62, 0.32),
-          new THREE.MeshBasicMaterial({ color: 0xbae6fd })
-        );
-        tela.position.set(ox, 1.18, -0.19);
-        g.add(mon, tela);
-
-        const cadeira = new THREE.Mesh(
-          new THREE.BoxGeometry(0.54, 0.52, 0.52),
-          new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.55 })
-        );
-        cadeira.position.set(ox, 0.44, 0.72);
-        g.add(cadeira);
-      });
-
-      g.rotation.y = rotY;
-      g.position.set(x, 0, z);
-      scene.add(g);
-    }
-
-    function criarArvoreLego(x, z, escala = 1) {
-      const g = new THREE.Group();
-      const tronco = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.28, 1.05, 8),
-        new THREE.MeshStandardMaterial({ color: 0xa16207 })
+      vaso.position.y = 0.28; vaso.castShadow = true;
+      const terra = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.28, 0.28, 0.06, 12),
+        new THREE.MeshStandardMaterial({ color: 0x4a3525, roughness: 0.95 })
       );
-      tronco.position.y = 0.52;
-      const matCopa = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.6 });
-      [[1.3, 1.18], [2.0, 0.9], [2.6, 0.58]].forEach(([y, r]) => {
-        const cone = new THREE.Mesh(new THREE.ConeGeometry(r, 1.05, 7), matCopa);
-        cone.position.y = y;
-        cone.castShadow = true;
-        g.add(cone);
-      });
+      terra.position.y = 0.54;
+      g.add(vaso, terra);
+
+      const matFolha = new THREE.MeshStandardMaterial({ color: 0x2f9e6e, roughness: 0.55 });
+      for (let i = 0; i < 6; i++) {
+        const ang = (i / 6) * Math.PI * 2;
+        const folha = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), matFolha);
+        folha.scale.set(0.65, 1.45, 0.4);
+        folha.position.set(Math.cos(ang) * 0.18, 0.85 + (i % 2) * 0.14, Math.sin(ang) * 0.18);
+        folha.rotation.z = -Math.cos(ang) * 0.45;
+        folha.rotation.x = Math.sin(ang) * 0.45;
+        folha.castShadow = true;
+        g.add(folha);
+      }
       g.scale.setScalar(escala);
       g.position.set(x, 0, z);
       scene.add(g);
@@ -1982,17 +1499,104 @@
     function criarFrascoPerfume(x, y, z, corLiquido) {
       const g = new THREE.Group();
       const vidro = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.16, 0.21, 0.42, 12),
-        new THREE.MeshStandardMaterial({ color: corLiquido, roughness: 0.18, metalness: 0.12 })
+        new THREE.CylinderGeometry(0.14, 0.19, 0.38, 14),
+        new THREE.MeshPhysicalMaterial({
+          color: corLiquido,
+          roughness: 0.12,
+          metalness: 0.1,
+          transmission: 0.35,
+          thickness: 0.3
+        })
       );
-      vidro.position.y = 0.21;
+      vidro.position.y = 0.19; vidro.castShadow = true;
+      const anel = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.08, 0.07, 12),
+        new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.85, roughness: 0.2 })
+      );
+      anel.position.y = 0.4;
       const tampa = new THREE.Mesh(
-        new THREE.BoxGeometry(0.2, 0.16, 0.2),
-        new THREE.MeshStandardMaterial({ color: 0xfde047, metalness: 0.65, roughness: 0.2 })
+        new THREE.BoxGeometry(0.16, 0.14, 0.16),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.82, roughness: 0.22 })
       );
-      tampa.position.y = 0.5;
-      g.add(vidro, tampa);
+      tampa.position.y = 0.49;
+      g.add(vidro, anel, tampa);
       g.position.set(x, y, z);
+      scene.add(g);
+    }
+
+    function criarEstacaoTrabalho(x, z, corMesa = 0xffffff, corCadeira = 0xf4a8c4) {
+      const g = new THREE.Group();
+      const tampo = new THREE.Mesh(
+        new THREE.BoxGeometry(2.65, 0.12, 1.05),
+        new THREE.MeshStandardMaterial({ color: corMesa, roughness: 0.35 })
+      );
+      tampo.position.y = 0.82; tampo.castShadow = true; tampo.receiveShadow = true;
+      g.add(tampo);
+
+      // Pernas metálicas
+      const matMetal = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.7, roughness: 0.3 });
+      [[-1.2, -0.42], [1.2, -0.42], [-1.2, 0.42], [1.2, 0.42]].forEach(([px, pz]) => {
+        const perna = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.76, 0.07), matMetal);
+        perna.position.set(px, 0.38, pz);
+        g.add(perna);
+      });
+
+      [-0.85, 0.85].forEach((ox) => {
+        const baseMon = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.04, 0.16), matMetal);
+        baseMon.position.set(ox, 0.9, -0.24);
+        const mon = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.44, 0.06), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3 }));
+        mon.position.set(ox, 1.2, -0.26); mon.castShadow = true;
+        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.36), new THREE.MeshBasicMaterial({ color: 0xdbeafe }));
+        tela.position.set(ox, 1.2, -0.225);
+
+        const assento = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.1, 0.54), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.6 }));
+        assento.position.set(ox, 0.48, 0.72); assento.castShadow = true;
+        const encosto = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.48, 0.09), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.6 }));
+        encosto.position.set(ox, 0.74, 0.96); encosto.castShadow = true;
+        g.add(baseMon, mon, tela, assento, encosto);
+      });
+
+      g.position.set(x, 0, z);
+      scene.add(g);
+    }
+
+    function criarLuminariaPendente(x, y, z, corLuz = 0xfff1dc) {
+      const g = new THREE.Group();
+      const fio = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.1, 6), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+      fio.position.y = 0.55;
+      const cupola = new THREE.Mesh(
+        new THREE.ConeGeometry(0.36, 0.28, 16, 1, true),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.75, roughness: 0.25, side: THREE.DoubleSide })
+      );
+      const lampada = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), new THREE.MeshBasicMaterial({ color: corLuz }));
+      lampada.position.y = -0.06;
+      g.add(fio, cupola, lampada);
+      g.position.set(x, y, z);
+      scene.add(g);
+      luminarias.push(g);
+    }
+
+    function criarArvoreDecorativa(x, z, escala = 1) {
+      const g = new THREE.Group();
+      const tronco = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.26, 1.15, 10),
+        new THREE.MeshStandardMaterial({ color: 0x7c5338, roughness: 0.85 })
+      );
+      tronco.position.y = 0.57; tronco.castShadow = true;
+      g.add(tronco);
+
+      const tons = [0x34a872, 0x4bc389, 0x67d49e];
+      [[1.35, 0.92, 0], [1.95, 0.72, 1], [2.45, 0.46, 2]].forEach(([y, r, idx]) => {
+        const copa = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(r, 1),
+          new THREE.MeshStandardMaterial({ color: tons[idx], roughness: 0.65 })
+        );
+        copa.position.set((idx - 1) * 0.08, y, 0);
+        copa.castShadow = true;
+        g.add(copa);
+      });
+      g.scale.setScalar(escala);
+      g.position.set(x, 0, z);
       scene.add(g);
     }
 
@@ -2000,45 +1604,43 @@
       const grupo = new THREE.Group();
       grupo.position.copy(posInicial);
 
-      const matPele = new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.4 });
-      const matTorso = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.36 });
-      const matPerna = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.5 });
+      const matPele = new THREE.MeshStandardMaterial({ color: 0xf7cfa0, roughness: 0.42 });
+      const matTorso = new THREE.MeshStandardMaterial({ color: corTorso, roughness: 0.35 });
+      const matPerna = new THREE.MeshStandardMaterial({ color: corPerna, roughness: 0.55 });
 
-      const pernaE = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.5, 0.34), matPerna);
-      pernaE.position.set(-0.2, 0.25, 0); pernaE.castShadow = true;
-      const pernaD = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.5, 0.34), matPerna);
-      pernaD.position.set(0.2, 0.25, 0); pernaD.castShadow = true;
+      const pernaE = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.48, 0.32), matPerna);
+      pernaE.position.set(-0.19, 0.24, 0); pernaE.castShadow = true;
+      const pernaD = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.48, 0.32), matPerna);
+      pernaD.position.set(0.19, 0.24, 0); pernaD.castShadow = true;
 
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.78, 4), matTorso);
-      torso.rotation.y = Math.PI / 4; torso.position.set(0, 0.89, 0); torso.castShadow = true;
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.46, 0.76, 4), matTorso);
+      torso.rotation.y = Math.PI / 4; torso.position.set(0, 0.86, 0); torso.castShadow = true;
 
-      const bracoE = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.6, 0.26), matTorso);
-      bracoE.position.set(-0.56, 0.92, 0); bracoE.castShadow = true;
-      const bracoD = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.6, 0.26), matTorso);
-      bracoD.position.set(0.56, 0.92, 0); bracoD.castShadow = true;
+      // Crachá dourado no peito
+      const cracha = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.05), new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.6, roughness: 0.3 }));
+      cracha.position.set(0.12, 0.96, 0.33);
 
-      const cabeca = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.52, 20), matPele);
-      cabeca.position.set(0, 1.56, 0); cabeca.castShadow = true;
+      const bracoE = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 0.24), matTorso);
+      bracoE.position.set(-0.54, 0.89, 0); bracoE.castShadow = true;
+      const bracoD = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.56, 0.24), matTorso);
+      bracoD.position.set(0.54, 0.89, 0); bracoD.castShadow = true;
 
-      const cabelo = new THREE.Mesh(
-        new THREE.BoxGeometry(0.8, 0.22, 0.8),
-        new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.5 })
-      );
-      cabelo.position.set(0, 1.92, -0.04);
+      const cabeca = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.5, 22), matPele);
+      cabeca.position.set(0, 1.5, 0); cabeca.castShadow = true;
+
+      const cabelo = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.22, 0.76), new THREE.MeshStandardMaterial({ color: 0x3b2820, roughness: 0.55 }));
+      cabelo.position.set(0, 1.84, -0.04); cabelo.castShadow = true;
 
       const olhoMat = new THREE.MeshBasicMaterial({ color: 0x1e1b24 });
-      const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat);
-      olhoE.position.set(-0.14, 1.6, 0.35);
-      const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), olhoMat);
-      olhoD.position.set(0.14, 1.6, 0.35);
+      const olhoE = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), olhoMat); olhoE.position.set(-0.13, 1.54, 0.33);
+      const olhoD = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), olhoMat); olhoD.position.set(0.13, 1.54, 0.33);
 
-      grupo.add(pernaE, pernaD, torso, bracoE, bracoD, cabeca, cabelo, olhoE, olhoD);
+      grupo.add(pernaE, pernaD, torso, cracha, bracoE, bracoD, cabeca, cabelo, olhoE, olhoD);
       scene.add(grupo);
 
       return {
         nome, cargo, grupo, pernaE, pernaD, bracoE, bracoD,
-        alvo: posInicial.clone(),
-        tarefa: "Rotina: Lab",
+        alvo: posInicial.clone(), tarefa: "Rotina: Lab",
         progresso: 0, duracao: 0, acaoAoConcluir: null,
         etapaRotina: etapaInicial, timerRotina: 5 + Math.random() * 6,
         fasePasso: Math.random() * Math.PI * 2, prioridadeDono: false
@@ -2047,18 +1649,24 @@
 
     function initCena3D() {
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xedf6ff);
+      scene.background = new THREE.Color(0xeaf4ff);
+      scene.fog = new THREE.FogExp2(0xeaf4ff, 0.013);
 
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520;
-      camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 180);
-      const distZ = w < 640 ? 18.5 : 17.5;
-      camera.position.set(2.5, 16.5, distZ);
+      camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 180);
+      camera.position.set(4.5, 16.5, 18.5);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(w, h);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
       wrap.appendChild(renderer.domElement);
+
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
       controls = new OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
@@ -2067,76 +1675,107 @@
       controls.maxDistance = 36;
       controls.target.set(0.4, 0.4, -0.4);
 
-      scene.add(new THREE.AmbientLight(0xffffff, 1.05));
-      const luzSol = new THREE.DirectionalLight(0xfff4ea, 1.35);
-      luzSol.position.set(12, 24, 15);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0xf3d5e2, 0.95));
+      const luzSol = new THREE.DirectionalLight(0xfff5e8, 1.55);
+      luzSol.position.set(14, 26, 16);
       luzSol.castShadow = true;
+      luzSol.shadow.mapSize.set(2048, 2048);
+      luzSol.shadow.camera.near = 2;
+      luzSol.shadow.camera.far = 70;
+      const d = 18;
+      luzSol.shadow.camera.left = -d; luzSol.shadow.camera.right = d;
+      luzSol.shadow.camera.top = d; luzSol.shadow.camera.bottom = -d;
+      luzSol.shadow.bias = -0.0005;
       scene.add(luzSol);
 
-      const chaoExterno = new THREE.Mesh(
-        new THREE.BoxGeometry(34, 0.4, 24),
-        new THREE.MeshStandardMaterial({ color: 0xd9f2e6, roughness: 0.85 })
-      );
-      chaoExterno.position.set(0, -0.22, 0);
-      chaoExterno.receiveShadow = true;
-      scene.add(chaoExterno);
+      // Terreno + calçada externa
+      const terreno = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 34), new THREE.MeshStandardMaterial({ color: 0xcbe9d8, roughness: 0.9 }));
+      terreno.position.set(0, -0.24, 0); terreno.receiveShadow = true;
+      scene.add(terreno);
 
-      criarPisoSala(-6.2, -4.4, 6.2, 5.6, SALAS.lab.piso);
-      criarPisoSala(-0.5, -4.4, 5.6, 5.6, SALAS.album.piso);
-      criarPisoSala(5.4, -4.4, 6.2, 5.6, SALAS.vendas.piso);
-      criarPisoSala(-5.6, 3.6, 7.2, 5.4, SALAS.diretoria.piso);
-      criarPisoSala(1.2, 3.6, 6.4, 5.4, SALAS.lazer.piso);
-      criarPisoSala(7.4, 1.0, 4.2, 8.6, SALAS.recepcao.piso);
+      const calcada = new THREE.Mesh(new THREE.BoxGeometry(23.5, 0.14, 17.5), new THREE.MeshStandardMaterial({ color: 0xf4eff2, roughness: 0.72 }));
+      calcada.position.set(0.3, -0.02, -0.4); calcada.receiveShadow = true;
+      scene.add(calcada);
 
-      criarParedeVidro(0.5, -7.4, 19.2, 0.34, 1.9);
-      criarParedeVidro(0.5, 6.5, 19.2, 0.34, 1.9);
-      criarParedeVidro(-9.2, -0.4, 0.34, 14.0, 1.9);
-      criarParedeVidro(9.8, -0.4, 0.34, 14.0, 1.9);
-      criarParedeVidro(-3.2, -4.4, 0.22, 5.4, 1.65);
-      criarParedeVidro(2.2, -4.4, 0.22, 5.4, 1.65);
-      criarParedeVidro(-2.0, 3.6, 0.22, 5.2, 1.65);
-      criarParedeVidro(5.1, -1.5, 9.4, 0.22, 1.55);
+      // Pisos das salas
+      criarPisoSala(-6.2, -4.4, 6.2, 5.6, "lab");
+      criarPisoSala(-0.5, -4.4, 5.6, 5.6, "marmore");
+      criarPisoSala(5.4, -4.4, 6.2, 5.6, "marmore");
+      criarPisoSala(-5.6, 3.6, 7.2, 5.4, "madeira");
+      criarPisoSala(1.2, 3.6, 6.4, 5.4, "lazer");
+      criarPisoSala(7.4, 1.0, 4.2, 8.6, "marmore");
 
-      criarEstacaoTrabalho(-6.2, -5.4, 0, 0xffffff);
-      criarEstacaoTrabalho(-0.5, -5.4, 0, 0xfff1f6);
-      criarEstacaoTrabalho(5.4, -5.4, 0, 0xf5f3ff);
-      criarEstacaoTrabalho(-5.6, 2.2, 0, 0xfffbeb);
+      // Paredes externas e divisórias
+      criarParedeVidro(0.5, -7.4, 19.2, 0.34, 1.95, true);
+      criarParedeVidro(0.5, 6.5, 19.2, 0.34, 1.95, true);
+      criarParedeVidro(-9.2, -0.4, 0.34, 14.0, 1.95, true);
+      criarParedeVidro(9.8, -0.4, 0.34, 14.0, 1.95, true);
+      criarParedeVidro(-3.2, -4.4, 0.2, 5.4, 1.65, true);
+      criarParedeVidro(2.2, -4.4, 0.2, 5.4, 1.65, true);
+      criarParedeVidro(-2.0, 3.6, 0.2, 5.2, 1.65, true);
+      criarParedeVidro(5.1, -1.5, 9.4, 0.2, 1.55, false);
 
-      [-7.2, -6.2, -5.2].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.4, [0xf472b6, 0x38bdf8, 0xfbbf24][i]));
-      [4.3, 5.4, 6.5].forEach((fx, i) => criarFrascoPerfume(fx, 0.94, -5.4, [0xc084fc, 0xfb7185, 0x34d399][i]));
+      // Estações de trabalho
+      criarEstacaoTrabalho(-6.2, -5.4, 0xe0f2fe, 0x7dd3fc);
+      criarEstacaoTrabalho(-0.5, -5.4, 0xfff1f6, 0xf9a8d4);
+      criarEstacaoTrabalho(5.4, -5.4, 0xf5f3ff, 0xd8b4fe);
+      criarEstacaoTrabalho(-5.6, 2.2, 0xfef3c7, 0xd6b088);
 
-      const tapeteLazer = new THREE.Mesh(
-        new THREE.BoxGeometry(4.2, 0.06, 2.9),
-        new THREE.MeshStandardMaterial({ color: 0xa7f3d0 })
-      );
-      tapeteLazer.position.set(1.2, 0.17, 3.7);
-      scene.add(tapeteLazer);
+      // Prateleiras de essências e frascos
+      const prateleiraLab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.14, 0.45), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.4 }));
+      prateleiraLab.position.set(-6.2, 1.35, -6.95); scene.add(prateleiraLab);
+      [-7.3, -6.7, -6.2, -5.7, -5.1].forEach((fx, i) => criarFrascoPerfume(fx, 1.42, -6.95, [0xf472b6, 0x38bdf8, 0xfbbf24, 0x34d399, 0xc084fc][i]));
 
-      const sofa = new THREE.Mesh(
-        new THREE.BoxGeometry(2.7, 0.7, 0.92),
-        new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.6 })
-      );
-      sofa.position.set(1.2, 0.5, 4.7);
-      sofa.castShadow = true;
-      scene.add(sofa);
+      const vitrine = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.9, 0.65), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, roughness: 0.1 }));
+      vitrine.position.set(5.4, 0.45, -6.75); scene.add(vitrine);
+      [4.1, 4.75, 5.4, 6.05, 6.7].forEach((fx, i) => criarFrascoPerfume(fx, 0.9, -6.75, [0xfb7185, 0xf59e0b, 0xec4899, 0x8b5cf6, 0x14b8a6][i]));
 
-      const mesaLazer = new THREE.Mesh(
-        new THREE.BoxGeometry(1.45, 0.34, 0.78),
-        new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
-      );
-      mesaLazer.position.set(1.2, 0.32, 3.4);
-      scene.add(mesaLazer);
+      // Quadros decorativos no Álbum
+      [-1.5, -0.5, 0.5].forEach((qx, i) => {
+        const moldura = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.68, 0.08), new THREE.MeshStandardMaterial({ color: 0xfde68a, metalness: 0.4, roughness: 0.4 }));
+        moldura.position.set(qx, 1.32, -7.15);
+        const foto = new THREE.Mesh(new THREE.PlaneGeometry(0.72, 0.56), new THREE.MeshBasicMaterial({ color: [0xf9a8d4, 0xfbcfe8, 0xddd6fe][i] }));
+        foto.position.set(qx, 1.32, -7.1);
+        scene.add(moldura, foto);
+      });
 
-      const balcao = new THREE.Mesh(
-        new THREE.BoxGeometry(1.05, 1.0, 3.0),
-        new THREE.MeshStandardMaterial({ color: 0xf9a8d4, roughness: 0.55 })
-      );
-      balcao.position.set(7.2, 0.62, 1.0);
-      balcao.castShadow = true;
-      scene.add(balcao);
+      // Área de Lazer
+      const tapeteLazer = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.05, 3.0), new THREE.MeshStandardMaterial({ color: 0x99e2c4, roughness: 0.92 }));
+      tapeteLazer.position.set(1.2, 0.18, 3.7); tapeteLazer.receiveShadow = true; scene.add(tapeteLazer);
 
-      [-11.2, -7.2, -2.5, 2.5, 7.2, 11.2].forEach((tx, i) => criarArvoreLego(tx, -9.2, 0.8 + (i % 3) * 0.12));
+      const sofa = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.62, 0.92), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.72 }));
+      sofa.position.set(1.2, 0.48, 4.85); sofa.castShadow = true; scene.add(sofa);
+      [-0.8, 0, 0.8].forEach((ax) => {
+        const alm = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.34, 0.22), new THREE.MeshStandardMaterial({ color: 0xfce7f3, roughness: 0.78 }));
+        alm.position.set(1.2 + ax, 0.82, 5.15); scene.add(alm);
+      });
+      const mesaLazer = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.32, 0.78), new THREE.MeshStandardMaterial({ color: 0xd9b382, roughness: 0.55 }));
+      mesaLazer.position.set(1.2, 0.34, 3.55); mesaLazer.castShadow = true; scene.add(mesaLazer);
 
+      // Recepção
+      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.02, 3.4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38 }));
+      balcao.position.set(7.3, 0.66, 1.0); balcao.castShadow = true; scene.add(balcao);
+      const faixaBalcao = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.16, 3.44), new THREE.MeshStandardMaterial({ color: 0xe35d8a, roughness: 0.45 }));
+      faixaBalcao.position.set(7.3, 0.92, 1.0); scene.add(faixaBalcao);
+
+      // Plantas internas e árvores externas
+      criarPlantaVaso(-8.5, -6.5, 1.05);
+      criarPlantaVaso(-8.5, 5.6, 1.15);
+      criarPlantaVaso(8.9, 5.6, 1.1);
+      criarPlantaVaso(8.9, -6.5, 1.0);
+      criarPlantaVaso(-2.5, 5.5, 0.9);
+
+      [[-12.2, -9.8], [-7.5, -10.4], [-2.0, -10.2], [3.5, -10.5], [8.8, -10.0], [13.2, -8.2], [-12.5, 8.8], [12.8, 8.6]].forEach(([tx, tz], i) => {
+        criarArvoreDecorativa(tx, tz, 0.85 + (i % 3) * 0.14);
+      });
+
+      // Luminárias pendentes
+      criarLuminariaPendente(-6.2, 3.1, -4.4, 0xdff4ff);
+      criarLuminariaPendente(5.4, 3.1, -4.4, 0xf8e8ff);
+      criarLuminariaPendente(-5.6, 3.1, 3.6, 0xfff1d0);
+      criarLuminariaPendente(7.4, 3.1, 1.0, 0xffe4ee);
+
+      // Placas
       criarPlacaFlutuante("Lab", -6.2, 2.55, -4.4, SALAS.lab.cor);
       criarPlacaFlutuante("Álbum", -0.5, 2.55, -4.4, SALAS.album.cor);
       criarPlacaFlutuante("Vitrine", 5.4, 2.55, -4.4, SALAS.vendas.cor);
@@ -2172,40 +1811,24 @@
 
     function interpretarComandoDono(texto) {
       const t = texto.toLowerCase();
-      if (t.includes("lazer") || t.includes("descans") || t.includes("jogar") || t.includes("distra")) {
-        return { sala: "lazer", label: "Curtindo o Lazer", acao: null };
-      }
-      if (t.includes("diret") || t.includes("dono") || t.includes("reuni")) {
-        return { sala: "diretoria", label: "Reunião na Diretoria", acao: null };
-      }
-      if (t.includes("perfume") || t.includes("essênc") || t.includes("essenc") || t.includes("lote") || t.includes("lab")) {
-        return { sala: "lab", label: `Lote Malu: "${texto}"`, acao: () => { frascosMalu += 3; } };
-      }
-      if (t.includes("notíc") || t.includes("noticia")) {
-        return { sala: "album", label: "Abrindo Notícias", acao: () => { if (typeof trocarAba === "function") trocarAba("noticias"); } };
-      }
-      if (t.includes("foto") || t.includes("álbum") || t.includes("album") || t.includes("organizar")) {
-        return { sala: "album", label: "Organizando Álbum", acao: () => { if (typeof trocarAba === "function") trocarAba("momentos"); } };
-      }
+      if (t.includes("lazer") || t.includes("descans") || t.includes("jogar") || t.includes("distra")) return { sala: "lazer", label: "Curtindo o Lazer", acao: null };
+      if (t.includes("diret") || t.includes("dono") || t.includes("reuni")) return { sala: "diretoria", label: "Reunião na Diretoria", acao: null };
+      if (t.includes("perfume") || t.includes("essênc") || t.includes("essenc") || t.includes("lote") || t.includes("lab")) return { sala: "lab", label: `Lote Malu: "${texto}"`, acao: () => { frascosMalu += 3; } };
+      if (t.includes("notíc") || t.includes("noticia")) return { sala: "album", label: "Abrindo Notícias", acao: () => { if (typeof trocarAba === "function") trocarAba("noticias"); } };
+      if (t.includes("foto") || t.includes("álbum") || t.includes("album") || t.includes("organizar")) return { sala: "album", label: "Organizando Álbum", acao: () => { if (typeof trocarAba === "function") trocarAba("momentos"); } };
       return { sala: "vendas", label: `Ordem: "${texto}"`, acao: null };
     }
 
     function despacharComandoDono(texto) {
-      const limpo = texto.trim();
-      if (!limpo) return;
+      const limpo = texto.trim(); if (!limpo) return;
       const plano = interpretarComandoDono(limpo);
-      filaTarefas.push({ limpo, plano });
-      addLog(`Ordem enviada: "${limpo}"`);
-
+      filaTarefas.push({ limpo, plano }); addLog(`Ordem enviada: "${limpo}"`);
       const livre = funcionarios.find((f) => !f.prioridadeDono && f.duracao <= 0) || funcionarios[0];
       const tarefa = filaTarefas.shift();
       if (livre && tarefa) {
         livre.prioridadeDono = true;
         livre.alvo = SALAS[tarefa.plano.sala].pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, 0, (Math.random() - 0.5) * 0.9));
-        livre.tarefa = tarefa.plano.label;
-        livre.progresso = 0;
-        livre.duracao = 3.5;
-        livre.acaoAoConcluir = tarefa.plano.acao;
+        livre.tarefa = tarefa.plano.label; livre.progresso = 0; livre.duracao = 3.5; livre.acaoAoConcluir = tarefa.plano.acao;
       }
       renderStaffUI();
     }
@@ -2217,6 +1840,10 @@
       if (!pausado) {
         const dt = 0.016;
         let mudouUI = false;
+
+        luminarias.forEach((l, idx) => {
+          l.rotation.z = Math.sin(performance.now() * 0.0012 + idx) * 0.025;
+        });
 
         funcionarios.forEach((f) => {
           const dx = f.alvo.x - f.grupo.position.x, dz = f.alvo.z - f.grupo.position.z;
@@ -2243,9 +1870,7 @@
               if (f.duracao === 0) {
                 if (typeof f.acaoAoConcluir === "function") f.acaoAoConcluir();
                 addLog(`${f.nome} concluiu: ${f.tarefa}`);
-                f.acaoAoConcluir = null;
-                f.prioridadeDono = false;
-                f.timerRotina = 4.5 + Math.random() * 5;
+                f.acaoAoConcluir = null; f.prioridadeDono = false; f.timerRotina = 4.5 + Math.random() * 5;
               }
             } else if (rotinaAtiva) {
               f.timerRotina -= dt;
@@ -2254,9 +1879,7 @@
                 const chaveSala = ROTINA_CICLO[f.etapaRotina];
                 const sala = SALAS[chaveSala];
                 f.alvo = sala.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.1, 0, (Math.random() - 0.5) * 0.9));
-                f.tarefa = `Rotina: ${sala.nome}`;
-                f.progresso = 0.2;
-                f.timerRotina = 7.5 + Math.random() * 6;
+                f.tarefa = `Rotina: ${sala.nome}`; f.progresso = 0.2; f.timerRotina = 7.5 + Math.random() * 6;
                 mudouUI = true;
               }
             }
@@ -2281,43 +1904,14 @@
 
     btnAbrir.addEventListener("click", abrirEmpresa);
     btnFechar.addEventListener("click", () => modal.classList.remove("aberto"));
-
-    btnVistaTopo.addEventListener("click", () => {
-      if (!camera || !controls) return;
-      camera.position.set(0.4, 22, 0.01); controls.target.set(0.4, 0, -0.4); controls.update();
-    });
-
-    btnRotina.addEventListener("click", () => {
-      rotinaAtiva = !rotinaAtiva;
-      btnRotina.classList.toggle("ativo", rotinaAtiva);
-      btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada";
-      addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada.");
-    });
-
-    btnAddFunc.addEventListener("click", () => {
-      if (!inicializado) return;
-      const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : "");
-      const cor = CORES_LEGO[funcionarios.length % CORES_LEGO.length];
-      const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6));
-      funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x65203f, pos, funcionarios.length));
-      addLog(`${nome} entrou na equipe.`);
-      renderStaffUI();
-    });
-
-    btnPausar.addEventListener("click", () => {
-      pausado = !pausado;
-      btnPausar.textContent = pausado ? "▶ Retomar" : "⏸ Pausar";
-      addLog(pausado ? "Simulação pausada." : "Simulação retomada.");
-    });
-
+    btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.4, 22, 0.01); controls.target.set(0.4, 0, -0.4); controls.update(); });
+    btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); btnRotina.textContent = rotinaAtiva ? "🔄 Rotina" : "🔄 Pausada"; addLog(rotinaAtiva ? "Rotina automática ativada." : "Rotina automática pausada."); });
+    btnAddFunc.addEventListener("click", () => { if (!inicializado) return; const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : ""); const cor = CORES_LEGO[funcionarios.length % CORES_LEGO.length]; const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6)); funcionarios.push(criarMinifiguraLego(nome, "Perfumes", cor, 0x65203f, pos, funcionarios.length)); addLog(`${nome} entrou na equipe.`); renderStaffUI(); });
+    btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶ Retomar" : "⏸ Pausar"; addLog(pausado ? "Simulação pausada." : "Simulação retomada."); });
     form.addEventListener("submit", (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; });
     document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd || "")));
 
-    window.addEventListener("resize", () => {
-      if (!inicializado || !modal.classList.contains("aberto")) return;
-      const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520;
-      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
-    });
+    window.addEventListener("resize", () => { if (!inicializado || !modal.classList.contains("aberto")) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); });
   </script>
 </body>
 </html>
