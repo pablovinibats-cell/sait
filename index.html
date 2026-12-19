@@ -1199,7 +1199,7 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D (VIDROS NAS JANELAS + PISCA-PISCA NA ENTRADA) === -->
+  <!-- === EMPRESA 3D (ARQUITETURA FECHADA + VIDROS + PISCA-PISCA) === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -1465,7 +1465,7 @@
       led.position.set(x, 0.02, z); scene.add(led);
     }
 
-    // === PAREDES, PORTAS, VIDROS E PISCA-PISCA ===
+    // === PAREDES FECHADAS POR COORDENADAS, PORTAS, VIDROS E PISCA-PISCA ===
     const matParedeExt = new THREE.MeshStandardMaterial({ color: 0x5c2c4a, roughness: 0.65, metalness: 0.05 });
     const matParedeInt = new THREE.MeshStandardMaterial({ color: 0x47283d, roughness: 0.68, metalness: 0.05 });
     const matMoldura = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.32, metalness: 0.32 });
@@ -1484,11 +1484,87 @@
     const matPorta = new THREE.MeshStandardMaterial({ color: 0x8b4a6b, roughness: 0.55, metalness: 0.1 });
     const matMacaneta = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.8 });
 
-    function addParede(x, z, w, d, h = 2.05, interna = false) {
+    function addParedeEntre(x1, z1, x2, z2, h = 2.05, interna = false, espessura = 0.26) {
+      const dx = x2 - x1;
+      const dz = z2 - z1;
+      const comp = Math.hypot(dx, dz);
+      const horizontal = Math.abs(dx) >= Math.abs(dz);
+      const w = horizontal ? comp + espessura : espessura;
+      const d = horizontal ? espessura : comp + espessura;
+
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), interna ? matParedeInt : matParedeExt);
-      m.position.set(x, 0.16 + h / 2, z);
-      m.castShadow = true; m.receiveShadow = true;
+      m.position.set((x1 + x2) / 2, 0.16 + h / 2, (z1 + z2) / 2);
+      m.castShadow = true;
+      m.receiveShadow = true;
       grupoArquitetura.add(m);
+    }
+
+    function addPilar(x, z, h = 2.15, interna = false, tam = 0.32) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(tam, h, tam), interna ? matParedeInt : matParedeExt);
+      m.position.set(x, 0.16 + h / 2, z);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      grupoArquitetura.add(m);
+    }
+
+    function addPortaEntre(x1, z1, x2, z2, largura = 1.24, altura = 1.84, hParede = 1.98, interna = true, aberta = true) {
+      const dx = x2 - x1;
+      const dz = z2 - z1;
+      const horizontal = Math.abs(dx) >= Math.abs(dz);
+      const esp = interna ? 0.24 : 0.26;
+
+      if (horizontal) {
+        const cx = (x1 + x2) / 2;
+        const z = z1;
+        const e1 = cx - largura / 2;
+        const e2 = cx + largura / 2;
+        if (e1 - x1 > 0.05) addParedeEntre(x1, z, e1, z, hParede, interna, esp);
+        if (x2 - e2 > 0.05) addParedeEntre(e2, z, x2, z, hParede, interna, esp);
+        addVergaEPorta(cx, z, largura, altura, hParede, 0, aberta, interna);
+      } else {
+        const cz = (z1 + z2) / 2;
+        const x = x1;
+        const e1 = cz - largura / 2;
+        const e2 = cz + largura / 2;
+        if (e1 - z1 > 0.05) addParedeEntre(x, z1, x, e1, hParede, interna, esp);
+        if (z2 - e2 > 0.05) addParedeEntre(x, e2, x, z2, hParede, interna, esp);
+        addVergaEPorta(x, cz, largura, altura, hParede, Math.PI / 2, aberta, interna);
+      }
+    }
+
+    function addVergaEPorta(x, z, largura, altura, hParede, rotY, aberta, interna) {
+      const alturaVerga = Math.max(0.08, hParede - altura);
+      const verga = new THREE.Mesh(
+        new THREE.BoxGeometry(largura + 0.06, alturaVerga, interna ? 0.24 : 0.26),
+        interna ? matParedeInt : matParedeExt
+      );
+      verga.position.set(x, 0.16 + altura + alturaVerga / 2, z);
+      verga.rotation.y = rotY;
+      verga.castShadow = true;
+      verga.receiveShadow = true;
+      grupoArquitetura.add(verga);
+
+      const g = new THREE.Group();
+      const batenteE = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.28), matMoldura);
+      batenteE.position.set(-largura / 2, altura / 2, 0);
+      const batenteD = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.28), matMoldura);
+      batenteD.position.set(largura / 2, altura / 2, 0);
+      g.add(batenteE, batenteD);
+
+      const folhaPivot = new THREE.Group();
+      folhaPivot.position.set(-largura / 2 + 0.06, 0, 0);
+      const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.08), matPorta);
+      folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0);
+      folha.castShadow = true;
+      const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), matMacaneta);
+      macaneta.position.set(largura - 0.24, 0.92, 0.07);
+      folhaPivot.add(folha, macaneta);
+      folhaPivot.rotation.y = aberta ? 1.12 : 0;
+
+      g.add(folhaPivot);
+      g.position.set(x, 0.16, z);
+      g.rotation.y = rotY;
+      grupoArquitetura.add(g);
     }
 
     function addJanela(x, z, largura, altura, rotY = 0) {
@@ -1507,29 +1583,6 @@
       const barra = new THREE.Mesh(new THREE.BoxGeometry(0.05, altura, 0.09), matMoldura);
       g.add(vidro, faixaReflexo, faixaReflexo2, topo, base, esq, dir, barra);
       g.position.set(x, 0.16 + 1.15, z);
-      g.rotation.y = rotY;
-      grupoArquitetura.add(g);
-    }
-
-    function addPorta(x, z, largura = 1.18, altura = 1.82, rotY = 0, aberta = true) {
-      const g = new THREE.Group();
-      const batenteE = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.26), matMoldura); batenteE.position.set(-largura / 2, altura / 2, 0);
-      const batenteD = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.26), matMoldura); batenteD.position.set(largura / 2, altura / 2, 0);
-      const verga = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.18, 0.1, 0.26), matMoldura); verga.position.set(0, altura + 0.04, 0);
-      g.add(batenteE, batenteD, verga);
-
-      const folhaPivot = new THREE.Group();
-      folhaPivot.position.set(-largura / 2 + 0.06, 0, 0);
-      const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.08), matPorta);
-      folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0);
-      folha.castShadow = true;
-      const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), matMacaneta);
-      macaneta.position.set(largura - 0.24, 0.92, 0.07);
-      folhaPivot.add(folha, macaneta);
-      folhaPivot.rotation.y = aberta ? 1.18 : 0;
-
-      g.add(folhaPivot);
-      g.position.set(x, 0.16, z);
       g.rotation.y = rotY;
       grupoArquitetura.add(g);
     }
@@ -1581,52 +1634,64 @@
     function criarArquiteturaCompleta() {
       grupoArquitetura = new THREE.Group();
       const hExt = 2.15;
-      const hInt = 1.95;
+      const hInt = 1.96;
 
-      // Paredes externas com vão de porta na entrada (Recepção, lado direito z = 1.0)
-      addParede(-5.4, -7.35, 7.6, 0.26, hExt, false);
-      addParede(4.2, -7.35, 9.6, 0.26, hExt, false);
-      addParede(-9.45, -4.4, 0.26, 5.8, hExt, false);
-      addParede(-9.45, 3.6, 0.26, 5.6, hExt, false);
-      addParede(-5.4, 7.55, 8.2, 0.26, hExt, false);
-      addParede(4.6, 7.55, 9.8, 0.26, hExt, false);
-      addParede(9.65, -4.4, 0.26, 5.8, hExt, false);
-      addParede(9.65, 5.0, 0.26, 5.4, hExt, false);
-      addPorta(9.65, 1.0, 1.65, 1.92, Math.PI / 2, true);
+      const xMin = -9.45;
+      const xMax = 9.65;
+      const zMin = -7.35;
+      const zMax = 7.55;
 
-      // Divisórias internas + portas de passagem
-      addParede(-6.8, -1.55, 4.4, 0.22, hInt, true);
-      addPorta(-3.95, -1.55, 1.2, 1.82, 0, true);
-      addParede(-1.2, -1.55, 4.1, 0.22, hInt, true);
-      addPorta(1.45, -1.55, 1.2, 1.82, 0, true);
-      addParede(5.4, -1.55, 5.8, 0.22, hInt, true);
+      // Perímetro externo fechado (sem vãos acidentais)
+      addParedeEntre(xMin, zMin, xMax, zMin, hExt, false);
+      addParedeEntre(xMin, zMax, xMax, zMax, hExt, false);
+      addParedeEntre(xMin, zMin, xMin, zMax, hExt, false);
+      addParedeEntre(xMax, zMin, xMax, -0.18, hExt, false);
+      addParedeEntre(xMax, 2.18, xMax, zMax, hExt, false);
+      addVergaEPorta(xMax, 1.0, 2.36, 1.92, hExt, Math.PI / 2, true, false);
 
-      addParede(-3.1, -4.4, 0.22, 5.6, hInt, true);
-      addParede(2.3, -4.4, 0.22, 5.6, hInt, true);
+      // Pilares de amarração nos cantos externos
+      addPilar(xMin, zMin, hExt, false, 0.36);
+      addPilar(xMax, zMin, hExt, false, 0.36);
+      addPilar(xMin, zMax, hExt, false, 0.36);
+      addPilar(xMax, zMax, hExt, false, 0.36);
 
-      addParede(-1.6, 4.4, 0.22, 6.2, hInt, true);
-      addPorta(-1.6, 0.4, 1.2, 1.82, Math.PI / 2, true);
-      addParede(4.1, 2.2, 0.22, 7.3, hInt, true);
-      addPorta(4.1, -0.4, 1.2, 1.82, Math.PI / 2, true);
-      addParede(6.8, 3.7, 5.3, 0.22, hInt, true);
-      addPorta(5.6, 3.7, 1.2, 1.82, 0, true);
+      // Divisória horizontal superior (separa Lab / Álbum / Vitrine da área inferior)
+      addPortaEntre(xMin, -1.55, -3.1, -1.55, 1.24, 1.84, hInt, true, true);
+      addPortaEntre(-3.1, -1.55, 2.3, -1.55, 1.24, 1.84, hInt, true, true);
+      addParedeEntre(2.3, -1.55, 5.4, -1.55, hInt, true);
+
+      // Divisórias verticais superiores (Lab | Álbum | Vitrine)
+      addParedeEntre(-3.1, zMin, -3.1, -1.55, hInt, true);
+      addParedeEntre(2.3, zMin, 2.3, -1.55, hInt, true);
+      addPilar(-3.1, -1.55, hInt, true, 0.32);
+      addPilar(2.3, -1.55, hInt, true, 0.32);
+
+      // Divisórias inferiores (Diretoria | Lazer | Recepção / Depósito)
+      addPortaEntre(-1.6, -1.55, -1.6, zMax, 1.26, 1.84, hInt, true, true);
+      addPortaEntre(4.1, -1.55, 4.1, 3.8, 1.26, 1.84, hInt, true, true);
+      addParedeEntre(4.1, 3.8, 4.1, zMax, hInt, true);
+      addPortaEntre(4.1, 3.8, xMax, 3.8, 1.24, 1.84, hInt, true, true);
+
+      addPilar(-1.6, -1.55, hInt, true, 0.32);
+      addPilar(4.1, -1.55, hInt, true, 0.32);
+      addPilar(4.1, 3.8, hInt, true, 0.32);
 
       // Janelas nas fachadas externas
-      addJanela(-6.2, -7.35, 3.2, 0.95, 0);
-      addJanela(-0.5, -7.35, 2.8, 0.95, 0);
-      addJanela(5.4, -7.35, 3.2, 0.95, 0);
+      addJanela(-6.2, zMin, 3.2, 0.95, 0);
+      addJanela(-0.5, zMin, 2.8, 0.95, 0);
+      addJanela(5.4, zMin, 3.2, 0.95, 0);
 
-      addJanela(-9.45, -4.4, 2.8, 0.95, Math.PI / 2);
-      addJanela(-9.45, 3.6, 2.6, 0.95, Math.PI / 2);
+      addJanela(xMin, -4.4, 2.8, 0.95, Math.PI / 2);
+      addJanela(xMin, 3.6, 2.6, 0.95, Math.PI / 2);
 
-      addJanela(-5.6, 7.55, 3.2, 0.95, 0);
-      addJanela(1.2, 7.55, 2.6, 0.95, 0);
-      addJanela(6.8, 7.55, 2.8, 0.95, 0);
+      addJanela(-5.6, zMax, 3.2, 0.95, 0);
+      addJanela(1.2, zMax, 2.6, 0.95, 0);
+      addJanela(6.8, zMax, 2.8, 0.95, 0);
 
-      addJanela(9.65, -4.4, 2.8, 0.95, Math.PI / 2);
-      addJanela(9.65, 5.4, 2.2, 0.95, Math.PI / 2);
+      addJanela(xMax, -4.4, 2.8, 0.95, Math.PI / 2);
+      addJanela(xMax, 5.6, 2.2, 0.95, Math.PI / 2);
 
-      // Janelas internas decorativas
+      // Janelas internas alinhadas às divisórias
       addJanela(-3.1, -4.4, 1.8, 0.85, Math.PI / 2);
       addJanela(2.3, -4.4, 1.8, 0.85, Math.PI / 2);
 
