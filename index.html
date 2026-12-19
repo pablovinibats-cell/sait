@@ -282,7 +282,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 158, 192, 0.36);
       box-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
-      background: #1a2436;
+      background: #d8b4a6;
       contain: strict;
     }
 
@@ -1114,7 +1114,6 @@
     const matMadeira = new THREE.MeshStandardMaterial({ color: PALETA.madeira, metalness: 0.05, roughness: 0.38 });
     const matMarfim = new THREE.MeshPhysicalMaterial({ color: PALETA.creme, roughness: 0.24, clearcoat: 0.45 });
 
-    // Web Audio FX suave para o Lab
     let fxCtx = null;
     function tocarFX(tipo) {
       try {
@@ -1604,8 +1603,96 @@
       m.rotation.x = -Math.PI / 2; m.position.set(x, 0.19, z); m.visible = placasVisiveis; scene.add(m); placasSalas.push(m);
     }
 
+    function criarAmbienteRua() {
+      const rua = new THREE.Mesh(
+        new THREE.BoxGeometry(84, 0.14, 14),
+        new THREE.MeshStandardMaterial({ color: 0x2b2d38, roughness: 0.9 })
+      );
+      rua.position.set(4, -0.18, 16.5);
+      rua.receiveShadow = true;
+      scene.add(rua);
+
+      const matFaixa = new THREE.MeshStandardMaterial({ color: 0xeae2d6, roughness: 0.8 });
+      for (let i = -3; i <= 3; i++) {
+        const faixa = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.04, 4.4), matFaixa);
+        faixa.position.set(8 + i * 2.2, -0.1, 16.5);
+        scene.add(faixa);
+      }
+
+      const criarArvore = (x, z) => {
+        const g = new THREE.Group();
+        const tronco = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 1.4, 6), matMadeira);
+        tronco.position.y = 0.7;
+        const copa = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(1.35, 0),
+          new THREE.MeshStandardMaterial({ color: 0x4f7a5a, roughness: 0.85 })
+        );
+        copa.position.y = 2.1;
+        copa.castShadow = true;
+        g.add(tronco, copa);
+        g.position.set(x, 0, z);
+        scene.add(g);
+      };
+      criarArvore(-12.5, 11.5);
+      criarArvore(14.5, -9.5);
+
+      const criarPoste = (x, z) => {
+        const g = new THREE.Group();
+        const haste = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.11, 5.2, 8), new THREE.MeshStandardMaterial({ color: 0x231922, metalness: 0.7, roughness: 0.35 }));
+        haste.position.y = 2.6;
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffe5a3 }));
+        lamp.position.y = 5.25;
+        g.add(haste, lamp);
+        g.position.set(x, 0, z);
+        scene.add(g);
+      };
+      criarPoste(11.4, 5.2);
+      criarPoste(11.4, -3.2);
+    }
+
+    function criarDecoracaoBoutique() {
+      const matTapete = new THREE.MeshStandardMaterial({ color: 0x7c2647, roughness: 0.85 });
+      const tapeteVitrine = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.04, 3.6), matTapete);
+      tapeteVitrine.position.set(5.4, 0.18, -3.6);
+      tapeteVitrine.receiveShadow = true;
+      scene.add(tapeteVitrine);
+
+      const matPrateleira = new THREE.MeshStandardMaterial({ color: 0xfff3ea, roughness: 0.3 });
+      const coresFrasco = [0xf472b6, 0xfbbf24, 0xc084fc, 0xfb7185];
+      [-6.2, -0.5, 5.4].forEach((x, idx) => {
+        const estante = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.35, 0.42), matPrateleira);
+        estante.position.set(x, 0.85, -6.95);
+        estante.castShadow = true;
+        scene.add(estante);
+        for (let f = -2; f <= 2; f++) {
+          const frasco = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.09, 0.11, 0.28, 10),
+            new THREE.MeshPhysicalMaterial({ color: coresFrasco[(f + idx + 4) % coresFrasco.length], roughness: 0.1, transmission: 0.35 })
+          );
+          frasco.position.set(x + f * 0.45, 1.05, -6.72);
+          scene.add(frasco);
+        }
+      });
+
+      const railTop = new THREE.Mesh(new THREE.BoxGeometry(19.4, 0.09, 0.09), matOuro);
+      railTop.position.set(0.1, 1.55, 7.55);
+      scene.add(railTop);
+
+      const c = document.createElement("canvas"); c.width = 512; c.height = 128;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#1d101b"; ctx.fillRect(0, 0, 512, 128);
+      ctx.strokeStyle = "#d9b06a"; ctx.lineWidth = 8; ctx.strokeRect(6, 6, 500, 116);
+      ctx.fillStyle = "#fff5fa"; ctx.font = "700 44px Georgia, serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("Malu Essence Lab", 256, 66);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const placa = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.15, 0.18), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 }));
+      placa.position.set(7.4, 2.55, 1.0);
+      placa.rotation.y = Math.PI / 2;
+      scene.add(placa);
+    }
+
     function initCena3D() {
-      scene = new THREE.Scene(); scene.background = new THREE.Color(0x6c96c9); scene.fog = new THREE.FogExp2(0x7c9bc4, 0.009);
+      scene = new THREE.Scene(); scene.background = new THREE.Color(0xd8b4a6); scene.fog = new THREE.FogExp2(0xd8b4a6, 0.014);
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480;
       camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 180); camera.position.set(...CAMERAS_MODO[0].pos);
 
@@ -1622,11 +1709,15 @@
       controls.minDistance = 2.1; controls.maxDistance = 65; controls.enableDamping = true; controls.dampingFactor = 0.07; controls.maxPolarAngle = Math.PI * 0.44;
       controls.target.set(...CAMERAS_MODO[0].target);
 
-      luzAmbienteHem = new THREE.HemisphereLight(0xfff6fa, 0x7a6576, 1.9); scene.add(luzAmbienteHem);
-      luzSolDir = new THREE.DirectionalLight(0xfff8ee, 2.5); luzSolDir.position.set(18, 28, 19); luzSolDir.castShadow = true; luzSolDir.shadow.mapSize.set(2048, 2048); luzSolDir.shadow.bias = -0.0003; scene.add(luzSolDir);
+      luzAmbienteHem = new THREE.HemisphereLight(0xffe6d5, 0x5a3b4c, 1.35); scene.add(luzAmbienteHem);
+      luzSolDir = new THREE.DirectionalLight(0xffd7b5, 2.8); luzSolDir.position.set(16, 22, 14); luzSolDir.castShadow = true; luzSolDir.shadow.mapSize.set(2048, 2048); luzSolDir.shadow.bias = -0.0003; scene.add(luzSolDir);
+
+      criarAmbienteRua();
 
       criarPisoMarmore(-6.2, -4.4, 6.2, 5.6, 0xdbe9f4); criarPisoMarmore(-0.5, -4.4, 5.2, 5.6, 0xf8e8f0); criarPisoMarmore(5.4, -4.4, 6.0, 5.6, 0xf1e6f7);
       criarPisoMarmore(-5.6, 3.6, 7.2, 5.4, 0xb98769); criarPisoMarmore(1.2, 3.6, 5.2, 5.4, 0xd8ede2); criarPisoMarmore(7.4, 1.0, 4.0, 6.8, 0xf8e8f0); criarPisoMarmore(6.8, 5.6, 5.2, 3.4, 0x9f8b7c);
+
+      criarDecoracaoBoutique();
 
       criarLustreCentral(5.4, -3.5); criarLustreCentral(-0.5, -3.8); criarLustreCentral(7.4, 1.0);
       criarDifusorDecor(5.4, -2.55, 0xf472b6); criarDifusorDecor(-0.5, -2.55, 0xc084fc);
@@ -1835,6 +1926,11 @@
 
     function atualizarPainelVIP() {
       if (!aberto3D) { painelVIP.style.display = "none"; return; }
+      const painelLateralAside = document.querySelector(".empresa-painel");
+      if (painelLateralAside && painelVIP.parentElement !== painelLateralAside) {
+        painelVIP.style.cssText = "position:static;width:100%;margin-top:4px;border-radius:16px;padding:13px;background:linear-gradient(145deg,rgba(48,24,39,.96),rgba(83,38,58,.94));color:#fff7ee;border:1px solid rgba(222,184,120,.55);font-size:12px;";
+        painelLateralAside.prepend(painelVIP);
+      }
       painelVIP.style.display = "block";
       if (!luxo.pedido || luxo.pedido.dia !== econ.dia) criarEncomendaVIP();
       const p = luxo.pedido; const pct = Math.min(100, (p.progresso / p.quantidade) * 100);
