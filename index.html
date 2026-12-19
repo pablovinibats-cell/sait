@@ -259,7 +259,7 @@
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1.25fr 430px;
+      grid-template-columns: 1.25fr 445px;
       gap: 12px;
       padding: 12px;
     }
@@ -373,8 +373,8 @@
       gap: 6px;
     }
 
-    .painel-abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
-    .painel-abas button { padding: 7px 5px; font-size: 0.7rem; border-radius: 12px; background: rgba(255, 255, 255, 0.07); color: #f3c8dc; border: 1px solid rgba(255, 175, 205, 0.2); box-shadow: none; }
+    .painel-abas { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .painel-abas button { padding: 7px 4px; font-size: 0.67rem; border-radius: 12px; background: rgba(255, 255, 255, 0.07); color: #f3c8dc; border: 1px solid rgba(255, 175, 205, 0.2); box-shadow: none; }
     .painel-abas button.ativa { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
 
     .fin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
@@ -586,6 +586,7 @@
       <div id="empresaCanvasWrap" class="empresa-canvas-wrap">
         <div class="empresa-hud">
           <span id="hudCaixa" class="caixa-ok">Caixa: R$ 5.000,00</span>
+          <span id="hudReserva">Reserva: R$ 0,00</span>
           <span id="hudFaturamento">Fat: R$ 0,00</span>
           <span id="hudVendas">Vendas: 0</span>
           <span id="hudCombo">Combo: x1</span>
@@ -615,7 +616,7 @@
         <div>
           <h3>Comando da Malu Essence Lab</h3>
           <form id="empresaForm" class="empresa-form">
-            <input id="empresaInput" type="text" placeholder="Ex: produzir vanilla, comprar essência, hype, fechar dia..." autocomplete="off" />
+            <input id="empresaInput" type="text" placeholder="Ex: outdoor, delivery, produzir vanilla, hype, fechar dia..." autocomplete="off" />
             <button type="submit">Enviar</button>
           </form>
           <div class="empresa-chips" style="margin-top:7px">
@@ -631,6 +632,7 @@
         <div class="painel-abas">
           <button id="abaFinancas" class="ativa" type="button">💰 Finanças</button>
           <button id="abaCompras" type="button">🛒 Compras</button>
+          <button id="abaInvestir" type="button">✨ Investir</button>
           <button id="abaDeposito" type="button">📦 Depósito</button>
           <button id="abaEquipe" type="button">👥 Equipe</button>
         </div>
@@ -638,11 +640,12 @@
         <div id="visaoFinancas">
           <div class="fin-grid">
             <div class="fin-card"><div class="fin-label">Caixa Atual</div><div id="finCaixa" class="fin-val verde">R$ 5.000,00</div></div>
+            <div class="fin-card"><div class="fin-label">Reserva (3%/dia)</div><div id="finReserva" class="fin-val verde">R$ 0,00</div></div>
             <div class="fin-card"><div class="fin-label">Faturamento</div><div id="finFat" class="fin-val verde">R$ 0,00</div></div>
             <div class="fin-card"><div class="fin-label">Despesas</div><div id="finDesp" class="fin-val vermelho">R$ 0,00</div></div>
             <div class="fin-card"><div class="fin-label">Folha Estimada</div><div id="finFolha" class="fin-val">R$ 0,00</div></div>
             <div class="fin-card"><div class="fin-label">Contas Fixas/Dia</div><div id="finFixas" class="fin-val vermelho">R$ 0,00</div></div>
-            <div class="fin-card"><div class="fin-label">Lucro Líquido Est.</div><div id="finLucro" class="fin-val">R$ 0,00</div></div>
+            <div class="fin-card" style="grid-column:1 / -1"><div class="fin-label">Lucro Líquido Est.</div><div id="finLucro" class="fin-val">R$ 0,00</div></div>
           </div>
           <h3>Preços &amp; Produção (Vitrine)</h3>
           <div id="listaProdutos" class="lista-itens"></div>
@@ -655,6 +658,21 @@
           <div id="listaExtrasCompra" class="lista-itens"></div>
           <h3 style="margin-top:10px">Tabela Completa de Preços &amp; Margens</h3>
           <div id="tabelaPrecos" class="lista-itens"></div>
+        </div>
+
+        <div id="visaoInvestir" style="display:none">
+          <h3>Cofre &amp; Reserva do Império</h3>
+          <div class="item-linha" style="margin-bottom:8px">
+            <div class="item-topo"><span>🏦 Reserva Render 3%/dia</span><span id="cofreValorTxt">R$ 0,00</span></div>
+            <div class="item-sub">Protege contra crise e rende juros quando você fecha o dia.</div>
+            <div class="item-controles">
+              <button type="button" id="btnGuardar500">Guardar R$ 500</button>
+              <button type="button" id="btnGuardar2000">Guardar R$ 2.000</button>
+              <button type="button" id="btnResgatarReserva">Resgatar Tudo</button>
+            </div>
+          </div>
+          <h3>Expansão, Rua &amp; Marca</h3>
+          <div id="listaInvestimentos" class="lista-itens"></div>
         </div>
 
         <div id="visaoDeposito" style="display:none">
@@ -1080,12 +1098,12 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D REALISTA + SIMULADOR VICIANTES === -->
+  <!-- === EMPRESA 3D REALISTA + RUA + CARROS + NPCs + INVESTIMENTOS === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-    const ECON_KEY = "malu_essence_economia_v5";
+    const ECON_KEY = "malu_essence_economia_v6";
 
     const modal = document.getElementById("empresaModal");
     const btnAbrir = document.getElementById("btnEmpresa3D");
@@ -1118,19 +1136,26 @@
 
     const abaFinancas = document.getElementById("abaFinancas");
     const abaCompras = document.getElementById("abaCompras");
+    const abaInvestir = document.getElementById("abaInvestir");
     const abaDeposito = document.getElementById("abaDeposito");
     const abaEquipe = document.getElementById("abaEquipe");
     const visaoFinancas = document.getElementById("visaoFinancas");
     const visaoCompras = document.getElementById("visaoCompras");
+    const visaoInvestir = document.getElementById("visaoInvestir");
     const visaoDeposito = document.getElementById("visaoDeposito");
     const visaoEquipe = document.getElementById("visaoEquipe");
 
     const listaProdutosEl = document.getElementById("listaProdutos");
     const listaComprasMercadoriasEl = document.getElementById("listaComprasMercadorias");
     const listaExtrasCompraEl = document.getElementById("listaExtrasCompra");
+    const listaInvestimentosEl = document.getElementById("listaInvestimentos");
     const tabelaPrecosEl = document.getElementById("tabelaPrecos");
     const listaMercadoriasEl = document.getElementById("listaMercadorias");
     const btnPagarTodos = document.getElementById("btnPagarTodos");
+    const cofreValorTxt = document.getElementById("cofreValorTxt");
+    const btnGuardar500 = document.getElementById("btnGuardar500");
+    const btnGuardar2000 = document.getElementById("btnGuardar2000");
+    const btnResgatarReserva = document.getElementById("btnResgatarReserva");
 
     const hudNivel = document.getElementById("hudNivel");
     const hudDiaTurno = document.getElementById("hudDiaTurno");
@@ -1138,6 +1163,7 @@
     const hudMoral = document.getElementById("hudMoral");
     const hudEvento = document.getElementById("hudEvento");
     const hudCaixa = document.getElementById("hudCaixa");
+    const hudReserva = document.getElementById("hudReserva");
     const hudFaturamento = document.getElementById("hudFaturamento");
     const hudVendas = document.getElementById("hudVendas");
     const hudCombo = document.getElementById("hudCombo");
@@ -1153,6 +1179,7 @@
     const xpBarra = document.getElementById("xpBarra");
 
     const finCaixa = document.getElementById("finCaixa");
+    const finReserva = document.getElementById("finReserva");
     const finFat = document.getElementById("finFat");
     const finDesp = document.getElementById("finDesp");
     const finFolha = document.getElementById("finFolha");
@@ -1185,6 +1212,7 @@
 
     const economiaPadrao = () => ({
       caixa: 5000,
+      reserva: 0,
       faturamento: 0,
       faturamentoDia: 0,
       despesas: 0,
@@ -1229,6 +1257,13 @@
         { id: "vitrine_led", nome: "Vitrine LED Extra", desc: "+1 cliente simultâneo e +reputação", preco: 680, comprado: 0 },
         { id: "campanha", nome: "Campanha Digital", desc: "Chama clientes e aumenta reputação", preco: 320, comprado: 0 }
       ],
+      investimentos: [
+        { id: "outdoor", nome: "Outdoor Neon na Rua", desc: "Atrai pedestres da calçada + reputação", preco: 1400, nivel: 0, maxNivel: 3, tipo: "permanente" },
+        { id: "delivery", nome: "Frota Delivery Express", desc: "Renda passiva ao fechar o dia (+R$ 260/nv)", preco: 2200, nivel: 0, maxNivel: 3, tipo: "permanente" },
+        { id: "treinamento", nome: "Academia de Perfumaria", desc: "+8% moral, +XP e +0.10 reputação", preco: 950, nivel: 0, maxNivel: 3, tipo: "permanente" },
+        { id: "carro_som", nome: "Carro de Som / Blitz", desc: "Ativa Hype de 45s + chuva de clientes", preco: 520, nivel: 0, maxNivel: 99, tipo: "acao" },
+        { id: "popup", nome: "Quiosque Pop-Up VIP", desc: "Bônus de +R$ 650 no caixa + XP instantâneo", preco: 2800, nivel: 0, maxNivel: 5, tipo: "acao" }
+      ],
       salarios: { Ana: 950, Leo: 850, Bia: 900, Theo: 800 },
       pagosNoDia: {}
     });
@@ -1241,7 +1276,8 @@
           const mercadorias = base.mercadorias.map((m, i) => ({ ...m, ...(raw.mercadorias?.[i] || {}), estoque: Math.max(0, Number(raw.mercadorias?.[i]?.estoque ?? m.estoque) || 0) }));
           const produtos = base.produtos.map((p, i) => ({ ...p, ...(raw.produtos?.[i] || {}), estoque: Math.max(0, Number(raw.produtos?.[i]?.estoque ?? p.estoque) || 0) }));
           const extras = base.extras.map((ex, i) => ({ ...ex, ...(raw.extras?.[i] || {}), comprado: Math.max(0, Number(raw.extras?.[i]?.comprado ?? 0) || 0) }));
-          return { ...base, ...raw, mercadorias, produtos, extras, salarios: { ...base.salarios, ...(raw.salarios || {}) }, pagosNoDia: raw.pagosNoDia || {} };
+          const investimentos = base.investimentos.map((inv, i) => ({ ...inv, ...(raw.investimentos?.[i] || {}), nivel: Math.max(0, Number(raw.investimentos?.[i]?.nivel ?? 0) || 0) }));
+          return { ...base, ...raw, mercadorias, produtos, extras, investimentos, salarios: { ...base.salarios, ...(raw.salarios || {}) }, pagosNoDia: raw.pagosNoDia || {} };
         }
       } catch (_) {}
       return base;
@@ -1290,9 +1326,9 @@
     }
 
     let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, rafId = null, aberto3D = false;
-    let scene, camera, renderer, controls, grupoArquitetura, luzEntradaPisca;
-    const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], lampadasPisca = [], placasSalas = [], particulas3D = [];
-    const logs = ["♡ Malu Essence Lab v5 pronto para jogar!"];
+    let scene, camera, renderer, controls, grupoArquitetura, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir;
+    const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], pedestresNPC = [], carrosRua = [], lampadasRua = [], lampadasPisca = [], placasSalas = [], particulas3D = [];
+    const logs = ["♡ Malu Essence Lab v6 — Rua, Carros, NPCs & Investimentos!"];
     let timerCliente = 5.5, timerTurno = 48, timerSocial = 9, timerAutoLab = 8, uiThrottle = 0, lastFrame = 0, tempoPisca = 0;
 
     const raycaster = new THREE.Raycaster();
@@ -1311,7 +1347,7 @@
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
       logs.unshift(`[D${econ.dia} ${hora}] ${msg}`);
-      if (logs.length > 36) logs.pop();
+      if (logs.length > 42) logs.pop();
       logEl.innerHTML = logs.map((l) => `<div>${l}</div>`).join("");
     }
 
@@ -1321,6 +1357,36 @@
     function atualizarCaixasDeposito3D() { if (!caixasDeposito.length) return; const total = totalDeposito(); caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 8)); }); }
     function ajustarReputacao(delta) { econ.reputacao = Math.max(1.0, Math.min(5.0, Number((econ.reputacao + delta).toFixed(2)))); }
     function ajustarMoral(delta) { econ.moral = Math.max(15, Math.min(100, Math.round(econ.moral + delta))); }
+
+    function atualizarOutdoor3D() {
+      if (!grupoOutdoor) return;
+      const nv = econ.investimentos.find((i) => i.id === "outdoor")?.nivel || 0;
+      grupoOutdoor.visible = nv > 0;
+      grupoOutdoor.scale.setScalar(0.82 + nv * 0.14);
+    }
+
+    function aplicarIluminacaoTurno() {
+      if (!scene || !luzAmbienteHem || !luzSolDir) return;
+      const turno = TURNOS[econ.turnoIdx] || "Manhã";
+      const noite = turno === "Noite";
+      if (turno === "Manhã") {
+        scene.background = new THREE.Color(0x1b1526);
+        luzAmbienteHem.intensity = 1.35;
+        luzSolDir.intensity = 2.0;
+        luzSolDir.color.setHex(0xfff5eb);
+      } else if (turno === "Tarde") {
+        scene.background = new THREE.Color(0x281529);
+        luzAmbienteHem.intensity = 1.15;
+        luzSolDir.intensity = 1.65;
+        luzSolDir.color.setHex(0xffc99e);
+      } else {
+        scene.background = new THREE.Color(0x0b0914);
+        luzAmbienteHem.intensity = 0.65;
+        luzSolDir.intensity = 0.72;
+        luzSolDir.color.setHex(0x8fa8ff);
+      }
+      lampadasRua.forEach((lp) => { lp.material.emissiveIntensity = noite ? 2.4 : 0.4; });
+    }
 
     function spawnParticula3D(pos, corHex = 0xf472b6, qtd = 6) {
       if (!scene) return;
@@ -1379,15 +1445,59 @@
       renderEconomiaUI(); renderStaffUI();
     }
 
-    function ativarHypeLoja() {
+    function ativarHypeLoja(duracao = 28) {
       const custo = 180;
       if (econ.caixa < custo) { mostrarAviso3D("Sem caixa para Hype!"); return; }
       econ.caixa -= custo; econ.despesas += custo; econ.despesasDia += custo;
-      econ.hypeTimer = 28; ajustarReputacao(0.12);
-      addLog(`🔥 Hype ativado por 28s! Clientes chegando rápido.`);
-      mostrarAviso3D("🔥 Hype ativado! Clientes chegando!");
+      econ.hypeTimer = Math.max(econ.hypeTimer, duracao); ajustarReputacao(0.12);
+      addLog(`🔥 Hype ativado por ${duracao}s! Clientes chegando rápido.`);
+      mostrarAviso3D(`🔥 Hype ativado (${duracao}s)!`);
       spawnParticula3D(SALAS.vendas.pos, 0xfbbf24, 12);
       for (let i = 0; i < 2; i++) setTimeout(() => spawnCliente3D(), i * 500);
+      renderEconomiaUI();
+    }
+
+    function comprarInvestimento(idx) {
+      const inv = econ.investimentos[idx];
+      if (!inv) return;
+      if (inv.nivel >= inv.maxNivel) { mostrarAviso3D("Nível máximo atingido!"); return; }
+      const precoAtual = inv.tipo === "permanente" ? Math.round(inv.preco * (1 + inv.nivel * 0.45)) : inv.preco;
+      if (econ.caixa < precoAtual) { mostrarAviso3D("Sem caixa para investir!"); return; }
+      econ.caixa -= precoAtual; econ.despesas += precoAtual; econ.despesasDia += precoAtual;
+      inv.nivel += 1;
+      if (inv.id === "outdoor") {
+        ajustarReputacao(0.16); econ.hypeTimer = Math.max(econ.hypeTimer, 25);
+        atualizarOutdoor3D(); spawnParticula3D(new THREE.Vector3(10.5, 1.5, -3.5), 0xf472b6, 10);
+        addLog(`🪧 Outdoor Neon Nv.${inv.nivel} instalado (-${fmtBRL(precoAtual)}).`);
+      } else if (inv.id === "delivery") {
+        ajustarReputacao(0.08);
+        addLog(`🛵 Frota Delivery Nv.${inv.nivel} ativa (-${fmtBRL(precoAtual)}).`);
+      } else if (inv.id === "treinamento") {
+        ajustarMoral(8); ajustarReputacao(0.10); ganharXP(45);
+        addLog(`🎓 Academia de Perfumaria Nv.${inv.nivel} (-${fmtBRL(precoAtual)}).`);
+      } else if (inv.id === "carro_som") {
+        econ.hypeTimer = Math.max(econ.hypeTimer, 45); ajustarReputacao(0.10);
+        for (let i = 0; i < 3; i++) setTimeout(() => spawnCliente3D(), i * 400);
+        addLog(`📢 Carro de Som saiu na rua! (-${fmtBRL(precoAtual)}).`);
+      } else if (inv.id === "popup") {
+        econ.caixa += 650; ganharXP(60); ajustarReputacao(0.14);
+        addLog(`🎪 Quiosque Pop-Up VIP rendeu +R$ 650 e +60 XP!`);
+      }
+      mostrarAviso3D(`✨ ${inv.nome} ativado!`);
+      renderEconomiaUI();
+    }
+
+    function guardarNaReserva(valor) {
+      if (econ.caixa < valor) { mostrarAviso3D("Caixa insuficiente!"); return; }
+      econ.caixa -= valor; econ.reserva += valor;
+      addLog(`🏦 Guardou ${fmtBRL(valor)} na Reserva.`);
+      renderEconomiaUI();
+    }
+
+    function resgatarReserva() {
+      if (econ.reserva <= 0) { mostrarAviso3D("Reserva já está zerada."); return; }
+      const v = econ.reserva; econ.reserva = 0; econ.caixa += v;
+      addLog(`🏦 Resgatou ${fmtBRL(v)} da Reserva.`);
       renderEconomiaUI();
     }
 
@@ -1494,6 +1604,11 @@
     function fecharDiaOperacional() {
       const pendentes = funcionarios.filter((f) => !econ.pagosNoDia[f.nome]);
       const folhaPendente = pendentes.reduce((s, f) => s + Number(econ.salarios[f.nome] ?? 900), 0);
+      const deliveryNv = econ.investimentos.find((i) => i.id === "delivery")?.nivel || 0;
+      const rendaDelivery = deliveryNv * 260;
+      const jurosReserva = Math.round(econ.reserva * 0.03);
+      econ.reserva += jurosReserva;
+      econ.caixa += rendaDelivery; econ.faturamento += rendaDelivery; econ.faturamentoDia += rendaDelivery;
       econ.caixa -= econ.custosFixosDia; econ.despesas += econ.custosFixosDia; econ.despesasDia += econ.custosFixosDia;
       let folhaCobrada = 0;
       if (folhaPendente > 0 && econ.caixa >= folhaPendente) {
@@ -1506,6 +1621,8 @@
       resumoTitulo.textContent = `🌙 Resumo do Dia ${econ.dia}`;
       resumoLinhas.innerHTML = `
         <div><span>Vendas do Dia</span><strong>${econ.vendasDia} / ${econ.metaAlvo}</strong></div>
+        <div><span>Renda Delivery</span><strong style="color:#6ee7b7">+${fmtBRL(rendaDelivery)}</strong></div>
+        <div><span>Juros Reserva (3%)</span><strong style="color:#e9d5ff">+${fmtBRL(jurosReserva)}</strong></div>
         <div><span>Faturamento</span><strong style="color:#6ee7b7">${fmtBRL(econ.faturamentoDia)}</strong></div>
         <div><span>Despesas + Fixas</span><strong style="color:#fca5a5">${fmtBRL(econ.despesasDia)}</strong></div>
         <div><span>Folha Cobrada</span><strong>${fmtBRL(folhaCobrada)}</strong></div>
@@ -1522,13 +1639,14 @@
       econ.vendasDia = 0; econ.faturamentoDia = 0; econ.despesasDia = 0; econ.clientesPerdidosDia = 0;
       econ.combo = 1; econ.comboTimer = 0; econ.metaAlvo = 4 + econ.dia; econ.metaRecompensa = 420 + econ.dia * 85; econ.metaConcluida = false;
       econ.eventoId = EVENTOS_DIA[Math.floor(Math.random() * EVENTOS_DIA.length)].id;
+      aplicarIluminacaoTurno();
       if (totalVitrine() === 0) reporVitrineRapido();
       addLog(`☀️ Dia ${econ.dia} iniciado! Evento: ${eventoAtual().label}`);
       renderEconomiaUI(); renderStaffUI();
     });
 
     function avancarTurno() {
-      if (econ.turnoIdx < TURNOS.length - 1) { econ.turnoIdx += 1; renderEconomiaUI(); }
+      if (econ.turnoIdx < TURNOS.length - 1) { econ.turnoIdx += 1; aplicarIluminacaoTurno(); renderEconomiaUI(); }
       else fecharDiaOperacional();
     }
 
@@ -1541,6 +1659,7 @@
       hudEvento.textContent = econ.hypeTimer > 0 ? `🔥 Hype ${Math.ceil(econ.hypeTimer)}s` : ev.label;
 
       hudCaixa.textContent = `Caixa: ${fmtBRL(econ.caixa)}`; hudCaixa.className = econ.caixa >= 500 ? "caixa-ok" : "caixa-baixo";
+      hudReserva.textContent = `Reserva: ${fmtBRL(econ.reserva)}`;
       hudFaturamento.textContent = `Fat: ${fmtBRL(econ.faturamento)}`;
       hudVendas.textContent = `Vendas: ${econ.vendas}`;
       hudCombo.textContent = `Combo: x${econ.combo}`;
@@ -1562,6 +1681,8 @@
       xpBarra.style.width = `${Math.min(100, Math.round((econ.xp / Math.max(1, econ.xpProx)) * 100))}%`;
 
       finCaixa.textContent = fmtBRL(econ.caixa); finCaixa.className = `fin-val ${econ.caixa >= 500 ? "verde" : "vermelho"}`;
+      finReserva.textContent = fmtBRL(econ.reserva);
+      cofreValorTxt.textContent = fmtBRL(econ.reserva);
       finFat.textContent = fmtBRL(econ.faturamento); finDesp.textContent = fmtBRL(econ.despesas); finFolha.textContent = fmtBRL(folha); finFixas.textContent = fmtBRL(econ.custosFixosDia);
       finLucro.textContent = fmtBRL(lucroEst); finLucro.className = `fin-val ${lucroEst >= 0 ? "verde" : "vermelho"}`;
 
@@ -1575,6 +1696,11 @@
 
       listaComprasMercadoriasEl.innerHTML = econ.mercadorias.map((m, idx) => `<div class="item-linha"><div class="item-topo"><span>${m.nome}</span><span>Depósito: ${m.estoque}</span></div><div class="item-sub">${m.tipo} • Unit: ${fmtBRL(m.precoCompra)}</div><div class="item-controles"><label>Qtd <input type="number" min="1" max="200" step="1" data-qtd-merc="${idx}" value="${m.lote}" /></label><button type="button" data-comprar-qtd-idx="${idx}">Comprar</button></div></div>`).join("");
       listaExtrasCompraEl.innerHTML = econ.extras.map((ex, idx) => `<div class="item-linha"><div class="item-topo"><span>${ex.nome}</span><span>${fmtBRL(ex.preco)}</span></div><div class="item-sub">${ex.desc} • Adquiridos: ${ex.comprado}</div><div class="item-controles"><button type="button" data-extra-idx="${idx}">Comprar</button></div></div>`).join("");
+      listaInvestimentosEl.innerHTML = econ.investimentos.map((inv, idx) => {
+        const maxed = inv.nivel >= inv.maxNivel;
+        const precoAtual = inv.tipo === "permanente" ? Math.round(inv.preco * (1 + inv.nivel * 0.45)) : inv.preco;
+        return `<div class="item-linha"><div class="item-topo"><span>${inv.nome}</span><span>${inv.tipo === "permanente" ? `Nv. ${inv.nivel}/${inv.maxNivel}` : `${inv.nivel}×`}</span></div><div class="item-sub">${inv.desc}</div><div class="item-controles"><button type="button" data-inv-idx="${idx}" ${maxed ? "disabled" : ""}>${maxed ? "Máximo" : `Investir (${fmtBRL(precoAtual)})`}</button></div></div>`;
+      }).join("");
       tabelaPrecosEl.innerHTML = econ.produtos.map((p, idx) => { const cmv = custoUnitarioProduto(p, idx); const trib = p.precoVenda * econ.aliquotaImposto; return `<div class="item-linha"><div class="item-topo"><span>${p.nome}</span><span>${fmtBRL(p.precoVenda)}</span></div><div class="item-sub">CMV ${fmtBRL(cmv)} • Imposto ${fmtBRL(trib)} • Líquido <strong>${fmtBRL(p.precoVenda - cmv - trib)}</strong></div></div>`; }).join("");
       listaMercadoriasEl.innerHTML = econ.mercadorias.map((m, idx) => `<div class="item-linha"><div class="item-topo"><span>${m.nome}</span><span>Depósito: ${m.estoque}</span></div><div class="item-controles"><label>Compra R$ <input type="number" min="1" step="1" data-merc-preco="${idx}" value="${m.precoCompra}" /></label><button type="button" data-comprar-idx="${idx}">+${m.lote} (${fmtBRL(m.precoCompra * m.lote)})</button></div></div>`).join("");
 
@@ -1584,9 +1710,10 @@
       listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.mercadorias[Number(inp.dataset.mercPreco)].precoCompra = Math.max(1, Number(inp.value) || 1); renderEconomiaUI(); }));
       listaComprasMercadoriasEl.querySelectorAll("button[data-comprar-qtd-idx]").forEach((btn) => btn.addEventListener("click", () => { const idx = Number(btn.dataset.comprarQtdIdx); const qtd = Math.max(1, Number(listaComprasMercadoriasEl.querySelector(`input[data-qtd-merc="${idx}"]`)?.value) || 1); comprarMercadoria(idx, qtd); }));
       listaExtrasCompraEl.querySelectorAll("button[data-extra-idx]").forEach((btn) => btn.addEventListener("click", () => comprarExtra(Number(btn.dataset.extraIdx))));
+      listaInvestimentosEl.querySelectorAll("button[data-inv-idx]").forEach((btn) => btn.addEventListener("click", () => comprarInvestimento(Number(btn.dataset.invIdx))));
       listaMercadoriasEl.querySelectorAll("button[data-comprar-idx]").forEach((btn) => btn.addEventListener("click", () => comprarMercadoria(Number(btn.dataset.comprarIdx))));
 
-      atualizarCaixasDeposito3D(); salvarEconomia();
+      atualizarCaixasDeposito3D(); atualizarOutdoor3D(); salvarEconomia();
     }
 
     function criarPisoSala(x, z, w, d, corHex, corLed) {
@@ -1613,6 +1740,120 @@
       const coresLuz = [0xff7eb6, 0xffe066, 0xffb3c6, 0x72efdd, 0xfbbf24], geoBulbo = new THREE.SphereGeometry(0.095, 10, 10);
       for (let i = 0; i <= 9; i++) { const cor = coresLuz[i % coresLuz.length]; const mat = new THREE.MeshBasicMaterial({ color: cor }); const bulbo = new THREE.Mesh(geoBulbo, mat); bulbo.position.set(xPortal + 0.04, yTopo - Math.sin((i / 9) * Math.PI) * 0.12, zMin + (i / 9) * (zMax - zMin)); g.add(bulbo); lampadasPisca.push({ mesh: bulbo, fase: i * 0.65 }); }
       luzEntradaPisca = new THREE.PointLight(0xff9ec7, 2.4, 7.5); luzEntradaPisca.position.set(10.55, 1.9, 1.0); g.add(luzEntradaPisca); grupoArquitetura.add(g);
+    }
+
+    function criarRuaCalcadaEPostes() {
+      // Asfalto amplo ao redor do quarteirão
+      const asfalto = new THREE.Mesh(new THREE.BoxGeometry(76, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0x1e222b, roughness: 0.9 }));
+      asfalto.position.set(0, -0.16, 0); asfalto.receiveShadow = true; scene.add(asfalto);
+
+      // Calçada elevada em volta da loja
+      const calcada = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.18, 22.4), new THREE.MeshStandardMaterial({ color: 0x5c4f5a, roughness: 0.82 }));
+      calcada.position.set(0.2, -0.02, 0.1); calcada.receiveShadow = true; scene.add(calcada);
+
+      // Faixas de pedestres na frente (lado direito +X)
+      const matFaixa = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+      for (let i = -3; i <= 3; i++) {
+        const fx = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.03, 0.55), matFaixa);
+        fx.position.set(16.2, -0.09, i * 1.15);
+        scene.add(fx);
+      }
+
+      // Faixas centrais tracejadas na rua (faixa norte/sul e leste/oeste)
+      const matLinha = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
+      for (let x = -32; x <= 32; x += 5) {
+        const l1 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.24), matLinha);
+        l1.position.set(x, -0.09, -15.6);
+        const l2 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.24), matLinha);
+        l2.position.set(x, -0.09, 15.8);
+        scene.add(l1, l2);
+      }
+      for (let z = -26; z <= 26; z += 5) {
+        const l3 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 2.4), matLinha);
+        l3.position.set(19.6, -0.09, z);
+        scene.add(l3);
+      }
+
+      // Postes de luz na calçada
+      const posPostes = [
+        [12.8, -9.2], [12.8, 9.4], [-12.2, -9.2], [-12.2, 9.4], [12.8, 1.0]
+      ];
+      const matPoste = new THREE.MeshStandardMaterial({ color: 0x2d2433, metalness: 0.5, roughness: 0.4 });
+      posPostes.forEach(([px, pz]) => {
+        const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 4.1, 8), matPoste);
+        poste.position.set(px, 2.05, pz);
+        const matLamp = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 1.2 });
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), matLamp);
+        lamp.position.set(px, 4.15, pz);
+        scene.add(poste, lamp);
+        lampadasRua.push(lamp);
+      });
+
+      // Outdoor Neon expansível na calçada frontal
+      grupoOutdoor = new THREE.Group();
+      const haste1 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.6, 8), matPoste);
+      const haste2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.6, 8), matPoste);
+      haste1.position.set(-1.3, 1.8, 0); haste2.position.set(1.3, 1.8, 0);
+      const canvasOut = document.createElement("canvas"); canvasOut.width = 512; canvasOut.height = 160;
+      const ctx = canvasOut.getContext("2d");
+      ctx.fillStyle = "#2b0d20"; ctx.fillRect(0, 0, 512, 160);
+      ctx.strokeStyle = "#ff7eb6"; ctx.lineWidth = 10; ctx.strokeRect(8, 8, 496, 144);
+      ctx.fillStyle = "#ffe6f0"; ctx.font = "700 54px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("MALU ESSENCE", 256, 62);
+      ctx.fillStyle = "#fbbf24"; ctx.font = "600 28px sans-serif"; ctx.fillText("LUXURY LAB • PERFUMES", 256, 118);
+      const texOut = new THREE.CanvasTexture(canvasOut); texOut.colorSpace = THREE.SRGBColorSpace;
+      const painel = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.45, 0.24), new THREE.MeshStandardMaterial({ map: texOut, emissive: 0x5c193a, emissiveMap: texOut, emissiveIntensity: 0.7 }));
+      painel.position.set(0, 3.4, 0);
+      grupoOutdoor.add(haste1, haste2, painel);
+      grupoOutdoor.position.set(12.6, 0, -5.4);
+      grupoOutdoor.rotation.y = -Math.PI / 2;
+      scene.add(grupoOutdoor);
+      atualizarOutdoor3D();
+    }
+
+    function criarCarro3D(corHex, eixo, faixaPos, sentido) {
+      const g = new THREE.Group();
+      const matCarro = new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.32, metalness: 0.45 });
+      const matVidroC = new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.15, metalness: 0.6 });
+      const matRoda = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 });
+      const matFarol = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const matLanterna = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+
+      const chassi = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.62, 4.1), matCarro);
+      chassi.position.y = 0.56;
+      const teto = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.52, 2.05), matVidroC);
+      teto.position.set(0, 1.08, -0.15);
+      g.add(chassi, teto);
+
+      [[-1.08, -1.2], [1.08, -1.2], [-1.08, 1.2], [1.08, 1.2]].forEach(([rx, rz]) => {
+        const roda = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 10), matRoda);
+        roda.rotation.z = Math.PI / 2; roda.position.set(rx, 0.38, rz);
+        g.add(roda);
+      });
+
+      const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matFarol); f1.position.set(-0.62, 0.6, 2.06);
+      const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matFarol); f2.position.set(0.62, 0.6, 2.06);
+      const l1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matLanterna); l1.position.set(-0.62, 0.6, -2.06);
+      const l2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matLanterna); l2.position.set(0.62, 0.6, -2.06);
+      g.add(f1, f2, l1, l2);
+
+      if (eixo === "x") {
+        g.position.set((Math.random() - 0.5) * 56, -0.05, faixaPos);
+        g.rotation.y = sentido > 0 ? Math.PI / 2 : -Math.PI / 2;
+      } else {
+        g.position.set(faixaPos, -0.05, (Math.random() - 0.5) * 48);
+        g.rotation.y = sentido > 0 ? 0 : Math.PI;
+      }
+      scene.add(g);
+      return { grupo: g, eixo, faixaPos, sentido, vel: 8.5 + Math.random() * 5.5 };
+    }
+
+    function criarPedestreNPC(corRoupa, lado, posInicial) {
+      const npc = criarPersonagemLeve("Pedestre", "Calçada", corRoupa, 0x1f2937, posInicial, 0, true);
+      npc.lado = lado;
+      npc.sentido = Math.random() > 0.5 ? 1 : -1;
+      npc.vel = 2.0 + Math.random() * 1.1;
+      return npc;
     }
 
     function criarArquiteturaCompleta() {
@@ -1673,38 +1914,36 @@
     function spawnCliente3D() {
       if (!econ.lojaAberta) return;
       const ledBonus = econ.extras.find((e) => e.id === "vitrine_led")?.comprado || 0;
-      const maxClientes = Math.min(5, 3 + ledBonus);
+      const maxClientes = Math.min(6, 3 + ledBonus);
       if (clientes3D.length >= maxClientes) return;
-      const cli = criarPersonagemLeve("Cliente", "Comprador", 0xfde047, 0x1e293b, new THREE.Vector3(11.6, 0, 1.0), 0, true);
+      const cli = criarPersonagemLeve("Cliente", "Comprador", 0xfde047, 0x1e293b, new THREE.Vector3(12.6, 0, 1.0), 0, true);
       cli.alvo = SALAS.vendas.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.6, 0, 1.1));
       cli.duracao = 1.8;
       cli.acaoAoConcluir = () => {
         const comprou = venderProduto(null, true);
         falarFuncionario3D(cli, comprou ? "Amei! ♡" : "Sem estoque :(", 2.0);
-        cli.alvo = new THREE.Vector3(13.8, 0, 1.0);
+        cli.alvo = new THREE.Vector3(14.6, 0, 1.0);
         setTimeout(() => { scene.remove(cli.grupo); const idx = clientes3D.indexOf(cli); if (idx >= 0) clientes3D.splice(idx, 1); }, 1200);
       };
       clientes3D.push(cli);
     }
 
     function initCena3D() {
-      scene = new THREE.Scene(); scene.background = new THREE.Color(0x140b15);
+      scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1526);
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480;
-      camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 120); camera.position.set(3.8, 15.2, 22.0);
+      camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 140); camera.position.set(6.2, 18.8, 25.5);
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
       renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.28;
       renderer.outputColorSpace = THREE.SRGBColorSpace; wrap.appendChild(renderer.domElement);
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44; controls.minDistance = 8; controls.maxDistance = 38; controls.target.set(0.2, 0.5, 0.0);
+      controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44; controls.minDistance = 8; controls.maxDistance = 48; controls.target.set(0.8, 0.5, 0.0);
 
-      scene.add(new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.3));
-      const luzSol = new THREE.DirectionalLight(0xfff2e8, 1.9); luzSol.position.set(14, 24, 15); luzSol.castShadow = true; luzSol.shadow.mapSize.set(1024, 1024); scene.add(luzSol);
+      luzAmbienteHem = new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.35); scene.add(luzAmbienteHem);
+      luzSolDir = new THREE.DirectionalLight(0xfff5eb, 2.0); luzSolDir.position.set(16, 26, 17); luzSolDir.castShadow = true; luzSolDir.shadow.mapSize.set(1024, 1024); scene.add(luzSolDir);
 
-      const terreno = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 36), new THREE.MeshStandardMaterial({ color: 0x162b23, roughness: 0.92 })); terreno.position.set(0, -0.24, 0); scene.add(terreno);
-      const calcada = new THREE.Mesh(new THREE.BoxGeometry(24.8, 0.14, 19.6), new THREE.MeshStandardMaterial({ color: 0x261a26, roughness: 0.75 })); calcada.position.set(0.6, -0.02, 0.2); scene.add(calcada);
-
+      criarRuaCalcadaEPostes();
       criarArquiteturaCompleta();
       criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xc9d9e6, 0x38bdf8); criarPisoSala(-0.5, -4.4, 5.2, 5.6, 0xeedce6, 0xfb7185); criarPisoSala(5.4, -4.4, 6.0, 5.6, 0xe8d9eb, 0xc084fc);
       criarPisoSala(-5.6, 3.6, 7.2, 5.4, 0x9a6b52, 0xfbbf24); criarPisoSala(1.2, 3.6, 5.2, 5.4, 0xc8e0d5, 0x34d399); criarPisoSala(7.4, 1.0, 4.0, 6.8, 0xeedce6, 0xf472b6); criarPisoSala(6.8, 5.6, 5.2, 3.4, 0x7d6c60, 0xf59e0b);
@@ -1728,7 +1967,26 @@
         criarPersonagemLeve("Theo", "Lazer", 0x34d399, 0x064e3b, SALAS.lazer.pos.clone(), 5)
       );
 
-      // Clique 3D em funcionários ou salas para interagir
+      // Carros na rua (2 sentidos)
+      carrosRua.push(
+        criarCarro3D(0xef4444, "x", -13.3, 1),
+        criarCarro3D(0x3b82f6, "x", -17.8, -1),
+        criarCarro3D(0xf59e0b, "x", 13.6, 1),
+        criarCarro3D(0xec4899, "x", 18.0, -1),
+        criarCarro3D(0x10b981, "z", 17.3, 1),
+        criarCarro3D(0xa855f7, "z", 21.8, -1)
+      );
+
+      // NPCs nas calçadas
+      const coresNPC = [0x38bdf8, 0xfb7185, 0xfbbf24, 0x34d399, 0xc084fc, 0xf97316];
+      for (let i = 0; i < 6; i++) {
+        const lado = i < 3 ? "frente" : "fundo";
+        const z = lado === "frente" ? 10.3 : -10.2;
+        pedestresNPC.push(criarPedestreNPC(coresNPC[i], lado, new THREE.Vector3(-11 + i * 4.5, 0, z)));
+      }
+
+      aplicarIluminacaoTurno();
+
       renderer.domElement.addEventListener("pointerup", (ev) => {
         if (!camera || !scene) return;
         const rect = renderer.domElement.getBoundingClientRect();
@@ -1762,6 +2020,9 @@
       const t = texto.toLowerCase();
       if (t.includes("fechar dia") || t.includes("encerrar")) return { sala: "diretoria", label: "Fechando Dia", acao: () => fecharDiaOperacional() };
       if (t.includes("pagar") || t.includes("folha")) return { sala: "diretoria", label: "Pagando Equipe", acao: () => pagarTodaEquipe() };
+      if (t.includes("outdoor")) return { sala: "recepcao", label: "Instalando Outdoor", acao: () => comprarInvestimento(0) };
+      if (t.includes("delivery")) return { sala: "deposito", label: "Ativando Delivery", acao: () => comprarInvestimento(1) };
+      if (t.includes("carro de som") || t.includes("blitz")) return { sala: "recepcao", label: "Carro de Som", acao: () => comprarInvestimento(3) };
       if (t.includes("hype")) return { sala: "vendas", label: "Ativando Hype", acao: () => ativarHypeLoja() };
       if (t.includes("comprar") || t.includes("essênc") || t.includes("essenc") || t.includes("frasco") || t.includes("fixador")) { const idx = t.includes("frasco") ? 1 : t.includes("caixa") ? 2 : t.includes("fixador") ? 3 : 0; return { sala: "deposito", label: `Comprando ${econ.mercadorias[idx].nome}`, acao: () => comprarMercadoria(idx) }; }
       if (t.includes("produz") || t.includes("fabric") || t.includes("perfume") || t.includes("vanilla") || t.includes("rose") || t.includes("noir") || t.includes("ambar")) { const pIdx = t.includes("rose") ? 1 : t.includes("noir") ? 2 : t.includes("ambar") ? 3 : t.includes("vanilla") ? 0 : null; return { sala: "lab", label: "Produzindo Perfumes", acao: () => produzirPerfume(pIdx) }; }
@@ -1826,6 +2087,31 @@
       }
 
       if (!pausado && !resumoDiaOverlay.classList.contains("aberto")) {
+        // Carros nas ruas
+        carrosRua.forEach((c) => {
+          if (c.eixo === "x") {
+            c.grupo.position.x += c.sentido * c.vel * dt;
+            if (c.grupo.position.x > 34) c.grupo.position.x = -34;
+            if (c.grupo.position.x < -34) c.grupo.position.x = 34;
+          } else {
+            c.grupo.position.z += c.sentido * c.vel * dt;
+            if (c.grupo.position.z > 29) c.grupo.position.z = -29;
+            if (c.grupo.position.z < -29) c.grupo.position.z = 29;
+          }
+        });
+
+        // NPCs nas calçadas
+        pedestresNPC.forEach((npc) => {
+          npc.grupo.position.x += npc.sentido * npc.vel * dt;
+          npc.grupo.rotation.y = npc.sentido > 0 ? Math.PI / 2 : -Math.PI / 2;
+          npc.fasePasso += dt * 9;
+          const sw = Math.sin(npc.fasePasso) * 0.45;
+          npc.pernaE.rotation.x = sw; npc.pernaD.rotation.x = -sw;
+          npc.bracoE.rotation.x = -sw * 0.7; npc.bracoD.rotation.x = sw * 0.7;
+          if (npc.grupo.position.x > 13.4) npc.sentido = -1;
+          if (npc.grupo.position.x < -13.2) npc.sentido = 1;
+        });
+
         let mudouUI = false;
         if (econ.hypeTimer > 0) { econ.hypeTimer = Math.max(0, econ.hypeTimer - dt); mudouUI = true; }
         if (econ.comboTimer > 0) { econ.comboTimer -= dt; if (econ.comboTimer <= 0) { econ.combo = 1; mudouUI = true; } }
@@ -1841,9 +2127,11 @@
         timerSocial -= dt;
         if (timerSocial <= 0) { timerSocial = 9 + Math.random() * 5; acionarInteracaoSocialEquipe(); }
 
+        const outdoorNv = econ.investimentos.find((i) => i.id === "outdoor")?.nivel || 0;
         const ev = eventoAtual();
         const multHype = econ.hypeTimer > 0 ? 0.42 : 1;
-        const freqCliente = Math.max(2.6, (9.5 - (econ.reputacao - 3.0) * 1.6) * ev.freqCliente * multHype);
+        const multOutdoor = Math.max(0.55, 1 - outdoorNv * 0.14);
+        const freqCliente = Math.max(2.1, (9.5 - (econ.reputacao - 3.0) * 1.6) * ev.freqCliente * multHype * multOutdoor);
         timerCliente -= dt;
         if (timerCliente <= 0) { timerCliente = freqCliente; spawnCliente3D(); }
 
@@ -1869,27 +2157,39 @@
     }
 
     function setPainelAba(aba) {
-      abaFinancas.classList.toggle("ativa", aba === "fin"); abaCompras.classList.toggle("ativa", aba === "cmp"); abaDeposito.classList.toggle("ativa", aba === "dep"); abaEquipe.classList.toggle("ativa", aba === "eq");
-      visaoFinancas.style.display = aba === "fin" ? "block" : "none"; visaoCompras.style.display = aba === "cmp" ? "block" : "none"; visaoDeposito.style.display = aba === "dep" ? "block" : "none"; visaoEquipe.style.display = aba === "eq" ? "block" : "none";
+      abaFinancas.classList.toggle("ativa", aba === "fin");
+      abaCompras.classList.toggle("ativa", aba === "cmp");
+      abaInvestir.classList.toggle("ativa", aba === "inv");
+      abaDeposito.classList.toggle("ativa", aba === "dep");
+      abaEquipe.classList.toggle("ativa", aba === "eq");
+      visaoFinancas.style.display = aba === "fin" ? "block" : "none";
+      visaoCompras.style.display = aba === "cmp" ? "block" : "none";
+      visaoInvestir.style.display = aba === "inv" ? "block" : "none";
+      visaoDeposito.style.display = aba === "dep" ? "block" : "none";
+      visaoEquipe.style.display = aba === "eq" ? "block" : "none";
     }
 
     abaFinancas.addEventListener("click", () => setPainelAba("fin"));
     abaCompras.addEventListener("click", () => setPainelAba("cmp"));
+    abaInvestir.addEventListener("click", () => setPainelAba("inv"));
     abaDeposito.addEventListener("click", () => setPainelAba("dep"));
     abaEquipe.addEventListener("click", () => setPainelAba("eq"));
+    btnGuardar500.addEventListener("click", () => guardarNaReserva(500));
+    btnGuardar2000.addEventListener("click", () => guardarNaReserva(2000));
+    btnResgatarReserva.addEventListener("click", resgatarReserva);
     btnPagarTodos.addEventListener("click", pagarTodaEquipe);
     btnFecharDia.addEventListener("click", fecharDiaOperacional);
     btnCafeEquipe.addEventListener("click", darCafeEquipe);
-    btnHypeLoja.addEventListener("click", ativarHypeLoja);
+    btnHypeLoja.addEventListener("click", () => ativarHypeLoja(28));
     btnReporVitrineRapido.addEventListener("click", reporVitrineRapido);
     btnMaisControles.addEventListener("click", () => empresaControlesEl.classList.toggle("expandido"));
     btnAutoLab.addEventListener("click", () => { econ.autoLab = !econ.autoLab; renderEconomiaUI(); });
-    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); addLog("Simulador resetado."); renderEconomiaUI(); renderStaffUI(); });
+    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); aplicarIluminacaoTurno(); atualizarOutdoor3D(); addLog("Simulador resetado."); renderEconomiaUI(); renderStaffUI(); });
 
     function abrirEmpresa() {
       modal.classList.add("aberto"); aberto3D = true;
       if (!inicializado) { try { initCena3D(); inicializado = true; } catch (err) { addLog(`Erro 3D: ${err?.message || "falha"}`); return; } }
-      else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
+      else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); aplicarIluminacaoTurno(); atualizarOutdoor3D(); }
       if (totalVitrine() === 0) reporVitrineRapido();
       renderStaffUI(); renderEconomiaUI(); lastFrame = performance.now();
       if (!rafId) rafId = requestAnimationFrame(animar3D);
@@ -1902,7 +2202,7 @@
     btnParedes.addEventListener("click", () => { paredesVisiveis = !paredesVisiveis; if (grupoArquitetura) grupoArquitetura.visible = paredesVisiveis; btnParedes.classList.toggle("ativo", paredesVisiveis); });
     btnPlacas.addEventListener("click", () => { placasVisiveis = !placasVisiveis; placasSalas.forEach((p) => { p.visible = placasVisiveis; }); btnPlacas.classList.toggle("ativo", placasVisiveis); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); } });
-    btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.6, 25, 0.01); controls.target.set(0.6, 0, 0); controls.update(); });
+    btnVistaTopo.addEventListener("click", () => { if (!camera || !controls) return; camera.position.set(0.6, 30, 0.01); controls.target.set(0.6, 0, 0); controls.update(); });
     btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); });
     btnAddFunc.addEventListener("click", () => {
       if (!inicializado) return;
