@@ -6,7 +6,7 @@
   <title>Malu Essence Lab — Simulador 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script type="importmap">
     {
       "imports": {
@@ -28,6 +28,9 @@
       --rose-deep: #be3b69;
       --line: rgba(227, 93, 138, 0.22);
       --shadow: 0 18px 40px rgba(178, 66, 111, 0.16);
+      --game-panel: rgba(34, 17, 27, 0.84);
+      --game-border: rgba(255, 214, 228, 0.24);
+      --gold: #f0c97a;
     }
 
     * { box-sizing: border-box; }
@@ -318,145 +321,343 @@
       text-align: center;
     }
 
-    /* === MODAL EMPRESA 3D === */
+    /* === MODAL EMPRESA 3D — ESTILO JOGO TYCOON === */
     .empresa-modal {
       position: fixed;
       inset: 0;
       z-index: 80;
       display: none;
-      flex-direction: column;
-      background: linear-gradient(165deg, #1a0f18, #271322 55%, #190e19);
-      color: #fff6fa;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ecd2c3 0%, #c69a94 42%, #3a232d 100%);
+      color: #fff7fa;
     }
 
-    .empresa-modal.aberto { display: flex; }
+    .empresa-modal.aberto { display: block; }
 
-    .empresa-topo {
+    .empresa-canvas-wrap {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .game-hud-top {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 85;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .game-hud-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nivel-box {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 8px;
+      border-radius: 22px;
+      background: var(--game-panel);
+      border: 1px solid var(--game-border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .nivel-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f0cf88, #b88838);
+      color: #2a141d;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 1.45rem;
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+    }
+
+    .nivel-info { min-width: 82px; }
+    .nivel-txt { font-size: 0.9rem; font-weight: 800; color: #fff6fa; line-height: 1.1; }
+    .nivel-barra {
+      margin-top: 5px;
+      width: 96px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+    }
+    .nivel-barra > div {
+      height: 100%;
+      width: 35%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e7b968, #f8719d);
+      transition: width 0.3s ease;
+    }
+
+    .hud-direita {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .caixa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--game-panel);
+      border: 1px solid var(--game-border);
+      backdrop-filter: blur(12px);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff8fb;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .caixa-pill .ico {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(110, 231, 183, 0.2);
+      color: #6ee7b7;
+      font-size: 0.72rem;
+    }
+
+    .hud-subpills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hud-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--game-panel);
+      border: 1px solid var(--game-border);
+      backdrop-filter: blur(10px);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffe8f1;
+    }
+
+    .hud-icon-btns {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .hud-icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 13px;
+      background: var(--game-panel);
+      border: 1px solid var(--game-border);
+      color: #fff7fa;
+      font-size: 0.95rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+      display: grid;
+      place-items: center;
+    }
+
+    .meta-linha {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--game-panel);
+      border: 1px solid var(--game-border);
+      backdrop-filter: blur(10px);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffe9f2;
+    }
+
+    .meta-barra {
+      width: 58px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      overflow: hidden;
+    }
+
+    .meta-barra > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f47aa4, #fbbf24);
+    }
+
+    .flash-pill {
+      pointer-events: auto;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--game-panel);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: none;
+    }
+
+    .game-bottom-stack {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 14px;
+      z-index: 86;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .clientes-banner {
+      pointer-events: auto;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(34, 17, 27, 0.78);
+      border: 1px solid rgba(255, 224, 236, 0.28);
+      backdrop-filter: blur(12px);
+      color: #fff6fa;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .game-dock {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding: 8px;
+      border-radius: 26px;
+      background: rgba(31, 15, 25, 0.92);
+      border: 1px solid rgba(255, 214, 228, 0.22);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .dock-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 6px;
+      border-radius: 19px;
+      border: 1px solid rgba(255, 214, 228, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff6fa;
+      box-shadow: none;
+    }
+
+    .dock-btn .dock-ico { font-size: 1.15rem; line-height: 1; }
+    .dock-btn .dock-lbl { font-size: 0.69rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .dock-btn .dock-sub { font-size: 0.68rem; color: #f3c8dc; font-weight: 600; }
+
+    .dock-btn.destaque {
+      background: linear-gradient(155deg, #ee77a1, #b83766);
+      border-color: rgba(255, 218, 232, 0.45);
+      color: #fff;
+    }
+    .dock-btn.destaque .dock-sub { color: #ffeef5; }
+
+    .dock-btn.ativo-drawer {
+      background: #fff7fa;
+      color: #3a1726;
+      border-color: #fff;
+    }
+    .dock-btn.ativo-drawer .dock-sub { color: #8c3d5e; }
+
+    /* Gaveta de Gestão deslizando de baixo */
+    .empresa-painel {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 98px;
+      max-width: 560px;
+      margin: 0 auto;
+      max-height: min(64vh, 520px);
+      z-index: 87;
+      background: rgba(28, 14, 23, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 195, 220, 0.28);
+      border-radius: 26px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+    }
+
+    .empresa-painel.aberto { display: flex; animation: gavetaSubir 0.22s ease; }
+
+    @keyframes gavetaSubir {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .gaveta-topo {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 10px 14px;
-      background: rgba(28, 14, 25, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 165, 200, 0.2);
     }
 
-    .empresa-titulo {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      color: #ffe3ee;
-    }
-
-    .empresa-pill {
-      font-size: 0.7rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(227, 93, 138, 0.24);
-      color: #ff9ec0;
-      border: 1px solid rgba(255, 158, 192, 0.35);
-    }
-
-    .empresa-controles {
+    .gaveta-acoes-rapidas {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
 
-    .empresa-controles button {
-      padding: 6px 11px;
-      font-size: 0.76rem;
+    .gaveta-acoes-rapidas button {
+      padding: 6px 10px;
+      font-size: 0.72rem;
+      border-radius: 999px;
       background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      border: 1px solid rgba(255, 175, 205, 0.25);
+      border: 1px solid rgba(255, 195, 220, 0.25);
       box-shadow: none;
     }
 
-    .empresa-controles button.ativo {
+    .gaveta-acoes-rapidas button.ativo {
       background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
-      color: #fff;
       border-color: transparent;
     }
 
-    .empresa-controles button.fechar {
-      background: rgba(239, 68, 68, 0.22);
+    .gaveta-acoes-rapidas button.fechar-modal {
+      background: rgba(239, 68, 68, 0.24);
       color: #fecaca;
-      border-color: rgba(254, 202, 202, 0.25);
-    }
-
-    .empresa-corpo {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      display: grid;
-      grid-template-columns: 1.2fr 395px;
-      gap: 12px;
-      padding: 12px;
-    }
-
-    @media (max-width: 860px) {
-      .empresa-corpo {
-        grid-template-columns: 1fr;
-        grid-template-rows: minmax(270px, 44vh) 1fr;
-        padding: 10px;
-        gap: 10px;
-      }
-    }
-
-    .empresa-canvas-wrap {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      min-height: 250px;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 175, 205, 0.24);
-      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45);
-      background: #120b14;
-    }
-
-    .empresa-hud {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      top: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .empresa-hud span {
-      background: rgba(26, 13, 24, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 175, 205, 0.28);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: #ffe6f0;
-    }
-
-    .empresa-hud span.caixa-ok { color: #6ee7b7; border-color: rgba(110, 231, 183, 0.4); }
-    .empresa-hud span.caixa-baixo { color: #fca5a5; border-color: rgba(252, 165, 165, 0.45); }
-
-    .empresa-painel {
-      background: rgba(29, 15, 27, 0.94);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 175, 205, 0.2);
-      border-radius: 24px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
     }
 
     .empresa-painel h3 {
@@ -511,11 +712,7 @@
     .fin-val.verde { color: #6ee7b7; }
     .fin-val.vermelho { color: #fca5a5; }
 
-    .lista-itens {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .lista-itens { display: flex; flex-direction: column; gap: 6px; }
 
     .item-linha {
       background: rgba(255, 255, 255, 0.05);
@@ -525,171 +722,54 @@
       font-size: 0.72rem;
     }
 
-    .item-topo {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: #ffe8f1;
-    }
-
-    .item-sub {
-      font-size: 0.66rem;
-      color: #d9a7be;
-      margin-top: 2px;
-    }
-
-    .item-controles {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .item-controles label {
-      font-size: 0.66rem;
-      color: #d9a7be;
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
+    .item-topo { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; color: #ffe8f1; }
+    .item-sub { font-size: 0.66rem; color: #d9a7be; margin-top: 2px; }
+    .item-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+    .item-controles label { font-size: 0.66rem; color: #d9a7be; display: inline-flex; align-items: center; gap: 3px; }
     .item-controles input[type="number"] {
-      width: 66px;
-      padding: 3px 6px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 175, 205, 0.3);
-      background: rgba(255, 255, 255, 0.09);
-      color: #fff;
-      font-size: 0.7rem;
+      width: 66px; padding: 3px 6px; border-radius: 8px;
+      border: 1px solid rgba(255, 175, 205, 0.3); background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 0.7rem;
     }
-
     .item-controles button {
-      padding: 4px 8px;
-      font-size: 0.68rem;
-      border-radius: 999px;
-      background: rgba(244, 122, 164, 0.25);
-      color: #ffe8f1;
-      border: 1px solid rgba(255, 175, 205, 0.3);
-      box-shadow: none;
+      padding: 4px 8px; font-size: 0.68rem; border-radius: 999px;
+      background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); box-shadow: none;
     }
 
     .btn-acao-mini {
-      padding: 4px 9px;
-      font-size: 0.68rem;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
-      color: #fff;
-      border: none;
-      box-shadow: none;
+      padding: 4px 9px; font-size: 0.68rem; border-radius: 999px;
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; box-shadow: none;
     }
 
     .empresa-form { display: flex; gap: 6px; }
-
     .empresa-form input {
-      flex: 1;
-      min-width: 0;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 175, 205, 0.28);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.8rem;
-      outline: none;
+      flex: 1; min-width: 0; padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 175, 205, 0.28); background: rgba(255, 255, 255, 0.08);
+      color: #fff; font-family: inherit; font-size: 0.8rem; outline: none;
     }
-
     .empresa-form input::placeholder { color: rgba(255, 220, 234, 0.5); }
-
     .empresa-form button {
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #f47aa4, var(--rose-deep));
-      color: #fff;
-      border: none;
-      font-size: 0.78rem;
-      box-shadow: none;
+      padding: 8px 14px; border-radius: 999px;
+      background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; font-size: 0.78rem; box-shadow: none;
     }
 
     .empresa-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-
     .empresa-chips button {
-      padding: 5px 9px;
-      font-size: 0.7rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffe8f1;
-      border: 1px solid rgba(255, 175, 205, 0.22);
-      box-shadow: none;
+      padding: 5px 9px; font-size: 0.7rem; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); box-shadow: none;
     }
 
-    .empresa-staff {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-      gap: 7px;
-    }
-
-    .staff-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 175, 205, 0.18);
-      border-radius: 16px;
-      padding: 8px 10px;
-      font-size: 0.73rem;
-    }
-
-    .staff-topo {
-      display: flex;
-      justify-content: space-between;
-      gap: 4px;
-      font-weight: 700;
-      color: #ffe6f0;
-      margin-bottom: 2px;
-    }
-
-    .staff-sub {
-      display: flex;
-      justify-content: space-between;
-      color: #d9a7be;
-      font-size: 0.67rem;
-      margin-bottom: 3px;
-    }
-
-    .staff-tarefa {
-      color: #fff6fa;
-      font-size: 0.69rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .staff-barra {
-      margin-top: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-
-    .staff-barra > div {
-      height: 100%;
-      background: linear-gradient(90deg, #f47aa4, #fbbf24);
-      width: 0%;
-      transition: width 0.2s ease;
-    }
+    .empresa-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
+    .staff-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.73rem; }
+    .staff-topo { display: flex; justify-content: space-between; gap: 4px; font-weight: 700; color: #ffe6f0; margin-bottom: 2px; }
+    .staff-sub { display: flex; justify-content: space-between; color: #d9a7be; font-size: 0.67rem; margin-bottom: 3px; }
+    .staff-tarefa { color: #fff6fa; font-size: 0.69rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .staff-barra { margin-top: 5px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .staff-barra > div { height: 100%; background: linear-gradient(90deg, #f47aa4, #fbbf24); width: 0%; transition: width 0.2s ease; }
 
     .empresa-log {
-      min-height: 76px;
-      max-height: 135px;
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 175, 205, 0.18);
-      border-radius: 16px;
-      padding: 8px 10px;
-      font-size: 0.71rem;
-      color: #f3c8dc;
-      line-height: 1.5;
+      min-height: 76px; max-height: 135px; overflow-y: auto;
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.18);
+      border-radius: 16px; padding: 8px 10px; font-size: 0.71rem; color: #f3c8dc; line-height: 1.5;
     }
 
     /* === MASCOTE MIMI & EFEITOS === */
@@ -834,94 +914,154 @@
     </p>
   </div>
 
-  <!-- MODAL EMPRESA 3D -->
+  <!-- MODAL EMPRESA 3D — ESTILO JOGO TYCOON -->
   <section id="empresaModal" class="empresa-modal" aria-modal="true" aria-label="Malu Essence Lab 3D">
-    <div class="empresa-topo">
-      <div class="empresa-titulo">
-        <span>🧴 Malu Essence Lab</span>
-        <span class="empresa-pill">Estúdio 3D • Modo Lite</span>
+    <div id="empresaCanvasWrap" class="empresa-canvas-wrap"></div>
+
+    <div class="game-hud-top">
+      <div class="game-hud-row">
+        <div class="nivel-box">
+          <div class="nivel-avatar">M</div>
+          <div class="nivel-info">
+            <div id="hudNivel" class="nivel-txt">Nível 1</div>
+            <div class="nivel-barra"><div id="hudXpBarra"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-direita">
+          <div class="caixa-pill">
+            <span class="ico">R$</span>
+            <span id="hudCaixa">R$ 5.000,00</span>
+          </div>
+          <div class="hud-subpills">
+            <span id="hudDia" class="hud-chip">● Dia 1 · Manhã</span>
+            <span id="hudGemas" class="hud-chip">💎 0</span>
+          </div>
+          <div class="hud-icon-btns">
+            <button id="btnVistaTopo" class="hud-icon-btn" type="button" title="Vista de cima">📷</button>
+            <button id="btnSom3D" class="hud-icon-btn" type="button" title="Som / Ambiente">🔊</button>
+          </div>
+        </div>
       </div>
-      <div class="empresa-controles">
-        <button id="btnVistaTopo" type="button">🔭 Topo</button>
-        <button id="btnRotina3D" class="ativo" type="button">🔄 Rotina</button>
-        <button id="btnAddFunc" type="button">+ Equipe</button>
-        <button id="btnPausar3D" type="button">⏸ Pausar</button>
-        <button id="btnFechar3D" class="fechar" type="button">✕ Fechar</button>
+
+      <div class="meta-linha">
+        <div class="meta-pill">
+          <span>◎ Meta <strong id="hudMetaTxt">0/11</strong></span>
+          <div class="meta-barra"><div id="hudMetaBarra"></div></div>
+        </div>
+        <button id="btnFlashSale" class="flash-pill" type="button">⚡ Flash sale</button>
       </div>
     </div>
-    <div class="empresa-corpo">
-      <div id="empresaCanvasWrap" class="empresa-canvas-wrap">
-        <div class="empresa-hud">
-          <span id="hudCaixa" class="caixa-ok">Caixa: R$ 5.000,00</span>
-          <span id="hudFaturamento">Fat: R$ 0,00</span>
-          <span id="hudDespesas">Desp: R$ 0,00</span>
-          <span id="hudVendas">Vendas: 0</span>
-          <span id="hudClientes">Clientes: 0</span>
-          <span id="hudDeposito">Depósito: 0 un</span>
-          <span id="hudPerfumes">Vitrine: 12</span>
+
+    <!-- Spans ocultos para manter compatibilidade de referências de HUD -->
+    <span id="hudFaturamento" style="display:none"></span>
+    <span id="hudDespesas" style="display:none"></span>
+    <span id="hudVendas" style="display:none"></span>
+    <span id="hudClientes" style="display:none"></span>
+    <span id="hudDeposito" style="display:none"></span>
+    <span id="hudPerfumes" style="display:none"></span>
+
+    <!-- Gaveta de Gestão / Comandos -->
+    <aside id="empresaPainel" class="empresa-painel" aria-label="Gestão da Malu Essence Lab">
+      <div class="gaveta-topo">
+        <h3 style="margin:0">🧴 Gestão — Malu Essence Lab</h3>
+        <div class="gaveta-acoes-rapidas">
+          <button id="btnRotina3D" class="ativo" type="button">🔄 Rotina</button>
+          <button id="btnAddFunc" type="button">+ Equipe</button>
+          <button id="btnPausar3D" type="button">⏸ Pausar</button>
+          <button id="btnFechar3D" class="fechar-modal" type="button">✕ Fechar</button>
         </div>
       </div>
-      <aside class="empresa-painel">
-        <div>
-          <h3>Comando da Malu Essence Lab</h3>
-          <form id="empresaForm" class="empresa-form">
-            <input id="empresaInput" type="text" placeholder="Ex: comprar essência, pagar equipe, reabastecer..." autocomplete="off" />
-            <button type="submit">Enviar</button>
-          </form>
-          <div class="empresa-chips" style="margin-top:7px">
-            <button type="button" data-cmd="comprar lote de essência no depósito">📦 Comprar Essência</button>
-            <button type="button" data-cmd="pagar equipe">💸 Pagar Equipe</button>
-            <button type="button" data-cmd="fabricar perfumes com o depósito">🧴 Produzir</button>
-            <button type="button" data-cmd="atender clientes e vender na vitrine">🛍️ Vender</button>
-            <button type="button" data-cmd="ir para área de lazer">🎮 Lazer</button>
-          </div>
-        </div>
 
-        <div class="painel-abas">
-          <button id="abaFinancas" class="ativa" type="button">💰 Finanças</button>
-          <button id="abaCompras" type="button">🛒 Compras</button>
-          <button id="abaDeposito" type="button">📦 Depósito</button>
-          <button id="abaEquipe" type="button">👥 Equipe</button>
+      <div>
+        <h3>Comando da Malu Essence Lab</h3>
+        <form id="empresaForm" class="empresa-form">
+          <input id="empresaInput" type="text" placeholder="Ex: comprar essência, pagar equipe, reabastecer..." autocomplete="off" />
+          <button type="submit">Enviar</button>
+        </form>
+        <div class="empresa-chips" style="margin-top:7px">
+          <button type="button" data-cmd="comprar lote de essência no depósito">📦 Comprar Essência</button>
+          <button type="button" data-cmd="pagar equipe">💸 Pagar Equipe</button>
+          <button type="button" data-cmd="fabricar perfumes com o depósito">🧴 Produzir</button>
+          <button type="button" data-cmd="atender clientes e vender na vitrine">🛍️ Vender</button>
+          <button type="button" data-cmd="ir para área de lazer">🎮 Lazer</button>
         </div>
+      </div>
 
-        <div id="visaoFinancas">
-          <div class="fin-grid">
-            <div class="fin-card"><div class="fin-label">Caixa Atual</div><div id="finCaixa" class="fin-val verde">R$ 5.000,00</div></div>
-            <div class="fin-card"><div class="fin-label">Faturamento</div><div id="finFat" class="fin-val verde">R$ 0,00</div></div>
-            <div class="fin-card"><div class="fin-label">Despesas</div><div id="finDesp" class="fin-val vermelho">R$ 0,00</div></div>
-            <div class="fin-card"><div class="fin-label">Folha Estimada</div><div id="finFolha" class="fin-val">R$ 0,00</div></div>
-          </div>
-          <h3>Preços dos Produtos (Vitrine)</h3>
-          <div id="listaProdutos" class="lista-itens"></div>
-        </div>
+      <div class="painel-abas">
+        <button id="abaFinancas" class="ativa" type="button">💰 Finanças</button>
+        <button id="abaCompras" type="button">🛒 Compras</button>
+        <button id="abaDeposito" type="button">📦 Depósito</button>
+        <button id="abaEquipe" type="button">👥 Equipe</button>
+      </div>
 
-        <div id="visaoCompras" style="display:none">
-          <h3>Comprar Mercadorias Separadas</h3>
-          <div id="listaComprasMercadorias" class="lista-itens"></div>
-          <h3 style="margin-top:10px">Equipamentos &amp; Melhorias do Estúdio</h3>
-          <div id="listaExtrasCompra" class="lista-itens"></div>
-          <h3 style="margin-top:10px">Tabela Completa de Preços &amp; Margens</h3>
-          <div id="tabelaPrecos" class="lista-itens"></div>
+      <div id="visaoFinancas">
+        <div class="fin-grid">
+          <div class="fin-card"><div class="fin-label">Caixa Atual</div><div id="finCaixa" class="fin-val verde">R$ 5.000,00</div></div>
+          <div class="fin-card"><div class="fin-label">Faturamento</div><div id="finFat" class="fin-val verde">R$ 0,00</div></div>
+          <div class="fin-card"><div class="fin-label">Despesas</div><div id="finDesp" class="fin-val vermelho">R$ 0,00</div></div>
+          <div class="fin-card"><div class="fin-label">Folha Estimada</div><div id="finFolha" class="fin-val">R$ 0,00</div></div>
         </div>
+        <h3>Preços dos Produtos (Vitrine)</h3>
+        <div id="listaProdutos" class="lista-itens"></div>
+      </div>
 
-        <div id="visaoDeposito" style="display:none">
-          <h3>Mercadorias no Depósito (Preços Editáveis)</h3>
-          <div id="listaMercadorias" class="lista-itens"></div>
-        </div>
+      <div id="visaoCompras" style="display:none">
+        <h3>Comprar Mercadorias Separadas</h3>
+        <div id="listaComprasMercadorias" class="lista-itens"></div>
+        <h3 style="margin-top:10px">Equipamentos &amp; Melhorias do Estúdio</h3>
+        <div id="listaExtrasCompra" class="lista-itens"></div>
+        <h3 style="margin-top:10px">Tabela Completa de Preços &amp; Margens</h3>
+        <div id="tabelaPrecos" class="lista-itens"></div>
+      </div>
 
-        <div id="visaoEquipe" style="display:none">
-          <h3>
-            <span>Folha &amp; Equipe</span>
-            <button id="btnPagarTodos" class="btn-acao-mini" type="button">💸 Pagar Toda a Equipe</button>
-          </h3>
-          <div id="empresaStaff" class="empresa-staff"></div>
-        </div>
+      <div id="visaoDeposito" style="display:none">
+        <h3>Mercadorias no Depósito (Preços Editáveis)</h3>
+        <div id="listaMercadorias" class="lista-itens"></div>
+      </div>
 
-        <div>
-          <h3>Registro do estúdio</h3>
-          <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta ♡</div>
-        </div>
-      </aside>
+      <div id="visaoEquipe" style="display:none">
+        <h3>
+          <span>Folha &amp; Equipe</span>
+          <button id="btnPagarTodos" class="btn-acao-mini" type="button">💸 Pagar Toda a Equipe</button>
+        </h3>
+        <div id="empresaStaff" class="empresa-staff"></div>
+      </div>
+
+      <div>
+        <h3>Registro do estúdio</h3>
+        <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta ♡</div>
+      </div>
+    </aside>
+
+    <!-- Dock inferior de jogo -->
+    <div class="game-bottom-stack">
+      <button id="bannerClientes" class="clientes-banner" type="button">
+        ✦ <span id="txtClientesBanner">0 clientes na boutique — toque para atender</span>
+      </button>
+
+      <div class="game-dock">
+        <button id="dockProduzir" class="dock-btn" type="button">
+          <span class="dock-ico">⚗</span>
+          <span class="dock-lbl">Produzir</span>
+          <span class="dock-sub">Lab</span>
+        </button>
+        <button id="dockHype" class="dock-btn destaque" type="button">
+          <span class="dock-ico">🔥</span>
+          <span class="dock-lbl">Hype</span>
+          <span class="dock-sub">R$ 180</span>
+        </button>
+        <button id="dockCafe" class="dock-btn" type="button">
+          <span class="dock-ico">☕</span>
+          <span class="dock-lbl">Café</span>
+          <span class="dock-sub">R$ 60</span>
+        </button>
+        <button id="dockGestao" class="dock-btn" type="button">
+          <span class="dock-ico">☰</span>
+          <span class="dock-lbl">Gestão</span>
+          <span class="dock-sub">Painel</span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -1359,9 +1499,12 @@
     const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 860;
 
     const modal = document.getElementById("empresaModal");
+    const painel = document.getElementById("empresaPainel");
     const btnAbrir = document.getElementById("btnEmpresa3D");
     const btnFechar = document.getElementById("btnFechar3D");
     const btnVistaTopo = document.getElementById("btnVistaTopo");
+    const btnSom3D = document.getElementById("btnSom3D");
+    const btnFlashSale = document.getElementById("btnFlashSale");
     const btnRotina = document.getElementById("btnRotina3D");
     const btnAddFunc = document.getElementById("btnAddFunc");
     const btnPausar = document.getElementById("btnPausar3D");
@@ -1370,6 +1513,13 @@
     const input = document.getElementById("empresaInput");
     const staffEl = document.getElementById("empresaStaff");
     const logEl = document.getElementById("empresaLog");
+
+    const dockProduzir = document.getElementById("dockProduzir");
+    const dockHype = document.getElementById("dockHype");
+    const dockCafe = document.getElementById("dockCafe");
+    const dockGestao = document.getElementById("dockGestao");
+    const bannerClientes = document.getElementById("bannerClientes");
+    const txtClientesBanner = document.getElementById("txtClientesBanner");
 
     const abaFinancas = document.getElementById("abaFinancas");
     const abaCompras = document.getElementById("abaCompras");
@@ -1387,13 +1537,13 @@
     const listaMercadoriasEl = document.getElementById("listaMercadorias");
     const btnPagarTodos = document.getElementById("btnPagarTodos");
 
+    const hudNivel = document.getElementById("hudNivel");
+    const hudXpBarra = document.getElementById("hudXpBarra");
     const hudCaixa = document.getElementById("hudCaixa");
-    const hudFaturamento = document.getElementById("hudFaturamento");
-    const hudDespesas = document.getElementById("hudDespesas");
-    const hudVendas = document.getElementById("hudVendas");
-    const hudClientes = document.getElementById("hudClientes");
-    const hudDeposito = document.getElementById("hudDeposito");
-    const hudPerfumes = document.getElementById("hudPerfumes");
+    const hudDia = document.getElementById("hudDia");
+    const hudGemas = document.getElementById("hudGemas");
+    const hudMetaTxt = document.getElementById("hudMetaTxt");
+    const hudMetaBarra = document.getElementById("hudMetaBarra");
 
     const finCaixa = document.getElementById("finCaixa");
     const finFat = document.getElementById("finFat");
@@ -1413,6 +1563,7 @@
     const CORES_EQUIPE = [0xf472b6, 0x38bdf8, 0xc084fc, 0xfbbf24, 0x34d399, 0xfb7185, 0x60a5fa];
     const NOMES_EXTRA = ["Nina", "Caio", "Duda", "Rafa", "Maya", "Enzo", "Lia"];
     const ROTINA_CICLO = ["lab", "deposito", "vendas", "album", "recepcao", "lazer", "diretoria"];
+    const PERIODOS = ["Manhã", "Tarde", "Noite"];
 
     const economiaPadrao = () => ({
       caixa: 5000,
@@ -1420,6 +1571,11 @@
       despesas: 0,
       vendas: 0,
       clientes: 0,
+      xp: 0,
+      gemas: 18,
+      dia: 1,
+      periodoIdx: 0,
+      metaAlvo: 11,
       mercadorias: [
         { id: "essencia", nome: "Essência Concentrada", tipo: "Insumo Químico", estoque: 24, precoCompra: 35, lote: 10 },
         { id: "frascos", nome: "Frascos de Vidro", tipo: "Embalagem", estoque: 20, precoCompra: 18, lote: 10 },
@@ -1453,11 +1609,11 @@
     function salvarEconomia() { localStorage.setItem(ECON_KEY, JSON.stringify(econ)); }
     function fmtBRL(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
-    let inicializado = false, pausado = false, rotinaAtiva = true, rafId = 0, ultimoFrame3D = 0;
+    let inicializado = false, pausado = false, rotinaAtiva = true, somGame = true, rafId = 0, ultimoFrame3D = 0;
     let scene, camera, renderer, controls;
     const funcionarios = [], filaTarefas = [], placasFlutuantes = [], luminarias = [], caixasDeposito = [], clientes3D = [];
-    const logs = ["♡ Malu Essence Lab otimizada para rodar liso no celular."];
-    let timerCliente = 14;
+    const logs = ["♡ Malu Essence Lab pronta no modo boutique."];
+    let timerCliente = 9, timerCicloDia = 26, flashSaleTimer = 0;
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1474,6 +1630,15 @@
       if (!caixasDeposito.length) return;
       const total = totalDeposito();
       caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 8)); });
+    }
+
+    function ganharXp(qtd) {
+      econ.xp = Number(econ.xp || 0) + qtd;
+      if (econ.xp >= 120) {
+        econ.xp -= 120;
+        econ.gemas = Number(econ.gemas || 0) + 5;
+        addLog("Subiu de nível! +5 gemas 💎");
+      }
     }
 
     function pagarFuncionario(nome) {
@@ -1496,22 +1661,56 @@
     function comprarExtra(idx) {
       const ex = econ.extras[idx]; if (!ex) return;
       if (econ.caixa < ex.preco) { addLog(`Caixa insuficiente para ${ex.nome} (${fmtBRL(ex.preco)}).`); return; }
-      econ.caixa -= ex.preco; econ.despesas += ex.preco; ex.comprado += 1;
+      econ.caixa -= ex.preco; econ.despesas += ex.preco; ex.comprado += 1; ganharXp(25);
       if (ex.id === "campanha") venderProduto(null, true);
       addLog(`Comprou ${ex.nome} (-${fmtBRL(ex.preco)}).`);
       renderEconomiaUI();
     }
 
+    function ativarHype() {
+      const custo = 180;
+      if (econ.caixa < custo) { addLog("Caixa insuficiente para Hype (R$ 180)."); return; }
+      econ.caixa -= custo; econ.despesas += custo; ganharXp(20);
+      spawnCliente3D(); spawnCliente3D();
+      venderProduto(null, true);
+      addLog("Hype ativado! Clientes correram para a boutique 🔥");
+      renderEconomiaUI();
+    }
+
+    function ativarCafe() {
+      const custo = 60;
+      if (econ.caixa < custo) { addLog("Caixa insuficiente para Café (R$ 60)."); return; }
+      econ.caixa -= custo; econ.despesas += custo; ganharXp(10);
+      funcionarios.forEach((f) => { f.duracao = Math.max(0.4, f.duracao * 0.65); });
+      addLog("Café servido! Equipe acelerada ☕");
+      renderEconomiaUI(); renderStaffUI();
+    }
+
+    function ativarFlashSale() {
+      flashSaleTimer = 25;
+      addLog("⚡ Flash sale ativa por 25s! +20% de giro nas vendas.");
+      spawnCliente3D();
+      renderEconomiaUI();
+    }
+
     function renderEconomiaUI() {
-      const totDep = totalDeposito(), totVit = totalVitrine();
-      hudCaixa.textContent = `Caixa: ${fmtBRL(econ.caixa)}`;
-      hudCaixa.className = econ.caixa >= 400 ? "caixa-ok" : "caixa-baixo";
-      hudFaturamento.textContent = `Fat: ${fmtBRL(econ.faturamento)}`;
-      hudDespesas.textContent = `Desp: ${fmtBRL(econ.despesas)}`;
-      hudVendas.textContent = `Vendas: ${econ.vendas}`;
-      hudClientes.textContent = `Clientes: ${econ.clientes}`;
-      hudDeposito.textContent = `Depósito: ${totDep} un`;
-      hudPerfumes.textContent = `Vitrine: ${totVit}`;
+      const metaAlvo = Math.max(1, Number(econ.metaAlvo || 11));
+      const progressoMeta = econ.vendas % (metaAlvo + 1);
+      const nivel = 1 + Math.floor(econ.vendas / 6);
+
+      hudNivel.textContent = `Nível ${nivel}`;
+      hudXpBarra.style.width = `${Math.min(100, Math.round(((econ.xp || 0) / 120) * 100))}%`;
+      hudCaixa.textContent = fmtBRL(econ.caixa);
+      hudDia.textContent = `● Dia ${econ.dia || 1} · ${PERIODOS[(econ.periodoIdx || 0) % 3]}`;
+      hudGemas.textContent = `💎 ${econ.gemas || 0}`;
+      hudMetaTxt.textContent = `${progressoMeta}/${metaAlvo}`;
+      hudMetaBarra.style.width = `${Math.min(100, Math.round((progressoMeta / metaAlvo) * 100))}%`;
+      btnFlashSale.textContent = flashSaleTimer > 0 ? `⚡ Flash ${Math.ceil(flashSaleTimer)}s` : "⚡ Flash sale";
+
+      const naBoutique = clientes3D.length;
+      txtClientesBanner.textContent = naBoutique > 0
+        ? `${naBoutique} ${naBoutique === 1 ? "cliente" : "clientes"} na boutique — toque para atender`
+        : "Boutique aberta — toque para chamar clientes";
 
       finCaixa.textContent = fmtBRL(econ.caixa);
       finCaixa.className = `fin-val ${econ.caixa >= 400 ? "verde" : "vermelho"}`;
@@ -1538,7 +1737,7 @@
       const m = econ.mercadorias[idx]; if (!m) return false;
       const qtd = Math.max(1, Number(qtdExtra || m.lote)), custo = m.precoCompra * qtd;
       if (econ.caixa < custo) { addLog(`Caixa insuficiente para ${qtd}x ${m.nome}.`); return false; }
-      econ.caixa -= custo; econ.despesas += custo; m.estoque += qtd;
+      econ.caixa -= custo; econ.despesas += custo; m.estoque += qtd; ganharXp(8);
       addLog(`Comprou ${qtd}x ${m.nome} (-${fmtBRL(custo)}).`); renderEconomiaUI(); return true;
     }
 
@@ -1549,7 +1748,7 @@
       const bonus = (econ.extras.find((e) => e.id === "balanca")?.comprado || 0) * 2;
       econ.mercadorias.forEach((m) => { m.estoque -= 1; });
       const prod = econ.produtos[Math.floor(Math.random() * econ.produtos.length)];
-      const qtd = 3 + bonus; prod.estoque += qtd;
+      const qtd = 3 + bonus; prod.estoque += qtd; ganharXp(14);
       addLog(`Lab fabricou +${qtd} ${prod.nome}.`); renderEconomiaUI(); return true;
     }
 
@@ -1557,9 +1756,12 @@
       const disp = econ.produtos.map((p, i) => ({ p, i })).filter((x) => x.p.estoque > 0);
       if (!disp.length) { addLog("Vitrine zerada! Produza perfumes no Lab."); return false; }
       const escolhido = idx !== null && econ.produtos[idx] && econ.produtos[idx].estoque > 0 ? { p: econ.produtos[idx], i: idx } : disp[Math.floor(Math.random() * disp.length)];
-      escolhido.p.estoque -= 1; econ.caixa += escolhido.p.precoVenda; econ.faturamento += escolhido.p.precoVenda; econ.vendas += 1;
+      const mult = flashSaleTimer > 0 ? 1.2 : 1;
+      const valor = Math.round(escolhido.p.precoVenda * mult);
+      escolhido.p.estoque -= 1; econ.caixa += valor; econ.faturamento += valor; econ.vendas += 1;
       if (veioCliente) econ.clientes += 1;
-      addLog(`${veioCliente ? "Cliente comprou" : "Venda direta"}: 1x ${escolhido.p.nome} (+${fmtBRL(escolhido.p.precoVenda)}).`);
+      ganharXp(16);
+      addLog(`${veioCliente ? "Cliente comprou" : "Venda direta"}: 1x ${escolhido.p.nome} (+${fmtBRL(valor)}).`);
       renderEconomiaUI(); return true;
     }
 
@@ -1575,9 +1777,7 @@
       return tex;
     }
 
-    function geometriaSuave(w, h, d, raio = 0.07) {
-      return new RoundedBoxGeometry(w, h, d, IS_MOBILE ? 2 : 4, Math.min(raio, w * 0.2, h * 0.2, d * 0.2));
-    }
+    function geometriaSuave(w, h, d, raio = 0.07) { return new RoundedBoxGeometry(w, h, d, IS_MOBILE ? 2 : 4, Math.min(raio, w * 0.2, h * 0.2, d * 0.2)); }
 
     function criarPisoSala(x, z, w, d, tipo, corLed = 0xf472b6) {
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ map: criarTexturaPiso(tipo), roughness: tipo === "madeira" ? 0.5 : 0.28, metalness: 0.06 }));
@@ -1697,32 +1897,32 @@
 
     function spawnCliente3D() {
       const maxClientes = 2 + (econ.extras.find((e) => e.id === "vitrine_led")?.comprado || 0);
-      if (clientes3D.length >= Math.min(3, maxClientes)) return;
+      if (clientes3D.length >= Math.min(4, maxClientes)) return;
       const cli = criarMinifiguraLego("Cliente", "Comprador", 0xfde047, 0x1e293b, new THREE.Vector3(11.5, 0, 1.2), 0, true);
       cli.alvo = SALAS.recepcao.pos.clone().add(new THREE.Vector3(-1.2, 0, (Math.random() - 0.5) * 1.4));
       cli.duracao = 2.6;
       cli.acaoAoConcluir = () => {
         venderProduto(null, true);
         cli.alvo = new THREE.Vector3(13.5, 0, 1.2); cli.duracao = 0.01;
-        setTimeout(() => { scene.remove(cli.grupo); const idx = clientes3D.indexOf(cli); if (idx >= 0) clientes3D.splice(idx, 1); }, 1400);
+        setTimeout(() => { scene.remove(cli.grupo); const idx = clientes3D.indexOf(cli); if (idx >= 0) clientes3D.splice(idx, 1); renderEconomiaUI(); }, 1400);
       };
       clientes3D.push(cli);
+      renderEconomiaUI();
     }
 
     function initCena3D() {
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x140b15);
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 520;
       camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 160);
-      camera.position.set(3.8, 14.2, 20.8);
+      camera.position.set(4.5, 13.8, 21.6);
 
-      renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, powerPreference: "high-performance" });
+      renderer = new THREE.WebGLRenderer({ antialias: !IS_MOBILE, alpha: true, powerPreference: "high-performance" });
       renderer.setSize(w, h);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.2 : 1.5));
       renderer.shadowMap.enabled = !IS_MOBILE;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.25;
+      renderer.toneMappingExposure = 1.22;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       wrap.appendChild(renderer.domElement);
 
@@ -1730,8 +1930,8 @@
       controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44;
       controls.minDistance = 8; controls.maxDistance = 38; controls.target.set(0.6, 0.4, -0.2);
 
-      scene.add(new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.25));
-      const luzSol = new THREE.DirectionalLight(0xfff2e8, 1.9);
+      scene.add(new THREE.HemisphereLight(0xfff1e8, 0x5c3e4c, 1.35));
+      const luzSol = new THREE.DirectionalLight(0xfff3e6, 1.85);
       luzSol.position.set(14, 24, 15);
       if (!IS_MOBILE) {
         luzSol.castShadow = true;
@@ -1740,9 +1940,9 @@
       }
       scene.add(luzSol);
 
-      const terreno = new THREE.Mesh(new THREE.BoxGeometry(46, 0.4, 36), new THREE.MeshStandardMaterial({ color: 0x162b23, roughness: 0.92 }));
+      const terreno = new THREE.Mesh(new THREE.BoxGeometry(46, 0.4, 36), new THREE.MeshStandardMaterial({ color: 0x3b353c, roughness: 0.92 }));
       terreno.position.set(0, -0.24, 0); scene.add(terreno);
-      const calcada = new THREE.Mesh(new THREE.BoxGeometry(24.2, 0.14, 19.2), new THREE.MeshStandardMaterial({ color: 0x261a26, roughness: 0.75 }));
+      const calcada = new THREE.Mesh(new THREE.BoxGeometry(24.2, 0.14, 19.2), new THREE.MeshStandardMaterial({ color: 0x3a2633, roughness: 0.75 }));
       calcada.position.set(0.5, -0.02, 0.1); scene.add(calcada);
 
       criarPisoSala(-6.2, -4.4, 6.2, 5.6, "lab", 0x38bdf8);
@@ -1803,6 +2003,7 @@
         criarMinifiguraLego("Theo", "Lazer", 0x34d399, 0x064e3b, SALAS.lazer.pos.clone(), 5)
       );
 
+      spawnCliente3D();
       renderStaffUI(); renderEconomiaUI();
     }
 
@@ -1876,8 +2077,23 @@
       if (!pausado) {
         let mudouUI = false;
         luminarias.forEach((l, idx) => { l.rotation.z = Math.sin(now * 0.0012 + idx) * 0.025; });
+
+        if (flashSaleTimer > 0) {
+          flashSaleTimer = Math.max(0, flashSaleTimer - dt);
+          if (flashSaleTimer === 0) mudouUI = true;
+        }
+
+        timerCicloDia -= dt;
+        if (timerCicloDia <= 0) {
+          timerCicloDia = 26;
+          econ.periodoIdx = ((econ.periodoIdx || 0) + 1) % 3;
+          if (econ.periodoIdx === 0) econ.dia = (econ.dia || 1) + 1;
+          mudouUI = true;
+        }
+
         timerCliente -= dt;
-        if (timerCliente <= 0) { timerCliente = 16; spawnCliente3D(); }
+        if (timerCliente <= 0) { timerCliente = flashSaleTimer > 0 ? 7 : 15; spawnCliente3D(); }
+
         clientes3D.forEach((c) => moverPersonagem(c, dt, true));
         funcionarios.forEach((f) => {
           const concluiu = moverPersonagem(f, dt, false);
@@ -1893,7 +2109,7 @@
             }
           }
         });
-        if (mudouUI) renderStaffUI();
+        if (mudouUI) { renderStaffUI(); renderEconomiaUI(); }
       }
       renderer.render(scene, camera);
     }
@@ -1906,6 +2122,12 @@
     abaFinancas.addEventListener("click", () => setPainelAba("fin")); abaCompras.addEventListener("click", () => setPainelAba("cmp")); abaDeposito.addEventListener("click", () => setPainelAba("dep")); abaEquipe.addEventListener("click", () => setPainelAba("eq"));
     btnPagarTodos.addEventListener("click", pagarTodaEquipe);
 
+    function toggleGaveta(forcarEstado = null) {
+      const abrir = forcarEstado !== null ? forcarEstado : !painel.classList.contains("aberto");
+      painel.classList.toggle("aberto", abrir);
+      dockGestao.classList.toggle("ativo-drawer", abrir);
+    }
+
     function abrirEmpresa() {
       modal.classList.add("aberto");
       window.__mimiPausadoPor3D = true;
@@ -1917,6 +2139,7 @@
     }
 
     function fecharEmpresa() {
+      toggleGaveta(false);
       modal.classList.remove("aberto");
       window.__mimiPausadoPor3D = false;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
@@ -1924,6 +2147,21 @@
 
     btnAbrir.addEventListener("click", abrirEmpresa);
     btnFechar.addEventListener("click", fecharEmpresa);
+    dockGestao.addEventListener("click", () => toggleGaveta());
+    dockProduzir.addEventListener("click", () => { despacharComandoDono("fabricar perfumes com o depósito"); });
+    dockHype.addEventListener("click", ativarHype);
+    dockCafe.addEventListener("click", ativarCafe);
+    btnFlashSale.addEventListener("click", ativarFlashSale);
+    bannerClientes.addEventListener("click", () => {
+      if (clientes3D.length > 0) venderProduto(null, true);
+      else spawnCliente3D();
+    });
+    btnSom3D.addEventListener("click", () => {
+      somGame = !somGame;
+      btnSom3D.textContent = somGame ? "🔊" : "🔇";
+      addLog(somGame ? "Som do jogo ativado." : "Som do jogo silenciado.");
+    });
+
     document.addEventListener("visibilitychange", () => {
       if (!document.hidden && modal.classList.contains("aberto") && !rafId) {
         ultimoFrame3D = performance.now();
