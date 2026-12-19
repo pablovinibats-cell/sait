@@ -688,7 +688,7 @@
     <div class="empresa-topo">
       <div class="empresa-titulo">
         <span>🧴 Malu Essence Lab</span>
-        <span class="empresa-pill">Estúdio 3D Otimizado</span>
+        <span class="empresa-pill">Estúdio 3D Decorado</span>
       </div>
       <div class="empresa-controles">
         <button id="btnVistaTopo" type="button">🔭 Topo</button>
@@ -1198,7 +1198,7 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D (OTIMIZADO PARA MOBILE) === -->
+  <!-- === EMPRESA 3D (DECORADA & OTIMIZADA) === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -1297,15 +1297,19 @@
     let inicializado = false, pausado = false, rotinaAtiva = true, rafId = null, aberto3D = false;
     let scene, camera, renderer, controls;
     const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [];
-    const logs = ["♡ Malu Essence Lab otimizada."];
+    const logs = ["♡ Malu Essence Lab decorada e pronta."];
     let timerCliente = 15, uiThrottle = 0, lastFrame = 0;
 
-    // Geometrias compartilhadas (evita alocação duplicada)
+    // Geometrias compartilhadas
     const geoCaixa = new THREE.BoxGeometry(0.72, 0.56, 0.72);
     const geoPerna = new THREE.CylinderGeometry(0.09, 0.09, 0.62, 8);
     const geoTronco = new THREE.CylinderGeometry(0.24, 0.27, 0.66, 10);
     const geoBraco = new THREE.CylinderGeometry(0.075, 0.07, 0.52, 8);
     const geoCabeca = new THREE.SphereGeometry(0.23, 12, 10);
+    const geoFrasco = new THREE.CylinderGeometry(0.11, 0.14, 0.34, 8);
+    const geoTampaOuro = new THREE.CylinderGeometry(0.07, 0.07, 0.11, 8);
+    const geoVaso = new THREE.CylinderGeometry(0.24, 0.18, 0.42, 8);
+    const geoCopa = new THREE.DodecahedronGeometry(0.38, 0);
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1321,7 +1325,7 @@
     function atualizarCaixasDeposito3D() {
       if (!caixasDeposito.length) return;
       const total = totalDeposito();
-      caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 8)); });
+      caixasDeposito.forEach((cx, i) => { cx.visible = i < Math.min(caixasDeposito.length, Math.ceil(total / 7)); });
     }
 
     function pagarFuncionario(nome) {
@@ -1460,6 +1464,33 @@
       led.position.set(x, 0.02, z); scene.add(led);
     }
 
+    function criarTapete(x, z, w, d, corHex) {
+      const t = new THREE.Mesh(new THREE.BoxGeometry(w, 0.03, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.9 }));
+      t.position.set(x, 0.175, z); t.receiveShadow = true; scene.add(t);
+    }
+
+    function criarPlanta(x, z, corFolha = 0x22c55e) {
+      const g = new THREE.Group();
+      const vaso = new THREE.Mesh(geoVaso, new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.5 }));
+      vaso.position.y = 0.21; vaso.castShadow = true; g.add(vaso);
+      const copa = new THREE.Mesh(geoCopa, new THREE.MeshStandardMaterial({ color: corFolha, roughness: 0.78 }));
+      copa.position.y = 0.68; copa.castShadow = true; g.add(copa);
+      g.position.set(x, 0, z); scene.add(g);
+    }
+
+    function criarFrascosEmLinha(x, y, z, qtd, espaco, cores) {
+      const matOuro = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.7, roughness: 0.25 });
+      for (let i = 0; i < qtd; i++) {
+        const cor = cores[i % cores.length];
+        const f = new THREE.Mesh(geoFrasco, new THREE.MeshStandardMaterial({ color: cor, roughness: 0.2, metalness: 0.15 }));
+        const ox = (i - (qtd - 1) / 2) * espaco;
+        f.position.set(x + ox, y + 0.17, z);
+        const tampa = new THREE.Mesh(geoTampaOuro, matOuro);
+        tampa.position.set(x + ox, y + 0.39, z);
+        scene.add(f, tampa);
+      }
+    }
+
     function criarPlacaFlutuante(titulo, x, y, z, corAccent) {
       const canvas = document.createElement("canvas"); canvas.width = 192; canvas.height = 56;
       const ctx = canvas.getContext("2d");
@@ -1478,6 +1509,8 @@
       [-0.82, 0.82].forEach((ox) => {
         const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.48, 0.07), new THREE.MeshStandardMaterial({ color: 0x171521, roughness: 0.3 }));
         monitor.position.set(ox, 1.48, -0.25); g.add(monitor);
+        const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.38), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+        tela.position.set(ox, 1.48, -0.21); g.add(tela);
         const assento = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.56), new THREE.MeshStandardMaterial({ color: corCadeira, roughness: 0.65 }));
         assento.position.set(ox, 0.55, 0.85); g.add(assento);
       });
@@ -1486,11 +1519,14 @@
 
     function criarVitrineLeve(x, z, largura = 3.4) {
       const g = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.55, 0.85), new THREE.MeshStandardMaterial({ color: 0x392337, roughness: 0.35 }));
-      base.position.y = 0.35; base.castShadow = true; g.add(base);
+      const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.58, 0.9), new THREE.MeshStandardMaterial({ color: 0x392337, roughness: 0.35 }));
+      base.position.y = 0.38; base.castShadow = true; g.add(base);
+      const prateleira = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.3, 0.06, 0.56), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.3 }));
+      prateleira.position.y = 0.96; g.add(prateleira);
       const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.22, roughness: 0.12 }));
-      vidro.position.y = 1.08; g.add(vidro);
+      vidro.position.y = 1.12; g.add(vidro);
       g.position.set(x, 0, z); scene.add(g);
+      criarFrascosEmLinha(x, 0.67, z, 5, 0.56, [0xfbbf24, 0xf472b6, 0xc084fc, 0xfb7185, 0x38bdf8]);
     }
 
     function criarPersonagemLeve(nome, cargo, corTorso, corPerna, posInicial, etapaInicial = 0, ehCliente = false) {
@@ -1545,7 +1581,7 @@
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.BasicShadowMap;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.22;
+      renderer.toneMappingExposure = 1.24;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       wrap.appendChild(renderer.domElement);
 
@@ -1553,19 +1589,28 @@
       controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44;
       controls.minDistance = 8; controls.maxDistance = 36; controls.target.set(0.6, 0.4, -0.2);
 
-      scene.add(new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.15));
-      const luzSol = new THREE.DirectionalLight(0xfff2e8, 1.8);
+      scene.add(new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.2));
+      const luzSol = new THREE.DirectionalLight(0xfff2e8, 1.85);
       luzSol.position.set(14, 24, 15); luzSol.castShadow = true;
       luzSol.shadow.mapSize.set(1024, 1024);
       const d = 18; luzSol.shadow.camera.left = -d; luzSol.shadow.camera.right = d; luzSol.shadow.camera.top = d; luzSol.shadow.camera.bottom = -d;
       scene.add(luzSol);
 
-      const terreno = new THREE.Mesh(new THREE.BoxGeometry(42, 0.4, 34), new THREE.MeshStandardMaterial({ color: 0x162b23, roughness: 0.92 }));
+      // Terreno e calçada
+      const terreno = new THREE.Mesh(new THREE.BoxGeometry(44, 0.4, 36), new THREE.MeshStandardMaterial({ color: 0x162b23, roughness: 0.92 }));
       terreno.position.set(0, -0.24, 0); terreno.receiveShadow = true; scene.add(terreno);
 
-      const calcada = new THREE.Mesh(new THREE.BoxGeometry(24.2, 0.14, 19.2), new THREE.MeshStandardMaterial({ color: 0x261a26, roughness: 0.75 }));
-      calcada.position.set(0.5, -0.02, 0.1); calcada.receiveShadow = true; scene.add(calcada);
+      const calcada = new THREE.Mesh(new THREE.BoxGeometry(24.8, 0.14, 19.6), new THREE.MeshStandardMaterial({ color: 0x261a26, roughness: 0.75 }));
+      calcada.position.set(0.6, -0.02, 0.2); calcada.receiveShadow = true; scene.add(calcada);
 
+      // Muretas baixas externas
+      const matMuro = new THREE.MeshStandardMaterial({ color: 0x4b273c, roughness: 0.7 });
+      const muroFundo = new THREE.Mesh(new THREE.BoxGeometry(24.8, 0.65, 0.32), matMuro); muroFundo.position.set(0.6, 0.32, -9.4);
+      const muroEsq = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.65, 19.6), matMuro); muroEsq.position.set(-11.6, 0.32, 0.2);
+      const muroDir = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.65, 19.6), matMuro); muroDir.position.set(12.8, 0.32, 0.2);
+      scene.add(muroFundo, muroEsq, muroDir);
+
+      // Salas
       criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xc9d9e6, 0x38bdf8);
       criarPisoSala(-0.5, -4.4, 5.6, 5.6, 0xeedce6, 0xfb7185);
       criarPisoSala(5.4, -4.4, 6.2, 5.6, 0xe8d9eb, 0xc084fc);
@@ -1574,34 +1619,84 @@
       criarPisoSala(7.4, 1.0, 4.2, 7.2, 0xeedce6, 0xf472b6);
       criarPisoSala(6.8, 5.6, 5.6, 3.6, 0x7d6c60, 0xf59e0b);
 
+      // Tapetes decorativos
+      criarTapete(-6.2, -3.5, 4.2, 2.2, 0x7dd3fc);
+      criarTapete(-0.5, -3.7, 3.8, 2.2, 0xf9a8d4);
+      criarTapete(5.4, -3.6, 4.4, 2.2, 0xd8b4fe);
+      criarTapete(-5.6, 3.6, 4.6, 3.0, 0xb45309);
+      criarTapete(1.2, 3.7, 3.6, 2.8, 0x6ee7b7);
+      criarTapete(7.4, 1.0, 2.4, 4.2, 0xf472b6);
+
+      // Estações e vitrines
       criarEstacaoTrabalhoLeve(-6.2, -5.4, 0x1e293b, 0x0284c7);
       criarEstacaoTrabalhoLeve(-0.5, -5.4, 0x3b1d2e, 0xdb2777);
       criarEstacaoTrabalhoLeve(5.4, -5.4, 0x2e1e42, 0x9333ea);
       criarEstacaoTrabalhoLeve(-5.6, 2.2, 0x3f2a1d, 0xb45309);
 
+      // Destilador/alambique no Lab
+      const alambique = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.58, 1.15, 10), new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.75, roughness: 0.25 }));
+      alambique.position.set(-8.4, 0.72, -5.6); alambique.castShadow = true; scene.add(alambique);
+      criarFrascosEmLinha(-6.2, 1.02, -5.3, 4, 0.45, [0x38bdf8, 0xf472b6, 0xfbbf24, 0x34d399]);
+
+      // Estante & troféus na Diretoria
+      const estanteDir = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.9, 0.55), new THREE.MeshStandardMaterial({ color: 0x3b2316, roughness: 0.6 }));
+      estanteDir.position.set(-5.6, 1.05, 5.8); estanteDir.castShadow = true; scene.add(estanteDir);
+      const trofeu = new THREE.Mesh(new THREE.TrophyGeometry ? new THREE.BoxGeometry(0.32, 0.45, 0.32) : new THREE.OctahedronGeometry(0.28, 0), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.8, roughness: 0.2 }));
+      trofeu.position.set(-5.6, 2.2, 5.8); scene.add(trofeu);
+
+      // Vitrines
       criarVitrineLeve(5.4, -2.55, 3.6);
       criarVitrineLeve(-0.5, -2.55, 3.1);
 
+      // Depósito: estantes + caixas dinâmicas
+      const matEstante = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.5 });
+      [4.5, 6.7, 8.9].forEach((x) => {
+        const posteE = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 1.1), matEstante);
+        posteE.position.set(x - 0.55, 1.15, 6.8);
+        const posteD = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.1, 1.1), matEstante);
+        posteD.position.set(x + 0.55, 1.15, 6.8);
+        scene.add(posteE, posteD);
+      });
       const matCaixa = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.72 });
       for (let i = 0; i < 8; i++) {
         const cx = new THREE.Mesh(geoCaixa, matCaixa);
-        cx.position.set(4.6 + (i % 4) * 1.1, 0.45 + Math.floor(i / 4) * 0.58, 5.8);
+        cx.position.set(4.5 + (i % 4) * 1.12, 0.45 + Math.floor(i / 4) * 0.58, 6.2);
         cx.castShadow = true; scene.add(cx); caixasDeposito.push(cx);
       }
 
-      const sofa = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.52, 0.95), new THREE.MeshStandardMaterial({ color: 0xb94f83, roughness: 0.78 }));
-      sofa.position.set(1.2, 0.4, 4.85); sofa.castShadow = true; scene.add(sofa);
+      // Lazer: sofá em L, mesinha, TV e arcade
+      const matSofa = new THREE.MeshStandardMaterial({ color: 0xb94f83, roughness: 0.78 });
+      const sofa = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.52, 0.95), matSofa); sofa.position.set(1.2, 0.42, 5.2); sofa.castShadow = true;
+      const sofaL = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.52, 1.8), matSofa); sofaL.position.set(2.8, 0.42, 4.75); sofaL.castShadow = true;
+      const mesaCentro = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.28, 0.8), new THREE.MeshStandardMaterial({ color: 0x3b2316, roughness: 0.6 })); mesaCentro.position.set(1.2, 0.3, 4.1);
+      const tv = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.05, 0.14), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.3 })); tv.position.set(1.2, 1.55, 6.0);
+      const telaTv = new THREE.Mesh(new THREE.PlaneGeometry(1.92, 0.88), new THREE.MeshBasicMaterial({ color: 0x34d399 })); telaTv.position.set(1.2, 1.55, 5.92);
+      const arcade = new THREE.Mesh(new THREE.BoxGeometry(0.75, 1.65, 0.72), new THREE.MeshStandardMaterial({ color: 0x6366f1, roughness: 0.4 })); arcade.position.set(-0.7, 0.98, 5.2); arcade.castShadow = true;
+      scene.add(sofa, sofaL, mesaCentro, tv, telaTv, arcade);
 
+      // Recepção: balcão + poltrona de espera
       const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.1, 3.35), new THREE.MeshStandardMaterial({ color: 0x39243a, roughness: 0.35 }));
-      balcao.position.set(7.3, 0.68, 1.0); balcao.castShadow = true; scene.add(balcao);
+      balcao.position.set(7.4, 0.68, 1.0); balcao.castShadow = true; scene.add(balcao);
+      const poltrona = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.56, 0.95), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.7 }));
+      poltrona.position.set(8.6, 0.44, -1.6); poltrona.castShadow = true; scene.add(poltrona);
 
-      criarPlacaFlutuante("Lab", -6.2, 2.4, -4.4, SALAS.lab.cor);
-      criarPlacaFlutuante("Álbum", -0.5, 2.4, -4.4, SALAS.album.cor);
-      criarPlacaFlutuante("Vitrine", 5.4, 2.4, -4.4, SALAS.vendas.cor);
-      criarPlacaFlutuante("Diretoria", -5.6, 2.4, 3.6, SALAS.diretoria.cor);
-      criarPlacaFlutuante("Lazer", 1.2, 2.4, 3.6, SALAS.lazer.cor);
-      criarPlacaFlutuante("Recepção", 7.4, 2.4, 1.0, SALAS.recepcao.cor);
-      criarPlacaFlutuante("Depósito", 6.8, 2.25, 5.6, SALAS.deposito.cor);
+      // Plantas decorativas internas e externas
+      criarPlanta(-8.8, -6.6, 0x22c55e);
+      criarPlanta(8.1, -6.6, 0x10b981);
+      criarPlanta(9.0, 3.9, 0x34d399);
+      criarPlanta(-8.8, 5.7, 0x16a34a);
+      criarPlanta(-10.8, -8.6, 0x4ade80);
+      criarPlanta(12.0, -8.6, 0x4ade80);
+      criarPlanta(12.0, 8.8, 0x4ade80);
+
+      // Placas
+      criarPlacaFlutuante("Lab", -6.2, 2.5, -4.4, SALAS.lab.cor);
+      criarPlacaFlutuante("Álbum", -0.5, 2.5, -4.4, SALAS.album.cor);
+      criarPlacaFlutuante("Vitrine", 5.4, 2.5, -4.4, SALAS.vendas.cor);
+      criarPlacaFlutuante("Diretoria", -5.6, 2.7, 3.6, SALAS.diretoria.cor);
+      criarPlacaFlutuante("Lazer", 1.2, 2.5, 3.6, SALAS.lazer.cor);
+      criarPlacaFlutuante("Recepção", 7.4, 2.5, 1.0, SALAS.recepcao.cor);
+      criarPlacaFlutuante("Depósito", 6.8, 2.55, 5.8, SALAS.deposito.cor);
 
       funcionarios.push(
         criarPersonagemLeve("Ana", "Perfumes", 0xf472b6, 0x4a192c, SALAS.lab.pos.clone(), 0),
