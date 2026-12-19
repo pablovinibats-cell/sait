@@ -174,7 +174,7 @@
     }
 
     button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .status {
       min-height: 24px;
@@ -780,7 +780,10 @@
         </div>
 
         <div>
-          <h3>Registro do estúdio</h3>
+          <h3>
+            <span>Registro do estúdio</span>
+            <button id="btnResetEcon" class="btn-acao-mini" type="button">↺ Resetar Lab</button>
+          </h3>
           <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta ♡</div>
         </div>
       </aside>
@@ -809,43 +812,33 @@
     <span id="petBadge" class="gato-alerta">!</span>
     <div id="raboHitbox" class="rabo-hitbox" title="Encostar no rabo"></div>
     <svg class="gato-svg" viewBox="0 0 144 148" fill="none">
-      <!-- Rabo -->
       <path d="M98 112 Q132 102 128 66 Q125 46 112 52" stroke="#f47aa4" stroke-width="11" stroke-linecap="round"/>
-      <!-- Corpo -->
       <ellipse cx="72" cy="108" rx="28" ry="23" fill="#fff5f8" stroke="#be3b69" stroke-width="3"/>
       <ellipse cx="72" cy="112" rx="17" ry="13" fill="#ffe0eb"/>
-      <!-- Patas traseiras -->
       <ellipse cx="52" cy="126" rx="10" ry="7" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
       <ellipse cx="92" cy="126" rx="10" ry="7" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
-      <!-- Patas dianteiras -->
       <g class="pata-raspa-e">
         <rect x="46" y="102" width="12" height="24" rx="6" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
       </g>
       <g class="pata-raspa-d">
         <rect x="64" y="103" width="12" height="24" rx="6" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
       </g>
-      <!-- Cabeça -->
       <g class="cabeca-anim">
         <polygon points="44,62 36,30 62,46" fill="#fff5f8" stroke="#be3b69" stroke-width="3" stroke-linejoin="round"/>
         <polygon points="46,56 41,37 58,47" fill="#f9a8c4"/>
         <polygon points="94,62 102,30 76,46" fill="#fff5f8" stroke="#be3b69" stroke-width="3" stroke-linejoin="round"/>
         <polygon points="92,56 97,37 80,47" fill="#f9a8c4"/>
         <ellipse cx="69" cy="67" rx="34" ry="27" fill="#fff5f8" stroke="#be3b69" stroke-width="3"/>
-        <!-- Manchinha -->
         <ellipse cx="83" cy="54" rx="11" ry="8" fill="#f47aa4" opacity="0.55"/>
-        <!-- Olhos -->
         <ellipse id="olhoE" cx="56" cy="66" rx="5.2" ry="6.4" fill="#3b1224"/>
         <ellipse id="olhoD" cx="82" cy="66" rx="5.2" ry="6.4" fill="#3b1224"/>
         <circle cx="54.2" cy="63.8" r="1.8" fill="#fff"/>
         <circle cx="80.2" cy="63.8" r="1.8" fill="#fff"/>
-        <!-- Bochechas -->
         <ellipse cx="46" cy="74" rx="5.5" ry="3.2" fill="#f47aa4" opacity="0.45"/>
         <ellipse cx="92" cy="74" rx="5.5" ry="3.2" fill="#f47aa4" opacity="0.45"/>
-        <!-- Nariz & boca -->
         <polygon points="69,71 65,76 73,76" fill="#e35d8a"/>
         <path d="M64 79 Q69 83 74 79" stroke="#57233b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
         <ellipse class="lingua-gato" cx="69" cy="83" rx="3.4" ry="4.5" fill="#fb7185"/>
-        <!-- Bigodes -->
         <path d="M36 68 L48 70 M35 75 L48 74 M102 68 L90 70 M103 75 L90 74" stroke="#935b74" stroke-width="2" stroke-linecap="round"/>
       </g>
     </svg>
@@ -1225,6 +1218,7 @@
     const btnRotina = document.getElementById("btnRotina3D");
     const btnAddFunc = document.getElementById("btnAddFunc");
     const btnPausar = document.getElementById("btnPausar3D");
+    const btnResetEcon = document.getElementById("btnResetEcon");
     const wrap = document.getElementById("empresaCanvasWrap");
     const form = document.getElementById("empresaForm");
     const input = document.getElementById("empresaInput");
@@ -1314,35 +1308,95 @@
     });
 
     function carregarEconomia() {
+      const base = economiaPadrao();
       try {
         const raw = JSON.parse(localStorage.getItem(ECON_KEY) || "null");
-        const base = economiaPadrao();
         if (raw && typeof raw.caixa === "number") {
+          const mercadorias = (Array.isArray(raw.mercadorias) && raw.mercadorias.length ? raw.mercadorias : base.mercadorias)
+            .map((m, i) => ({
+              ...(base.mercadorias[i] || {}),
+              ...m,
+              estoque: Math.max(0, Number(m?.estoque ?? 0) || 0),
+              precoCompra: Math.max(1, Number(m?.precoCompra ?? 10) || 10),
+              lote: Math.max(1, Number(m?.lote ?? 6) || 6)
+            }));
+
+          const produtos = (Array.isArray(raw.produtos) && raw.produtos.length ? raw.produtos : base.produtos)
+            .map((p, i) => {
+              const pad = base.produtos[i] || base.produtos[0];
+              return {
+                ...pad,
+                ...p,
+                estoque: Math.max(0, Number(p?.estoque ?? 0) || 0),
+                precoVenda: Math.max(1, Number(p?.precoVenda ?? pad.precoVenda) || pad.precoVenda),
+                receita: { ...pad.receita, ...(p?.receita || {}) }
+              };
+            });
+
+          const extras = (Array.isArray(raw.extras) && raw.extras.length ? raw.extras : base.extras)
+            .map((ex, i) => ({
+              ...(base.extras[i] || {}),
+              ...ex,
+              comprado: Math.max(0, Number(ex?.comprado ?? 0) || 0)
+            }));
+
           return {
             ...base,
             ...raw,
-            mercadorias: Array.isArray(raw.mercadorias) && raw.mercadorias.length ? raw.mercadorias : base.mercadorias,
-            produtos: Array.isArray(raw.produtos) && raw.produtos.length ? raw.produtos.map((p, i) => ({ ...base.produtos[i], ...p, receita: p.receita || base.produtos[i]?.receita || { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 } })) : base.produtos,
-            extras: Array.isArray(raw.extras) && raw.extras.length ? raw.extras : base.extras,
+            caixa: Number(raw.caixa ?? base.caixa) || 0,
+            faturamento: Number(raw.faturamento ?? 0) || 0,
+            despesas: Number(raw.despesas ?? 0) || 0,
+            vendas: Number(raw.vendas ?? 0) || 0,
+            clientes: Number(raw.clientes ?? 0) || 0,
+            clientesPerdidos: Number(raw.clientesPerdidos ?? 0) || 0,
+            dia: Math.max(1, Number(raw.dia ?? 1) || 1),
+            turnoIdx: Math.min(2, Math.max(0, Number(raw.turnoIdx ?? 0) || 0)),
+            reputacao: Math.min(5, Math.max(1, Number(raw.reputacao ?? 4.8) || 4.8)),
+            mercadorias,
+            produtos,
+            extras,
             salarios: { ...base.salarios, ...(raw.salarios || {}) },
-            pagosNoDia: raw.pagosNoDia || {}
+            pagosNoDia: raw.pagosNoDia && typeof raw.pagosNoDia === "object" ? raw.pagosNoDia : {}
           };
         }
       } catch (_) {}
-      return economiaPadrao();
+      return base;
     }
 
     let econ = carregarEconomia();
     function salvarEconomia() { localStorage.setItem(ECON_KEY, JSON.stringify(econ)); }
     function fmtBRL(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
-    function custoUnitarioProduto(prod) {
-      const rec = prod.receita || {};
+    function mostrarAviso3D(msg) {
+      let toast = document.getElementById("empresaToast");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "empresaToast";
+        toast.style.cssText =
+          "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:120;" +
+          "background:#3b1224;color:#ffe6f0;border:1px solid rgba(255,158,192,.5);" +
+          "padding:8px 14px;border-radius:999px;font-size:.78rem;font-weight:700;" +
+          "box-shadow:0 10px 24px rgba(0,0,0,.45);pointer-events:none;max-width:92vw;text-align:center;";
+        document.body.appendChild(toast);
+      }
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { toast.style.display = "none"; }, 2600);
+    }
+
+    function receitaDoProduto(prod, idx = 0) {
+      const baseRec = economiaPadrao().produtos[idx]?.receita || { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 };
+      return { ...baseRec, ...(prod.receita || {}) };
+    }
+
+    function custoUnitarioProduto(prod, idx = 0) {
+      const rec = receitaDoProduto(prod, idx);
       return econ.mercadorias.reduce((soma, m) => soma + Number(rec[m.id] || 0) * Number(m.precoCompra || 0), 0);
     }
 
-    function resumoReceita(prod) {
-      const rec = prod.receita || {};
+    function resumoReceita(prod, idx = 0) {
+      const rec = receitaDoProduto(prod, idx);
       return econ.mercadorias
         .filter((m) => Number(rec[m.id] || 0) > 0)
         .map((m) => `${rec[m.id]}× ${m.nome.split(" ")[0]}`)
@@ -1391,6 +1445,7 @@
       if (econ.caixa < valor) {
         ajustarReputacao(-0.15);
         addLog(`Caixa insuficiente para pagar ${nome} (reputação caiu).`);
+        mostrarAviso3D(`Sem caixa para pagar ${nome}`);
         renderEconomiaUI(); renderStaffUI();
         return false;
       }
@@ -1404,11 +1459,12 @@
     function pagarTodaEquipe() {
       if (!funcionarios.length) return;
       const pendentes = funcionarios.filter((f) => !econ.pagosNoDia[f.nome]);
-      if (!pendentes.length) { addLog("Toda a equipe já recebeu no dia de hoje."); return; }
+      if (!pendentes.length) { addLog("Toda a equipe já recebeu no dia de hoje."); mostrarAviso3D("Equipe já paga hoje"); return; }
       const total = pendentes.reduce((s, f) => s + Number(econ.salarios[f.nome] ?? 1000), 0);
       if (econ.caixa < total) {
         ajustarReputacao(-0.2);
         addLog(`Caixa insuficiente para folha pendente (${fmtBRL(total)}).`);
+        mostrarAviso3D("Sem caixa para folha");
         renderEconomiaUI(); renderStaffUI();
         return;
       }
@@ -1433,12 +1489,12 @@
 
     function comprarExtra(idx) {
       const ex = econ.extras[idx]; if (!ex) return;
-      if (econ.caixa < ex.preco) { addLog(`Caixa insuficiente para ${ex.nome}.`); return; }
+      if (econ.caixa < ex.preco) { addLog(`Caixa insuficiente para ${ex.nome}.`); mostrarAviso3D("Sem caixa para melhoria"); return; }
       econ.caixa -= ex.preco; econ.despesas += ex.preco; ex.comprado += 1;
       if (ex.id === "vitrine_led") ajustarReputacao(0.15);
       if (ex.id === "campanha") {
         ajustarReputacao(0.1);
-        addLog(`Campanha digital ativada! Clientes devem aumentar.`);
+        addLog("Campanha digital ativada! Clientes devem aumentar.");
         for (let i = 0; i < 2; i++) setTimeout(() => spawnCliente3D(), i * 600);
       } else {
         addLog(`Comprou ${ex.nome} (-${fmtBRL(ex.preco)}).`);
@@ -1450,9 +1506,10 @@
       const m = econ.mercadorias[idx]; if (!m) return false;
       const qtd = Math.max(1, Number(qtdExtra || m.lote));
       const custo = m.precoCompra * qtd;
-      if (econ.caixa < custo) { addLog(`Caixa insuficiente para ${qtd}x ${m.nome}.`); return false; }
+      if (econ.caixa < custo) { addLog(`Caixa insuficiente para ${qtd}x ${m.nome}.`); mostrarAviso3D("Sem caixa para compra"); return false; }
       econ.caixa -= custo; econ.despesas += custo; m.estoque += qtd;
       addLog(`Comprou ${qtd}x ${m.nome} (-${fmtBRL(custo)}).`);
+      mostrarAviso3D(`+${qtd} ${m.nome.split(" ")[0]} no depósito`);
       renderEconomiaUI(); return true;
     }
 
@@ -1461,17 +1518,27 @@
     function produzirPerfume(prodIdx = null) {
       const idx = prodIdx !== null && econ.produtos[prodIdx] ? prodIdx : Math.floor(Math.random() * econ.produtos.length);
       const prod = econ.produtos[idx];
-      const rec = prod.receita || { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 };
-      const faltando = econ.mercadorias.filter((m) => Number(m.estoque || 0) < Number(rec[m.id] || 0));
+      const rec = receitaDoProduto(prod, idx);
+
+      const faltando = econ.mercadorias
+        .map((m) => ({ m, need: Number(rec[m.id] || 0), have: Number(m.estoque || 0) }))
+        .filter((x) => x.have < x.need);
+
       if (faltando.length) {
-        addLog(`Faltam insumos p/ ${prod.nome}: ${faltando.map((f) => f.nome.split(" ")[0]).join(", ")}.`);
+        const resumo = faltando.map((x) => `${x.m.nome.split(" ")[0]} (${x.have}/${x.need})`).join(", ");
+        const msg = `Faltam insumos p/ ${prod.nome}: ${resumo}.`;
+        addLog(`⚠️ ${msg}`);
+        mostrarAviso3D(`⚠️ ${msg}`);
         return false;
       }
-      econ.mercadorias.forEach((m) => { m.estoque -= Number(rec[m.id] || 0); });
+
+      econ.mercadorias.forEach((m) => { m.estoque = Math.max(0, Number(m.estoque || 0) - Number(rec[m.id] || 0)); });
       const bonusBalanca = econ.extras.find((e) => e.id === "balanca")?.comprado || 0;
       const qtdGerada = 1 + bonusBalanca;
       prod.estoque += qtdGerada;
-      addLog(`Lab produziu +${qtdGerada} ${prod.nome} (CMV unit: ${fmtBRL(custoUnitarioProduto(prod))}).`);
+      const msgOk = `Lab produziu +${qtdGerada} ${prod.nome} (CMV unit: ${fmtBRL(custoUnitarioProduto(prod, idx))}).`;
+      addLog(msgOk);
+      mostrarAviso3D(`✅ +${qtdGerada} ${prod.nome} na vitrine!`);
       renderEconomiaUI();
       return true;
     }
@@ -1480,7 +1547,7 @@
       const disponiveis = econ.produtos.map((p, i) => ({ p, i })).filter((x) => x.p.estoque > 0);
       if (!disponiveis.length) {
         if (veioCliente) { econ.clientesPerdidos += 1; ajustarReputacao(-0.12); addLog("Cliente foi embora: vitrine sem estoque!"); }
-        else addLog("Vitrine zerada!");
+        else { addLog("Vitrine zerada!"); mostrarAviso3D("Vitrine zerada — produza perfumes!"); }
         renderEconomiaUI();
         return false;
       }
@@ -1488,7 +1555,7 @@
         ? { p: econ.produtos[idx], i: idx }
         : disponiveis[Math.floor(Math.random() * disponiveis.length)];
 
-      const cmv = custoUnitarioProduto(escolhido.p);
+      const cmv = custoUnitarioProduto(escolhido.p, escolhido.i);
       const preco = escolhido.p.precoVenda;
       if (veioCliente && cmv > 0 && preco > cmv * 3.2 && Math.random() < 0.45) {
         econ.clientesPerdidos += 1; ajustarReputacao(-0.08);
@@ -1564,16 +1631,18 @@
       finLucro.className = `fin-val ${lucroEst >= 0 ? "verde" : "vermelho"}`;
 
       listaProdutosEl.innerHTML = econ.produtos.map((p, idx) => {
-        const cmv = custoUnitarioProduto(p);
+        const rec = receitaDoProduto(p, idx);
+        const podeProduzir = econ.mercadorias.every((m) => Number(m.estoque || 0) >= Number(rec[m.id] || 0));
+        const cmv = custoUnitarioProduto(p, idx);
         const margem = p.precoVenda - cmv;
         return `
           <div class="item-linha">
             <div class="item-topo"><span>${p.nome}</span><span>Vitrine: ${p.estoque}</span></div>
-            <div class="item-sub">Receita: ${resumoReceita(p)} • CMV: ${fmtBRL(cmv)} • Margem: <strong>${fmtBRL(margem)}</strong></div>
+            <div class="item-sub">Receita: ${resumoReceita(p, idx)} • CMV: ${fmtBRL(cmv)} • Margem: <strong>${fmtBRL(margem)}</strong></div>
             <div class="item-controles">
               <label>Venda R$ <input type="number" min="1" step="1" data-prod-preco="${idx}" value="${p.precoVenda}" /></label>
-              <button type="button" data-produzir-idx="${idx}">Produzir</button>
-              <button type="button" data-vender-idx="${idx}">Vender 1</button>
+              <button type="button" data-produzir-idx="${idx}" ${podeProduzir ? "" : "disabled"}>${podeProduzir ? "Produzir" : "Falta insumo"}</button>
+              <button type="button" data-vender-idx="${idx}" ${p.estoque > 0 ? "" : "disabled"}>Vender 1</button>
             </div>
           </div>
         `;
@@ -1598,8 +1667,8 @@
         </div>
       `).join("");
 
-      tabelaPrecosEl.innerHTML = econ.produtos.map((p) => {
-        const cmv = custoUnitarioProduto(p);
+      tabelaPrecosEl.innerHTML = econ.produtos.map((p, idx) => {
+        const cmv = custoUnitarioProduto(p, idx);
         const trib = p.precoVenda * econ.aliquotaImposto;
         const margem = p.precoVenda - cmv - trib;
         return `<div class="item-linha"><div class="item-topo"><span>${p.nome}</span><span>${fmtBRL(p.precoVenda)}</span></div><div class="item-sub">CMV ${fmtBRL(cmv)} • Imposto ${fmtBRL(trib)} • Líquido <strong>${fmtBRL(margem)}</strong></div></div>`;
@@ -1615,11 +1684,35 @@
         </div>
       `).join("");
 
-      listaProdutosEl.querySelectorAll("input[data-prod-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.produtos[Number(inp.dataset.prodPreco)].precoVenda = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
+      listaProdutosEl.querySelectorAll("input[data-prod-preco]").forEach((inp) => {
+        const atualizarPreco = () => {
+          const idx = Number(inp.dataset.prodPreco);
+          const val = Math.max(1, Number(inp.value) || 1);
+          econ.produtos[idx].precoVenda = val;
+          salvarEconomia();
+        };
+        inp.addEventListener("input", atualizarPreco);
+        inp.addEventListener("change", () => { atualizarPreco(); renderEconomiaUI(); });
+      });
+
       listaProdutosEl.querySelectorAll("button[data-produzir-idx]").forEach((btn) => btn.addEventListener("click", () => produzirPerfume(Number(btn.dataset.produzirIdx))));
       listaProdutosEl.querySelectorAll("button[data-vender-idx]").forEach((btn) => btn.addEventListener("click", () => venderProduto(Number(btn.dataset.venderIdx))));
-      listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => inp.addEventListener("change", () => { econ.mercadorias[Number(inp.dataset.mercPreco)].precoCompra = Math.max(1, Number(inp.value) || 1); salvarEconomia(); renderEconomiaUI(); }));
-      listaComprasMercadoriasEl.querySelectorAll("button[data-comprar-qtd-idx]").forEach((btn) => btn.addEventListener("click", () => { const idx = Number(btn.dataset.comprarQtdIdx); const qtd = Math.max(1, Number(listaComprasMercadoriasEl.querySelector(`input[data-qtd-merc="${idx}"]`)?.value) || 1); comprarMercadoria(idx, qtd); }));
+
+      listaMercadoriasEl.querySelectorAll("input[data-merc-preco]").forEach((inp) => {
+        const atualizarCompra = () => {
+          const idx = Number(inp.dataset.mercPreco);
+          econ.mercadorias[idx].precoCompra = Math.max(1, Number(inp.value) || 1);
+          salvarEconomia();
+        };
+        inp.addEventListener("input", atualizarCompra);
+        inp.addEventListener("change", () => { atualizarCompra(); renderEconomiaUI(); });
+      });
+
+      listaComprasMercadoriasEl.querySelectorAll("button[data-comprar-qtd-idx]").forEach((btn) => btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.comprarQtdIdx);
+        const qtd = Math.max(1, Number(listaComprasMercadoriasEl.querySelector(`input[data-qtd-merc="${idx}"]`)?.value) || 1);
+        comprarMercadoria(idx, qtd);
+      }));
       listaExtrasCompraEl.querySelectorAll("button[data-extra-idx]").forEach((btn) => btn.addEventListener("click", () => comprarExtra(Number(btn.dataset.extraIdx))));
       listaMercadoriasEl.querySelectorAll("button[data-comprar-idx]").forEach((btn) => btn.addEventListener("click", () => comprarMercadoria(Number(btn.dataset.comprarIdx))));
 
@@ -1759,11 +1852,8 @@
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "rgba(25, 13, 24, 0.92)";
       ctx.beginPath();
-      if (typeof ctx.roundRect === "function") {
-        ctx.roundRect(6, 6, 180, 44, 22);
-      } else {
-        ctx.rect(6, 6, 180, 44);
-      }
+      if (typeof ctx.roundRect === "function") ctx.roundRect(6, 6, 180, 44, 22);
+      else ctx.rect(6, 6, 180, 44);
       ctx.fill();
       ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#fff5fa"; ctx.font = "700 20px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(titulo, 96, 29);
@@ -2057,6 +2147,15 @@
     abaEquipe.addEventListener("click", () => setPainelAba("eq"));
     btnPagarTodos.addEventListener("click", pagarTodaEquipe);
     btnFecharDia.addEventListener("click", fecharDiaOperacional);
+    btnResetEcon.addEventListener("click", () => {
+      localStorage.removeItem(ECON_KEY);
+      econ = economiaPadrao();
+      salvarEconomia();
+      addLog("Simulador resetado para o Dia 1 com estoque inicial.");
+      mostrarAviso3D("Lab resetado!");
+      renderEconomiaUI();
+      renderStaffUI();
+    });
 
     function abrirEmpresa() {
       modal.classList.add("aberto"); aberto3D = true;
