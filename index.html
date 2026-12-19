@@ -1199,7 +1199,7 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D (COM PAREDES, PORTAS E JANELAS) === -->
+  <!-- === EMPRESA 3D (VIDROS NAS JANELAS + PISCA-PISCA NA ENTRADA) === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -1297,10 +1297,10 @@
     function fmtBRL(v) { return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
 
     let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, rafId = null, aberto3D = false;
-    let scene, camera, renderer, controls, grupoArquitetura;
-    const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [];
+    let scene, camera, renderer, controls, grupoArquitetura, luzEntradaPisca;
+    const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], lampadasPisca = [];
     const logs = ["♡ Malu Essence Lab decorada e pronta."];
-    let timerCliente = 15, uiThrottle = 0, lastFrame = 0;
+    let timerCliente = 15, uiThrottle = 0, lastFrame = 0, tempoPisca = 0;
 
     const geoCaixa = new THREE.BoxGeometry(0.72, 0.56, 0.72);
     const geoPerna = new THREE.CylinderGeometry(0.09, 0.09, 0.62, 8);
@@ -1465,11 +1465,22 @@
       led.position.set(x, 0.02, z); scene.add(led);
     }
 
-    // === PAREDES, PORTAS E JANELAS ===
+    // === PAREDES, PORTAS, VIDROS E PISCA-PISCA ===
     const matParedeExt = new THREE.MeshStandardMaterial({ color: 0x5c2c4a, roughness: 0.65, metalness: 0.05 });
     const matParedeInt = new THREE.MeshStandardMaterial({ color: 0x47283d, roughness: 0.68, metalness: 0.05 });
-    const matMoldura = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.35, metalness: 0.25 });
-    const matVidro = new THREE.MeshStandardMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.28, roughness: 0.12, metalness: 0.2 });
+    const matMoldura = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.32, metalness: 0.32 });
+    const matVidro = new THREE.MeshPhysicalMaterial({
+      color: 0xdff4ff,
+      transparent: true,
+      opacity: 0.42,
+      roughness: 0.06,
+      metalness: 0.12,
+      reflectivity: 0.95,
+      clearcoat: 1.0,
+      clearcoatRoughness: 0.05,
+      depthWrite: false
+    });
+    const matReflexoVidro = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22, depthWrite: false });
     const matPorta = new THREE.MeshStandardMaterial({ color: 0x8b4a6b, roughness: 0.55, metalness: 0.1 });
     const matMacaneta = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.8 });
 
@@ -1482,13 +1493,19 @@
 
     function addJanela(x, z, largura, altura, rotY = 0) {
       const g = new THREE.Group();
-      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura, altura, 0.06), matVidro);
-      const topo = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.14, 0.09, 0.18), matMoldura); topo.position.y = altura / 2 + 0.03;
-      const base = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.14, 0.1, 0.22), matMoldura); base.position.y = -altura / 2 - 0.03;
-      const esq = new THREE.Mesh(new THREE.BoxGeometry(0.08, altura, 0.16), matMoldura); esq.position.x = -largura / 2;
-      const dir = new THREE.Mesh(new THREE.BoxGeometry(0.08, altura, 0.16), matMoldura); dir.position.x = largura / 2;
-      const barra = new THREE.Mesh(new THREE.BoxGeometry(0.05, altura, 0.08), matMoldura);
-      g.add(vidro, topo, base, esq, dir, barra);
+      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura, altura, 0.07), matVidro);
+      const faixaReflexo = new THREE.Mesh(new THREE.PlaneGeometry(largura * 0.22, altura * 0.86), matReflexoVidro);
+      faixaReflexo.position.set(-largura * 0.2, 0, 0.042);
+      faixaReflexo.rotation.z = -0.18;
+      const faixaReflexo2 = new THREE.Mesh(new THREE.PlaneGeometry(largura * 0.08, altura * 0.82), matReflexoVidro);
+      faixaReflexo2.position.set(-largura * 0.05, 0, 0.042);
+      faixaReflexo2.rotation.z = -0.18;
+      const topo = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.16, 0.1, 0.2), matMoldura); topo.position.y = altura / 2 + 0.03;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.16, 0.11, 0.24), matMoldura); base.position.y = -altura / 2 - 0.03;
+      const esq = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.18), matMoldura); esq.position.x = -largura / 2;
+      const dir = new THREE.Mesh(new THREE.BoxGeometry(0.09, altura, 0.18), matMoldura); dir.position.x = largura / 2;
+      const barra = new THREE.Mesh(new THREE.BoxGeometry(0.05, altura, 0.09), matMoldura);
+      g.add(vidro, faixaReflexo, faixaReflexo2, topo, base, esq, dir, barra);
       g.position.set(x, 0.16 + 1.15, z);
       g.rotation.y = rotY;
       grupoArquitetura.add(g);
@@ -1517,39 +1534,76 @@
       grupoArquitetura.add(g);
     }
 
+    function criarPiscaPiscaEntrada() {
+      const g = new THREE.Group();
+      const xPortal = 9.84;
+      const zMin = -0.18;
+      const zMax = 2.18;
+      const yTopo = 2.26;
+      const yBase = 0.28;
+
+      const fioMat = new THREE.MeshBasicMaterial({ color: 0x2a1b28 });
+      const fioTopo = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, zMax - zMin, 6), fioMat);
+      fioTopo.rotation.x = Math.PI / 2;
+      fioTopo.position.set(xPortal, yTopo, (zMin + zMax) / 2);
+      g.add(fioTopo);
+
+      const fioEsq = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, yTopo - yBase, 6), fioMat);
+      fioEsq.position.set(xPortal, (yTopo + yBase) / 2, zMin);
+      const fioDir = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, yTopo - yBase, 6), fioMat);
+      fioDir.position.set(xPortal, (yTopo + yBase) / 2, zMax);
+      g.add(fioEsq, fioDir);
+
+      const coresLuz = [0xff7eb6, 0xffe066, 0xffb3c6, 0x72efdd, 0xfbbf24];
+      const geoBulbo = new THREE.SphereGeometry(0.095, 10, 10);
+      const pontos = [];
+
+      for (let i = 0; i <= 9; i++) pontos.push([xPortal, yTopo - Math.sin((i / 9) * Math.PI) * 0.12, zMin + (i / 9) * (zMax - zMin)]);
+      for (let i = 1; i <= 6; i++) pontos.push([xPortal, yTopo - (i / 6) * (yTopo - yBase), zMin]);
+      for (let i = 1; i <= 6; i++) pontos.push([xPortal, yTopo - (i / 6) * (yTopo - yBase), zMax]);
+
+      pontos.forEach(([px, py, pz], idx) => {
+        const cor = coresLuz[idx % coresLuz.length];
+        const mat = new THREE.MeshBasicMaterial({ color: cor });
+        const bulbo = new THREE.Mesh(geoBulbo, mat);
+        bulbo.position.set(px + 0.04, py, pz);
+        g.add(bulbo);
+        lampadasPisca.push({ mesh: bulbo, mat, cor, fase: idx * 0.65 });
+      });
+
+      luzEntradaPisca = new THREE.PointLight(0xff9ec7, 2.4, 7.5);
+      luzEntradaPisca.position.set(10.55, 1.9, 1.0);
+      g.add(luzEntradaPisca);
+
+      grupoArquitetura.add(g);
+    }
+
     function criarArquiteturaCompleta() {
       grupoArquitetura = new THREE.Group();
       const hExt = 2.15;
       const hInt = 1.95;
 
       // Paredes externas com vão de porta na entrada (Recepção, lado direito z = 1.0)
-      // Fundo (z = -7.35)
       addParede(-5.4, -7.35, 7.6, 0.26, hExt, false);
       addParede(4.2, -7.35, 9.6, 0.26, hExt, false);
-      // Esquerda (x = -9.45)
       addParede(-9.45, -4.4, 0.26, 5.8, hExt, false);
       addParede(-9.45, 3.6, 0.26, 5.6, hExt, false);
-      // Frente (z = 7.55)
       addParede(-5.4, 7.55, 8.2, 0.26, hExt, false);
       addParede(4.6, 7.55, 9.8, 0.26, hExt, false);
-      // Direita (x = 9.65) — deixa abertura de entrada na recepção entre z=-0.2 e z=2.2
       addParede(9.65, -4.4, 0.26, 5.8, hExt, false);
       addParede(9.65, 5.0, 0.26, 5.4, hExt, false);
       addPorta(9.65, 1.0, 1.65, 1.92, Math.PI / 2, true);
 
       // Divisórias internas + portas de passagem
-      // Linha horizontal central (z = -1.55) separando zona superior (Lab / Álbum / Vitrine) da inferior
       addParede(-6.8, -1.55, 4.4, 0.22, hInt, true);
       addPorta(-3.95, -1.55, 1.2, 1.82, 0, true);
       addParede(-1.2, -1.55, 4.1, 0.22, hInt, true);
       addPorta(1.45, -1.55, 1.2, 1.82, 0, true);
       addParede(5.4, -1.55, 5.8, 0.22, hInt, true);
 
-      // Divisórias verticais superiores
       addParede(-3.1, -4.4, 0.22, 5.6, hInt, true);
       addParede(2.3, -4.4, 0.22, 5.6, hInt, true);
 
-      // Divisórias inferiores (Diretoria | Lazer | Recepção/Depósito)
       addParede(-1.6, 4.4, 0.22, 6.2, hInt, true);
       addPorta(-1.6, 0.4, 1.2, 1.82, Math.PI / 2, true);
       addParede(4.1, 2.2, 0.22, 7.3, hInt, true);
@@ -1572,10 +1626,11 @@
       addJanela(9.65, -4.4, 2.8, 0.95, Math.PI / 2);
       addJanela(9.65, 5.4, 2.2, 0.95, Math.PI / 2);
 
-      // Janelas internas decorativas (visão do Lab e Vitrine)
+      // Janelas internas decorativas
       addJanela(-3.1, -4.4, 1.8, 0.85, Math.PI / 2);
       addJanela(2.3, -4.4, 1.8, 0.85, Math.PI / 2);
 
+      criarPiscaPiscaEntrada();
       scene.add(grupoArquitetura);
     }
 
@@ -1638,7 +1693,7 @@
       base.position.y = 0.38; base.castShadow = true; g.add(base);
       const prateleira = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.3, 0.06, 0.56), new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.3 }));
       prateleira.position.y = 0.96; g.add(prateleira);
-      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.22, roughness: 0.12 }));
+      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.28, roughness: 0.12 }));
       vidro.position.y = 1.12; g.add(vidro);
       g.position.set(x, 0, z); scene.add(g);
       criarFrascosEmLinha(x, 0.67, z, 5, 0.56, [0xfbbf24, 0xf472b6, 0xc084fc, 0xfb7185, 0x38bdf8]);
@@ -1887,6 +1942,13 @@
       const dt = Math.min((now - lastFrame) / 1000, 0.05);
       lastFrame = now;
       controls.update();
+
+      tempoPisca += dt * 4.5;
+      lampadasPisca.forEach((l) => {
+        const pulso = 0.45 + 0.55 * Math.max(0, Math.sin(tempoPisca + l.fase));
+        l.mesh.scale.setScalar(0.85 + pulso * 0.35);
+      });
+      if (luzEntradaPisca) luzEntradaPisca.intensity = 1.6 + Math.sin(tempoPisca * 0.8) * 0.9;
 
       if (!pausado) {
         let mudouUI = false;
