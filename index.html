@@ -572,6 +572,7 @@
       </div>
       <div id="empresaControles" class="empresa-controles">
         <button id="btnFecharDia" type="button">🌙 Fechar Dia</button>
+        <button id="btnClima3D" class="btn-extra-mobile" type="button">🌧️ Clima</button>
         <button id="btnParedes3D" class="ativo btn-extra-mobile" type="button">🧱 Paredes</button>
         <button id="btnPlacas3D" class="ativo btn-extra-mobile" type="button">🏷️ Placas</button>
         <button id="btnVistaTopo" class="btn-extra-mobile" type="button">🔭 Topo</button>
@@ -593,6 +594,8 @@
           <span id="hudClientes">Clientes: 0</span>
           <span id="hudDeposito">Depósito: 0 un</span>
           <span id="hudPerfumes">Vitrine: 12</span>
+          <span id="hudSemaforo">🚦 NS: VERDE</span>
+          <span id="hudTransito">🚗 Fluxo: OK</span>
         </div>
         <div id="bannerAlertaVitrine" class="banner-alerta-vitrine">
           <span>⚠️ Vitrine zerada! Clientes estão indo embora.</span>
@@ -1098,17 +1101,18 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D REALISTA + RUA + CARROS + NPCs + INVESTIMENTOS === -->
+  <!-- === EMPRESA 3D REALISTA + TEXTURAS + VARIAÇÕES DE CARROS + LEIS DE TRÂNSITO === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-    const ECON_KEY = "malu_essence_economia_v6";
+    const ECON_KEY = "malu_essence_economia_v7";
 
     const modal = document.getElementById("empresaModal");
     const btnAbrir = document.getElementById("btnEmpresa3D");
     const btnFechar = document.getElementById("btnFechar3D");
     const btnFecharDia = document.getElementById("btnFecharDia");
+    const btnClima = document.getElementById("btnClima3D");
     const btnParedes = document.getElementById("btnParedes3D");
     const btnPlacas = document.getElementById("btnPlacas3D");
     const btnVistaTopo = document.getElementById("btnVistaTopo");
@@ -1170,6 +1174,8 @@
     const hudClientes = document.getElementById("hudClientes");
     const hudDeposito = document.getElementById("hudDeposito");
     const hudPerfumes = document.getElementById("hudPerfumes");
+    const hudSemaforo = document.getElementById("hudSemaforo");
+    const hudTransito = document.getElementById("hudTransito");
 
     const missaoTexto = document.getElementById("missaoTexto");
     const missaoProgresso = document.getElementById("missaoProgresso");
@@ -1325,11 +1331,14 @@
       return econ.mercadorias.filter((m) => Number(rec[m.id] || 0) > 0).map((m) => `${rec[m.id]}× ${m.nome.split(" ")[0]}`).join(" + ");
     }
 
-    let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, rafId = null, aberto3D = false;
-    let scene, camera, renderer, controls, grupoArquitetura, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir;
-    const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], pedestresNPC = [], carrosRua = [], lampadasRua = [], lampadasPisca = [], placasSalas = [], particulas3D = [];
-    const logs = ["♡ Malu Essence Lab v6 — Rua, Carros, NPCs & Investimentos!"];
-    let timerCliente = 5.5, timerTurno = 48, timerSocial = 9, timerAutoLab = 8, uiThrottle = 0, lastFrame = 0, tempoPisca = 0;
+    let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, modoChuva = false, rafId = null, aberto3D = false;
+    let scene, camera, renderer, controls, grupoArquitetura, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir, chuvaPontos;
+    const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], pedestresNPC = [], carrosRua = [], lampadasRua = [], lampadasPisca = [], placasSalas = [], particulas3D = [], semaforos = [];
+    const logs = ["♡ Malu Essence Lab v7 — Texturas, Variações de Carros & Leis de Trânsito!"];
+    let timerCliente = 5.5, timerTurno = 48, timerSocial = 9, timerAutoLab = 8, uiThrottle = 0, lastFrame = 0, tempoPisca = 0, tempoSemaforo = 0;
+    let faseSemaforo = "NS_VERDE"; // NS_VERDE -> NS_AMARELO -> LO_VERDE -> LO_AMARELO
+
+    let matParedeExt, matParedeInt, matPorta;
 
     const raycaster = new THREE.Raycaster();
     const pointerNDC = new THREE.Vector2();
@@ -1343,6 +1352,77 @@
     const geoTampaOuro = new THREE.CylinderGeometry(0.07, 0.07, 0.11, 8);
     const geoVaso = new THREE.CylinderGeometry(0.24, 0.18, 0.42, 8);
     const geoCopa = new THREE.DodecahedronGeometry(0.38, 0);
+
+    /* === TEXTURAS PROCEDURAIS === */
+    function criarTexturaParede(baseHex, linhaHex, comFaixas = true) {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 1600; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256;
+        ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.07)";
+        ctx.fillRect(x, y, 2, 2);
+      }
+      if (comFaixas) {
+        ctx.fillStyle = linhaHex;
+        ctx.fillRect(0, 224, 256, 32);
+        ctx.fillStyle = "rgba(255,255,255,0.12)";
+        ctx.fillRect(0, 220, 256, 4);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 1);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function criarTexturaPorta() {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#7b3d5d"; ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "#4d2138"; ctx.lineWidth = 8;
+      ctx.strokeRect(14, 14, 228, 228);
+      ctx.strokeRect(34, 34, 188, 84);
+      ctx.strokeRect(34, 136, 188, 86);
+      ctx.fillStyle = "rgba(255,255,255,0.06)";
+      for (let y = 0; y < 256; y += 12) ctx.fillRect(0, y, 256, 2);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function criarTexturaAsfalto() {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#1f242e"; ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 4200; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256;
+        const v = Math.random() > 0.5 ? 255 : 0;
+        ctx.fillStyle = `rgba(${v},${v},${v},${0.03 + Math.random() * 0.06})`;
+        ctx.fillRect(x, y, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(16, 14);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function criarTexturaCalcada() {
+      const c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#625360"; ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "rgba(24,14,22,0.38)"; ctx.lineWidth = 3;
+      for (let g = 0; g <= 256; g += 64) {
+        ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 256); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(256, g); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(10, 8);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
 
     function addLog(msg) {
       const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
@@ -1368,24 +1448,28 @@
     function aplicarIluminacaoTurno() {
       if (!scene || !luzAmbienteHem || !luzSolDir) return;
       const turno = TURNOS[econ.turnoIdx] || "Manhã";
-      const noite = turno === "Noite";
       if (turno === "Manhã") {
         scene.background = new THREE.Color(0x1b1526);
-        luzAmbienteHem.intensity = 1.35;
-        luzSolDir.intensity = 2.0;
+        scene.fog = new THREE.FogExp2(0x1b1526, modoChuva ? 0.022 : 0.006);
+        luzAmbienteHem.intensity = modoChuva ? 1.0 : 1.35;
+        luzSolDir.intensity = modoChuva ? 1.15 : 2.0;
         luzSolDir.color.setHex(0xfff5eb);
       } else if (turno === "Tarde") {
         scene.background = new THREE.Color(0x281529);
-        luzAmbienteHem.intensity = 1.15;
+        scene.fog = new THREE.FogExp2(0x281529, modoChuva ? 0.024 : 0.007);
+        luzAmbienteHem.intensity = 1.1;
         luzSolDir.intensity = 1.65;
         luzSolDir.color.setHex(0xffc99e);
       } else {
         scene.background = new THREE.Color(0x0b0914);
+        scene.fog = new THREE.FogExp2(0x0b0914, modoChuva ? 0.026 : 0.01);
         luzAmbienteHem.intensity = 0.65;
         luzSolDir.intensity = 0.72;
         luzSolDir.color.setHex(0x8fa8ff);
       }
-      lampadasRua.forEach((lp) => { lp.material.emissiveIntensity = noite ? 2.4 : 0.4; });
+      const noite = turno === "Noite";
+      lampadasRua.forEach((lp) => { lp.material.emissiveIntensity = noite ? 2.4 : 0.45; });
+      if (chuvaPontos) chuvaPontos.visible = modoChuva;
     }
 
     function spawnParticula3D(pos, corHex = 0xf472b6, qtd = 6) {
@@ -1668,6 +1752,15 @@
       hudPerfumes.textContent = `Vitrine: ${totVit}`; hudPerfumes.className = totVit === 0 ? "vitrine-alerta" : "";
       bannerAlertaVitrine.classList.toggle("visivel", totVit === 0);
 
+      if (hudSemaforo) {
+        const txtSem = faseSemaforo === "NS_VERDE" ? "VERDE" : faseSemaforo === "NS_AMARELO" ? "AMARELO" : "VERMELHO";
+        hudSemaforo.textContent = `🚦 NS: ${txtSem}`;
+      }
+      if (hudTransito) {
+        const parados = carrosRua.filter((c) => c.parado).length;
+        hudTransito.textContent = parados > 0 ? `🚗 Parados: ${parados}` : "🚗 Fluxo: OK";
+      }
+
       btnAutoLab.textContent = `🤖 Auto-Lab: ${econ.autoLab ? "ON" : "OFF"}`;
       btnAutoLab.style.borderColor = econ.autoLab ? "rgba(110, 231, 183, 0.7)" : "";
 
@@ -1717,21 +1810,18 @@
     }
 
     function criarPisoSala(x, z, w, d, corHex, corLed) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.48, metalness: 0.06 })); mesh.position.set(x, 0.08, z); mesh.receiveShadow = true; scene.add(mesh);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.56, metalness: 0.05 })); mesh.position.set(x, 0.08, z); mesh.receiveShadow = true; scene.add(mesh);
       const led = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), new THREE.MeshBasicMaterial({ color: corLed })); led.position.set(x, 0.02, z); scene.add(led);
     }
 
-    const matParedeExt = new THREE.MeshStandardMaterial({ color: 0x5c2c4a, roughness: 0.65, metalness: 0.05 });
-    const matParedeInt = new THREE.MeshStandardMaterial({ color: 0x47283d, roughness: 0.68, metalness: 0.05 });
     const matMoldura = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.32, metalness: 0.32 });
     const matVidro = new THREE.MeshPhysicalMaterial({ color: 0xdff4ff, transparent: true, opacity: 0.42, roughness: 0.06, metalness: 0.12, depthWrite: false });
-    const matPorta = new THREE.MeshStandardMaterial({ color: 0x8b4a6b, roughness: 0.55, metalness: 0.1 });
     const matMacaneta = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.8 });
 
     function addParedeEntre(x1, z1, x2, z2, h = 2.05, interna = false, espessura = 0.26) { const dx = x2 - x1, dz = z2 - z1, comp = Math.hypot(dx, dz), horizontal = Math.abs(dx) >= Math.abs(dz); const m = new THREE.Mesh(new THREE.BoxGeometry(horizontal ? comp + espessura : espessura, h, horizontal ? espessura : comp + espessura), interna ? matParedeInt : matParedeExt); m.position.set((x1 + x2) / 2, 0.16 + h / 2, (z1 + z2) / 2); m.castShadow = true; m.receiveShadow = true; grupoArquitetura.add(m); }
     function addPilar(x, z, h = 2.15, interna = false, tam = 0.32) { const m = new THREE.Mesh(new THREE.BoxGeometry(tam, h, tam), interna ? matParedeInt : matParedeExt); m.position.set(x, 0.16 + h / 2, z); m.castShadow = true; m.receiveShadow = true; grupoArquitetura.add(m); }
     function addPortaEntre(x1, z1, x2, z2, largura = 1.24, altura = 1.84, hParede = 1.98, interna = true, aberta = true) { const dx = x2 - x1, dz = z2 - z1, horizontal = Math.abs(dx) >= Math.abs(dz), esp = interna ? 0.24 : 0.26; if (horizontal) { const cx = (x1 + x2) / 2, z = z1, e1 = cx - largura / 2, e2 = cx + largura / 2; if (e1 - x1 > 0.05) addParedeEntre(x1, z, e1, z, hParede, interna, esp); if (x2 - e2 > 0.05) addParedeEntre(e2, z, x2, z, hParede, interna, esp); addVergaEPorta(cx, z, largura, altura, hParede, 0, aberta, interna); } else { const cz = (z1 + z2) / 2, x = x1, e1 = cz - largura / 2, e2 = cz + largura / 2; if (e1 - z1 > 0.05) addParedeEntre(x, z1, x, e1, hParede, interna, esp); if (z2 - e2 > 0.05) addParedeEntre(x, e2, x, z2, hParede, interna, esp); addVergaEPorta(x, cz, largura, altura, hParede, Math.PI / 2, aberta, interna); } }
-    function addVergaEPorta(x, z, largura, altura, hParede, rotY, aberta, interna) { const alturaVerga = Math.max(0.08, hParede - altura); const verga = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.06, alturaVerga, interna ? 0.24 : 0.26), interna ? matParedeInt : matParedeExt); verga.position.set(x, 0.16 + altura + alturaVerga / 2, z); verga.rotation.y = rotY; grupoArquitetura.add(verga); const g = new THREE.Group(); const folhaPivot = new THREE.Group(); folhaPivot.position.set(-largura / 2 + 0.06, 0, 0); const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.08), matPorta); folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0); const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), matMacaneta); macaneta.position.set(largura - 0.24, 0.92, 0.07); folhaPivot.add(folha, macaneta); folhaPivot.rotation.y = aberta ? 1.12 : 0; g.add(folhaPivot); g.position.set(x, 0.16, z); g.rotation.y = rotY; grupoArquitetura.add(g); }
+    function addVergaEPorta(x, z, largura, altura, hParede, rotY, aberta, interna) { const alturaVerga = Math.max(0.08, hParede - altura); const verga = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.06, alturaVerga, interna ? 0.24 : 0.26), interna ? matParedeInt : matParedeExt); verga.position.set(x, 0.16 + altura + alturaVerga / 2, z); verga.rotation.y = rotY; grupoArquitetura.add(verga); const g = new THREE.Group(); const folhaPivot = new THREE.Group(); folhaPivot.position.set(-largura / 2 + 0.06, 0, 0); const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.09), matPorta); folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0); const batente = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.06, 0.14), matMoldura); batente.position.set(0, altura - 0.02, 0); const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), matMacaneta); macaneta.position.set(largura - 0.24, 0.92, 0.08); folhaPivot.add(folha, macaneta); folhaPivot.rotation.y = aberta ? 1.12 : 0; g.add(folhaPivot, batente); g.position.set(x, 0.16, z); g.rotation.y = rotY; grupoArquitetura.add(g); }
     function addJanela(x, z, largura, altura, rotY = 0) { const g = new THREE.Group(); const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura, altura, 0.07), matVidro); const topo = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.16, 0.1, 0.2), matMoldura); topo.position.y = altura / 2 + 0.03; g.add(vidro, topo); g.position.set(x, 0.16 + 1.15, z); g.rotation.y = rotY; grupoArquitetura.add(g); }
 
     function criarPiscaPiscaEntrada() {
@@ -1742,54 +1832,91 @@
       luzEntradaPisca = new THREE.PointLight(0xff9ec7, 2.4, 7.5); luzEntradaPisca.position.set(10.55, 1.9, 1.0); g.add(luzEntradaPisca); grupoArquitetura.add(g);
     }
 
+    function criarSemaforo3D(x, z, rotY, eixo) {
+      const g = new THREE.Group();
+      const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 3.6, 8), new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.6, roughness: 0.4 }));
+      poste.position.y = 1.8;
+      const caixa = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.05, 0.34), new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.5 }));
+      caixa.position.set(0, 3.2, 0.16);
+      const matV = new THREE.MeshBasicMaterial({ color: 0x22c55e });
+      const matA = new THREE.MeshBasicMaterial({ color: 0x3f3f46 });
+      const matR = new THREE.MeshBasicMaterial({ color: 0x3f3f46 });
+      const lR = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matR); lR.position.set(0, 3.5, 0.34);
+      const lA = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matA); lA.position.set(0, 3.2, 0.34);
+      const lV = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matV); lV.position.set(0, 2.9, 0.34);
+      g.add(poste, caixa, lR, lA, lV);
+      g.position.set(x, -0.05, z); g.rotation.y = rotY;
+      scene.add(g);
+      semaforos.push({ eixo, matV, matA, matR });
+    }
+
+    function atualizarLuzesSemaforo() {
+      const nsVerde = faseSemaforo === "NS_VERDE";
+      const nsAmarelo = faseSemaforo === "NS_AMARELO";
+      const loVerde = faseSemaforo === "LO_VERDE";
+      const loAmarelo = faseSemaforo === "LO_AMARELO";
+      semaforos.forEach((s) => {
+        if (s.eixo === "x") {
+          s.matV.color.setHex(nsVerde ? 0x22c55e : 0x14532d);
+          s.matA.color.setHex(nsAmarelo ? 0xfacc15 : 0x422006);
+          s.matR.color.setHex(!nsVerde && !nsAmarelo ? 0xef4444 : 0x450a0a);
+        } else {
+          s.matV.color.setHex(loVerde ? 0x22c55e : 0x14532d);
+          s.matA.color.setHex(loAmarelo ? 0xfacc15 : 0x422006);
+          s.matR.color.setHex(!loVerde && !loAmarelo ? 0xef4444 : 0x450a0a);
+        }
+      });
+    }
+
     function criarRuaCalcadaEPostes() {
-      // Asfalto amplo ao redor do quarteirão
-      const asfalto = new THREE.Mesh(new THREE.BoxGeometry(76, 0.12, 64), new THREE.MeshStandardMaterial({ color: 0x1e222b, roughness: 0.9 }));
+      const texAsfalto = criarTexturaAsfalto();
+      const asfalto = new THREE.Mesh(new THREE.BoxGeometry(76, 0.12, 64), new THREE.MeshStandardMaterial({ map: texAsfalto, roughness: 0.9 }));
       asfalto.position.set(0, -0.16, 0); asfalto.receiveShadow = true; scene.add(asfalto);
 
-      // Calçada elevada em volta da loja
-      const calcada = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.18, 22.4), new THREE.MeshStandardMaterial({ color: 0x5c4f5a, roughness: 0.82 }));
+      const texCalcada = criarTexturaCalcada();
+      const calcada = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.18, 22.4), new THREE.MeshStandardMaterial({ map: texCalcada, roughness: 0.82 }));
       calcada.position.set(0.2, -0.02, 0.1); calcada.receiveShadow = true; scene.add(calcada);
 
-      // Faixas de pedestres na frente (lado direito +X)
+      // Faixas de pedestres (frente +X e lateral Z)
       const matFaixa = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
       for (let i = -3; i <= 3; i++) {
         const fx = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.03, 0.55), matFaixa);
         fx.position.set(16.2, -0.09, i * 1.15);
         scene.add(fx);
       }
+      // Linha de retenção (pare) antes do cruzamento
+      const matPare = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const pareN = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.03, 5.2), matPare); pareN.position.set(12.2, -0.09, -15.6);
+      const pareS = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.03, 5.2), matPare); pareS.position.set(12.2, -0.09, 15.8);
+      const pareL = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.03, 0.45), matPare); pareL.position.set(19.6, -0.09, -11.4);
+      scene.add(pareN, pareS, pareL);
 
-      // Faixas centrais tracejadas na rua (faixa norte/sul e leste/oeste)
+      // Faixas centrais tracejadas
       const matLinha = new THREE.MeshBasicMaterial({ color: 0xfbbf24 });
       for (let x = -32; x <= 32; x += 5) {
-        const l1 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.24), matLinha);
-        l1.position.set(x, -0.09, -15.6);
-        const l2 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.24), matLinha);
-        l2.position.set(x, -0.09, 15.8);
+        const l1 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.24), matLinha); l1.position.set(x, -0.09, -15.6);
+        const l2 = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.03, 0.24), matLinha); l2.position.set(x, -0.09, 15.8);
         scene.add(l1, l2);
       }
       for (let z = -26; z <= 26; z += 5) {
-        const l3 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 2.4), matLinha);
-        l3.position.set(19.6, -0.09, z);
+        const l3 = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.03, 2.4), matLinha); l3.position.set(19.6, -0.09, z);
         scene.add(l3);
       }
 
-      // Postes de luz na calçada
-      const posPostes = [
-        [12.8, -9.2], [12.8, 9.4], [-12.2, -9.2], [-12.2, 9.4], [12.8, 1.0]
-      ];
+      // Semáforos nos cruzamentos
+      criarSemaforo3D(13.6, -12.2, Math.PI * 0.75, "x");
+      criarSemaforo3D(13.6, 12.4, Math.PI * 0.25, "x");
+      criarSemaforo3D(24.2, -12.2, -Math.PI * 0.75, "z");
+
+      const posPostes = [[12.8, -9.2], [12.8, 9.4], [-12.2, -9.2], [-12.2, 9.4], [12.8, 1.0]];
       const matPoste = new THREE.MeshStandardMaterial({ color: 0x2d2433, metalness: 0.5, roughness: 0.4 });
       posPostes.forEach(([px, pz]) => {
-        const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 4.1, 8), matPoste);
-        poste.position.set(px, 2.05, pz);
+        const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 4.1, 8), matPoste); poste.position.set(px, 2.05, pz);
         const matLamp = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 1.2 });
-        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), matLamp);
-        lamp.position.set(px, 4.15, pz);
-        scene.add(poste, lamp);
-        lampadasRua.push(lamp);
+        const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), matLamp); lamp.position.set(px, 4.15, pz);
+        scene.add(poste, lamp); lampadasRua.push(lamp);
       });
 
-      // Outdoor Neon expansível na calçada frontal
       grupoOutdoor = new THREE.Group();
       const haste1 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.6, 8), matPoste);
       const haste2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 3.6, 8), matPoste);
@@ -1805,58 +1932,79 @@
       const painel = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.45, 0.24), new THREE.MeshStandardMaterial({ map: texOut, emissive: 0x5c193a, emissiveMap: texOut, emissiveIntensity: 0.7 }));
       painel.position.set(0, 3.4, 0);
       grupoOutdoor.add(haste1, haste2, painel);
-      grupoOutdoor.position.set(12.6, 0, -5.4);
-      grupoOutdoor.rotation.y = -Math.PI / 2;
-      scene.add(grupoOutdoor);
-      atualizarOutdoor3D();
+      grupoOutdoor.position.set(12.6, 0, -5.4); grupoOutdoor.rotation.y = -Math.PI / 2;
+      scene.add(grupoOutdoor); atualizarOutdoor3D();
+
+      // Chuva leve opcional
+      const qtdGotas = 450, posGotas = new Float32Array(qtdGotas * 3);
+      for (let i = 0; i < qtdGotas; i++) {
+        posGotas[i * 3] = (Math.random() - 0.5) * 60;
+        posGotas[i * 3 + 1] = Math.random() * 22;
+        posGotas[i * 3 + 2] = (Math.random() - 0.5) * 52;
+      }
+      const geoChuva = new THREE.BufferGeometry();
+      geoChuva.setAttribute("position", new THREE.BufferAttribute(posGotas, 3));
+      chuvaPontos = new THREE.Points(geoChuva, new THREE.PointsMaterial({ color: 0xbfe3ff, size: 0.22, transparent: true, opacity: 0.55 }));
+      chuvaPontos.visible = false;
+      scene.add(chuvaPontos);
     }
 
-    function criarCarro3D(corHex, eixo, faixaPos, sentido) {
+    function criarCarro3D(modelo, corHex, eixo, faixaPos, sentido) {
       const g = new THREE.Group();
       const matCarro = new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.32, metalness: 0.45 });
-      const matVidroC = new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.15, metalness: 0.6 });
+      const matVidroC = new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.15, metalness: 0.65 });
       const matRoda = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.9 });
+      const matGrade = new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.7, roughness: 0.3 });
       const matFarol = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-      const matLanterna = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const matLanterna = new THREE.MeshBasicMaterial({ color: 0x7f1d1d });
 
-      const chassi = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.62, 4.1), matCarro);
-      chassi.position.y = 0.56;
-      const teto = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.52, 2.05), matVidroC);
-      teto.position.set(0, 1.08, -0.15);
-      g.add(chassi, teto);
+      let comp = 4.1, alturaChassi = 0.62, alturaTeto = 0.52, compTeto = 2.05, yTeto = 1.08;
+      if (modelo === "suv") { comp = 4.45; alturaChassi = 0.78; alturaTeto = 0.64; compTeto = 2.45; yTeto = 1.24; }
+      else if (modelo === "van") { comp = 4.85; alturaChassi = 1.18; alturaTeto = 0.55; compTeto = 3.6; yTeto = 1.38; }
 
-      [[-1.08, -1.2], [1.08, -1.2], [-1.08, 1.2], [1.08, 1.2]].forEach(([rx, rz]) => {
+      const chassi = new THREE.Mesh(new THREE.BoxGeometry(2.14, alturaChassi, comp), matCarro);
+      chassi.position.y = 0.32 + alturaChassi / 2;
+      const teto = new THREE.Mesh(new THREE.BoxGeometry(1.78, alturaTeto, compTeto), modelo === "van" ? matCarro : matVidroC);
+      teto.position.set(0, yTeto, modelo === "van" ? 0.15 : -0.15);
+      const grade = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.24, 0.12), matGrade);
+      grade.position.set(0, 0.58, comp / 2 + 0.02);
+      g.add(chassi, teto, grade);
+
+      const rz = comp * 0.3;
+      [[-1.08, -rz], [1.08, -rz], [-1.08, rz], [1.08, rz]].forEach(([rx, zR]) => {
         const roda = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.28, 10), matRoda);
-        roda.rotation.z = Math.PI / 2; roda.position.set(rx, 0.38, rz);
+        roda.rotation.z = Math.PI / 2; roda.position.set(rx, 0.38, zR);
         g.add(roda);
       });
 
-      const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matFarol); f1.position.set(-0.62, 0.6, 2.06);
-      const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matFarol); f2.position.set(0.62, 0.6, 2.06);
-      const l1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matLanterna); l1.position.set(-0.62, 0.6, -2.06);
-      const l2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matLanterna); l2.position.set(0.62, 0.6, -2.06);
+      const f1 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matFarol); f1.position.set(-0.66, 0.62, comp / 2 + 0.04);
+      const f2 = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.2, 0.12), matFarol); f2.position.set(0.66, 0.62, comp / 2 + 0.04);
+      const l1 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.22, 0.12), matLanterna); l1.position.set(-0.66, 0.64, -comp / 2 - 0.04);
+      const l2 = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.22, 0.12), matLanterna); l2.position.set(0.66, 0.64, -comp / 2 - 0.04);
       g.add(f1, f2, l1, l2);
 
       if (eixo === "x") {
-        g.position.set((Math.random() - 0.5) * 56, -0.05, faixaPos);
+        g.position.set((Math.random() - 0.5) * 52, -0.05, faixaPos);
         g.rotation.y = sentido > 0 ? Math.PI / 2 : -Math.PI / 2;
       } else {
-        g.position.set(faixaPos, -0.05, (Math.random() - 0.5) * 48);
+        g.position.set(faixaPos, -0.05, (Math.random() - 0.5) * 44);
         g.rotation.y = sentido > 0 ? 0 : Math.PI;
       }
       scene.add(g);
-      return { grupo: g, eixo, faixaPos, sentido, vel: 8.5 + Math.random() * 5.5 };
+      return { grupo: g, modelo, eixo, faixaPos, sentido, velBase: modelo === "van" ? 7.2 : modelo === "suv" ? 8.8 : 10.6, parado: false, matLanterna, comp };
     }
 
     function criarPedestreNPC(corRoupa, lado, posInicial) {
       const npc = criarPersonagemLeve("Pedestre", "Calçada", corRoupa, 0x1f2937, posInicial, 0, true);
-      npc.lado = lado;
-      npc.sentido = Math.random() > 0.5 ? 1 : -1;
-      npc.vel = 2.0 + Math.random() * 1.1;
+      npc.lado = lado; npc.sentido = Math.random() > 0.5 ? 1 : -1; npc.vel = 2.0 + Math.random() * 1.0; npc.atravessando = false;
       return npc;
     }
 
     function criarArquiteturaCompleta() {
+      matParedeExt = new THREE.MeshStandardMaterial({ map: criarTexturaParede("#663152", "#3a182d", true), roughness: 0.65, metalness: 0.05 });
+      matParedeInt = new THREE.MeshStandardMaterial({ map: criarTexturaParede("#4c2a42", "#2d1627", true), roughness: 0.68, metalness: 0.05 });
+      matPorta = new THREE.MeshStandardMaterial({ map: criarTexturaPorta(), roughness: 0.55, metalness: 0.12 });
+
       grupoArquitetura = new THREE.Group();
       const hExt = 2.15, hInt = 1.96, xMin = -9.45, xMax = 9.65, zMin = -7.35, zMax = 7.55;
       addParedeEntre(xMin, zMin, xMax, zMin, hExt, false); addParedeEntre(xMin, zMax, xMax, zMax, hExt, false);
@@ -1967,17 +2115,16 @@
         criarPersonagemLeve("Theo", "Lazer", 0x34d399, 0x064e3b, SALAS.lazer.pos.clone(), 5)
       );
 
-      // Carros na rua (2 sentidos)
+      // Variações de carros: sedã, suv, van
       carrosRua.push(
-        criarCarro3D(0xef4444, "x", -13.3, 1),
-        criarCarro3D(0x3b82f6, "x", -17.8, -1),
-        criarCarro3D(0xf59e0b, "x", 13.6, 1),
-        criarCarro3D(0xec4899, "x", 18.0, -1),
-        criarCarro3D(0x10b981, "z", 17.3, 1),
-        criarCarro3D(0xa855f7, "z", 21.8, -1)
+        criarCarro3D("sedan", 0xef4444, "x", -13.3, 1),
+        criarCarro3D("suv", 0x3b82f6, "x", -17.8, -1),
+        criarCarro3D("van", 0xf59e0b, "x", 13.6, 1),
+        criarCarro3D("sedan", 0xec4899, "x", 18.0, -1),
+        criarCarro3D("suv", 0x10b981, "z", 17.3, 1),
+        criarCarro3D("van", 0xa855f7, "z", 21.8, -1)
       );
 
-      // NPCs nas calçadas
       const coresNPC = [0x38bdf8, 0xfb7185, 0xfbbf24, 0x34d399, 0xc084fc, 0xf97316];
       for (let i = 0; i < 6; i++) {
         const lado = i < 3 ? "frente" : "fundo";
@@ -1985,6 +2132,7 @@
         pedestresNPC.push(criarPedestreNPC(coresNPC[i], lado, new THREE.Vector3(-11 + i * 4.5, 0, z)));
       }
 
+      atualizarLuzesSemaforo();
       aplicarIluminacaoTurno();
 
       renderer.domElement.addEventListener("pointerup", (ev) => {
@@ -2069,6 +2217,40 @@
       return false;
     }
 
+    function carroDeveParar(carro) {
+      const p = carro.grupo.position;
+      // 1. Semáforo e linha de parada
+      if (carro.eixo === "x") {
+        const sinalVermelho = faseSemaforo !== "NS_VERDE" && faseSemaforo !== "NS_AMARELO";
+        if (sinalVermelho) {
+          if (carro.sentido > 0 && p.x > 8.2 && p.x < 12.1) return true;
+          if (carro.sentido < 0 && p.x < 23.6 && p.x > 19.8) return true;
+        }
+        // Respeita pedestres na faixa frontal
+        const pedNaFaixa = pedestresNPC.some((npc) => npc.atravessando && Math.abs(npc.grupo.position.x - 16.2) < 2.2);
+        if (pedNaFaixa && ((carro.sentido > 0 && p.x > 9.0 && p.x < 13.6) || (carro.sentido < 0 && p.x < 23.2 && p.x > 18.8))) return true;
+
+        // 2. Distância segura do carro da frente na mesma faixa
+        for (const outro of carrosRua) {
+          if (outro === carro || outro.eixo !== "x" || outro.faixaPos !== carro.faixaPos || outro.sentido !== carro.sentido) continue;
+          const distFrente = (outro.grupo.position.x - p.x) * carro.sentido;
+          if (distFrente > 0 && distFrente < 6.4) return true;
+        }
+      } else {
+        const sinalVermelho = faseSemaforo !== "LO_VERDE" && faseSemaforo !== "LO_AMARELO";
+        if (sinalVermelho) {
+          if (carro.sentido > 0 && p.z > -15.4 && p.z < -11.5) return true;
+          if (carro.sentido < 0 && p.z < 19.6 && p.z > 15.8) return true;
+        }
+        for (const outro of carrosRua) {
+          if (outro === carro || outro.eixo !== "z" || outro.faixaPos !== carro.faixaPos || outro.sentido !== carro.sentido) continue;
+          const distFrente = (outro.grupo.position.z - p.z) * carro.sentido;
+          if (distFrente > 0 && distFrente < 6.6) return true;
+        }
+      }
+      return false;
+    }
+
     function animar3D(now = performance.now()) {
       if (!aberto3D || document.hidden) { rafId = null; return; }
       rafId = requestAnimationFrame(animar3D);
@@ -2079,6 +2261,16 @@
       lampadasPisca.forEach((l) => { const pulso = 0.45 + 0.55 * Math.max(0, Math.sin(tempoPisca + l.fase)); l.mesh.scale.setScalar(0.85 + pulso * 0.35); });
       if (luzEntradaPisca) luzEntradaPisca.intensity = 1.6 + Math.sin(tempoPisca * 0.8) * 0.9;
 
+      if (modoChuva && chuvaPontos) {
+        const attr = chuvaPontos.geometry.attributes.position;
+        for (let i = 0; i < attr.count; i++) {
+          let y = attr.getY(i) - dt * 24;
+          if (y < 0) y = 21;
+          attr.setY(i, y);
+        }
+        attr.needsUpdate = true;
+      }
+
       for (let i = particulas3D.length - 1; i >= 0; i--) {
         const p = particulas3D[i];
         p.vida -= dt; p.mesh.position.y += p.vy * dt; p.mesh.rotation.y += dt * 4;
@@ -2087,29 +2279,54 @@
       }
 
       if (!pausado && !resumoDiaOverlay.classList.contains("aberto")) {
-        // Carros nas ruas
+        // Ciclo de semáforo
+        tempoSemaforo += dt;
+        const faseAnt = faseSemaforo;
+        if (tempoSemaforo < 11) faseSemaforo = "NS_VERDE";
+        else if (tempoSemaforo < 13.5) faseSemaforo = "NS_AMARELO";
+        else if (tempoSemaforo < 24.5) faseSemaforo = "LO_VERDE";
+        else if (tempoSemaforo < 27) faseSemaforo = "LO_AMARELO";
+        else tempoSemaforo = 0;
+        if (faseAnt !== faseSemaforo) atualizarLuzesSemaforo();
+
+        // Carros respeitando semáforos, pedestres e distância
+        const velClima = modoChuva ? 0.78 : 1.0;
         carrosRua.forEach((c) => {
-          if (c.eixo === "x") {
-            c.grupo.position.x += c.sentido * c.vel * dt;
-            if (c.grupo.position.x > 34) c.grupo.position.x = -34;
-            if (c.grupo.position.x < -34) c.grupo.position.x = 34;
-          } else {
-            c.grupo.position.z += c.sentido * c.vel * dt;
-            if (c.grupo.position.z > 29) c.grupo.position.z = -29;
-            if (c.grupo.position.z < -29) c.grupo.position.z = 29;
+          c.parado = carroDeveParar(c);
+          c.matLanterna.color.setHex(c.parado ? 0xff2a2a : 0x7f1d1d);
+          if (!c.parado) {
+            const vel = c.velBase * velClima;
+            if (c.eixo === "x") {
+              c.grupo.position.x += c.sentido * vel * dt;
+              if (c.grupo.position.x > 34) c.grupo.position.x = -34;
+              if (c.grupo.position.x < -34) c.grupo.position.x = 34;
+            } else {
+              c.grupo.position.z += c.sentido * vel * dt;
+              if (c.grupo.position.z > 29) c.grupo.position.z = -29;
+              if (c.grupo.position.z < -29) c.grupo.position.z = 29;
+            }
           }
         });
 
-        // NPCs nas calçadas
-        pedestresNPC.forEach((npc) => {
-          npc.grupo.position.x += npc.sentido * npc.vel * dt;
-          npc.grupo.rotation.y = npc.sentido > 0 ? Math.PI / 2 : -Math.PI / 2;
-          npc.fasePasso += dt * 9;
-          const sw = Math.sin(npc.fasePasso) * 0.45;
-          npc.pernaE.rotation.x = sw; npc.pernaD.rotation.x = -sw;
-          npc.bracoE.rotation.x = -sw * 0.7; npc.bracoD.rotation.x = sw * 0.7;
-          if (npc.grupo.position.x > 13.4) npc.sentido = -1;
-          if (npc.grupo.position.x < -13.2) npc.sentido = 1;
+        // NPCs nas calçadas (com travessia ocasional na faixa)
+        pedestresNPC.forEach((npc, idx) => {
+          if (idx === 0 && Math.abs(npc.grupo.position.x - 16.2) < 0.8 && faseSemaforo !== "NS_VERDE") {
+            npc.atravessando = true;
+            const targetZ = npc.grupo.position.z > 0 ? -10.2 : 10.3;
+            const dirZ = targetZ > npc.grupo.position.z ? 1 : -1;
+            npc.grupo.position.z += dirZ * 2.1 * dt;
+            npc.grupo.rotation.y = dirZ > 0 ? 0 : Math.PI;
+            if (Math.abs(npc.grupo.position.z - targetZ) < 0.35) { npc.grupo.position.z = targetZ; npc.atravessando = false; }
+          } else {
+            npc.grupo.position.x += npc.sentido * npc.vel * dt;
+            npc.grupo.rotation.y = npc.sentido > 0 ? Math.PI / 2 : -Math.PI / 2;
+            npc.fasePasso += dt * 9;
+            const sw = Math.sin(npc.fasePasso) * 0.45;
+            npc.pernaE.rotation.x = sw; npc.pernaD.rotation.x = -sw;
+            npc.bracoE.rotation.x = -sw * 0.7; npc.bracoD.rotation.x = sw * 0.7;
+            if (npc.grupo.position.x > 13.4) npc.sentido = -1;
+            if (npc.grupo.position.x < -13.2) npc.sentido = 1;
+          }
         });
 
         let mudouUI = false;
@@ -2199,6 +2416,7 @@
 
     btnAbrir.addEventListener("click", abrirEmpresa);
     btnFechar.addEventListener("click", fecharEmpresa);
+    btnClima.addEventListener("click", () => { modoChuva = !modoChuva; btnClima.classList.toggle("ativo", modoChuva); aplicarIluminacaoTurno(); mostrarAviso3D(modoChuva ? "🌧️ Chuva ativada (carros reduzem)" : "☀️ Tempo limpo"); });
     btnParedes.addEventListener("click", () => { paredesVisiveis = !paredesVisiveis; if (grupoArquitetura) grupoArquitetura.visible = paredesVisiveis; btnParedes.classList.toggle("ativo", paredesVisiveis); });
     btnPlacas.addEventListener("click", () => { placasVisiveis = !placasVisiveis; placasSalas.forEach((p) => { p.visible = placasVisiveis; }); btnPlacas.classList.toggle("ativo", placasVisiveis); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); } });
