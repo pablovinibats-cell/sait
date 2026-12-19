@@ -574,6 +574,7 @@
       <div id="empresaControles" class="empresa-controles">
         <button id="btnFecharDia" type="button">🌙 Fechar Dia</button>
         <button id="btnCamera3D" type="button">📷 Geral</button>
+        <button id="btnInterior3D" type="button">🏠 Interior</button>
         <button id="btnClima3D" class="btn-extra-mobile" type="button">🌧️ Clima</button>
         <button id="btnParedes3D" class="ativo btn-extra-mobile" type="button">🧱 Paredes</button>
         <button id="btnPlacas3D" class="ativo btn-extra-mobile" type="button">🏷️ Placas</button>
@@ -1096,7 +1097,7 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D V10 — PBR + REFLEXOS + FACHADA NEON + VIZINHANÇA VIVA === -->
+  <!-- === EMPRESA 3D V10.1 — VISÃO INTERIOR + PBR + REFLEXOS + FACHADA NEON === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -1109,6 +1110,7 @@
     const btnFechar = document.getElementById("btnFechar3D");
     const btnFecharDia = document.getElementById("btnFecharDia");
     const btnCamera3D = document.getElementById("btnCamera3D");
+    const btnInterior3D = document.getElementById("btnInterior3D");
     const btnClima = document.getElementById("btnClima3D");
     const btnParedes = document.getElementById("btnParedes3D");
     const btnPlacas = document.getElementById("btnPlacas3D");
@@ -1196,10 +1198,11 @@
     const TURNOS = ["Manhã", "Tarde", "Noite"];
     const FALAS_EQUIPE = ["Bora bater a meta! ✨", "Aroma 10/10!", "Vitrine brilhando ♡", "Mais uma venda!", "Café no Lazer salva ☕"];
     const CAMERAS_MODO = [
-      { label: "📷 Geral", pos: [14.2, 18.5, 22.8], target: [0.8, 0.7, 0.2] },
-      { label: "📷 Vitrine", pos: [11.8, 6.4, 5.2], target: [5.4, 0.9, -2.6] },
-      { label: "📷 Topo", pos: [0.6, 30.5, 0.01], target: [0.6, 0.0, 0.0] }
+      { label: "📷 Geral", pos: [14.2, 18.5, 22.8], target: [0.8, 0.7, 0.2], minDist: 6, interior: false },
+      { label: "📷 Vitrine", pos: [11.8, 6.4, 5.2], target: [5.4, 0.9, -2.6], minDist: 4, interior: false },
+      { label: "📷 Topo", pos: [0.6, 30.5, 0.01], target: [0.6, 0.0, 0.0], minDist: 8, interior: false }
     ];
+    const CAMERA_INTERIOR = { label: "🏠 Interior", pos: [2.4, 4.4, 5.2], target: [0.4, 0.9, -2.6], minDist: 2.2, interior: true };
 
     const EVENTOS_DIA = [
       { id: "normal", label: "✨ Dia Normal", multPreco: 1, freqCliente: 1 },
@@ -1300,10 +1303,10 @@
       return econ.mercadorias.filter((m) => Number(rec[m.id] || 0) > 0).map((m) => `${rec[m.id]}× ${m.nome.split(" ")[0]}`).join(" + ");
     }
 
-    let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, modoChuva = false, rafId = null, aberto3D = false, camIdx = 0;
+    let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, modoChuva = false, visaoInteriorAtiva = false, rafId = null, aberto3D = false, camIdx = 0;
     let scene, camera, renderer, controls, grupoArquitetura, grupoVizinhanca, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir, luzLojaInterna, chuvaPontos;
     const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], pedestresNPC = [], carrosRua = [], lampadasRua = [], lampadasPisca = [], janelasVizinhanca = [], placasSalas = [], particulas3D = [], semaforos = [];
-    const logs = ["♡ Malu Essence Lab v10 — PBR, reflexos, fachada neon e vizinhança viva!"];
+    const logs = ["♡ Malu Essence Lab v10.1 — visão interior, PBR, reflexos e fachada neon!"];
     let timerCliente = 4.5, timerTurno = 48, timerSocial = 9, timerAutoLab = 7.5, uiThrottle = 0, lastFrame = 0, tempoPisca = 0, tempoSemaforo = 0;
     let faseSemaforo = "NS_VERDE";
     let matParedeExt, matParedeInt, matPorta;
@@ -1386,6 +1389,45 @@
       const nv = econ.investimentos.find((i) => i.id === "outdoor")?.nivel || 0;
       grupoOutdoor.visible = nv > 0;
       grupoOutdoor.scale.setScalar(0.85 + nv * 0.14);
+    }
+
+    function aplicarModoInterior(ativo) {
+      visaoInteriorAtiva = ativo;
+      btnInterior3D.classList.toggle("ativo", ativo);
+      if (matParedeExt) {
+        matParedeExt.transparent = ativo;
+        matParedeExt.opacity = ativo ? 0.22 : 1;
+        matParedeExt.depthWrite = !ativo;
+        matParedeExt.needsUpdate = true;
+      }
+      if (matParedeInt) {
+        matParedeInt.transparent = ativo;
+        matParedeInt.opacity = ativo ? 0.45 : 1;
+        matParedeInt.depthWrite = !ativo;
+        matParedeInt.needsUpdate = true;
+      }
+      if (matPorta) {
+        matPorta.transparent = ativo;
+        matPorta.opacity = ativo ? 0.35 : 1;
+        matPorta.depthWrite = !ativo;
+        matPorta.needsUpdate = true;
+      }
+      if (!camera || !controls) return;
+      if (ativo) {
+        controls.minDistance = CAMERA_INTERIOR.minDist;
+        controls.maxPolarAngle = Math.PI * 0.49;
+        camera.position.set(...CAMERA_INTERIOR.pos);
+        controls.target.set(...CAMERA_INTERIOR.target);
+        controls.update();
+        mostrarAviso3D("🏠 Visão interior ativada — arraste para orbitar entre as salas");
+      } else {
+        const cfg = CAMERAS_MODO[camIdx] || CAMERAS_MODO[0];
+        controls.minDistance = cfg.minDist;
+        controls.maxPolarAngle = Math.PI * 0.44;
+        camera.position.set(...cfg.pos);
+        controls.target.set(...cfg.target);
+        controls.update();
+      }
     }
 
     function aplicarIluminacaoTurno() {
@@ -2100,6 +2142,7 @@
 
     function interpretarComandoDono(texto) {
       const t = texto.toLowerCase();
+      if (t.includes("interior") || t.includes("dentro") || t.includes("ver dentro")) return { sala: "recepcao", label: "Visão Interior", acao: () => aplicarModoInterior(true) };
       if (t.includes("fechar dia") || t.includes("encerrar")) return { sala: "diretoria", label: "Fechando Dia", acao: () => fecharDiaOperacional() };
       if (t.includes("pagar") || t.includes("folha")) return { sala: "diretoria", label: "Pagando Equipe", acao: () => pagarTodaEquipe() };
       if (t.includes("outdoor")) return { sala: "recepcao", label: "Instalando Outdoor", acao: () => comprarInvestimento(0) };
@@ -2277,14 +2320,19 @@
     btnPagarTodos.addEventListener("click", pagarTodaEquipe); btnFecharDia.addEventListener("click", fecharDiaOperacional); btnCafeEquipe.addEventListener("click", darCafeEquipe); btnHypeLoja.addEventListener("click", () => ativarHypeLoja(28)); btnReporVitrineRapido.addEventListener("click", reporVitrineRapido);
     btnMaisControles.addEventListener("click", () => empresaControlesEl.classList.toggle("expandido"));
     btnAutoLab.addEventListener("click", () => { econ.autoLab = !econ.autoLab; renderEconomiaUI(); });
-    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); aplicarIluminacaoTurno(); atualizarOutdoor3D(); addLog("Simulador v10 resetado."); renderEconomiaUI(); renderStaffUI(); });
+    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); aplicarIluminacaoTurno(); atualizarOutdoor3D(); addLog("Simulador v10.1 resetado."); renderEconomiaUI(); renderStaffUI(); });
 
     btnCamera3D.addEventListener("click", () => {
       if (!camera || !controls) return;
       camIdx = (camIdx + 1) % CAMERAS_MODO.length;
       const cfg = CAMERAS_MODO[camIdx];
-      camera.position.set(...cfg.pos); controls.target.set(...cfg.target); controls.update();
       btnCamera3D.textContent = cfg.label;
+      aplicarModoInterior(false);
+    });
+
+    btnInterior3D.addEventListener("click", () => {
+      if (!camera || !controls) return;
+      aplicarModoInterior(!visaoInteriorAtiva);
     });
 
     function abrirEmpresa() {
@@ -2303,20 +2351,10 @@
     btnPlacas.addEventListener("click", () => { placasVisiveis = !placasVisiveis; placasSalas.forEach((p) => { p.visible = placasVisiveis; }); btnPlacas.classList.toggle("ativo", placasVisiveis); });
     document.addEventListener("visibilitychange", () => { if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); } });
     btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); });
-    btnAddFunc.addEventListener("click", () => {
-      if (!inicializado) return;
-      const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 7 ? ` ${funcionarios.length}` : "");
-      const cargo = CARGOS_DISP[funcionarios.length % CARGOS_DISP.length];
-      const pos = SALAS.recepcao.pos.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0, (Math.random() - 0.5) * 1.6));
-      if (econ.salarios[nome] === undefined) econ.salarios[nome] = 850;
-      const novo = criarPersonagemLeve(nome, cargo, CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length], 0x3b1d2e, pos, funcionarios.length);
-      funcionarios.push(novo); falarFuncionario3D(novo, "Cheguei! ♡", 2.8);
-      addLog(`${nome} contratado(a) para ${cargo}.`); renderStaffUI(); renderEconomiaUI();
-    });
+    btnAddFunc.addEventListener("click", () => { const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 6 ? ` ${funcionarios.length}` : ""); const cargo = CARGOS_DISP[funcionarios.length % CARGOS_DISP.length]; const cor = CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length]; if (econ.caixa < 600) { mostrarAviso3D("Caixa mínimo R$ 600 p/ contratar."); return; } econ.caixa -= 600; econ.despesas += 600; econ.despesasDia += 600; econ.salarios[nome] = 850; const f = criarPersonagemLeve(nome, cargo, cor, 0x1f2937, SALAS.recepcao.pos.clone(), funcionarios.length % ROTINA_CICLO.length); f.tarefa = `Apoio: ${cargo}`; funcionarios.push(f); renderStaffUI(); renderEconomiaUI(); });
     btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶" : "⏸"; });
-    form.addEventListener("submit", (e) => { e.preventDefault(); despacharComandoDono(input.value); input.value = ""; });
-    document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => { const cmd = btn.dataset.cmd; if (cmd === "auto-lab") { econ.autoLab = !econ.autoLab; renderEconomiaUI(); } else despacharComandoDono(cmd || ""); }));
-
+    form.addEventListener("submit", (e) => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; despacharComandoDono(t); });
+    document.querySelectorAll("[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd)));
     window.addEventListener("resize", () => { if (!inicializado || !aberto3D) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); });
   </script>
 </body>
