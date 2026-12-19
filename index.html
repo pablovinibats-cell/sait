@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Malu Essence Lab — Simulador 3D</title>
+  <title>Malu Essence Lab — Simulador 3D v11</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -220,8 +220,8 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 12px;
+      gap: 6px;
+      padding: 8px 10px;
       background: rgba(24, 11, 22, 0.96);
       border-bottom: 1px solid rgba(255, 165, 200, 0.22);
     }
@@ -230,15 +230,15 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #ffe3ee;
     }
 
     .empresa-pill {
-      font-size: 0.68rem;
-      padding: 3px 8px;
+      font-size: 0.66rem;
+      padding: 2px 7px;
       border-radius: 999px;
       background: rgba(227, 93, 138, 0.24);
       color: #ff9ec0;
@@ -248,7 +248,7 @@
     .empresa-pill.nivel { background: rgba(168, 85, 247, 0.24); color: #e9d5ff; border-color: rgba(216, 180, 254, 0.42); }
 
     .empresa-controles { display: flex; flex-wrap: wrap; gap: 5px; }
-    .empresa-controles button { padding: 5px 10px; font-size: 0.74rem; background: rgba(255, 255, 255, 0.09); color: #fff; border: 1px solid rgba(255, 175, 205, 0.25); box-shadow: none; }
+    .empresa-controles button { padding: 5px 9px; font-size: 0.72rem; background: rgba(255, 255, 255, 0.09); color: #fff; border: 1px solid rgba(255, 175, 205, 0.25); box-shadow: none; }
     .empresa-controles button.ativo { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
     .empresa-controles button.fechar { background: rgba(239, 68, 68, 0.22); color: #fecaca; border-color: rgba(254, 202, 202, 0.25); }
     .empresa-controles .btn-extra-mobile { display: none; }
@@ -267,7 +267,7 @@
     @media (max-width: 900px) {
       .empresa-corpo {
         grid-template-columns: 1fr;
-        grid-template-rows: minmax(295px, 53vh) 1fr;
+        grid-template-rows: minmax(280px, 52vh) 1fr;
         padding: 8px;
         gap: 8px;
       }
@@ -277,7 +277,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 270px;
+      min-height: 260px;
       border-radius: 22px;
       overflow: hidden;
       border: 1px solid rgba(255, 158, 192, 0.36);
@@ -303,12 +303,13 @@
 
     .empresa-hud span {
       flex: 0 0 auto;
-      background: rgba(22, 10, 21, 0.82);
+      white-space: nowrap;
+      background: rgba(22, 10, 21, 0.86);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(255, 175, 205, 0.3);
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 999px;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #ffe6f0;
     }
@@ -591,7 +592,7 @@
           <span id="hudCaixa" class="caixa-ok">Caixa: R$ 5.000,00</span>
           <span id="hudVendas">Vendas: 0</span>
           <span id="hudPerfumes">Vitrine: 12</span>
-          <span id="hudSemaforo">🚦 NS: VERDE</span>
+          <span id="hudSemaforo">🚦 NS: VER</span>
         </div>
         <div id="bannerAlertaVitrine" class="banner-alerta-vitrine">
           <span>⚠️ Vitrine zerada! Clientes estão indo embora.</span>
@@ -620,7 +621,7 @@
           </form>
           <div class="empresa-chips" style="margin-top:7px">
             <button type="button" data-cmd="comprar lote de essência no depósito">📦 Essência</button>
-            <button type="button" id="btnAutoLab" data-cmd="auto-lab">🤖 Auto-Lab: OFF</button>
+            <button type="button" id="btnAutoLab" data-cmd="auto-lab">🤖 Auto-Lab: ON</button>
             <button type="button" data-cmd="fabricar perfumes com o depósito">🧴 Produzir</button>
             <button type="button" class="hype-btn" id="btnHypeLoja">🔥 Hype (R$ 180)</button>
             <button type="button" id="btnCafeEquipe">☕ Café</button>
@@ -1097,13 +1098,13 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D V10.1 — VISÃO INTERIOR + PBR + REFLEXOS + FACHADA NEON === -->
+  <!-- === EMPRESA 3D V11 — PERGOLA VAZADA + VISÃO INTERIOR + AUTO-LAB INTELIGENTE === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
     import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-    const ECON_KEY = "malu_essence_economia_v8";
+    const ECON_KEY = "malu_essence_economia_v11";
 
     const modal = document.getElementById("empresaModal");
     const btnAbrir = document.getElementById("btnEmpresa3D");
@@ -1198,11 +1199,11 @@
     const TURNOS = ["Manhã", "Tarde", "Noite"];
     const FALAS_EQUIPE = ["Bora bater a meta! ✨", "Aroma 10/10!", "Vitrine brilhando ♡", "Mais uma venda!", "Café no Lazer salva ☕"];
     const CAMERAS_MODO = [
-      { label: "📷 Geral", pos: [14.2, 18.5, 22.8], target: [0.8, 0.7, 0.2], minDist: 6, interior: false },
-      { label: "📷 Vitrine", pos: [11.8, 6.4, 5.2], target: [5.4, 0.9, -2.6], minDist: 4, interior: false },
-      { label: "📷 Topo", pos: [0.6, 30.5, 0.01], target: [0.6, 0.0, 0.0], minDist: 8, interior: false }
+      { label: "📷 Geral", pos: [14.6, 17.8, 21.6], target: [0.8, 0.7, 0.2], minDist: 6 },
+      { label: "📷 Vitrine", pos: [11.8, 6.4, 5.2], target: [5.4, 0.9, -2.6], minDist: 4 },
+      { label: "📷 Topo", pos: [0.6, 29.0, 0.01], target: [0.6, 0.0, 0.0], minDist: 8 }
     ];
-    const CAMERA_INTERIOR = { label: "🏠 Interior", pos: [2.4, 4.4, 5.2], target: [0.4, 0.9, -2.6], minDist: 2.2, interior: true };
+    const CAMERA_INTERIOR = { label: "🏠 Interior", pos: [2.2, 4.9, 5.8], target: [0.2, 0.9, -2.2], minDist: 2.2 };
 
     const EVENTOS_DIA = [
       { id: "normal", label: "✨ Dia Normal", multPreco: 1, freqCliente: 1 },
@@ -1218,10 +1219,10 @@
       reputacao: 4.8, moral: 85, eventoId: "normal", metaAlvo: 4, metaRecompensa: 450, metaConcluida: false,
       custosFixosDia: 160, aliquotaImposto: 0.05,
       mercadorias: [
-        { id: "essencia", nome: "Essência Concentrada", tipo: "Insumo Químico", estoque: 30, precoCompra: 32, lote: 10 },
-        { id: "frascos", nome: "Frascos de Vidro", tipo: "Embalagem", estoque: 26, precoCompra: 16, lote: 10 },
-        { id: "embalagem", nome: "Caixas & Tampas Ouro", tipo: "Acabamento", estoque: 24, precoCompra: 11, lote: 10 },
-        { id: "fixador", nome: "Fixador Botânico", tipo: "Insumo Químico", estoque: 20, precoCompra: 24, lote: 6 }
+        { id: "essencia", nome: "Essência Concentrada", tipo: "Insumo Químico", estoque: 36, precoCompra: 32, lote: 10 },
+        { id: "frascos", nome: "Frascos de Vidro", tipo: "Embalagem", estoque: 30, precoCompra: 16, lote: 10 },
+        { id: "embalagem", nome: "Caixas & Tampas Ouro", tipo: "Acabamento", estoque: 28, precoCompra: 11, lote: 10 },
+        { id: "fixador", nome: "Fixador Botânico", tipo: "Insumo Químico", estoque: 26, precoCompra: 24, lote: 6 }
       ],
       produtos: [
         { id: "baunilha", nome: "Malu Vanilla Gold", estoque: 8, precoVenda: 149, nivelReq: 1, receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 } },
@@ -1304,10 +1305,10 @@
     }
 
     let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, modoChuva = false, visaoInteriorAtiva = false, rafId = null, aberto3D = false, camIdx = 0;
-    let scene, camera, renderer, controls, grupoArquitetura, grupoVizinhanca, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir, luzLojaInterna, chuvaPontos;
+    let scene, camera, renderer, controls, grupoArquitetura, grupoPergola, grupoVizinhanca, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir, luzLojaInterna, chuvaPontos;
     const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], pedestresNPC = [], carrosRua = [], lampadasRua = [], lampadasPisca = [], janelasVizinhanca = [], placasSalas = [], particulas3D = [], semaforos = [];
-    const logs = ["♡ Malu Essence Lab v10.1 — visão interior, PBR, reflexos e fachada neon!"];
-    let timerCliente = 4.5, timerTurno = 48, timerSocial = 9, timerAutoLab = 7.5, uiThrottle = 0, lastFrame = 0, tempoPisca = 0, tempoSemaforo = 0;
+    const logs = ["♡ Malu Essence Lab v11 — pergola vazada, visão interior e Auto-Lab inteligente!"];
+    let timerCliente = 4.2, timerTurno = 48, timerSocial = 9, timerAutoLab = 4.5, uiThrottle = 0, lastFrame = 0, tempoPisca = 0, tempoSemaforo = 0;
     let faseSemaforo = "NS_VERDE";
     let matParedeExt, matParedeInt, matPorta;
 
@@ -1394,6 +1395,7 @@
     function aplicarModoInterior(ativo) {
       visaoInteriorAtiva = ativo;
       btnInterior3D.classList.toggle("ativo", ativo);
+      if (grupoPergola) grupoPergola.visible = !ativo && paredesVisiveis;
       if (matParedeExt) {
         matParedeExt.transparent = ativo;
         matParedeExt.opacity = ativo ? 0.22 : 1;
@@ -1601,11 +1603,12 @@
       for (let i = 0; i < 4; i++) { if (produzirPerfume(i % 3, true)) feitos++; }
       if (feitos > 0) mostrarAviso3D(`⚡ +${feitos} lote(s) na vitrine!`);
       else {
-        const custoLote = econ.mercadorias.reduce((s, m) => s + m.precoCompra * 4, 0);
+        const custoLote = econ.mercadorias.reduce((s, m) => s + m.precoCompra * 6, 0);
         if (econ.caixa >= custoLote) {
           econ.caixa -= custoLote; econ.despesas += custoLote; econ.despesasDia += custoLote;
-          econ.mercadorias.forEach((m) => { m.estoque += 4; });
-          for (let i = 0; i < 3; i++) produzirPerfume(i, true);
+          econ.mercadorias.forEach((m) => { m.estoque += 6; });
+          for (let i = 0; i < 4; i++) produzirPerfume(i % 3, true);
+          addLog(`📦 Auto-repôs insumos (-${fmtBRL(custoLote)}) e encheu a vitrine.`);
           mostrarAviso3D(`📦 Insumos repostos & vitrine cheia!`);
         } else {
           mostrarAviso3D("Compre insumos no Depósito para produzir!");
@@ -1676,7 +1679,10 @@
       hudVendas.textContent = `Vendas: ${econ.vendas}`;
       hudPerfumes.textContent = `Vitrine: ${totVit}`; hudPerfumes.className = totVit === 0 ? "vitrine-alerta" : "";
       bannerAlertaVitrine.classList.toggle("visivel", totVit === 0);
-      if (hudSemaforo) hudSemaforo.textContent = `🚦 NS: ${faseSemaforo === "NS_VERDE" ? "VERDE" : faseSemaforo === "NS_AMARELO" ? "AMARELO" : "VERMELHO"}`;
+      if (hudSemaforo) {
+        const curto = faseSemaforo === "NS_VERDE" ? "VER" : faseSemaforo === "NS_AMARELO" ? "AMA" : "VERM";
+        hudSemaforo.textContent = `🚦 NS: ${curto}`;
+      }
 
       btnAutoLab.textContent = `🤖 Auto-Lab: ${econ.autoLab ? "ON" : "OFF"}`;
       const pctMeta = Math.min(100, Math.round((econ.vendasDia / Math.max(1, econ.metaAlvo)) * 100));
@@ -1735,6 +1741,26 @@
     function addPortaEntre(x1, z1, x2, z2, largura = 1.24, altura = 1.84, hParede = 1.98, interna = true, aberta = true) { const dx = x2 - x1, dz = z2 - z1, horizontal = Math.abs(dx) >= Math.abs(dz), esp = interna ? 0.24 : 0.26; if (horizontal) { const cx = (x1 + x2) / 2, z = z1, e1 = cx - largura / 2, e2 = cx + largura / 2; if (e1 - x1 > 0.05) addParedeEntre(x1, z, e1, z, hParede, interna, esp); if (x2 - e2 > 0.05) addParedeEntre(e2, z, x2, z, hParede, interna, esp); addVergaEPorta(cx, z, largura, altura, hParede, 0, aberta, interna); } else { const cz = (z1 + z2) / 2, x = x1, e1 = cz - largura / 2, e2 = cz + largura / 2; if (e1 - z1 > 0.05) addParedeEntre(x, z1, x, e1, hParede, interna, esp); if (z2 - e2 > 0.05) addParedeEntre(x, e2, x, z2, hParede, interna, esp); addVergaEPorta(x, cz, largura, altura, hParede, Math.PI / 2, aberta, interna); } }
     function addVergaEPorta(x, z, largura, altura, hParede, rotY, aberta, interna) { const alturaVerga = Math.max(0.08, hParede - altura); const verga = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.06, alturaVerga, interna ? 0.24 : 0.26), interna ? matParedeInt : matParedeExt); verga.position.set(x, 0.16 + altura + alturaVerga / 2, z); verga.rotation.y = rotY; grupoArquitetura.add(verga); const g = new THREE.Group(); const folhaPivot = new THREE.Group(); folhaPivot.position.set(-largura / 2 + 0.06, 0, 0); const folha = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.12, altura - 0.04, 0.09), matPorta); folha.position.set((largura - 0.12) / 2, (altura - 0.04) / 2, 0); const batente = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.06, 0.14), matMoldura); batente.position.set(0, altura - 0.02, 0); const macaneta = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 8), matMacaneta); macaneta.position.set(largura - 0.24, 0.92, 0.08); folhaPivot.add(folha, macaneta); folhaPivot.rotation.y = aberta ? 1.12 : 0; g.add(folhaPivot, batente); g.position.set(x, 0.16, z); g.rotation.y = rotY; grupoArquitetura.add(g); }
     function addJanela(x, z, largura, altura, rotY = 0) { const g = new THREE.Group(); const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura, altura, 0.07), matVidro); const topo = new THREE.Mesh(new THREE.BoxGeometry(largura + 0.16, 0.1, 0.2), matMoldura); topo.position.y = altura / 2 + 0.03; g.add(vidro, topo); g.position.set(x, 0.16 + 1.15, z); g.rotation.y = rotY; grupoArquitetura.add(g); }
+
+    function criarPergolaVazada() {
+      grupoPergola = new THREE.Group();
+      const matViga = new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0x6b1844, emissiveIntensity: 0.45, roughness: 0.28, metalness: 0.45 });
+      const xMin = -9.45, xMax = 9.65, zMin = -7.35, zMax = 7.55, y = 2.41;
+      const w = xMax - xMin, d = zMax - zMin;
+      // Moldura perimetral fina (não bloqueia visão de cima)
+      const norte = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, 0.28), matViga); norte.position.set(0.1, y, zMin);
+      const sul = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, 0.28), matViga); sul.position.set(0.1, y, zMax);
+      const oeste = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, d), matViga); oeste.position.set(xMin, y, 0.1);
+      const leste = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, d), matViga); leste.position.set(xMax, y, 0.1);
+      grupoPergola.add(norte, sul, oeste, leste);
+      // Ripas espaçadas da pergola
+      for (let x = -7.4; x <= 7.8; x += 2.5) {
+        const ripa = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.09, d - 0.2), matViga);
+        ripa.position.set(x, y + 0.02, 0.1);
+        grupoPergola.add(ripa);
+      }
+      grupoArquitetura.add(grupoPergola);
+    }
 
     function criarPiscaPiscaEntrada() {
       const g = new THREE.Group(), xPortal = 9.84, zMin = -0.18, zMax = 2.18, yTopo = 2.34;
@@ -1961,8 +1987,7 @@
       addPortaEntre(4.1, 3.8, xMax, 3.8, 1.24, 1.84, hInt, true, true);
       addJanela(-6.2, zMin, 3.2, 0.95, 0); addJanela(5.4, zMin, 3.2, 0.95, 0); addJanela(xMin, -4.4, 2.8, 0.95, Math.PI / 2);
 
-      const bordaNeon = new THREE.Mesh(new THREE.BoxGeometry(19.4, 0.14, 15.2), new THREE.MeshStandardMaterial({ color: 0xf472b6, emissive: 0xd9468f, emissiveIntensity: 0.75, roughness: 0.25 }));
-      bordaNeon.position.set(0.1, 2.38, 0.1); grupoArquitetura.add(bordaNeon);
+      criarPergolaVazada();
 
       luzLojaInterna = new THREE.PointLight(0xffcbe4, 3.6, 22); luzLojaInterna.position.set(0.5, 3.4, -0.5); grupoArquitetura.add(luzLojaInterna);
       criarPiscaPiscaEntrada(); scene.add(grupoArquitetura);
@@ -1975,12 +2000,12 @@
     function criarPlacaFlutuante(titulo, x, z, corAccent) {
       const canvas = document.createElement("canvas"); canvas.width = 220; canvas.height = 56;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "rgba(25, 13, 24, 0.82)"; ctx.beginPath();
+      ctx.fillStyle = "rgba(25, 13, 24, 0.84)"; ctx.beginPath();
       if (typeof ctx.roundRect === "function") ctx.roundRect(8, 8, 204, 40, 20); else ctx.rect(8, 8, 204, 40);
       ctx.fill(); ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#fff5fa"; ctx.font = "600 18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(titulo, 110, 29);
       const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
-      const placa = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.54), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.94, depthWrite: false }));
+      const placa = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.54), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.96, depthWrite: false }));
       placa.rotation.x = -Math.PI / 2; placa.position.set(x, 0.19, z); placa.visible = placasVisiveis;
       scene.add(placa); placasSalas.push(placa);
     }
@@ -2071,7 +2096,7 @@
       controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44; controls.minDistance = 6; controls.maxDistance = 62; controls.target.set(...CAMERAS_MODO[0].target);
 
       luzAmbienteHem = new THREE.HemisphereLight(0xfff5fa, 0x7c6a78, 1.85); scene.add(luzAmbienteHem);
-      luzSolDir = new THREE.DirectionalLight(0xfff8ee, 2.45); luzSolDir.position.set(18, 28, 19); luzSolDir.castShadow = true; scene.add(luzSolDir);
+      luzSolDir = new THREE.DirectionalLight(0xfff8ee, 2.45); luzSolDir.position.set(18, 28, 19); luzSolDir.castShadow = true; luzSolDir.shadow.mapSize.set(1024, 1024); scene.add(luzSolDir);
 
       criarRuaCalcadaEPostes(); criarArquiteturaCompleta(); criarPrateleirasDeposito();
       criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xd7e6f2, 0x38bdf8); criarPisoSala(-0.5, -4.4, 5.2, 5.6, 0xf7e7ef, 0xfb7185); criarPisoSala(5.4, -4.4, 6.0, 5.6, 0xf0e4f5, 0xc084fc);
@@ -2284,7 +2309,23 @@
         if (econ.comboTimer > 0) { econ.comboTimer -= dt; if (econ.comboTimer <= 0) { econ.combo = 1; mudouUI = true; } }
 
         timerTurno -= dt; if (timerTurno <= 0) { timerTurno = 48; avancarTurno(); mudouUI = true; }
-        if (econ.autoLab) { timerAutoLab -= dt; if (timerAutoLab <= 0) { timerAutoLab = 7.5; if (totalVitrine() < 6) produzirPerfume(null, true); } }
+        if (econ.autoLab) {
+          timerAutoLab -= dt;
+          if (timerAutoLab <= 0) {
+            timerAutoLab = 4.5;
+            if (totalVitrine() < 5) {
+              if (!produzirPerfume(null, true)) {
+                const custoLote = econ.mercadorias.reduce((s, m) => s + m.precoCompra * 4, 0);
+                if (econ.caixa >= custoLote + 600) {
+                  econ.caixa -= custoLote; econ.despesas += custoLote; econ.despesasDia += custoLote;
+                  econ.mercadorias.forEach((m) => { m.estoque += 4; });
+                  produzirPerfume(null, true);
+                }
+              }
+              mudouUI = true;
+            }
+          }
+        }
         timerSocial -= dt; if (timerSocial <= 0) { timerSocial = 9 + Math.random() * 5; acionarInteracaoSocialEquipe(); }
 
         const outdoorNv = econ.investimentos.find((i) => i.id === "outdoor")?.nivel || 0;
@@ -2318,44 +2359,54 @@
     abaFinancas.addEventListener("click", () => setPainelAba("fin")); abaCompras.addEventListener("click", () => setPainelAba("cmp")); abaInvestir.addEventListener("click", () => setPainelAba("inv")); abaDeposito.addEventListener("click", () => setPainelAba("dep")); abaEquipe.addEventListener("click", () => setPainelAba("eq"));
     btnGuardar500.addEventListener("click", () => guardarNaReserva(500)); btnGuardar2000.addEventListener("click", () => guardarNaReserva(2000)); btnResgatarReserva.addEventListener("click", resgatarReserva);
     btnPagarTodos.addEventListener("click", pagarTodaEquipe); btnFecharDia.addEventListener("click", fecharDiaOperacional); btnCafeEquipe.addEventListener("click", darCafeEquipe); btnHypeLoja.addEventListener("click", () => ativarHypeLoja(28)); btnReporVitrineRapido.addEventListener("click", reporVitrineRapido);
-    btnMaisControles.addEventListener("click", () => empresaControlesEl.classList.toggle("expandido"));
-    btnAutoLab.addEventListener("click", () => { econ.autoLab = !econ.autoLab; renderEconomiaUI(); });
-    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); aplicarIluminacaoTurno(); atualizarOutdoor3D(); addLog("Simulador v10.1 resetado."); renderEconomiaUI(); renderStaffUI(); });
+    btnMaisControles.addEventListener("click", () => { empresaControlesEl.classList.toggle("expandido"); btnMaisControles.classList.toggle("ativo"); });
 
     btnCamera3D.addEventListener("click", () => {
-      if (!camera || !controls) return;
-      camIdx = (camIdx + 1) % CAMERAS_MODO.length;
-      const cfg = CAMERAS_MODO[camIdx];
+      visaoInteriorAtiva = false; btnInterior3D.classList.remove("ativo");
+      camIdx = (camIdx + 1) % CAMERAS_MODO.length; const cfg = CAMERAS_MODO[camIdx];
       btnCamera3D.textContent = cfg.label;
-      aplicarModoInterior(false);
+      if (camera && controls) {
+        if (grupoPergola) grupoPergola.visible = paredesVisiveis;
+        if (matParedeExt) { matParedeExt.transparent = false; matParedeExt.opacity = 1; matParedeExt.depthWrite = true; matParedeExt.needsUpdate = true; }
+        controls.minDistance = cfg.minDist; controls.maxPolarAngle = Math.PI * 0.44;
+        camera.position.set(...cfg.pos); controls.target.set(...cfg.target); controls.update();
+      }
     });
 
-    btnInterior3D.addEventListener("click", () => {
-      if (!camera || !controls) return;
-      aplicarModoInterior(!visaoInteriorAtiva);
+    btnInterior3D.addEventListener("click", () => aplicarModoInterior(!visaoInteriorAtiva));
+
+    btnClima.addEventListener("click", () => { modoChuva = !modoChuva; btnClima.classList.toggle("ativo", modoChuva); btnClima.textContent = modoChuva ? "☀️ Sol" : "🌧️ Clima"; aplicarIluminacaoTurno(); });
+    btnParedes.addEventListener("click", () => { paredesVisiveis = !paredesVisiveis; btnParedes.classList.toggle("ativo", paredesVisiveis); if (grupoArquitetura) grupoArquitetura.visible = paredesVisiveis; if (grupoPergola) grupoPergola.visible = paredesVisiveis && !visaoInteriorAtiva; });
+    btnPlacas.addEventListener("click", () => { placasVisiveis = !placasVisiveis; btnPlacas.classList.toggle("ativo", placasVisiveis); placasSalas.forEach((p) => { p.visible = placasVisiveis; }); });
+    btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); });
+    btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶" : "⏸"; });
+
+    btnAddFunc.addEventListener("click", () => {
+      if (!inicializado) return;
+      const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= NOMES_EXTRA.length ? funcionarios.length : "");
+      const cargo = CARGOS_DISP[funcionarios.length % CARGOS_DISP.length];
+      const f = criarPersonagemLeve(nome, cargo, CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length], 0x1e293b, SALAS.recepcao.pos.clone(), funcionarios.length % ROTINA_CICLO.length);
+      econ.salarios[nome] = 850; funcionarios.push(f); renderStaffUI(); renderEconomiaUI();
     });
 
-    function abrirEmpresa() {
-      modal.classList.add("aberto"); aberto3D = true;
-      if (!inicializado) { try { initCena3D(); inicializado = true; } catch (err) { addLog(`Erro 3D: ${err?.message || "falha"}`); return; } }
-      else { const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); aplicarIluminacaoTurno(); atualizarOutdoor3D(); }
-      if (totalVitrine() === 0) reporVitrineRapido();
-      renderStaffUI(); renderEconomiaUI(); lastFrame = performance.now(); if (!rafId) rafId = requestAnimationFrame(animar3D);
+    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); renderEconomiaUI(); renderStaffUI(); addLog("↺ Lab resetado."); });
+    form.addEventListener("submit", (e) => { e.preventDefault(); const v = input.value.trim(); if (!v) return; despacharComandoDono(v); input.value = ""; });
+    document.querySelectorAll(".empresa-chips button[data-cmd]").forEach((btn) => btn.addEventListener("click", () => { if (btn.dataset.cmd === "auto-lab") { econ.autoLab = !econ.autoLab; renderEconomiaUI(); return; } despacharComandoDono(btn.dataset.cmd); }));
+
+    function redimensionar3D() { if (!renderer || !camera) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); }
+    window.addEventListener("resize", redimensionar3D);
+
+    function abrir3D() {
+      aberto3D = true; modal.classList.add("aberto");
+      if (!inicializado) { initCena3D(); inicializado = true; }
+      else { renderEconomiaUI(); renderStaffUI(); }
+      redimensionar3D(); lastFrame = performance.now();
+      if (!rafId) rafId = requestAnimationFrame(animar3D);
     }
 
-    function fecharEmpresa() { modal.classList.remove("aberto"); aberto3D = false; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
-
-    btnAbrir.addEventListener("click", abrirEmpresa); btnFechar.addEventListener("click", fecharEmpresa);
-    btnClima.addEventListener("click", () => { modoChuva = !modoChuva; btnClima.classList.toggle("ativo", modoChuva); aplicarIluminacaoTurno(); mostrarAviso3D(modoChuva ? "🌧️ Chuva ativada" : "☀️ Tempo limpo"); });
-    btnParedes.addEventListener("click", () => { paredesVisiveis = !paredesVisiveis; if (grupoArquitetura) grupoArquitetura.visible = paredesVisiveis; btnParedes.classList.toggle("ativo", paredesVisiveis); });
-    btnPlacas.addEventListener("click", () => { placasVisiveis = !placasVisiveis; placasSalas.forEach((p) => { p.visible = placasVisiveis; }); btnPlacas.classList.toggle("ativo", placasVisiveis); });
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && aberto3D && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); } });
-    btnRotina.addEventListener("click", () => { rotinaAtiva = !rotinaAtiva; btnRotina.classList.toggle("ativo", rotinaAtiva); });
-    btnAddFunc.addEventListener("click", () => { const nome = NOMES_EXTRA[funcionarios.length % NOMES_EXTRA.length] + (funcionarios.length >= 6 ? ` ${funcionarios.length}` : ""); const cargo = CARGOS_DISP[funcionarios.length % CARGOS_DISP.length]; const cor = CORES_EQUIPE[funcionarios.length % CORES_EQUIPE.length]; if (econ.caixa < 600) { mostrarAviso3D("Caixa mínimo R$ 600 p/ contratar."); return; } econ.caixa -= 600; econ.despesas += 600; econ.despesasDia += 600; econ.salarios[nome] = 850; const f = criarPersonagemLeve(nome, cargo, cor, 0x1f2937, SALAS.recepcao.pos.clone(), funcionarios.length % ROTINA_CICLO.length); f.tarefa = `Apoio: ${cargo}`; funcionarios.push(f); renderStaffUI(); renderEconomiaUI(); });
-    btnPausar.addEventListener("click", () => { pausado = !pausado; btnPausar.textContent = pausado ? "▶" : "⏸"; });
-    form.addEventListener("submit", (e) => { e.preventDefault(); const t = input.value.trim(); if (!t) return; input.value = ""; despacharComandoDono(t); });
-    document.querySelectorAll("[data-cmd]").forEach((btn) => btn.addEventListener("click", () => despacharComandoDono(btn.dataset.cmd)));
-    window.addEventListener("resize", () => { if (!inicializado || !aberto3D) return; const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480; camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); });
+    function fechar3D() { aberto3D = false; modal.classList.remove("aberto"); if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+    btnAbrir.addEventListener("click", abrir3D); btnFechar.addEventListener("click", fechar3D);
+    document.addEventListener("visibilitychange", () => { if (aberto3D && !document.hidden && !rafId) { lastFrame = performance.now(); rafId = requestAnimationFrame(animar3D); } });
   </script>
 </body>
 </html>
