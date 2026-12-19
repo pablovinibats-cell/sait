@@ -288,10 +288,6 @@
       letter-spacing: 0.02em;
     }
 
-    .acoes-cartao { display: flex; gap: 6px; margin-top: 6px; }
-    .acoes-cartao button { flex: 1; padding: 7px 8px; font-size: 0.76rem; box-shadow: none; }
-    .acoes-cartao .excluir { flex: 0 0 auto; background: #ffe4ed; color: #9f1d4b; }
-
     .lightbox {
       position: fixed;
       inset: 0;
@@ -313,19 +309,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .nota {
-      margin-top: 24px;
-      padding: 14px 16px;
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--line);
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    /* === MODAL EMPRESA 3D — ESTILO JOGO TYCOON === */
+    /* === MODAL EMPRESA 3D === */
     .empresa-modal {
       position: fixed;
       inset: 0;
@@ -360,12 +344,7 @@
       pointer-events: none;
     }
 
-    .game-hud-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .game-hud-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 
     .nivel-box {
       pointer-events: auto;
@@ -381,282 +360,69 @@
     }
 
     .nivel-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 14px;
+      width: 40px; height: 40px; border-radius: 14px;
       background: linear-gradient(145deg, #f0cf88, #b88838);
       color: #2a141d;
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 700;
-      font-size: 1.45rem;
-      display: grid;
-      place-items: center;
-      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
+      font-style: italic; font-weight: 700; font-size: 1.45rem;
+      display: grid; place-items: center;
     }
 
     .nivel-info { min-width: 82px; }
     .nivel-txt { font-size: 0.9rem; font-weight: 800; color: #fff6fa; line-height: 1.1; }
-    .nivel-barra {
-      margin-top: 5px;
-      width: 96px;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      overflow: hidden;
-    }
-    .nivel-barra > div {
-      height: 100%;
-      width: 35%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #e7b968, #f8719d);
-      transition: width 0.3s ease;
-    }
+    .nivel-barra { margin-top: 5px; width: 96px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+    .nivel-barra > div { height: 100%; width: 35%; border-radius: 999px; background: linear-gradient(90deg, #e7b968, #f8719d); transition: width 0.3s ease; }
 
-    .hud-direita {
-      pointer-events: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
-
+    .hud-direita { pointer-events: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .caixa-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--game-panel);
-      border: 1px solid var(--game-border);
-      backdrop-filter: blur(12px);
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #fff8fb;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      background: var(--game-panel); border: 1px solid var(--game-border); backdrop-filter: blur(12px);
+      font-size: 0.96rem; font-weight: 800; color: #fff8fb; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     }
+    .caixa-pill .ico { padding: 2px 6px; border-radius: 6px; background: rgba(110, 231, 183, 0.2); color: #6ee7b7; font-size: 0.72rem; }
+    .hud-subpills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .hud-chip { padding: 5px 11px; border-radius: 999px; background: var(--game-panel); border: 1px solid var(--game-border); font-size: 0.74rem; font-weight: 700; color: #ffe8f1; }
+    .hud-icon-btns { display: flex; gap: 6px; margin-top: 2px; }
+    .hud-icon-btn { width: 38px; height: 38px; padding: 0; border-radius: 13px; background: var(--game-panel); border: 1px solid var(--game-border); color: #fff7fa; font-size: 0.95rem; display: grid; place-items: center; }
 
-    .caixa-pill .ico {
-      padding: 2px 6px;
-      border-radius: 6px;
-      background: rgba(110, 231, 183, 0.2);
-      color: #6ee7b7;
-      font-size: 0.72rem;
-    }
+    .meta-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .meta-pill { pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; background: var(--game-panel); border: 1px solid var(--game-border); font-size: 0.78rem; font-weight: 700; color: #ffe9f2; }
+    .meta-barra { width: 58px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
+    .meta-barra > div { height: 100%; width: 0%; background: linear-gradient(90deg, #f47aa4, #fbbf24); }
+    .flash-pill { pointer-events: auto; padding: 6px 13px; border-radius: 999px; background: var(--game-panel); border: 1px solid rgba(251, 191, 36, 0.45); color: #fde68a; font-size: 0.78rem; font-weight: 700; box-shadow: none; }
 
-    .hud-subpills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .hud-chip {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--game-panel);
-      border: 1px solid var(--game-border);
-      backdrop-filter: blur(10px);
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #ffe8f1;
-    }
-
-    .hud-icon-btns {
-      display: flex;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .hud-icon-btn {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      border-radius: 13px;
-      background: var(--game-panel);
-      border: 1px solid var(--game-border);
-      color: #fff7fa;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
-      display: grid;
-      place-items: center;
-    }
-
-    .meta-linha {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .meta-pill {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--game-panel);
-      border: 1px solid var(--game-border);
-      backdrop-filter: blur(10px);
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffe9f2;
-    }
-
-    .meta-barra {
-      width: 58px;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-    }
-
-    .meta-barra > div {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #f47aa4, #fbbf24);
-    }
-
-    .flash-pill {
-      pointer-events: auto;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--game-panel);
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      color: #fde68a;
-      font-size: 0.78rem;
-      font-weight: 700;
-      box-shadow: none;
-    }
-
-    .game-bottom-stack {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 14px;
-      z-index: 86;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      pointer-events: none;
-    }
-
-    .clientes-banner {
-      pointer-events: auto;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(34, 17, 27, 0.78);
-      border: 1px solid rgba(255, 224, 236, 0.28);
-      backdrop-filter: blur(12px);
-      color: #fff6fa;
-      font-size: 0.82rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-    }
-
-    .game-dock {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 560px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding: 8px;
-      border-radius: 26px;
-      background: rgba(31, 15, 25, 0.92);
-      border: 1px solid rgba(255, 214, 228, 0.22);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
-    }
-
-    .dock-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 10px 6px;
-      border-radius: 19px;
-      border: 1px solid rgba(255, 214, 228, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff6fa;
-      box-shadow: none;
-    }
-
+    .game-bottom-stack { position: fixed; left: 12px; right: 12px; bottom: 14px; z-index: 86; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none; }
+    .clientes-banner { pointer-events: auto; padding: 8px 18px; border-radius: 999px; background: rgba(34, 17, 27, 0.78); border: 1px solid rgba(255, 224, 236, 0.28); color: #fff6fa; font-size: 0.82rem; font-weight: 700; }
+    .game-dock { pointer-events: auto; width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 8px; border-radius: 26px; background: rgba(31, 15, 25, 0.92); border: 1px solid rgba(255, 214, 228, 0.22); }
+    .dock-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 6px; border-radius: 19px; border: 1px solid rgba(255, 214, 228, 0.14); background: rgba(255, 255, 255, 0.06); color: #fff6fa; box-shadow: none; }
     .dock-btn .dock-ico { font-size: 1.15rem; line-height: 1; }
     .dock-btn .dock-lbl { font-size: 0.69rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
     .dock-btn .dock-sub { font-size: 0.68rem; color: #f3c8dc; font-weight: 600; }
-
-    .dock-btn.destaque {
-      background: linear-gradient(155deg, #ee77a1, #b83766);
-      border-color: rgba(255, 218, 232, 0.45);
-      color: #fff;
-    }
-    .dock-btn.destaque .dock-sub { color: #ffeef5; }
-
-    .dock-btn.ativo-drawer {
-      background: #fff7fa;
-      color: #3a1726;
-      border-color: #fff;
-    }
-    .dock-btn.ativo-drawer .dock-sub { color: #8c3d5e; }
+    .dock-btn.destaque { background: linear-gradient(155deg, #ee77a1, #b83766); border-color: rgba(255, 218, 232, 0.45); color: #fff; }
+    .dock-btn.ativo-drawer { background: #fff7fa; color: #3a1726; border-color: #fff; }
 
     .empresa-painel {
-      position: fixed;
-      left: 12px;
-      right: 12px;
-      bottom: 98px;
-      max-width: 560px;
-      margin: 0 auto;
-      max-height: min(64vh, 520px);
-      z-index: 87;
-      background: rgba(28, 14, 23, 0.96);
-      backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 195, 220, 0.28);
-      border-radius: 26px;
-      padding: 14px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      overflow-y: auto;
-      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+      position: fixed; left: 12px; right: 12px; bottom: 98px; max-width: 560px; margin: 0 auto;
+      max-height: min(64vh, 520px); z-index: 87; background: rgba(28, 14, 23, 0.96); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 195, 220, 0.28); border-radius: 26px; padding: 14px; display: none; flex-direction: column; gap: 10px; overflow-y: auto;
     }
-
     .empresa-painel.aberto { display: flex; animation: gavetaSubir 0.22s ease; }
-
-    @keyframes gavetaSubir {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
+    @keyframes gavetaSubir { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .gaveta-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .gaveta-acoes-rapidas { display: flex; flex-wrap: wrap; gap: 6px; }
-    .gaveta-acoes-rapidas button {
-      padding: 6px 10px; font-size: 0.72rem; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 195, 220, 0.25); box-shadow: none;
-    }
+    .gaveta-acoes-rapidas button { padding: 6px 10px; font-size: 0.72rem; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 195, 220, 0.25); box-shadow: none; }
     .gaveta-acoes-rapidas button.ativo { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); border-color: transparent; }
     .gaveta-acoes-rapidas button.fechar-modal { background: rgba(239, 68, 68, 0.24); color: #fecaca; }
-
-    .empresa-painel h3 {
-      margin: 0 0 6px; font-size: 0.8rem; color: #ff9ec0; letter-spacing: 0.02em;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
-
+    .empresa-painel h3 { margin: 0 0 6px; font-size: 0.8rem; color: #ff9ec0; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .painel-abas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .painel-abas button { padding: 7px 5px; font-size: 0.7rem; border-radius: 12px; background: rgba(255, 255, 255, 0.07); color: #f3c8dc; border: 1px solid rgba(255, 175, 205, 0.2); box-shadow: none; }
     .painel-abas button.ativa { background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border-color: transparent; }
-
     .fin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
     .fin-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.16); border-radius: 14px; padding: 7px 9px; }
     .fin-label { font-size: 0.65rem; color: #d9a7be; }
     .fin-val { font-size: 0.84rem; font-weight: 700; color: #fff6fa; margin-top: 2px; }
     .fin-val.verde { color: #6ee7b7; }
     .fin-val.vermelho { color: #fca5a5; }
-
     .lista-itens { display: flex; flex-direction: column; gap: 6px; }
     .item-linha { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.16); border-radius: 14px; padding: 8px 9px; font-size: 0.72rem; }
     .item-topo { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-weight: 700; color: #ffe8f1; }
@@ -666,15 +432,11 @@
     .item-controles input[type="number"] { width: 66px; padding: 3px 6px; border-radius: 8px; border: 1px solid rgba(255, 175, 205, 0.3); background: rgba(255, 255, 255, 0.09); color: #fff; font-size: 0.7rem; }
     .item-controles button { padding: 4px 8px; font-size: 0.68rem; border-radius: 999px; background: rgba(244, 122, 164, 0.25); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.3); box-shadow: none; }
     .btn-acao-mini { padding: 4px 9px; font-size: 0.68rem; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; box-shadow: none; }
-
     .empresa-form { display: flex; gap: 6px; }
     .empresa-form input { flex: 1; min-width: 0; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255, 175, 205, 0.28); background: rgba(255, 255, 255, 0.08); color: #fff; font-family: inherit; font-size: 0.8rem; outline: none; }
-    .empresa-form input::placeholder { color: rgba(255, 220, 234, 0.5); }
     .empresa-form button { padding: 8px 14px; border-radius: 999px; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; border: none; font-size: 0.78rem; box-shadow: none; }
-
     .empresa-chips { display: flex; flex-wrap: wrap; gap: 5px; }
     .empresa-chips button { padding: 5px 9px; font-size: 0.7rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: #ffe8f1; border: 1px solid rgba(255, 175, 205, 0.22); box-shadow: none; }
-
     .empresa-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 7px; }
     .staff-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.73rem; }
     .staff-topo { display: flex; justify-content: space-between; gap: 4px; font-weight: 700; color: #ffe6f0; margin-bottom: 2px; }
@@ -682,31 +444,94 @@
     .staff-tarefa { color: #fff6fa; font-size: 0.69rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .staff-barra { margin-top: 5px; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
     .staff-barra > div { height: 100%; background: linear-gradient(90deg, #f47aa4, #fbbf24); width: 0%; transition: width 0.2s ease; }
-
     .empresa-log { min-height: 76px; max-height: 135px; overflow-y: auto; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 175, 205, 0.18); border-radius: 16px; padding: 8px 10px; font-size: 0.71rem; color: #f3c8dc; line-height: 1.5; }
 
-    /* Mascote Mimi */
-    .linha-lateral-gato { position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0; transition: opacity 0.25s ease; background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px); box-shadow: 0 0 12px rgba(227, 93, 138, 0.55); border-radius: 999px; }
+    /* === MASCOTE MIMI (ESTILO DO PRINT + TODAS AS ANIMAÇÕES) === */
+    .linha-lateral-gato {
+      position: fixed; top: 0; bottom: 0; left: 66px; width: 4px; z-index: 44; pointer-events: none; opacity: 0;
+      transition: opacity 0.25s ease;
+      background: repeating-linear-gradient(to bottom, rgba(227, 93, 138, 0.92) 0px, rgba(227, 93, 138, 0.92) 10px, rgba(255, 255, 255, 0.85) 10px, rgba(255, 255, 255, 0.85) 18px);
+      box-shadow: 0 0 12px rgba(227, 93, 138, 0.55); border-radius: 999px;
+    }
     .linha-lateral-gato.visivel { opacity: 1; }
+
     .camada-trincados { position: fixed; inset: 0; z-index: 46; pointer-events: none; overflow: hidden; }
-    .trincado-item { position: absolute; width: 104px; height: 104px; transform: translate(-50%, -50%); opacity: 0.94; transition: opacity 0.65s ease; filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.8)); }
+    .trincado-item { position: absolute; width: 104px; height: 104px; transform: translate(-50%, -50%); opacity: 0.94; transition: opacity 0.65s ease; }
     .trincado-item.sumindo { opacity: 0; }
-    .caminha-wrap { position: fixed; bottom: 8px; right: 12px; width: 142px; height: 76px; z-index: 42; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 10px 14px rgba(87, 35, 59, 0.2)); }
-    .gato-wrap { position: fixed; bottom: 8px; left: 16px; width: 144px; height: 148px; z-index: 45; pointer-events: auto; cursor: grab; user-select: none; touch-action: none; filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.22)); transition: transform 0.2s ease; }
-    .gato-wrap.segurando { cursor: grabbing; transform: scale(1.09) rotate(-4deg); }
-    .gato-wrap.flip { transform: scaleX(-1); }
-    .balao-gato { position: absolute; top: -32px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgba(255, 255, 255, 0.96); border: 1px solid var(--line); color: var(--rose-deep); font-size: 0.74rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; box-shadow: 0 8px 18px rgba(178, 66, 111, 0.18); opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.22s ease; }
+
+    .caminha-wrap {
+      position: fixed; bottom: 10px; right: 14px; width: 132px; height: 58px; z-index: 42;
+      pointer-events: auto; cursor: pointer;
+      filter: drop-shadow(0 8px 14px rgba(87, 35, 59, 0.22));
+      transition: transform 0.2s ease;
+    }
+    .caminha-wrap:hover { transform: scale(1.04); }
+
+    .gato-wrap {
+      position: fixed; bottom: 20px; right: 16px; width: 136px; height: 142px; z-index: 45;
+      pointer-events: auto; cursor: grab; user-select: none; touch-action: none;
+      filter: drop-shadow(0 12px 16px rgba(35, 18, 28, 0.24));
+      animation: mimiRespirar 2.8s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .gato-wrap.segurando { cursor: grabbing; animation: none; transform: scale(1.1) rotate(-4deg); }
+    .gato-wrap.dormindo { animation: mimiDormir 3.4s ease-in-out infinite; }
+    .gato-wrap.pulando { animation: mimiPular 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes mimiRespirar {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-4px) scaleY(1.025); }
+    }
+    @keyframes mimiDormir {
+      0%, 100% { transform: translateY(2px) scale(0.98); }
+      50% { transform: translateY(5px) scale(1.01); }
+    }
+    @keyframes mimiPular {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-28px) scale(1.06, 0.95); }
+      70% { transform: translateY(3px) scale(0.96, 1.05); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .balao-gato {
+      position: absolute; top: -34px; left: 50%; transform: translateX(-50%);
+      white-space: nowrap; background: rgba(255, 255, 255, 0.97); border: 1.5px solid var(--line);
+      color: var(--rose-deep); font-size: 0.74rem; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(178, 66, 111, 0.2); opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
     .balao-gato.visivel { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+
     .gato-svg { width: 100%; height: 100%; display: block; overflow: visible; }
-    .rabo-hitbox { position: absolute; right: 2px; top: 34px; width: 44px; height: 92px; z-index: 5; cursor: pointer; background: transparent; }
-    .gato-alerta { position: absolute; top: 2px; right: 14px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: none; z-index: 6; }
+    .rabo-hitbox { position: absolute; right: -4px; top: 38px; width: 42px; height: 84px; z-index: 5; cursor: pointer; background: transparent; }
+    .gato-alerta { position: absolute; top: 4px; right: 10px; background: #ef4444; color: #fff; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; display: none; z-index: 6; }
     .gato-alerta.visivel { display: block; }
-    .potinho-racao { position: fixed; bottom: 14px; left: 178px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; }
+
+    .gato-rabo { transform-origin: 104px 104px; animation: raboAgitar 2.1s ease-in-out infinite; }
+    .gato-wrap.agitado .gato-rabo { animation: raboAgitar 0.28s ease-in-out infinite; }
+    @keyframes raboAgitar {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(15deg); }
+    }
+
+    .potinho-racao { position: fixed; bottom: 18px; right: 162px; width: 62px; height: 40px; z-index: 43; pointer-events: none; display: none; }
     .potinho-racao.visivel { display: block; }
-    .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 12px; height: 60px; pointer-events: none; z-index: 43; }
-    .brinquedo-item { position: absolute; bottom: 10px; font-size: 1.7rem; transition: left 0.55s ease-out; }
-    .pet-fab { position: fixed; right: 162px; bottom: 16px; z-index: 46; padding: 8px 13px; font-size: 0.78rem; border-radius: 999px; background: rgba(255, 255, 255, 0.94); }
-    .pet-painel { position: fixed; right: 14px; bottom: 112px; width: 274px; z-index: 47; background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px; padding: 12px; display: none; box-shadow: 0 18px 42px rgba(87, 35, 59, 0.24); }
+
+    .brinquedo-campo { position: fixed; left: 0; right: 0; bottom: 16px; height: 56px; pointer-events: none; z-index: 43; }
+    .brinquedo-item { position: absolute; bottom: 6px; font-size: 1.75rem; transition: left 0.55s ease-out; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18)); }
+
+    .pet-fab {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 20px; z-index: 46;
+      padding: 9px 18px; font-size: 0.86rem; font-weight: 700; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96); color: var(--rose-deep); border: 1.5px solid var(--line);
+      box-shadow: 0 10px 24px rgba(178, 66, 111, 0.2);
+    }
+
+    .pet-painel {
+      position: fixed; right: 14px; bottom: 168px; width: 274px; z-index: 47;
+      background: rgba(255, 255, 255, 0.98); border: 1px solid var(--line); border-radius: 22px;
+      padding: 12px; display: none; box-shadow: 0 18px 42px rgba(87, 35, 59, 0.24);
+    }
     .pet-painel.aberto { display: block; }
     .pet-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .pet-nome { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; font-weight: 700; color: #65203f; }
@@ -724,11 +549,9 @@
     .pet-botoes .pet-btn-full { grid-column: 1 / -1; background: linear-gradient(135deg, #f47aa4, var(--rose-deep)); color: #fff; }
     .pet-log { max-height: 92px; overflow-y: auto; margin-top: 8px; padding: 6px 8px; border-radius: 12px; background: #fff7fa; border: 1px solid var(--line); font-size: 0.71rem; color: var(--muted); }
     .pet-dica { margin-top: 6px; font-size: 0.68rem; color: var(--muted); text-align: center; }
-    .pet-particula { position: fixed; font-size: 1.3rem; pointer-events: none; z-index: 60; animation: subirParticula 0.9s ease-out forwards; }
-    @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-58px) scale(1.35); } }
-    @keyframes raboAgitar { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(16deg); } }
-    .gato-rabo { transform-origin: 112px 104px; animation: raboAgitar 2.2s ease-in-out infinite; }
-    .gato-wrap.agitado .gato-rabo { animation: raboAgitar 0.32s ease-in-out infinite; }
+
+    .pet-particula { position: fixed; font-size: 1.35rem; pointer-events: none; z-index: 60; animation: subirParticula 0.95s ease-out forwards; }
+    @keyframes subirParticula { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-62px) scale(1.35); } }
   </style>
 </head>
 <body>
@@ -787,10 +610,7 @@
         </div>
 
         <div class="hud-direita">
-          <div class="caixa-pill">
-            <span class="ico">R$</span>
-            <span id="hudCaixa">R$ 5.000,00</span>
-          </div>
+          <div class="caixa-pill"><span class="ico">R$</span><span id="hudCaixa">R$ 5.000,00</span></div>
           <div class="hud-subpills">
             <span id="hudDia" class="hud-chip">● Dia 1 · Manhã</span>
             <span id="hudGemas" class="hud-chip">💎 0</span>
@@ -803,10 +623,7 @@
       </div>
 
       <div class="meta-linha">
-        <div class="meta-pill">
-          <span>◎ Meta <strong id="hudMetaTxt">0/11</strong></span>
-          <div class="meta-barra"><div id="hudMetaBarra"></div></div>
-        </div>
+        <div class="meta-pill"><span>◎ Meta <strong id="hudMetaTxt">0/11</strong></span><div class="meta-barra"><div id="hudMetaBarra"></div></div></div>
         <button id="btnFlashSale" class="flash-pill" type="button">⚡ Flash sale</button>
       </div>
     </div>
@@ -870,45 +687,20 @@
       </div>
 
       <div id="visaoEquipe" style="display:none">
-        <h3>
-          <span>Folha &amp; Equipe</span>
-          <button id="btnPagarTodos" class="btn-acao-mini" type="button">💸 Pagar Toda a Equipe</button>
-        </h3>
+        <h3><span>Folha &amp; Equipe</span><button id="btnPagarTodos" class="btn-acao-mini" type="button">💸 Pagar Toda a Equipe</button></h3>
         <div id="empresaStaff" class="empresa-staff"></div>
       </div>
 
-      <div>
-        <h3>Registro do estúdio</h3>
-        <div id="empresaLog" class="empresa-log">Malu Essence Lab pronta ♡</div>
-      </div>
+      <div><h3>Registro do estúdio</h3><div id="empresaLog" class="empresa-log">Malu Essence Lab pronta ♡</div></div>
     </aside>
 
     <div class="game-bottom-stack">
-      <button id="bannerClientes" class="clientes-banner" type="button">
-        ✦ <span id="txtClientesBanner">0 clientes na boutique — toque para atender</span>
-      </button>
-
+      <button id="bannerClientes" class="clientes-banner" type="button">✦ <span id="txtClientesBanner">0 clientes na boutique — toque para atender</span></button>
       <div class="game-dock">
-        <button id="dockProduzir" class="dock-btn" type="button">
-          <span class="dock-ico">⚗</span>
-          <span class="dock-lbl">Produzir</span>
-          <span class="dock-sub">Lab</span>
-        </button>
-        <button id="dockHype" class="dock-btn destaque" type="button">
-          <span class="dock-ico">🔥</span>
-          <span class="dock-lbl">Hype</span>
-          <span class="dock-sub">R$ 180</span>
-        </button>
-        <button id="dockCafe" class="dock-btn" type="button">
-          <span class="dock-ico">☕</span>
-          <span class="dock-lbl">Café</span>
-          <span class="dock-sub">R$ 60</span>
-        </button>
-        <button id="dockGestao" class="dock-btn" type="button">
-          <span class="dock-ico">☰</span>
-          <span class="dock-lbl">Gestão</span>
-          <span class="dock-sub">Painel</span>
-        </button>
+        <button id="dockProduzir" class="dock-btn" type="button"><span class="dock-ico">⚗</span><span class="dock-lbl">Produzir</span><span class="dock-sub">Lab</span></button>
+        <button id="dockHype" class="dock-btn destaque" type="button"><span class="dock-ico">🔥</span><span class="dock-lbl">Hype</span><span class="dock-sub">R$ 180</span></button>
+        <button id="dockCafe" class="dock-btn" type="button"><span class="dock-ico">☕</span><span class="dock-lbl">Café</span><span class="dock-sub">R$ 60</span></button>
+        <button id="dockGestao" class="dock-btn" type="button"><span class="dock-ico">☰</span><span class="dock-lbl">Gestão</span><span class="dock-sub">Painel</span></button>
       </div>
     </div>
   </section>
@@ -916,13 +708,16 @@
   <div id="lightbox" class="lightbox"><img id="lightboxImg" src="" alt="Foto ampliada" /></div>
   <div id="linhaLateralGato" class="linha-lateral-gato" aria-hidden="true"></div>
   <div id="camadaTrincados" class="camada-trincados" aria-hidden="true"></div>
+
+  <!-- CAMINHA / ALMOFADA ROSA DO PRINT -->
   <div id="caminhaWrap" class="caminha-wrap" title="Caminha da Mimi">
-    <svg viewBox="0 0 150 82" width="100%" height="100%">
-      <ellipse cx="75" cy="54" rx="64" ry="22" fill="#e9a9c4" stroke="#65203f" stroke-width="3" />
-      <ellipse cx="75" cy="50" rx="50" ry="15" fill="#fff3f8" stroke="#d4729d" stroke-width="2" />
-      <path d="M26 42 Q75 68 124 42" fill="none" stroke="#be3b69" stroke-width="2.5" stroke-dasharray="6 5" />
+    <svg viewBox="0 0 150 74" width="100%" height="100%">
+      <ellipse cx="75" cy="48" rx="64" ry="20" fill="#d989ad" opacity="0.65" />
+      <ellipse cx="75" cy="42" rx="56" ry="17" fill="#f7c8dc" stroke="#65203f" stroke-width="3" />
+      <ellipse cx="75" cy="39" rx="42" ry="11" fill="#fff3f8" stroke="#e35d8a" stroke-width="2" />
     </svg>
   </div>
+
   <div id="potinhoRacao" class="potinho-racao">
     <svg viewBox="0 0 70 44" width="100%" height="100%">
       <path d="M10 18 L60 18 L52 38 L18 38 Z" fill="#f472b6" stroke="#57233b" stroke-width="2.5" />
@@ -931,46 +726,108 @@
       <g id="potinhoConteudoLeite"></g>
     </svg>
   </div>
-  <div class="brinquedo-campo"><div id="brinquedoItem" class="brinquedo-item"></div></div>
+
+  <div class="brinquedo-campo"><div id="brinquedoItem" class="brinquedo-item">🔴</div></div>
   <button id="petFab" class="pet-fab" type="button">🐾 Mimi</button>
+
+  <!-- GATO ANTIGO (STICKER + COLEIRA ROSA + RABO CURVO DO PRINT) -->
   <div id="gatoWrap" class="gato-wrap">
     <div id="balaoGato" class="balao-gato"></div>
     <div id="raboHitbox" class="rabo-hitbox" title="Puxar/afagar o rabinho"></div>
     <span id="petBadge" class="gato-alerta">!</span>
-    <svg id="gatoSvg" class="gato-svg" viewBox="0 0 150 154">
-      <path class="gato-rabo" d="M106 108 C134 106, 142 74, 128 56 C121 48, 114 57, 120 65 C127 74, 122 93, 102 98" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" />
-      <path class="gato-rabo" d="M106 108 C134 106, 142 74, 128 56 C121 48, 114 57, 120 65 C127 74, 122 93, 102 98" fill="none" stroke="#1e1e24" stroke-width="3.5" stroke-linecap="round" />
-      <ellipse cx="75" cy="108" rx="34" ry="28" fill="#fff" stroke="#1e1e24" stroke-width="3.8" />
-      <ellipse cx="75" cy="113" rx="19" ry="16" fill="#ffe6ef" />
-      <ellipse cx="56" cy="133" rx="11" ry="7" fill="#fff" stroke="#1e1e24" stroke-width="3.2" />
-      <ellipse cx="94" cy="133" rx="11" ry="7" fill="#fff" stroke="#1e1e24" stroke-width="3.2" />
-      <path d="M46 58 L38 22 L66 44 Z" fill="#fff" stroke="#1e1e24" stroke-width="3.6" stroke-linejoin="round" />
-      <path d="M49 52 L44 31 L61 45 Z" fill="#f9a8c9" />
-      <path d="M104 58 L112 22 L84 44 Z" fill="#fff" stroke="#1e1e24" stroke-width="3.6" stroke-linejoin="round" />
-      <path d="M101 52 L106 31 L89 45 Z" fill="#f9a8c9" />
-      <circle cx="75" cy="68" r="34" fill="#fff" stroke="#1e1e24" stroke-width="3.8" />
-      <path d="M44 86 Q75 96 106 86" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" />
+    <svg id="gatoSvg" class="gato-svg" viewBox="0 0 154 156">
+      <!-- Borda sticker branca externa -->
+      <path class="gato-rabo" d="M104 108 C138 112, 148 76, 134 55 C127 45, 115 54, 121 65 C126 75, 119 92, 101 96" fill="none" stroke="#ffffff" stroke-width="19" stroke-linecap="round" />
+      <path d="M44 64 L32 20 L70 44 L84 44 L122 20 L110 64 C118 76, 116 98, 106 112 C112 122, 108 138, 94 140 C83 141, 78 134, 77 131 C76 134, 71 141, 60 140 C46 138, 42 122, 48 112 C38 98, 36 76, 44 64 Z" fill="#ffffff" stroke="#ffffff" stroke-width="10" stroke-linejoin="round" />
+
+      <!-- Rabinho curvo -->
+      <path class="gato-rabo" d="M104 108 C138 112, 148 76, 134 55 C127 45, 115 54, 121 65 C126 75, 119 92, 101 96" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+      <path class="gato-rabo" d="M104 108 C138 112, 148 76, 134 55 C127 45, 115 54, 121 65 C126 75, 119 92, 101 96" fill="none" stroke="#1e1e24" stroke-width="4" stroke-linecap="round" />
+
+      <!-- Corpo e patinhas -->
+      <ellipse cx="77" cy="112" rx="33" ry="25" fill="#ffffff" stroke="#1e1e24" stroke-width="4" />
+      <ellipse cx="58" cy="130" rx="13" ry="9" fill="#ffffff" stroke="#1e1e24" stroke-width="3.6" />
+      <ellipse cx="96" cy="130" rx="13" ry="9" fill="#ffffff" stroke="#1e1e24" stroke-width="3.6" />
+      <ellipse cx="58" cy="131" rx="6" ry="4" fill="#fbcfe8" />
+      <ellipse cx="96" cy="131" rx="6" ry="4" fill="#fbcfe8" />
+
+      <!-- Coleira rosa -->
+      <path d="M47 93 Q77 106 107 93" fill="none" stroke="#f472b6" stroke-width="8.5" stroke-linecap="round" />
+      <path d="M47 93 Q77 106 107 93" fill="none" stroke="#1e1e24" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+      <circle cx="77" cy="102" r="5" fill="#fde047" stroke="#1e1e24" stroke-width="2.2" />
+
+      <!-- Orelhas pontudas -->
+      <path d="M46 62 L35 23 L69 45 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4" stroke-linejoin="round" />
+      <path d="M49 56 L42 32 L63 46 Z" fill="#f9a8d4" />
+      <path d="M108 62 L119 23 L85 45 Z" fill="#ffffff" stroke="#1e1e24" stroke-width="4" stroke-linejoin="round" />
+      <path d="M105 56 L112 32 L91 46 Z" fill="#f9a8d4" />
+
+      <!-- Cabeça -->
+      <ellipse cx="77" cy="70" rx="37" ry="30" fill="#ffffff" stroke="#1e1e24" stroke-width="4" />
+
+      <!-- Olhos abertos -->
       <g id="gatoOlhos">
-        <ellipse cx="61" cy="67" rx="6.5" ry="7.5" fill="#1e1e24" />
-        <circle cx="59" cy="64" r="2.5" fill="#fff" />
-        <ellipse cx="89" cy="67" rx="6.5" ry="7.5" fill="#1e1e24" />
-        <circle cx="87" cy="64" r="2.5" fill="#fff" />
+        <ellipse cx="62" cy="69" rx="7.2" ry="8.5" fill="#1e1e24" />
+        <circle cx="59.5" cy="65.5" r="2.8" fill="#ffffff" />
+        <circle cx="64.5" cy="72" r="1.4" fill="#ffffff" />
+        <ellipse cx="92" cy="69" rx="7.2" ry="8.5" fill="#1e1e24" />
+        <circle cx="89.5" cy="65.5" r="2.8" fill="#ffffff" />
+        <circle cx="94.5" cy="72" r="1.4" fill="#ffffff" />
       </g>
-      <path id="gatoOlhosDormindo" d="M54 68 Q61 73 68 68 M82 68 Q89 73 96 68" fill="none" stroke="#1e1e24" stroke-width="3.2" stroke-linecap="round" style="display:none" />
-      <ellipse cx="52" cy="76" rx="5.5" ry="3.4" fill="#f9a8c9" opacity="0.7" />
-      <ellipse cx="98" cy="76" rx="5.5" ry="3.4" fill="#f9a8c9" opacity="0.7" />
-      <polygon points="75,74 71,79 79,79" fill="#e35d8a" />
-      <path id="gatoBoca" d="M68 82 Q75 88 82 82" fill="none" stroke="#1e1e24" stroke-width="2.8" stroke-linecap="round" />
-      <path d="M35 69 L51 71 M35 77 L51 76 M115 69 L99 71 M115 77 L99 76" stroke="#1e1e24" stroke-width="2.2" stroke-linecap="round" />
+
+      <!-- Olhos dormindo -->
+      <path id="gatoOlhosDormindo" d="M54 70 Q62 76 70 70 M84 70 Q92 76 100 70" fill="none" stroke="#1e1e24" stroke-width="3.6" stroke-linecap="round" style="display:none" />
+
+      <!-- Bochechas -->
+      <ellipse cx="50" cy="79" rx="6.2" ry="3.8" fill="#f9a8d4" opacity="0.82" />
+      <ellipse cx="104" cy="79" rx="6.2" ry="3.8" fill="#f9a8d4" opacity="0.82" />
+
+      <!-- Nariz e boquinha -->
+      <polygon points="77,75 72,81 82,81" fill="#ec4899" />
+      <path id="gatoBoca" d="M68 85 Q73 90 77 85 Q81 90 86 85" fill="none" stroke="#1e1e24" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Bigodes -->
+      <path d="M31 70 L49 73 M31 80 L49 79 M123 70 L105 73 M123 80 L105 79" stroke="#1e1e24" stroke-width="2.6" stroke-linecap="round" />
     </svg>
   </div>
+
   <div id="petPainel" class="pet-painel">
-    <div class="pet-topo"><span class="pet-nome">Mimi ♡</span><div class="pet-acoes-topo"><button id="petSom" class="pet-som" type="button">🔊</button><button id="petFechar" class="pet-fechar" type="button">✕</button></div></div>
+    <div class="pet-topo">
+      <span class="pet-nome">Mimi ♡</span>
+      <div class="pet-acoes-topo">
+        <button id="petSom" class="pet-som" type="button">🔊</button>
+        <button id="petFechar" class="pet-fechar" type="button">✕</button>
+      </div>
+    </div>
     <div id="petFala" class="pet-fala">Miau!</div>
-    <div class="pet-abas"><button id="petAbaCuidar" class="ativa" type="button">Cuidar</button><button id="petAbaAcoes" type="button">Ações</button></div>
-    <div id="petVisaoCuidar"><div class="pet-status-linha">Fome: <span id="petFomeTxt">100%</span><div id="petFomeBarraWrap" class="pet-barra"><div id="petFomeBarra" style="width:100%"></div></div></div><div class="pet-status-linha">Humor: <span id="petHumorTxt">100%</span><div id="petHumorBarraWrap" class="pet-barra"><div id="petHumorBarra" style="width:100%"></div></div></div><div class="pet-botoes"><button id="petBtnPeixe" type="button">🐟</button><button id="petBtnLeite" type="button">🥛</button><button id="petBtnNovelo" type="button">🧶</button><button id="petBtnLaser" type="button">🔴</button><button id="petBtnEscova" type="button">🪮</button><button id="petBtnChamar" type="button">📣</button><button id="petBtnCafune" class="pet-btn-full" type="button">💕</button></div></div>
-    <div id="petVisaoAcoes" style="display:none"><div class="pet-botoes"><button id="petBtnAcordar" type="button">⏰</button><button id="petBtnAgitar" type="button">⚡</button><button id="petBtnCaminha" type="button">🛏️</button><button id="petBtnTrincados" type="button">🧹</button><button id="petBtnLimparLog" class="pet-btn-full" type="button">🗑️</button></div><div id="petLog" class="pet-log"></div></div>
-    <div class="pet-dica">Mimi ♡</div>
+    <div class="pet-abas">
+      <button id="petAbaCuidar" class="ativa" type="button">Cuidar</button>
+      <button id="petAbaAcoes" type="button">Ações</button>
+    </div>
+    <div id="petVisaoCuidar">
+      <div class="pet-status-linha">Fome: <span id="petFomeTxt">100%</span><div class="pet-barra"><div id="petFomeBarra" style="width:100%"></div></div></div>
+      <div class="pet-status-linha">Humor: <span id="petHumorTxt">100%</span><div class="pet-barra"><div id="petHumorBarra" style="width:100%"></div></div></div>
+      <div class="pet-botoes">
+        <button id="petBtnPeixe" type="button">🐟 Peixe</button>
+        <button id="petBtnLeite" type="button">🥛 Leite</button>
+        <button id="petBtnNovelo" type="button">🧶 Novelo</button>
+        <button id="petBtnLaser" type="button">🔴 Laser</button>
+        <button id="petBtnEscova" type="button">🪮 Escova</button>
+        <button id="petBtnChamar" type="button">📣 Chamar</button>
+        <button id="petBtnCafune" class="pet-btn-full" type="button">💕 Cafuné</button>
+      </div>
+    </div>
+    <div id="petVisaoAcoes" style="display:none">
+      <div class="pet-botoes">
+        <button id="petBtnAcordar" type="button">⏰ Acordar</button>
+        <button id="petBtnAgitar" type="button">⚡ Agitar</button>
+        <button id="petBtnCaminha" type="button">🛏️ Caminha</button>
+        <button id="petBtnTrincados" type="button">🧹 Limpar</button>
+        <button id="petBtnLimparLog" class="pet-btn-full" type="button">🗑️ Log</button>
+      </div>
+      <div id="petLog" class="pet-log"></div>
+    </div>
+    <div class="pet-dica">Arraste a Mimi, toque no rabinho ou na caminha ♡</div>
   </div>
 
   <script>
@@ -1134,20 +991,14 @@
         if (saved) Object.assign(pet, saved);
       } catch (_) {}
 
-      let audioCtx = null;
-      let balaoTimer = null;
-      let acordarTimer = null;
-      let arrastando = false;
-      let dragOffset = { x: 0, y: 0 };
-      let moveuNoDrag = false;
+      let audioCtx = null, balaoTimer = null, piscarTimer = null, arrastando = false, dragOffset = { x: 0, y: 0 }, moveuNoDrag = false;
 
       function salvarPet() { localStorage.setItem(PET_KEY, JSON.stringify(pet)); }
       function tocarSom(freq = 520, dur = 0.14) {
         if (!pet.som) return;
         try {
           audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
           osc.frequency.exponentialRampToValueAtTime(freq * 1.35, audioCtx.currentTime + dur);
@@ -1181,6 +1032,12 @@
         renderPetUI();
       }
 
+      function pulsarPulo() {
+        gatoWrap.classList.remove("pulando");
+        void gatoWrap.offsetWidth;
+        gatoWrap.classList.add("pulando");
+      }
+
       function renderPetUI() {
         pet.fome = Math.max(0, Math.min(100, pet.fome));
         pet.humor = Math.max(0, Math.min(100, pet.humor));
@@ -1190,12 +1047,27 @@
         petHumorBarra.style.width = `${pet.humor}%`;
         petSomBtn.textContent = pet.som ? "🔊" : "🔇";
         petBadge.classList.toggle("visivel", pet.fome < 35 || pet.humor < 35);
+        gatoWrap.classList.toggle("dormindo", pet.dormindo);
         gatoOlhos.style.display = pet.dormindo ? "none" : "block";
         gatoOlhosDormindo.style.display = pet.dormindo ? "block" : "none";
-        gatoBoca.setAttribute("d", pet.dormindo ? "M71 84 Q75 87 79 84" : "M68 82 Q75 88 82 82");
+        gatoBoca.setAttribute("d", pet.dormindo ? "M72 86 Q77 90 82 86" : "M68 85 Q73 90 77 85 Q81 90 86 85");
         petLog.innerHTML = pet.logs.map((l) => `<div>${l}</div>`).join("");
         salvarPet();
       }
+
+      function piscarOlho() {
+        if (pet.dormindo || arrastando) return;
+        gatoOlhos.style.display = "none";
+        gatoOlhosDormindo.style.display = "block";
+        clearTimeout(piscarTimer);
+        piscarTimer = setTimeout(() => {
+          if (!pet.dormindo) {
+            gatoOlhosDormindo.style.display = "none";
+            gatoOlhos.style.display = "block";
+          }
+        }, 160);
+      }
+      setInterval(piscarOlho, 3600);
 
       function criarTrincado() {
         const x = 90 + Math.random() * (window.innerWidth - 180);
@@ -1204,13 +1076,13 @@
         div.className = "trincado-item";
         div.style.left = `${x}px`;
         div.style.top = `${y}px`;
-        div.innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 50 L20 18 L34 45 L12 62 L44 58 L62 88 L56 56 L86 42 L58 44 Z" fill="none" stroke="#be3b69" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        div.innerHTML = `<svg viewBox="0 0 100 100" width="100%" height="100%"><path d="M50 50 L20 18 L34 45 L12 62 L44 58 L62 88 L56 56 L86 42 L58 44 Z" fill="none" stroke="#be3b69" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         camadaTrincados.appendChild(div);
       }
 
       function acordarMimi(msg = "Miau! Acordei ♡") {
         pet.dormindo = false;
-        clearTimeout(acordarTimer);
+        pulsarPulo();
         falarMimi(msg, 640);
       }
 
@@ -1218,9 +1090,11 @@
         pet.dormindo = true;
         gatoWrap.style.left = "";
         gatoWrap.style.top = "";
-        gatoWrap.style.right = "22px";
-        gatoWrap.style.bottom = "28px";
+        gatoWrap.style.right = "16px";
+        gatoWrap.style.bottom = "20px";
         falarMimi("Zzz... na caminha ♡", 380);
+        const r = gatoWrap.getBoundingClientRect();
+        spawnParticula("💤", r.left + 70, r.top);
       }
 
       petFab.onclick = () => petPainel.classList.toggle("aberto");
@@ -1253,7 +1127,7 @@
         acordarMimi("Olha o novelo! 🧶", 780);
         pet.humor += 18; pet.fome -= 5;
         brinquedoItem.textContent = "🧶";
-        brinquedoItem.style.left = `${Math.min(window.innerWidth - 180, Math.max(120, gatoWrap.offsetLeft + 140))}px`;
+        brinquedoItem.style.left = `${Math.max(40, Math.min(window.innerWidth - 220, (gatoWrap.getBoundingClientRect().left || 160) - 130))}px`;
         const r = gatoWrap.getBoundingClientRect();
         spawnParticula("🧶", r.left + 60, r.top);
         renderPetUI();
@@ -1263,7 +1137,7 @@
         acordarMimi("Peguei o laser! 🔴", 860);
         pet.humor += 20; pet.fome -= 6;
         brinquedoItem.textContent = "🔴";
-        brinquedoItem.style.left = `${Math.min(window.innerWidth - 220, Math.max(80, Math.random() * (window.innerWidth - 260)))}px`;
+        brinquedoItem.style.left = `${Math.max(36, Math.min(window.innerWidth - 180, Math.random() * (window.innerWidth - 220)))}px`;
         renderPetUI();
       };
 
@@ -1276,10 +1150,10 @@
       };
 
       document.getElementById("petBtnChamar").onclick = () => {
-        gatoWrap.style.right = "";
+        gatoWrap.style.right = "16px";
+        gatoWrap.style.bottom = "20px";
+        gatoWrap.style.left = "";
         gatoWrap.style.top = "";
-        gatoWrap.style.left = "16px";
-        gatoWrap.style.bottom = "8px";
         acordarMimi("Estou aqui! 📣", 750);
       };
 
@@ -1306,7 +1180,12 @@
       };
       document.getElementById("petBtnLimparLog").onclick = () => { pet.logs = []; renderPetUI(); };
       caminhaWrap.onclick = irParaCaminha;
-      raboHitbox.onclick = (e) => { e.stopPropagation(); acordarMimi("Ei, meu rabinho! 🐾", 880); gatoWrap.classList.add("agitado"); setTimeout(() => gatoWrap.classList.remove("agitado"), 900); };
+      raboHitbox.onclick = (e) => {
+        e.stopPropagation();
+        acordarMimi("Ei, meu rabinho! 🐾", 880);
+        gatoWrap.classList.add("agitado");
+        setTimeout(() => gatoWrap.classList.remove("agitado"), 900);
+      };
 
       gatoWrap.addEventListener("pointerdown", (e) => {
         if (e.target === raboHitbox) return;
@@ -1324,8 +1203,8 @@
       window.addEventListener("pointermove", (e) => {
         if (!arrastando) return;
         moveuNoDrag = true;
-        const x = Math.max(8, Math.min(window.innerWidth - 152, e.clientX - dragOffset.x));
-        const y = Math.max(8, Math.min(window.innerHeight - 156, e.clientY - dragOffset.y));
+        const x = Math.max(8, Math.min(window.innerWidth - 144, e.clientX - dragOffset.x));
+        const y = Math.max(8, Math.min(window.innerHeight - 150, e.clientY - dragOffset.y));
         gatoWrap.style.left = `${x}px`;
         gatoWrap.style.top = `${y}px`;
       });
@@ -1727,12 +1606,10 @@
       tampo.position.y = 0.92; g.add(tampo);
       const aro = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.045, 10, 32), dourado);
       aro.rotation.x = Math.PI / 2; aro.position.y = 0.98; g.add(aro);
-
       const espelho = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.68, 0.08, 24), new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.92, roughness: 0.08 }));
       espelho.rotation.x = Math.PI / 2; espelho.position.set(0, 1.85, -0.55); g.add(espelho);
       const moldura = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.06, 10, 28), dourado);
       moldura.position.set(0, 1.85, -0.5); g.add(moldura);
-
       const cores = [0xf472b6, 0xfbbf24, 0xc084fc, 0x38bdf8, 0xfb7185, 0x34d399];
       for (let i = 0; i < 6; i++) {
         const ang = (i / 6) * Math.PI * 2;
