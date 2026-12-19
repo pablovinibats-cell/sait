@@ -687,7 +687,7 @@
 
     <p class="nota">
       Álbum sincronizado na nuvem para ambos os aparelhos. Mantenha <strong>Lumii_20261217_183308897.jpg</strong>
-      na raiz do repositório <strong>sait</strong> como fallback da capa.
+      na raiz do repositório <strong>vinibats-cell.github.io</strong> como fallback da capa.
     </p>
   </div>
 
@@ -800,6 +800,54 @@
       <ellipse cx="80" cy="54" rx="64" ry="17" fill="#f7a8c4" stroke="#c84b7a" stroke-width="3"/>
       <ellipse cx="80" cy="53" rx="46" ry="10.5" fill="#fff2f7" stroke="#e487a8" stroke-width="2"/>
       <path d="M56 54 Q80 61 104 54" stroke="#f28cb0" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- MASCOTE MIMI -->
+  <div id="gatoWrap" class="gato-wrap andando" aria-label="Mascote Mimi">
+    <div id="balaoGato" class="balao-gato">Miau ♡</div>
+    <span id="petBadge" class="gato-alerta">!</span>
+    <div id="raboHitbox" class="rabo-hitbox" title="Encostar no rabo"></div>
+    <svg class="gato-svg" viewBox="0 0 144 148" fill="none">
+      <!-- Rabo -->
+      <path d="M98 112 Q132 102 128 66 Q125 46 112 52" stroke="#f47aa4" stroke-width="11" stroke-linecap="round"/>
+      <!-- Corpo -->
+      <ellipse cx="72" cy="108" rx="28" ry="23" fill="#fff5f8" stroke="#be3b69" stroke-width="3"/>
+      <ellipse cx="72" cy="112" rx="17" ry="13" fill="#ffe0eb"/>
+      <!-- Patas traseiras -->
+      <ellipse cx="52" cy="126" rx="10" ry="7" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
+      <ellipse cx="92" cy="126" rx="10" ry="7" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
+      <!-- Patas dianteiras -->
+      <g class="pata-raspa-e">
+        <rect x="46" y="102" width="12" height="24" rx="6" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
+      </g>
+      <g class="pata-raspa-d">
+        <rect x="64" y="103" width="12" height="24" rx="6" fill="#fff5f8" stroke="#be3b69" stroke-width="2.8"/>
+      </g>
+      <!-- Cabeça -->
+      <g class="cabeca-anim">
+        <polygon points="44,62 36,30 62,46" fill="#fff5f8" stroke="#be3b69" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="46,56 41,37 58,47" fill="#f9a8c4"/>
+        <polygon points="94,62 102,30 76,46" fill="#fff5f8" stroke="#be3b69" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="92,56 97,37 80,47" fill="#f9a8c4"/>
+        <ellipse cx="69" cy="67" rx="34" ry="27" fill="#fff5f8" stroke="#be3b69" stroke-width="3"/>
+        <!-- Manchinha -->
+        <ellipse cx="83" cy="54" rx="11" ry="8" fill="#f47aa4" opacity="0.55"/>
+        <!-- Olhos -->
+        <ellipse id="olhoE" cx="56" cy="66" rx="5.2" ry="6.4" fill="#3b1224"/>
+        <ellipse id="olhoD" cx="82" cy="66" rx="5.2" ry="6.4" fill="#3b1224"/>
+        <circle cx="54.2" cy="63.8" r="1.8" fill="#fff"/>
+        <circle cx="80.2" cy="63.8" r="1.8" fill="#fff"/>
+        <!-- Bochechas -->
+        <ellipse cx="46" cy="74" rx="5.5" ry="3.2" fill="#f47aa4" opacity="0.45"/>
+        <ellipse cx="92" cy="74" rx="5.5" ry="3.2" fill="#f47aa4" opacity="0.45"/>
+        <!-- Nariz & boca -->
+        <polygon points="69,71 65,76 73,76" fill="#e35d8a"/>
+        <path d="M64 79 Q69 83 74 79" stroke="#57233b" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <ellipse class="lingua-gato" cx="69" cy="83" rx="3.4" ry="4.5" fill="#fb7185"/>
+        <!-- Bigodes -->
+        <path d="M36 68 L48 70 M35 75 L48 74 M102 68 L90 70 M103 75 L90 74" stroke="#935b74" stroke-width="2" stroke-linecap="round"/>
+      </g>
     </svg>
   </div>
 
@@ -1022,6 +1070,11 @@
       { id: "agitado_salto", fala: "Boing! Pulando sem motivo 🧶", emoji: "✨", duracao: 3.2 }
     ];
 
+    function setOlhosAltura(ry) {
+      if (olhoE) olhoE.setAttribute("ry", String(ry));
+      if (olhoD) olhoD.setAttribute("ry", String(ry));
+    }
+
     function tocarSomGato(tipo = "miau") { if (!somAtivo) return; try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); if (tipo === "raiva") { osc.type = "sawtooth"; osc.frequency.setValueAtTime(220, now); osc.frequency.exponentialRampToValueAtTime(110, now + 0.22); gain.gain.setValueAtTime(0.05, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); } else if (tipo === "ronrom") { osc.type = "triangle"; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(590, now + 0.14); osc.frequency.exponentialRampToValueAtTime(380, now + 0.28); gain.gain.setValueAtTime(0.04, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3); } else { osc.type = "sine"; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12); osc.frequency.exponentialRampToValueAtTime(460, now + 0.24); gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26); } osc.connect(gain).connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.28); } catch (_) {} }
     function registrarLog(texto) { const hora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); pet.log = [{ hora, texto }, ...(pet.log || [])].slice(0, 14); salvarPet(); renderLog(); }
     function renderLog() { petLog.innerHTML = pet.log && pet.log.length ? pet.log.map((i) => `<div><strong>${i.hora}</strong> • ${i.texto}</div>`).join("") : "Sem registros ainda."; }
@@ -1069,14 +1122,14 @@
       pararAgitacao(); pet.ateAcordado = Date.now() + minutos * 60 * 1000; salvarPet(); energia = Math.max(energia, 65);
       posBottom = 8; posX = Math.max(16, Math.min(window.innerWidth - 165, getPosCaminhaX() - 95)); direcao = -1;
       estadoGato = "acordando_lingua"; gatoWrap.style.left = `${posX}px`; gatoWrap.style.bottom = "8px";
-      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); sincronizarClassesGato(); renderPet(); tocarSomGato("miau");
+      setOlhosAltura(6.4); sincronizarClassesGato(); renderPet(); tocarSomGato("miau");
       const msg = `Acordei! Fico acordado ${minutos} min ⏰`; petFala.textContent = msg; mostrarBalao(msg, 2600); soltarParticula("⏰");
       timerVoltaCama = setTimeout(() => { if (!arrastando && estadoGato === "acordando_lingua") { estadoGato = "espreguicando"; timerEstado = 2.0; sincronizarClassesGato(); } }, 1500);
     }
 
     function acordarLinguaEVoltarPraCama() {
       if (timerVoltaCama) clearTimeout(timerVoltaCama); estadoGato = "acordando_lingua"; sincronizarClassesGato();
-      olhoE.setAttribute("ry", "6.4"); olhoD.setAttribute("ry", "6.4"); tocarSomGato("miau"); mostrarBalao("Mlem! Tava dormindo... 👅", 1800); soltarParticula("👅");
+      setOlhosAltura(6.4); tocarSomGato("miau"); mostrarBalao("Mlem! Tava dormindo... 👅", 1800); soltarParticula("👅");
       timerVoltaCama = setTimeout(() => { if (!arrastando) { estadoGato = "indo_caminha"; sincronizarClassesGato(); } }, 1450);
     }
 
@@ -1117,13 +1170,12 @@
     petBtnTrincados.addEventListener("click", () => { limparTrincados(); mostrarBalao("Vidro limpinho ✨", 1800); });
     petBtnLimparLog.addEventListener("click", () => { pet.log = []; salvarPet(); renderLog(); });
 
-    setInterval(() => { const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho"; olhoE.setAttribute("ry", dormindo ? 1.1 : 6.4); olhoD.setAttribute("ry", dormindo ? 1.1 : 6.4); }, 3200);
+    setInterval(() => { const dormindo = estadoGato === "dormindo_caminha" || estadoGato === "carinho"; setOlhosAltura(dormindo ? 1.1 : 6.4); }, 3200);
 
     let lastTime = performance.now();
     function loopMovimento(now) {
       const dt = Math.min((now - lastTime) / 1000, 0.05); lastTime = now;
-      if (arrastando) { requestAnimationFrame(loopMovimento); return; }
-      if (!petPainel.classList.contains("aberto")) {
+      if (!arrastando) {
         timerEstado -= dt;
         if (isEstadoAgitado()) {
           tempoAgitadoRestante -= dt; timerTrocaAgitacao -= dt;
@@ -1239,7 +1291,7 @@
       turnoIdx: 0,
       lojaAberta: true,
       reputacao: 4.8,
-      custosFixosDia: 190, // aluguel + energia + internet rateados
+      custosFixosDia: 190,
       aliquotaImposto: 0.06,
       mercadorias: [
         { id: "essencia", nome: "Essência Concentrada", tipo: "Insumo Químico", estoque: 24, precoCompra: 35, lote: 10 },
@@ -1248,32 +1300,14 @@
         { id: "fixador", nome: "Fixador Botânico", tipo: "Insumo Químico", estoque: 12, precoCompra: 28, lote: 6 }
       ],
       produtos: [
-        {
-          id: "baunilha",
-          nome: "Malu Vanilla Gold",
-          estoque: 6,
-          precoVenda: 149,
-          receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 }
-        },
-        {
-          id: "rosa",
-          nome: "Malu Rose Velvet",
-          estoque: 4,
-          precoVenda: 169,
-          receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 2 }
-        },
-        {
-          id: "noite",
-          nome: "Malu Noir Elixir",
-          estoque: 2,
-          precoVenda: 199,
-          receita: { essencia: 3, frascos: 1, embalagem: 1, fixador: 2 }
-        }
+        { id: "baunilha", nome: "Malu Vanilla Gold", estoque: 6, precoVenda: 149, receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 1 } },
+        { id: "rosa", nome: "Malu Rose Velvet", estoque: 4, precoVenda: 169, receita: { essencia: 2, frascos: 1, embalagem: 1, fixador: 2 } },
+        { id: "noite", nome: "Malu Noir Elixir", estoque: 2, precoVenda: 199, receita: { essencia: 3, frascos: 1, embalagem: 1, fixador: 2 } }
       ],
       extras: [
         { id: "balanca", nome: "Balança de Precisão", desc: "+1 unidade por lote no Lab", preco: 450, comprado: 0 },
         { id: "vitrine_led", nome: "Vitrine LED Extra", desc: "+1 cliente simultâneo e +reputação", preco: 680, comprado: 0 },
-        { id: "campanha", nome: "Campanha Digital", desc: "Atraí clientes e impulsiona vendas", preco: 320, comprado: 0 }
+        { id: "campanha", nome: "Campanha Digital", desc: "Atrai clientes e impulsiona vendas", preco: 320, comprado: 0 }
       ],
       salarios: { Ana: 1200, Leo: 1050, Bia: 1150, Theo: 950 },
       pagosNoDia: {}
@@ -1360,9 +1394,7 @@
         renderEconomiaUI(); renderStaffUI();
         return false;
       }
-      econ.caixa -= valor;
-      econ.despesas += valor;
-      econ.pagosNoDia[nome] = true;
+      econ.caixa -= valor; econ.despesas += valor; econ.pagosNoDia[nome] = true;
       ajustarReputacao(0.05);
       addLog(`Salário pago: ${nome} (-${fmtBRL(valor)}).`);
       renderEconomiaUI(); renderStaffUI();
@@ -1380,8 +1412,7 @@
         renderEconomiaUI(); renderStaffUI();
         return;
       }
-      econ.caixa -= total;
-      econ.despesas += total;
+      econ.caixa -= total; econ.despesas += total;
       pendentes.forEach((f) => { econ.pagosNoDia[f.nome] = true; });
       ajustarReputacao(0.08);
       addLog(`Folha paga a ${pendentes.length} pessoa(s) (-${fmtBRL(total)}).`);
@@ -1394,11 +1425,8 @@
       if (funcionarios.length <= 1) { addLog("Mantenha ao menos 1 pessoa na equipe."); return; }
       const rescisao = Math.round((econ.salarios[f.nome] ?? 1000) * 0.35);
       if (econ.caixa < rescisao) { addLog(`Sem caixa para rescisão (${fmtBRL(rescisao)}).`); return; }
-      econ.caixa -= rescisao;
-      econ.despesas += rescisao;
-      delete econ.pagosNoDia[f.nome];
-      scene.remove(f.grupo);
-      funcionarios.splice(idx, 1);
+      econ.caixa -= rescisao; econ.despesas += rescisao; delete econ.pagosNoDia[f.nome];
+      scene.remove(f.grupo); funcionarios.splice(idx, 1);
       addLog(`${f.nome} desligado(a) • Rescisão: -${fmtBRL(rescisao)}.`);
       renderEconomiaUI(); renderStaffUI();
     }
@@ -1462,21 +1490,15 @@
 
       const cmv = custoUnitarioProduto(escolhido.p);
       const preco = escolhido.p.precoVenda;
-      // Sensibilidade a preço: se margem for abusiva (> 3.2x CMV), chance de desistir
       if (veioCliente && cmv > 0 && preco > cmv * 3.2 && Math.random() < 0.45) {
-        econ.clientesPerdidos += 1;
-        ajustarReputacao(-0.08);
+        econ.clientesPerdidos += 1; ajustarReputacao(-0.08);
         addLog(`Cliente achou ${escolhido.p.nome} caro (${fmtBRL(preco)}) e não levou.`);
         renderEconomiaUI();
         return false;
       }
 
       const imposto = Number((preco * econ.aliquotaImposto).toFixed(2));
-      escolhido.p.estoque -= 1;
-      econ.caixa += preco - imposto;
-      econ.faturamento += preco;
-      econ.despesas += imposto;
-      econ.vendas += 1;
+      escolhido.p.estoque -= 1; econ.caixa += preco - imposto; econ.faturamento += preco; econ.despesas += imposto; econ.vendas += 1;
       if (veioCliente) { econ.clientes += 1; ajustarReputacao(0.03); }
       addLog(`${veioCliente ? "Cliente comprou" : "Venda"}: ${escolhido.p.nome} (+${fmtBRL(preco)}, trib ${fmtBRL(imposto)}).`);
       renderEconomiaUI();
@@ -1488,13 +1510,10 @@
       const folhaPendente = pendentes.reduce((s, f) => s + Number(econ.salarios[f.nome] ?? 1000), 0);
       const fixas = econ.custosFixosDia;
 
-      econ.caixa -= fixas;
-      econ.despesas += fixas;
-
+      econ.caixa -= fixas; econ.despesas += fixas;
       if (folhaPendente > 0) {
         if (econ.caixa >= folhaPendente) {
-          econ.caixa -= folhaPendente;
-          econ.despesas += folhaPendente;
+          econ.caixa -= folhaPendente; econ.despesas += folhaPendente;
           pendentes.forEach((f) => { econ.pagosNoDia[f.nome] = true; });
           addLog(`Fechamento Dia ${econ.dia}: fixas -${fmtBRL(fixas)} e folha -${fmtBRL(folhaPendente)} quitadas.`);
         } else {
@@ -1505,12 +1524,8 @@
         addLog(`Fechamento Dia ${econ.dia}: fixas -${fmtBRL(fixas)}. Folha já estava em dia.`);
       }
 
-      econ.dia += 1;
-      econ.turnoIdx = 0;
-      econ.lojaAberta = true;
-      econ.pagosNoDia = {};
-      renderEconomiaUI();
-      renderStaffUI();
+      econ.dia += 1; econ.turnoIdx = 0; econ.lojaAberta = true; econ.pagosNoDia = {};
+      renderEconomiaUI(); renderStaffUI();
     }
 
     function avancarTurno() {
@@ -1742,7 +1757,14 @@
     function criarPlacaFlutuante(titulo, x, y, z, corAccent) {
       const canvas = document.createElement("canvas"); canvas.width = 192; canvas.height = 56;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "rgba(25, 13, 24, 0.92)"; ctx.beginPath(); ctx.roundRect(6, 6, 180, 44, 22); ctx.fill();
+      ctx.fillStyle = "rgba(25, 13, 24, 0.92)";
+      ctx.beginPath();
+      if (typeof ctx.roundRect === "function") {
+        ctx.roundRect(6, 6, 180, 44, 22);
+      } else {
+        ctx.rect(6, 6, 180, 44);
+      }
+      ctx.fill();
       ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#fff5fa"; ctx.font = "700 20px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(titulo, 96, 29);
       const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
