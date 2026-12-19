@@ -201,7 +201,7 @@
 
     .nota { margin-top: 24px; padding: 14px 16px; border-radius: 20px; background: rgba(255, 255, 255, 0.72); border: 1px solid var(--line); font-size: 0.83rem; color: var(--muted); line-height: 1.5; text-align: center; }
 
-    /* === MODAL EMPRESA 3D (HUD LIMPO V8) === */
+    /* === MODAL EMPRESA 3D === */
     .empresa-modal {
       position: fixed;
       inset: 0;
@@ -282,7 +282,7 @@
       overflow: hidden;
       border: 1px solid rgba(255, 175, 205, 0.26);
       box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
-      background: #120b14;
+      background: #1a2436;
       contain: strict;
     }
 
@@ -1090,7 +1090,7 @@
     setInterval(() => carregarEstado(true), 20000);
   </script>
 
-  <!-- === EMPRESA 3D V8 — HUD LIMPO + FÍSICA DE CARROS + IA DE CLIENTES === -->
+  <!-- === EMPRESA 3D V9 — VIZINHANÇA + ILUMINAÇÃO + MOBILIÁRIO + IA === -->
   <script type="module">
     import * as THREE from "three";
     import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -1189,9 +1189,9 @@
     const TURNOS = ["Manhã", "Tarde", "Noite"];
     const FALAS_EQUIPE = ["Bora bater a meta! ✨", "Aroma 10/10!", "Vitrine brilhando ♡", "Mais uma venda!", "Café no Lazer salva ☕"];
     const CAMERAS_MODO = [
-      { label: "📷 Geral", pos: [6.2, 18.8, 25.5], target: [0.8, 0.5, 0.0] },
-      { label: "📷 Vitrine", pos: [9.5, 6.2, 4.2], target: [5.4, 0.8, -3.2] },
-      { label: "📷 Topo", pos: [0.6, 30.0, 0.01], target: [0.6, 0.0, 0.0] }
+      { label: "📷 Geral", pos: [12.5, 22.5, 28.5], target: [0.8, 0.4, 0.0] },
+      { label: "📷 Vitrine", pos: [10.2, 6.8, 4.6], target: [5.4, 0.8, -3.2] },
+      { label: "📷 Topo", pos: [0.6, 34.0, 0.01], target: [0.6, 0.0, 0.0] }
     ];
 
     const EVENTOS_DIA = [
@@ -1294,9 +1294,9 @@
     }
 
     let inicializado = false, pausado = false, rotinaAtiva = true, paredesVisiveis = true, placasVisiveis = true, modoChuva = false, rafId = null, aberto3D = false, camIdx = 0;
-    let scene, camera, renderer, controls, grupoArquitetura, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir, chuvaPontos;
+    let scene, camera, renderer, controls, grupoArquitetura, grupoVizinhanca, grupoOutdoor, luzEntradaPisca, luzAmbienteHem, luzSolDir, chuvaPontos;
     const funcionarios = [], filaTarefas = [], caixasDeposito = [], clientes3D = [], pedestresNPC = [], carrosRua = [], lampadasRua = [], lampadasPisca = [], placasSalas = [], particulas3D = [], semaforos = [];
-    const logs = ["♡ Malu Essence Lab v8 — Simulador 3D com HUD limpo e física de trânsito!"];
+    const logs = ["♡ Malu Essence Lab v9 — Vizinhança, iluminação e mobiliário aprimorados!"];
     let timerCliente = 5.0, timerTurno = 48, timerSocial = 9, timerAutoLab = 8, uiThrottle = 0, lastFrame = 0, tempoPisca = 0, tempoSemaforo = 0;
     let faseSemaforo = "NS_VERDE";
     let matParedeExt, matParedeInt, matPorta;
@@ -1312,14 +1312,14 @@
     const geoFrasco = new THREE.CylinderGeometry(0.11, 0.14, 0.34, 8);
     const geoTampaOuro = new THREE.CylinderGeometry(0.07, 0.07, 0.11, 8);
     const geoVaso = new THREE.CylinderGeometry(0.24, 0.18, 0.42, 8);
-    const geoCopa = new THREE.DodecahedronGeometry(0.38, 0);
+    const geoCopa = new THREE.DodecahedronGeometry(0.44, 0);
 
     function criarTexturaParede(baseHex, linhaHex, comFaixas = true) {
       const c = document.createElement("canvas"); c.width = 256; c.height = 256;
       const ctx = c.getContext("2d");
       ctx.fillStyle = baseHex; ctx.fillRect(0, 0, 256, 256);
       for (let i = 0; i < 1600; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.07)";
+        ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.07)";
         ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
       }
       if (comFaixas) { ctx.fillStyle = linhaHex; ctx.fillRect(0, 224, 256, 32); }
@@ -1331,29 +1331,29 @@
     function criarTexturaPorta() {
       const c = document.createElement("canvas"); c.width = 256; c.height = 256;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#7b3d5d"; ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = "#4d2138"; ctx.lineWidth = 8; ctx.strokeRect(14, 14, 228, 228);
+      ctx.fillStyle = "#8c466a"; ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "#54223c"; ctx.lineWidth = 8; ctx.strokeRect(14, 14, 228, 228);
       const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
     }
 
     function criarTexturaAsfalto() {
       const c = document.createElement("canvas"); c.width = 256; c.height = 256;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#1f242e"; ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = "#333a47"; ctx.fillRect(0, 0, 256, 256);
       for (let i = 0; i < 3800; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.04)" : "rgba(0,0,0,0.06)";
+        ctx.fillStyle = Math.random() > 0.5 ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.07)";
         ctx.fillRect(Math.random() * 256, Math.random() * 256, 2, 2);
       }
       const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(16, 14); tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(18, 16); tex.colorSpace = THREE.SRGBColorSpace;
       return tex;
     }
 
     function criarTexturaCalcada() {
       const c = document.createElement("canvas"); c.width = 256; c.height = 256;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#625360"; ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = "rgba(24,14,22,0.38)"; ctx.lineWidth = 3;
+      ctx.fillStyle = "#9b8d99"; ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "rgba(45,28,42,0.28)"; ctx.lineWidth = 3;
       for (let g = 0; g <= 256; g += 64) { ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, 256); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(256, g); ctx.stroke(); }
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(10, 8); tex.colorSpace = THREE.SRGBColorSpace;
@@ -1384,11 +1384,24 @@
     function aplicarIluminacaoTurno() {
       if (!scene || !luzAmbienteHem || !luzSolDir) return;
       const turno = TURNOS[econ.turnoIdx] || "Manhã";
-      if (turno === "Manhã") { scene.background = new THREE.Color(0x1b1526); luzAmbienteHem.intensity = modoChuva ? 1.0 : 1.35; luzSolDir.intensity = modoChuva ? 1.15 : 2.0; luzSolDir.color.setHex(0xfff5eb); }
-      else if (turno === "Tarde") { scene.background = new THREE.Color(0x281529); luzAmbienteHem.intensity = 1.1; luzSolDir.intensity = 1.65; luzSolDir.color.setHex(0xffc99e); }
-      else { scene.background = new THREE.Color(0x0b0914); luzAmbienteHem.intensity = 0.65; luzSolDir.intensity = 0.72; luzSolDir.color.setHex(0x8fa8ff); }
+      if (turno === "Manhã") {
+        scene.background = new THREE.Color(0x6b93c4);
+        luzAmbienteHem.intensity = modoChuva ? 1.25 : 1.75;
+        luzSolDir.intensity = modoChuva ? 1.35 : 2.35;
+        luzSolDir.color.setHex(0xfff8ee);
+      } else if (turno === "Tarde") {
+        scene.background = new THREE.Color(0x8e6b8a);
+        luzAmbienteHem.intensity = 1.42;
+        luzSolDir.intensity = 1.95;
+        luzSolDir.color.setHex(0xffd2a6);
+      } else {
+        scene.background = new THREE.Color(0x18192e);
+        luzAmbienteHem.intensity = 0.85;
+        luzSolDir.intensity = 0.92;
+        luzSolDir.color.setHex(0x9bb3ff);
+      }
       const noite = turno === "Noite";
-      lampadasRua.forEach((lp) => { lp.material.emissiveIntensity = noite ? 2.4 : 0.45; });
+      lampadasRua.forEach((lp) => { lp.material.emissiveIntensity = noite ? 2.4 : 0.55; });
       if (chuvaPontos) chuvaPontos.visible = modoChuva;
     }
 
@@ -1648,8 +1661,8 @@
     }
 
     function criarPisoSala(x, z, w, d, corHex, corLed) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.56, metalness: 0.05 })); mesh.position.set(x, 0.08, z); mesh.receiveShadow = true; scene.add(mesh);
-      const led = new THREE.Mesh(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), new THREE.MeshBasicMaterial({ color: corLed })); led.position.set(x, 0.02, z); scene.add(led);
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.16, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.52, metalness: 0.05 })); mesh.position.set(x, 0.08, z); mesh.receiveShadow = true; scene.add(mesh);
+      const led = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.04, d + 0.08), new THREE.MeshBasicMaterial({ color: corLed })); led.position.set(x, 0.02, z); scene.add(led);
     }
 
     const matMoldura = new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.32, metalness: 0.32 });
@@ -1689,8 +1702,79 @@
       });
     }
 
+    function criarArvoreLowPoly(x, z, escala = 1) {
+      const g = new THREE.Group();
+      const tronco = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * escala, 0.22 * escala, 1.3 * escala, 6), new THREE.MeshStandardMaterial({ color: 0x7c4a2d, roughness: 0.9 }));
+      tronco.position.y = 0.65 * escala;
+      const copa = new THREE.Mesh(geoCopa, new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.78 }));
+      copa.scale.setScalar(escala * 1.15); copa.position.y = 1.65 * escala;
+      g.add(tronco, copa); g.position.set(x, 0, z);
+      grupoVizinhanca.add(g);
+    }
+
+    function criarCasaVizinha(x, z, corParede, corTelhado, w = 7.5, d = 6.2, rotY = 0) {
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(w, 3.2, d), new THREE.MeshStandardMaterial({ color: corParede, roughness: 0.72 }));
+      base.position.y = 1.6;
+      const telhado = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.68, 2.2, 4), new THREE.MeshStandardMaterial({ color: corTelhado, roughness: 0.68 }));
+      telhado.position.y = 4.25; telhado.rotation.y = Math.PI / 4;
+      g.add(base, telhado); g.position.set(x, 0, z); g.rotation.y = rotY;
+      grupoVizinhanca.add(g);
+    }
+
+    function criarPredioVizinho(x, z, w, h, d, corHex) {
+      const g = new THREE.Group();
+      const corpo = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: corHex, roughness: 0.62 }));
+      corpo.position.y = h / 2;
+      const laje = new THREE.Mesh(new THREE.BoxGeometry(w + 0.35, 0.32, d + 0.35), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7 }));
+      laje.position.y = h + 0.16;
+      g.add(corpo, laje); g.position.set(x, 0, z);
+      grupoVizinhanca.add(g);
+    }
+
+    function criarHeliporto(x, z) {
+      const g = new THREE.Group();
+      const pad = new THREE.Mesh(new THREE.BoxGeometry(8.5, 0.28, 8.5), new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.75 }));
+      pad.position.y = 0.14;
+      const canvas = document.createElement("canvas"); canvas.width = 256; canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#475569"; ctx.fillRect(0, 0, 256, 256);
+      ctx.strokeStyle = "#f8fafc"; ctx.lineWidth = 14; ctx.strokeRect(18, 18, 220, 220);
+      ctx.fillStyle = "#f8fafc"; ctx.font = "900 130px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("H", 128, 136);
+      const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
+      const topo = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 7.6), new THREE.MeshBasicMaterial({ map: tex }));
+      topo.rotation.x = -Math.PI / 2; topo.position.y = 0.3;
+      g.add(pad, topo); g.position.set(x, -0.05, z);
+      grupoVizinhanca.add(g);
+    }
+
+    function criarVizinhanca() {
+      grupoVizinhanca = new THREE.Group();
+      const grama = new THREE.Mesh(new THREE.BoxGeometry(110, 0.08, 100), new THREE.MeshStandardMaterial({ color: 0x689f63, roughness: 0.92 }));
+      grama.position.set(0, -0.22, 0); grama.receiveShadow = true;
+      grupoVizinhanca.add(grama);
+
+      criarCasaVizinha(-24, -22, 0xf3e8d2, 0xc2593f, 8.4, 7.0);
+      criarCasaVizinha(-12, -23, 0xe2e8f0, 0x9a3412, 7.2, 6.2);
+      criarPredioVizinho(29, -20, 9.0, 9.5, 8.2, 0xb88b6d);
+      criarPredioVizinho(30, -8, 8.5, 6.8, 7.6, 0x94a3b8);
+      criarCasaVizinha(-25, 22, 0xfde68a, 0xb45309, 8.0, 6.8);
+      criarHeliporto(29, 18);
+
+      const matCerca = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 });
+      for (let x = -11; x <= 11; x += 2.2) {
+        if (Math.abs(x) < 2.2) continue;
+        const p = new THREE.Mesh(new THREE.BoxGeometry(0.18, 1.05, 0.18), matCerca);
+        p.position.set(x, 0.5, -11.4); grupoVizinhanca.add(p);
+      }
+
+      [[-14, -12], [-17, 13], [12, -21], [-4, -21], [27, 6], [-28, 4]].forEach(([ax, az], idx) => criarArvoreLowPoly(ax, az, 0.9 + (idx % 3) * 0.2));
+      scene.add(grupoVizinhanca);
+    }
+
     function criarRuaCalcadaEPostes() {
-      const asfalto = new THREE.Mesh(new THREE.BoxGeometry(76, 0.12, 64), new THREE.MeshStandardMaterial({ map: criarTexturaAsfalto(), roughness: 0.9 })); asfalto.position.set(0, -0.16, 0); asfalto.receiveShadow = true; scene.add(asfalto);
+      criarVizinhanca();
+      const asfalto = new THREE.Mesh(new THREE.BoxGeometry(76, 0.12, 64), new THREE.MeshStandardMaterial({ map: criarTexturaAsfalto(), roughness: 0.88 })); asfalto.position.set(0, -0.16, 0); asfalto.receiveShadow = true; scene.add(asfalto);
       const calcada = new THREE.Mesh(new THREE.BoxGeometry(27.6, 0.18, 22.4), new THREE.MeshStandardMaterial({ map: criarTexturaCalcada(), roughness: 0.82 })); calcada.position.set(0.2, -0.02, 0.1); calcada.receiveShadow = true; scene.add(calcada);
 
       const matFaixa = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
@@ -1703,7 +1787,7 @@
       criarSemaforo3D(13.6, 12.4, Math.PI * 0.25, "x");
       criarSemaforo3D(24.2, -12.2, -Math.PI * 0.75, "z");
 
-      const matPoste = new THREE.MeshStandardMaterial({ color: 0x2d2433, metalness: 0.5, roughness: 0.4 });
+      const matPoste = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.4 });
       [[12.8, -9.2], [12.8, 9.4], [-12.2, -9.2], [-12.2, 9.4], [12.8, 1.0]].forEach(([px, pz]) => {
         const poste = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 4.1, 8), matPoste); poste.position.set(px, 2.05, pz);
         const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: 0xffd166, emissiveIntensity: 1.2 })); lamp.position.set(px, 4.15, pz);
@@ -1772,8 +1856,8 @@
     }
 
     function criarArquiteturaCompleta() {
-      matParedeExt = new THREE.MeshStandardMaterial({ map: criarTexturaParede("#663152", "#3a182d", true), roughness: 0.65 });
-      matParedeInt = new THREE.MeshStandardMaterial({ map: criarTexturaParede("#4c2a42", "#2d1627", true), roughness: 0.68 });
+      matParedeExt = new THREE.MeshStandardMaterial({ map: criarTexturaParede("#7d4667", "#482138", true), roughness: 0.62 });
+      matParedeInt = new THREE.MeshStandardMaterial({ map: criarTexturaParede("#633b57", "#3a1f33", true), roughness: 0.65 });
       matPorta = new THREE.MeshStandardMaterial({ map: criarTexturaPorta(), roughness: 0.55 });
       grupoArquitetura = new THREE.Group();
       const hExt = 2.15, hInt = 1.96, xMin = -9.45, xMax = 9.65, zMin = -7.35, zMax = 7.55;
@@ -1797,18 +1881,43 @@
     function criarPlacaFlutuante(titulo, x, z, corAccent) {
       const canvas = document.createElement("canvas"); canvas.width = 220; canvas.height = 56;
       const ctx = canvas.getContext("2d");
-      ctx.fillStyle = "rgba(25, 13, 24, 0.68)"; ctx.beginPath();
+      ctx.fillStyle = "rgba(25, 13, 24, 0.76)"; ctx.beginPath();
       if (typeof ctx.roundRect === "function") ctx.roundRect(8, 8, 204, 40, 20); else ctx.rect(8, 8, 204, 40);
       ctx.fill(); ctx.strokeStyle = `#${corAccent.toString(16).padStart(6, "0")}`; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = "#fff5fa"; ctx.font = "600 18px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(titulo, 110, 29);
       const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
-      const placa = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.54), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.85, depthWrite: false }));
+      const placa = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 0.54), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.9, depthWrite: false }));
       placa.rotation.x = -Math.PI / 2; placa.position.set(x, 0.19, z); placa.visible = placasVisiveis;
       scene.add(placa); placasSalas.push(placa);
     }
 
-    function criarEstacaoTrabalhoLeve(x, z, corMesa, corCadeira) { const g = new THREE.Group(); const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.1), new THREE.MeshStandardMaterial({ color: corMesa })); tampo.position.y = 0.94; g.add(tampo); [-0.82, 0.82].forEach((ox) => { const assento = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.56), new THREE.MeshStandardMaterial({ color: corCadeira })); assento.position.set(ox, 0.55, 0.85); g.add(assento); }); g.position.set(x, 0, z); scene.add(g); }
-    function criarVitrineLeve(x, z, largura = 3.4) { const g = new THREE.Group(); const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.58, 0.9), new THREE.MeshStandardMaterial({ color: 0x392337 })); base.position.y = 0.38; const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.28 })); vidro.position.y = 1.12; g.add(base, vidro); g.position.set(x, 0, z); scene.add(g); criarFrascosEmLinha(x, 0.67, z, 5, 0.56, [0xfbbf24, 0xf472b6, 0xc084fc, 0xfb7185, 0x38bdf8]); }
+    function criarEstacaoTrabalhoLeve(x, z, corMesa, corCadeira) {
+      const g = new THREE.Group();
+      const tampo = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.16, 1.1), new THREE.MeshStandardMaterial({ color: corMesa })); tampo.position.y = 0.94; g.add(tampo);
+      [-0.82, 0.82].forEach((ox) => {
+        const assento = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.56), new THREE.MeshStandardMaterial({ color: corCadeira })); assento.position.set(ox, 0.55, 0.85);
+        const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.34, 0.06), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 })); monitor.position.set(ox, 1.2, -0.15);
+        g.add(assento, monitor);
+      });
+      g.position.set(x, 0, z); scene.add(g);
+    }
+
+    function criarVitrineLeve(x, z, largura = 3.4) {
+      const g = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(largura, 0.58, 0.9), new THREE.MeshStandardMaterial({ color: 0x472945 })); base.position.y = 0.38;
+      const vidro = new THREE.Mesh(new THREE.BoxGeometry(largura - 0.2, 0.92, 0.62), new THREE.MeshStandardMaterial({ color: 0xf7eaf2, transparent: true, opacity: 0.32 })); vidro.position.y = 1.12;
+      g.add(base, vidro); g.position.set(x, 0, z); scene.add(g);
+      criarFrascosEmLinha(x, 0.67, z, 5, 0.56, [0xfbbf24, 0xf472b6, 0xc084fc, 0xfb7185, 0x38bdf8]);
+    }
+
+    function criarPrateleirasDeposito() {
+      const matPrat = new THREE.MeshStandardMaterial({ color: 0x5c4033, roughness: 0.8 });
+      [-1.0, 1.0].forEach((ox) => {
+        const prat = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.55, 0.55), matPrat);
+        prat.position.set(6.2 + ox * 1.4, 0.92, 4.35);
+        scene.add(prat);
+      });
+    }
 
     function criarPersonagemLeve(nome, cargo, corTorso, corPerna, posInicial, etapaInicial = 0, ehCliente = false) {
       const grupo = new THREE.Group(); grupo.position.copy(posInicial);
@@ -1851,30 +1960,30 @@
     }
 
     function initCena3D() {
-      scene = new THREE.Scene(); scene.background = new THREE.Color(0x1b1526);
+      scene = new THREE.Scene(); scene.background = new THREE.Color(0x6b93c4);
       const w = wrap.clientWidth || 800, h = wrap.clientHeight || 480;
-      camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 140); camera.position.set(...CAMERAS_MODO[0].pos);
+      camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 180); camera.position.set(...CAMERAS_MODO[0].pos);
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
       renderer.setSize(w, h); renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
       renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.BasicShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.28;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.26;
       renderer.outputColorSpace = THREE.SRGBColorSpace; wrap.appendChild(renderer.domElement);
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44; controls.minDistance = 6; controls.maxDistance = 48; controls.target.set(...CAMERAS_MODO[0].target);
+      controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.44; controls.minDistance = 6; controls.maxDistance = 62; controls.target.set(...CAMERAS_MODO[0].target);
 
-      luzAmbienteHem = new THREE.HemisphereLight(0xffedf5, 0x51404f, 1.35); scene.add(luzAmbienteHem);
-      luzSolDir = new THREE.DirectionalLight(0xfff5eb, 2.0); luzSolDir.position.set(16, 26, 17); luzSolDir.castShadow = true; scene.add(luzSolDir);
+      luzAmbienteHem = new THREE.HemisphereLight(0xfff5fa, 0x7c6a78, 1.75); scene.add(luzAmbienteHem);
+      luzSolDir = new THREE.DirectionalLight(0xfff8ee, 2.35); luzSolDir.position.set(18, 28, 19); luzSolDir.castShadow = true; scene.add(luzSolDir);
 
-      criarRuaCalcadaEPostes(); criarArquiteturaCompleta();
-      criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xc9d9e6, 0x38bdf8); criarPisoSala(-0.5, -4.4, 5.2, 5.6, 0xeedce6, 0xfb7185); criarPisoSala(5.4, -4.4, 6.0, 5.6, 0xe8d9eb, 0xc084fc);
-      criarPisoSala(-5.6, 3.6, 7.2, 5.4, 0x9a6b52, 0xfbbf24); criarPisoSala(1.2, 3.6, 5.2, 5.4, 0xc8e0d5, 0x34d399); criarPisoSala(7.4, 1.0, 4.0, 6.8, 0xeedce6, 0xf472b6); criarPisoSala(6.8, 5.6, 5.2, 3.4, 0x7d6c60, 0xf59e0b);
-      criarTapete(-6.2, -3.5, 4.2, 2.2, 0x7dd3fc); criarTapete(-0.5, -3.7, 3.8, 2.2, 0xf9a8d4); criarTapete(5.4, -3.6, 4.4, 2.2, 0xd8b4fe); criarTapete(-5.6, 3.6, 4.6, 3.0, 0xb45309); criarTapete(1.2, 3.7, 3.6, 2.8, 0x6ee7b7); criarTapete(7.4, 1.0, 2.4, 4.2, 0xf472b6);
-      criarEstacaoTrabalhoLeve(-6.2, -5.4, 0x1e293b, 0x0284c7); criarEstacaoTrabalhoLeve(-0.5, -5.4, 0x3b1d2e, 0xdb2777); criarEstacaoTrabalhoLeve(5.4, -5.4, 0x2e1e42, 0x9333ea); criarEstacaoTrabalhoLeve(-5.6, 2.2, 0x3f2a1d, 0xb45309);
+      criarRuaCalcadaEPostes(); criarArquiteturaCompleta(); criarPrateleirasDeposito();
+      criarPisoSala(-6.2, -4.4, 6.2, 5.6, 0xd7e6f2, 0x38bdf8); criarPisoSala(-0.5, -4.4, 5.2, 5.6, 0xf7e7ef, 0xfb7185); criarPisoSala(5.4, -4.4, 6.0, 5.6, 0xf0e4f5, 0xc084fc);
+      criarPisoSala(-5.6, 3.6, 7.2, 5.4, 0xb58365, 0xfbbf24); criarPisoSala(1.2, 3.6, 5.2, 5.4, 0xd5ebe0, 0x34d399); criarPisoSala(7.4, 1.0, 4.0, 6.8, 0xf7e7ef, 0xf472b6); criarPisoSala(6.8, 5.6, 5.2, 3.4, 0x9b8879, 0xf59e0b);
+      criarTapete(-6.2, -3.5, 4.2, 2.2, 0x7dd3fc); criarTapete(-0.5, -3.7, 3.8, 2.2, 0xf9a8d4); criarTapete(5.4, -3.6, 4.4, 2.2, 0xd8b4fe); criarTapete(-5.6, 3.6, 4.6, 3.0, 0xd97706); criarTapete(1.2, 3.7, 3.6, 2.8, 0x6ee7b7); criarTapete(7.4, 1.0, 2.4, 4.2, 0xf472b6);
+      criarEstacaoTrabalhoLeve(-6.2, -5.4, 0x334155, 0x0ea5e9); criarEstacaoTrabalhoLeve(-0.5, -5.4, 0x5c2d48, 0xec4899); criarEstacaoTrabalhoLeve(5.4, -5.4, 0x4c2f6e, 0xa855f7); criarEstacaoTrabalhoLeve(-5.6, 2.2, 0x6b442a, 0xd97706);
       criarVitrineLeve(5.4, -2.55, 3.6); criarVitrineLeve(-0.5, -2.55, 3.1);
 
-      const matCaixa = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.72 });
+      const matCaixa = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.72 });
       for (let i = 0; i < 8; i++) { const cx = new THREE.Mesh(geoCaixa, matCaixa); cx.position.set(4.5 + (i % 4) * 1.12, 0.45 + Math.floor(i / 4) * 0.58, 6.2); scene.add(cx); caixasDeposito.push(cx); }
-      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.1, 3.35), new THREE.MeshStandardMaterial({ color: 0x39243a })); balcao.position.set(7.4, 0.68, 1.0); scene.add(balcao);
+      const balcao = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.1, 3.35), new THREE.MeshStandardMaterial({ color: 0x59385a })); balcao.position.set(7.4, 0.68, 1.0); scene.add(balcao);
 
       criarPlanta(-8.6, -6.5, 0x22c55e); criarPlanta(8.1, -6.5, 0x10b981); criarPlanta(8.8, 3.9, 0x34d399); criarPlanta(-8.6, 5.7, 0x16a34a);
       criarPlacaFlutuante("Lab", -6.2, -3.5, SALAS.lab.cor); criarPlacaFlutuante("Álbum", -0.5, -3.7, SALAS.album.cor); criarPlacaFlutuante("Vitrine", 5.4, -3.6, SALAS.vendas.cor);
@@ -2111,7 +2220,7 @@
     btnPagarTodos.addEventListener("click", pagarTodaEquipe); btnFecharDia.addEventListener("click", fecharDiaOperacional); btnCafeEquipe.addEventListener("click", darCafeEquipe); btnHypeLoja.addEventListener("click", () => ativarHypeLoja(28)); btnReporVitrineRapido.addEventListener("click", reporVitrineRapido);
     btnMaisControles.addEventListener("click", () => empresaControlesEl.classList.toggle("expandido"));
     btnAutoLab.addEventListener("click", () => { econ.autoLab = !econ.autoLab; renderEconomiaUI(); });
-    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); aplicarIluminacaoTurno(); atualizarOutdoor3D(); addLog("Simulador v8 resetado."); renderEconomiaUI(); renderStaffUI(); });
+    btnResetEcon.addEventListener("click", () => { localStorage.removeItem(ECON_KEY); econ = economiaPadrao(); salvarEconomia(); aplicarIluminacaoTurno(); atualizarOutdoor3D(); addLog("Simulador v9 resetado."); renderEconomiaUI(); renderStaffUI(); });
 
     btnCamera3D.addEventListener("click", () => {
       if (!camera || !controls) return;
